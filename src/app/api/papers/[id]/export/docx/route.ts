@@ -9,6 +9,7 @@ import {
 import { error, withUser } from "@/lib/http";
 import { getPaperById } from "@/lib/papers";
 import { buildPaperSet, SET_LABELS } from "@/lib/paper-sets";
+import { getBranding } from "@/lib/branding";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -22,13 +23,14 @@ export async function GET(_request: Request, ctx: Ctx) {
   const { id } = await ctx.params;
   const paper = await getPaperById(id, auth.user.instituteId);
   if (!paper) return error("Paper not found", 404);
+  const branding = await getBranding(auth.user.instituteId);
 
   const rtl = paper.medium === "ur" || paper.medium === "ar";
   const children: Paragraph[] = [
     new Paragraph({
       heading: HeadingLevel.HEADING_1,
       alignment: AlignmentType.CENTER,
-      children: [new TextRun({ text: paper.headerJson?.institute ?? "Miqyas Pro", bold: true })],
+      children: [new TextRun({ text: branding.nameEn || paper.headerJson?.institute || "Miqyas Pro", bold: true })],
     }),
     new Paragraph({
       alignment: AlignmentType.CENTER,

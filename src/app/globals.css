@@ -316,10 +316,112 @@ bdi {
   }
 }
 
+input,
+select,
+textarea {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.osm-page {
+  width: 210mm;
+  height: 297mm;
+  min-height: 297mm;
+  padding: 10mm 12mm 8mm;
+  overflow: hidden;
+  color: #000 !important;
+  background: #fff !important;
+  border: 0;
+}
+
+.osm-cross {
+  position: absolute;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+  color: #000;
+}
+.osm-cross-tl { top: 4mm; left: 4mm; }
+.osm-cross-tr { top: 4mm; right: 4mm; }
+.osm-cross-bl { bottom: 4mm; left: 4mm; }
+.osm-cross-br { bottom: 4mm; right: 4mm; }
+
+.osm-header {
+  display: grid;
+  grid-template-columns: 22mm 1fr 32mm;
+  align-items: start;
+  gap: 4mm;
+  margin-bottom: 3mm;
+}
+.osm-pagebox,
+.osm-rollbox,
+.osm-digit {
+  border: 1.5px solid #000;
+  background: #fff;
+}
+.osm-pagebox {
+  width: 12mm;
+  height: 10mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
+}
+.osm-pageof {
+  margin-top: 1mm;
+  text-align: center;
+  font-size: 9px;
+  font-weight: 700;
+}
+.osm-pagebox-wrap { width: 12mm; }
+.osm-roll-wrap { width: 32mm; }
+.osm-rollbox { width: 32mm; height: 10mm; }
+.osm-header-center { text-align: center; padding-top: 1mm; }
+.osm-body { min-height: 248mm; }
+.osm-footer {
+  position: absolute;
+  left: 12mm;
+  right: 12mm;
+  bottom: 6mm;
+  text-align: center;
+  font-size: 9px;
+  color: #111;
+}
+.osm-digit {
+  width: 6.2mm;
+  height: 7mm;
+  display: inline-block;
+}
+.osm-bubble {
+  width: 5.2mm;
+  height: 5.2mm;
+  border: 1.2px solid #000;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  font-weight: 700;
+}
+.osm-omr-grid {
+  display: grid;
+  gap: 2mm;
+  margin-top: 2mm;
+}
+.osm-rule {
+  height: 7.2mm;
+  border-bottom: 1px solid #000;
+}
+.osm-stop {
+  border-bottom: 1.5px dashed #000;
+  margin-top: 1mm;
+}
+
 @media print {
   @page {
     size: A4;
-    margin: 12mm;
+    margin: 0;
   }
   html,
   body,
@@ -338,5 +440,16 @@ bdi {
   }
   .print-break {
     break-before: page;
+  }
+  .osm-page {
+    box-shadow: none;
+    page-break-after: always;
+    break-after: page;
+  }
+  nav,
+  aside,
+  header.app-chrome,
+  .app-shell-chrome {
+    display: none !important;
   }
 }

@@ -76,6 +76,13 @@ function BuilderInner() {
       .then((d) => {
         if (d.user?.instituteName) setInstituteName(d.user.instituteName);
       });
+    fetch("/api/branding")
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.branding?.nameEn) setInstituteName(d.branding.nameEn);
+        if (d.branding?.watermarkText) setWatermark(d.branding.watermarkText);
+      })
+      .catch(() => undefined);
   }, [paperId]);
 
   useEffect(() => {

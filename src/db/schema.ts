@@ -495,3 +495,120 @@ export const readyPapers = pgTable(
   },
   (t) => [uniqueIndex("ready_papers_slug_uidx").on(t.slug)],
 );
+
+export const schools = pgTable(
+  "schools",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    instituteId: uuid("institute_id")
+      .notNull()
+      .references(() => institutes.id, { onDelete: "cascade" }),
+    nameEn: text("name_en").notNull(),
+    nameUr: text("name_ur").notNull().default(""),
+    nameAr: text("name_ar").notNull().default(""),
+    tagline: text("tagline"),
+    address: text("address"),
+    contactWhatsapp: text("contact_whatsapp"),
+    logoData: text("logo_data"),
+    watermarkText: text("watermark_text"),
+    watermarkOpacity: real("watermark_opacity").notNull().default(0.07),
+    headerStyle: text("header_style").notNull().default("classic"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [uniqueIndex("schools_institute_uidx").on(t.instituteId)],
+);
+
+export const brandingSettings = pgTable(
+  "branding_settings",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    instituteId: uuid("institute_id")
+      .notNull()
+      .references(() => institutes.id, { onDelete: "cascade" }),
+    schoolId: uuid("school_id").references(() => schools.id, { onDelete: "set null" }),
+    nameEn: text("name_en").notNull(),
+    nameUr: text("name_ur").notNull().default(""),
+    nameAr: text("name_ar").notNull().default(""),
+    tagline: text("tagline"),
+    address: text("address"),
+    contactWhatsapp: text("contact_whatsapp"),
+    logoData: text("logo_data"),
+    watermarkText: text("watermark_text"),
+    watermarkOpacity: real("watermark_opacity").notNull().default(0.07),
+    headerStyle: text("header_style").notNull().default("classic"),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [uniqueIndex("branding_settings_institute_uidx").on(t.instituteId)],
+);
+
+export const classSections = pgTable(
+  "class_sections",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    schoolId: uuid("school_id")
+      .notNull()
+      .references(() => schools.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    gradeLabel: text("grade_label").notNull(),
+    sectionLabel: text("section_label").notNull(),
+    academicYear: text("academic_year").notNull().default("2027"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [uniqueIndex("class_sections_school_name_uidx").on(t.schoolId, t.name)],
+);
+
+export const studentEnrollments = pgTable(
+  "student_enrollments",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    classSectionId: uuid("class_section_id")
+      .notNull()
+      .references(() => classSections.id, { onDelete: "cascade" }),
+    studentUserId: uuid("student_user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    rollNumber: text("roll_number").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [uniqueIndex("student_enrollments_section_student_uidx").on(t.classSectionId, t.studentUserId)],
+);
+
+export const testAssignments = pgTable(
+  "test_assignments",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    classSectionId: uuid("class_section_id")
+      .notNull()
+      .references(() => classSections.id, { onDelete: "cascade" }),
+    mockExamId: uuid("mock_exam_id").references(() => mockExams.id, { onDelete: "set null" }),
+    assignedBy: uuid("assigned_by").references(() => users.id, { onDelete: "set null" }),
+    title: text("title").notNull(),
+    dueAt: timestamp("due_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index("test_assignments_section_idx").on(t.classSectionId)],
+);
+
+export const lessonPlans = pgTable(
+  "lesson_plans",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    instituteId: uuid("institute_id")
+      .notNull()
+      .references(() => institutes.id, { onDelete: "cascade" }),
+    createdBy: uuid("created_by").references(() => users.id, { onDelete: "set null" }),
+    curriculumId: uuid("curriculum_id").references(() => curricula.id, { onDelete: "set null" }),
+    chapterId: uuid("chapter_id").references(() => chapters.id, { onDelete: "set null" }),
+    sloId: uuid("slo_id").references(() => learningOutcomes.id, { onDelete: "set null" }),
+    title: text("title").notNull(),
+    objectives: text("objectives").notNull().default(""),
+    activities: text("activities").notNull().default(""),
+    assessment: text("assessment").notNull().default(""),
+    homework: text("homework").notNull().default(""),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index("lesson_plans_institute_idx").on(t.instituteId),
+    uniqueIndex("lesson_plans_institute_title_uidx").on(t.instituteId, t.title),
+  ],
+);

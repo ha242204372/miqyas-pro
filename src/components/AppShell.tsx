@@ -27,6 +27,9 @@ const NAV = [
   { href: "/e-sheet", label: "E-Sheet 2027", icon: ClipboardList },
   { href: "/ready-papers", label: "Ready Papers", icon: FileStack },
   { href: "/practice", label: "Free Practice", icon: Timer },
+  { href: "/tools", label: "Teacher Tools", icon: BookOpen },
+  { href: "/school", label: "School Portal", icon: Library },
+  { href: "/settings", label: "White-Label", icon: ClipboardList },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {

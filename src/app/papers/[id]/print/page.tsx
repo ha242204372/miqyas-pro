@@ -50,7 +50,7 @@ export default function PrintPaperPage() {
         </button>
       </div>
       <PaperPreview
-        instituteName={paper.headerJson?.institute ?? "Miqyas Pro"}
+        instituteName={paper.headerJson?.institute ?? "Miqyas Demo Academy"}
         title={paper.title}
         subtitle={`${paper.curriculumName ?? ""} · ${paper.subjectName ?? ""}`}
         medium={paper.medium}

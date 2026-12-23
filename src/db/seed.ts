@@ -798,6 +798,8 @@ async function main() {
   await seedPhase2(db, institute.id);
   const { seedPhase3 } = await import("./seed-phase3");
   await seedPhase3(db, institute.id, adminId!);
+  const { seedPhase4 } = await import("./seed-phase4");
+  await seedPhase4(db, institute.id, adminId!);
 
   const qCount = await db.select().from(questions);
   const tagged = qCount.filter((q) => (q.syllabusTags ?? []).length > 0).length;

@@ -159,7 +159,7 @@ export function PaperPreview({
       style={{ padding: `${marginMm}mm` }}
     >
       {watermarkText ? (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.07]">
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center" style={{ opacity: 0.07 }}>
           <span className="rotate-[-28deg] text-6xl font-black tracking-widest">{watermarkText}</span>
         </div>
       ) : null}

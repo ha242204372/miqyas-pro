@@ -7,6 +7,7 @@ const PUBLIC_PREFIXES = [
   "/e-sheet",
   "/ready-papers",
   "/practice",
+  "/tools",
   "/api/auth",
   "/api/mock",
   "/api/public",
