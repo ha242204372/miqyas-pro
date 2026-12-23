@@ -52,6 +52,8 @@ export default function SyllabiPage() {
   const [hint, setHint] = useState("");
   const [message, setMessage] = useState("");
   const [dragOver, setDragOver] = useState(false);
+  const [presetGroup, setPresetGroup] = useState<"all" | "9th" | "11th" | "FBISE" | "GCC">("all");
+  const [presetQuery, setPresetQuery] = useState("");
 
   const curriculum = catalog.find((c) => c.id === curriculumId);
   const subjects = curriculum?.grades.flatMap((g) => g.subjects.map((s) => ({ ...s, grade: g.nameEn }))) ?? [];
@@ -149,6 +151,10 @@ export default function SyllabiPage() {
         slug: preset.id,
         academicYear: preset.academicYear,
         source: "preset",
+        sourceUrl: preset.sourceUrl,
+        notification: preset.notification,
+        notes: preset.notes,
+        totalMarks: preset.totalMarks,
         smartRows: preset.smartRows,
         pairingRows: preset.pairingRows,
       }),
@@ -249,12 +255,35 @@ export default function SyllabiPage() {
         ) : null}
 
         {tab === "presets" ? (
-          <div className="grid gap-2 md:grid-cols-2">
-            {SYLLABUS_PRESETS.map((preset) => (
-              <button key={preset.id} type="button" className="btn-ghost px-3 py-3 text-left text-sm" onClick={() => importPreset(preset.id)}>
-                {preset.name}
-              </button>
-            ))}
+          <div className="space-y-3">
+            <div className="flex flex-wrap gap-2">
+              {(["all", "9th", "11th", "FBISE", "GCC"] as const).map((group) => (
+                <button key={group} type="button" onClick={() => setPresetGroup(group)} className={presetGroup === group ? "btn-primary px-3 py-1.5 text-sm" : "btn-ghost px-3 py-1.5 text-sm"}>
+                  {group === "all" ? "All" : group}
+                </button>
+              ))}
+            </div>
+            <input className="w-full rounded-xl px-3 py-2" placeholder="Search official presets" value={presetQuery} onChange={(e) => setPresetQuery(e.target.value)} />
+            <button
+              type="button"
+              className="btn-emerald px-4 py-2 text-sm"
+              onClick={async () => {
+                const targets = SYLLABUS_PRESETS.filter((p) => p.group === "9th" || p.group === "11th");
+                for (const preset of targets) await importPreset(preset.id);
+                setMessage(`Imported ${targets.length} official 9th/11th schemes.`);
+              }}
+            >
+              Import All 9th/11th Official Schemes
+            </button>
+            <div className="grid gap-2 md:grid-cols-2">
+              {SYLLABUS_PRESETS.filter((preset) => (presetGroup === "all" || preset.group === presetGroup) && preset.name.toLowerCase().includes(presetQuery.toLowerCase())).map((preset) => (
+                <button key={preset.id} type="button" className="btn-ghost px-3 py-3 text-left text-sm" onClick={() => importPreset(preset.id)}>
+                  <span className="block text-xs uppercase text-emerald-200">{preset.group} · {preset.academicYear}</span>
+                  {preset.name}
+                  <span className="mt-1 block text-xs text-slate-400">{preset.notification || preset.sourceUrl}</span>
+                </button>
+              ))}
+            </div>
           </div>
         ) : null}
 

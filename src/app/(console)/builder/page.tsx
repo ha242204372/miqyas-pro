@@ -37,7 +37,7 @@ function BuilderInner() {
   const [message, setMessage] = useState("");
   const [instituteName, setInstituteName] = useState("Miqyas Demo Academy");
   const [syllabusTag, setSyllabusTag] = useState("");
-  const [profiles, setProfiles] = useState<{ slug: string; nameEn: string }[]>([]);
+  const [profiles, setProfiles] = useState<{ slug: string; nameEn: string; curriculumId?: string }[]>([]);
   const [excludeSmartCuts, setExcludeSmartCuts] = useState(false);
   const [setCount, setSetCount] = useState(4);
   const [activeSet, setActiveSet] = useState<PaperSetLabel>("A");
@@ -70,7 +70,7 @@ function BuilderInner() {
       });
     fetch("/api/syllabi")
       .then((r) => r.json())
-      .then((d) => setProfiles((d.profiles ?? []).map((p: { slug: string; nameEn: string }) => ({ slug: p.slug, nameEn: p.nameEn }))));
+      .then((d) => setProfiles((d.profiles ?? []).map((p: { slug: string; nameEn: string; curriculumId?: string }) => ({ slug: p.slug, nameEn: p.nameEn, curriculumId: p.curriculumId }))));
     fetch("/api/auth/me")
       .then((r) => r.json())
       .then((d) => {
@@ -334,7 +334,19 @@ function BuilderInner() {
           }}
         >
           <option value="">All Syllabus</option>
-          {profiles.map((p) => (
+          {profiles
+            .filter((p) => {
+              if (curriculumId && p.curriculumId && p.curriculumId !== curriculumId) return false;
+              const gradeSlug = grade?.slug;
+              const subjectSlug = subject?.slug;
+              if (gradeSlug && (p.slug.includes(`-${gradeSlug}-`) || p.slug.includes(`pectaa-${gradeSlug}-`) || p.slug.includes(`ptb-${gradeSlug}-`))) {
+                if (subjectSlug && !p.slug.includes(subjectSlug) && !p.slug.includes(subjectSlug.replace("mathematics", "math"))) return false;
+                return true;
+              }
+              if (gradeSlug && (p.slug.includes("pectaa-") || p.slug.includes("ptb-9-") || p.slug.includes("ptb-10-") || p.slug.includes("ptb-11-"))) return false;
+              return true;
+            })
+            .map((p) => (
             <option key={p.slug} value={p.slug}>
               {p.nameEn}
             </option>

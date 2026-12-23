@@ -58,7 +58,9 @@ export async function POST(request: Request) {
 
   const smartRows = (body.smartRows ?? []) as SmartRow[];
   const pairingRows = (body.pairingRows ?? []) as PairingRow[];
-  if (!smartRows.length && !pairingRows.length) return error("Add at least one preview row before saving");
+  if (!smartRows.length && !pairingRows.length && !body.notes) {
+    return error("Add at least one preview row before saving");
+  }
 
   const curriculum = (
     await db.select().from(curricula).where(eq(curricula.id, body.curriculumId)).limit(1)
@@ -91,12 +93,16 @@ export async function POST(request: Request) {
     nameUr: body.nameEn,
     academicYear: body.academicYear || "2027",
     profileType: profileType as "pairing_scheme" | "alp",
-    descriptionEn: `${kind} imported from ${body.source || "upload"}`,
+      descriptionEn: body.notes || `${kind} imported from ${body.source || "upload"}`,
     rulesJson: {
       counts: { mcq: totals.mcq, short: totals.short, long: totals.long },
       chapterWeightages,
       smartRows,
       pairingRows,
+      sourceUrl: body.sourceUrl ?? null,
+      notification: body.notification ?? null,
+      notes: body.notes ?? null,
+      totalMarks: body.totalMarks ?? null,
       includedSloCodes: [],
       excludedSloCodes: [],
     },
@@ -144,6 +150,7 @@ export async function POST(request: Request) {
     for (const row of pairingRows) {
       const chapter = await matchChapter(subject.id, row.chapterTitle, row.chapterNo);
       if (!chapter) continue;
+      if (!smartRows.length) chaptersSaved += 1;
       const chapterQuestions = await db.select().from(questions).where(eq(questions.chapterId, chapter.id));
       for (const q of chapterQuestions) {
         const tags = Array.from(new Set([...(q.syllabusTags ?? []), slug]));

@@ -592,6 +592,8 @@ async function main() {
   }
 
   await upsertCatalog(db);
+  const { seedOfficialSchemes } = await import("./seed-official-schemes");
+  await seedOfficialSchemes(db, institute.id);
 
   for (const q of seedQuestions) {
     const node = await resolveChapter(db, q.curriculum, q.grade, q.subject, q.chapter);
@@ -828,6 +830,7 @@ async function main() {
   await seedPhase3(db, institute.id, adminId!);
   const { seedPhase4 } = await import("./seed-phase4");
   await seedPhase4(db, institute.id, adminId!);
+  await seedOfficialSchemes(db, institute.id);
 
   const qCount = await db.select().from(questions);
   const tagged = qCount.filter((q) => (q.syllabusTags ?? []).length > 0).length;
