@@ -1,0 +1,180 @@
+"use client";
+
+import { FormEvent, useEffect, useState } from "react";
+import { BidiMath } from "@/components/BidiMath";
+import type { CatalogCurriculum, QuestionDTO } from "@/lib/types";
+
+export default function QuestionsPage() {
+  const [catalog, setCatalog] = useState<CatalogCurriculum[]>([]);
+  const [questions, setQuestions] = useState<QuestionDTO[]>([]);
+  const [region, setRegion] = useState("");
+  const [curriculumId, setCurriculumId] = useState("");
+  const [subjectId, setSubjectId] = useState("");
+  const [chapterId, setChapterId] = useState("");
+  const [type, setType] = useState("");
+  const [difficulty, setDifficulty] = useState("");
+  const [search, setSearch] = useState("");
+  const [stemEn, setStemEn] = useState("Solve $x^2 + 2xy + y^2 = 0$.");
+  const [stemUr, setStemUr] = useState("$x^2 + 2xy + y^2 = 0$ حل کریں۔");
+  const [stemAr, setStemAr] = useState("حل $x^2 + 2xy + y^2 = 0$.");
+  const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    fetch("/api/catalog")
+      .then((r) => r.json())
+      .then((d) => setCatalog(d.catalog ?? []));
+  }, []);
+
+  async function load() {
+    const qs = new URLSearchParams();
+    if (region) qs.set("region", region);
+    if (curriculumId) qs.set("curriculumId", curriculumId);
+    if (subjectId) qs.set("subjectId", subjectId);
+    if (chapterId) qs.set("chapterId", chapterId);
+    if (type) qs.set("type", type);
+    if (difficulty) qs.set("difficulty", difficulty);
+    if (search) qs.set("search", search);
+    const res = await fetch(`/api/questions?${qs}`);
+    const data = await res.json();
+    setQuestions(data.questions ?? []);
+  }
+
+  useEffect(() => {
+    load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [region, curriculumId, subjectId, chapterId, type, difficulty]);
+
+  const curricula = catalog.filter((c) => !region || c.region === region);
+  const curriculum = catalog.find((c) => c.id === curriculumId);
+  const subjects = curriculum?.grades.flatMap((g) => g.subjects) ?? [];
+  const chapters = subjects.find((s) => s.id === subjectId)?.chapters ?? [];
+
+  async function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    if (!chapterId) {
+      setMessage("Select a chapter before adding a custom question.");
+      return;
+    }
+    const res = await fetch("/api/questions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chapterId,
+        stemEn,
+        stemUr,
+        stemAr,
+        questionType: "short",
+        difficulty: "medium",
+        marks: 2,
+        answerKeyEn: "$(x+y)^2 = 0$",
+      }),
+    });
+    const data = await res.json();
+    setMessage(res.ok ? "Custom question saved." : data.error);
+    if (res.ok) load();
+  }
+
+  return (
+    <div className="space-y-5">
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-700">Question bank</p>
+        <h1 className="text-2xl font-bold">Search, filter, and add items</h1>
+      </div>
+      <div className="grid gap-3 md:grid-cols-3 xl:grid-cols-6">
+        <select className="rounded-xl border px-3 py-2" value={region} onChange={(e) => setRegion(e.target.value)}>
+          <option value="">All regions</option>
+          <option value="PK">Pakistan</option>
+          <option value="GCC">GCC</option>
+        </select>
+        <select className="rounded-xl border px-3 py-2" value={curriculumId} onChange={(e) => setCurriculumId(e.target.value)}>
+          <option value="">Curriculum</option>
+          {curricula.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.nameEn}
+            </option>
+          ))}
+        </select>
+        <select className="rounded-xl border px-3 py-2" value={subjectId} onChange={(e) => setSubjectId(e.target.value)}>
+          <option value="">Subject</option>
+          {subjects.map((s) => (
+            <option key={s.id} value={s.id}>
+              {s.nameEn}
+            </option>
+          ))}
+        </select>
+        <select className="rounded-xl border px-3 py-2" value={chapterId} onChange={(e) => setChapterId(e.target.value)}>
+          <option value="">Chapter</option>
+          {chapters.map((ch) => (
+            <option key={ch.id} value={ch.id}>
+              {ch.nameEn}
+            </option>
+          ))}
+        </select>
+        <select className="rounded-xl border px-3 py-2" value={type} onChange={(e) => setType(e.target.value)}>
+          <option value="">Type</option>
+          <option value="mcq">MCQ</option>
+          <option value="short">Short</option>
+          <option value="long">Long</option>
+        </select>
+        <select className="rounded-xl border px-3 py-2" value={difficulty} onChange={(e) => setDifficulty(e.target.value)}>
+          <option value="">Difficulty</option>
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </div>
+      <div className="flex gap-2">
+        <input
+          className="flex-1 rounded-xl border px-3 py-2"
+          placeholder="Search stems"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+        <button type="button" onClick={load} className="rounded-xl bg-slate-900 px-4 py-2 text-sm text-white">
+          Search
+        </button>
+      </div>
+
+      <form onSubmit={onSubmit} className="grid gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 lg:grid-cols-2">
+        <div className="space-y-2">
+          <h2 className="font-semibold">Add custom question</h2>
+          <textarea className="w-full rounded-xl border p-2 text-sm" rows={2} value={stemEn} onChange={(e) => setStemEn(e.target.value)} />
+          <textarea className="font-urdu w-full rounded-xl border p-2 text-sm" dir="rtl" rows={2} value={stemUr} onChange={(e) => setStemUr(e.target.value)} />
+          <textarea className="font-arabic w-full rounded-xl border p-2 text-sm" dir="rtl" rows={2} value={stemAr} onChange={(e) => setStemAr(e.target.value)} />
+          <button className="rounded-xl bg-indigo-700 px-4 py-2 text-sm font-semibold text-white">Save custom question</button>
+          {message ? <p className="text-sm text-emerald-700">{message}</p> : null}
+        </div>
+        <div className="rounded-xl bg-slate-50 p-3">
+          <p className="mb-2 text-xs font-semibold uppercase text-slate-500">Live KaTeX preview</p>
+          <p className="mb-2">
+            <BidiMath text={stemEn} />
+          </p>
+          <p className="font-urdu mb-2" dir="rtl">
+            <BidiMath text={stemUr} dir="rtl" />
+          </p>
+          <p className="font-arabic" dir="rtl">
+            <BidiMath text={stemAr} dir="rtl" />
+          </p>
+        </div>
+      </form>
+
+      <div className="space-y-3">
+        {questions.map((q) => (
+          <article key={q.id} className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
+            <p className="text-xs text-slate-500">
+              {q.curriculumName} · {q.subjectName} · {q.chapterName} · {q.questionType} · {q.difficulty}
+            </p>
+            <p className="mt-1">
+              <BidiMath text={q.stemEn} />
+            </p>
+            {q.stemUr ? (
+              <p className="font-urdu mt-1 text-slate-700" dir="rtl">
+                <BidiMath text={q.stemUr} dir="rtl" />
+              </p>
+            ) : null}
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}

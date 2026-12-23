@@ -1,1 +1,85 @@
-# miqyas-pro
+# Miqyas Pro
+
+Production-grade Pakistan + GCC exam paper generator and online timed mock exam platform.
+
+Phase 1 rebuilds the PakTestSolutions workflow and adds GCC curricula (Saudi Qudurat, Saudi Tahsili, Cambridge IGCSE / O & A Levels, UAE EmSAT) plus interactive auto-graded mock exams.
+
+## Stack (portable, no vendor lock-in)
+
+- Next.js 15 App Router, React 19, TypeScript, Tailwind CSS v4, KaTeX
+- Standard PostgreSQL + Drizzle ORM (`pg` driver, `DATABASE_URL`)
+- Email/password auth with bcrypt hashing and HTTP-only session cookies stored in PostgreSQL
+
+Runs on local Windows PostgreSQL 17 and any GCC datacenter that can host Node.js + PostgreSQL.
+
+## Local setup (VS Code / Cursor)
+
+1. Install PostgreSQL 17 and create a database, or use Docker:
+
+```bash
+docker compose up -d db
+```
+
+2. Copy environment variables:
+
+```bash
+cp .env.example .env
+```
+
+Default connection string:
+
+```
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/miqyas_pro
+```
+
+3. Install, migrate, and seed (idempotent — safe to run twice):
+
+```bash
+npm install
+npm run db:setup
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+### Demo admin login
+
+After `npm run db:setup`:
+
+- Email: `admin@miqyas.local`
+- Password: `MiqyasPro-Admin-2026`
+
+The `/login` page also offers **1-click demo admin sign-in**. In development, `ALLOW_DEV_EXPLORATION=true` lets you open the dashboard, builder, and question bank without signing in.
+
+Seeded mock access codes:
+
+- `GAT-QUANT-1` — Saudi Qudurat Quantitative Mock #1
+- `PTB-PHY-9` — PTB Class 9 Physics Dual-Medium Test
+- `IGCSE-PHY-1` — IGCSE Physics Core Mock
+
+## Scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm run db:setup` | Apply SQL migrations and idempotent seed |
+| `npm run dev` | Start the Next.js dev server |
+| `npx tsc --noEmit` | Typecheck |
+| `npm run build` | Production build |
+
+## Docker
+
+```bash
+docker compose up --build
+docker compose exec app npm run db:setup
+```
+
+PostgreSQL 17 is the compose database image. The app reads only `DATABASE_URL`.
+
+## Architecture notes
+
+- Schema lives in `src/db/schema.ts` with matching SQL in `drizzle/0000_init.sql`
+- `scripts/db-setup.mjs` creates the database if needed, applies migrations, then seeds
+- Papers are saved only when you click **Save Paper**
+- DOCX export: `GET /api/papers/[id]/export/docx`
+- Print/PDF view: `/papers/[id]/print` with A4 `@page` CSS
+- Urdu/Arabic math is isolated with `<bdi dir="ltr">` so KaTeX and Latin numerals do not break RTL sentences

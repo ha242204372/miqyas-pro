@@ -1,0 +1,74 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@theme inline {
+  --font-sans: var(--font-jakarta);
+  --font-arabic: var(--font-ibm-arabic);
+  --font-urdu: var(--font-nastaliq);
+  --font-naskh: var(--font-naskh);
+  --color-ink: #0f172a;
+  --color-muted: #475569;
+  --color-line: #e2e8f0;
+  --color-brand: #3730a3;
+  --color-brand-2: #047857;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+body {
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.font-urdu {
+  font-family: var(--font-nastaliq), "Noto Nastaliq Urdu", serif;
+  line-height: 2.1;
+}
+
+.font-arabic {
+  font-family: var(--font-ibm-arabic), var(--font-naskh), "IBM Plex Sans Arabic", sans-serif;
+  line-height: 1.9;
+}
+
+.bdi-isolate,
+bdi {
+  unicode-bidi: isolate;
+}
+
+.katex {
+  font-size: 1.05em;
+}
+
+.a4-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  background: white;
+  box-shadow: 0 10px 40px rgba(15, 23, 42, 0.12);
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  html,
+  body {
+    background: white !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .a4-sheet {
+    width: auto;
+    min-height: auto;
+    box-shadow: none;
+    margin: 0;
+  }
+  .print-break {
+    break-before: page;
+  }
+}

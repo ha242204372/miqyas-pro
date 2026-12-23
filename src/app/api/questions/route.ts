@@ -1,0 +1,81 @@
+import { db } from "@/db";
+import { chapters, questions } from "@/db/schema";
+import { eq } from "drizzle-orm";
+import { error, json, withUser } from "@/lib/http";
+import { queryQuestions } from "@/lib/questions";
+
+export async function GET(request: Request) {
+  const auth = await withUser();
+  if (auth.response) return auth.response;
+  const url = new URL(request.url);
+  const chapterIds = url.searchParams.get("chapterIds")?.split(",").filter(Boolean);
+  const items = await queryQuestions({
+    region: url.searchParams.get("region"),
+    curriculumId: url.searchParams.get("curriculumId"),
+    subjectId: url.searchParams.get("subjectId"),
+    chapterId: url.searchParams.get("chapterId"),
+    chapterIds,
+    type: url.searchParams.get("type"),
+    difficulty: url.searchParams.get("difficulty"),
+    search: url.searchParams.get("search"),
+    limit: Number(url.searchParams.get("limit") ?? 200),
+  });
+  return json({ questions: items });
+}
+
+export async function POST(request: Request) {
+  const auth = await withUser();
+  if (auth.response) return auth.response;
+  const body = await request.json();
+  if (!body.chapterId || !body.stemEn) return error("chapterId and stemEn are required");
+  const chapter = await db
+    .select({
+      chapterId: chapters.id,
+      curriculumId: questions.curriculumId,
+    })
+    .from(chapters)
+    .leftJoin(questions, eq(questions.chapterId, chapters.id))
+    .where(eq(chapters.id, body.chapterId))
+    .limit(1);
+
+  const { curricula, grades, subjects } = await import("@/db/schema");
+  const node = await db
+    .select({ curriculumId: curricula.id })
+    .from(chapters)
+    .innerJoin(subjects, eq(chapters.subjectId, subjects.id))
+    .innerJoin(grades, eq(subjects.gradeId, grades.id))
+    .innerJoin(curricula, eq(grades.curriculumId, curricula.id))
+    .where(eq(chapters.id, body.chapterId))
+    .limit(1);
+  if (!node[0]) return error("Chapter not found", 404);
+  void chapter;
+
+  const inserted = await db
+    .insert(questions)
+    .values({
+      chapterId: body.chapterId,
+      curriculumId: node[0].curriculumId,
+      questionType: body.questionType ?? "mcq",
+      difficulty: body.difficulty ?? "medium",
+      marks: Number(body.marks ?? 1),
+      stemEn: body.stemEn,
+      stemUr: body.stemUr || null,
+      stemAr: body.stemAr || null,
+      optionsEn: body.optionsEn ?? null,
+      optionsUr: body.optionsUr ?? null,
+      optionsAr: body.optionsAr ?? null,
+      correctOptionIndex:
+        body.correctOptionIndex === undefined || body.correctOptionIndex === null
+          ? null
+          : Number(body.correctOptionIndex),
+      answerKeyEn: body.answerKeyEn || null,
+      answerKeyUr: body.answerKeyUr || null,
+      answerKeyAr: body.answerKeyAr || null,
+      explanationEn: body.explanationEn || null,
+      explanationAr: body.explanationAr || null,
+      boardTag: body.boardTag || "CUSTOM",
+      isCustom: true,
+    })
+    .returning();
+  return json({ question: inserted[0] }, 201);
+}

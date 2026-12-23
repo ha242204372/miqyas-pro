@@ -1,0 +1,323 @@
+import {
+  boolean,
+  index,
+  integer,
+  jsonb,
+  numeric,
+  pgEnum,
+  pgTable,
+  primaryKey,
+  text,
+  timestamp,
+  uniqueIndex,
+  uuid,
+} from "drizzle-orm/pg-core";
+
+export const userRoleEnum = pgEnum("user_role", [
+  "admin",
+  "sub_admin",
+  "teacher",
+  "student",
+]);
+export const regionEnum = pgEnum("region", ["PK", "GCC"]);
+export const questionTypeEnum = pgEnum("question_type", ["mcq", "short", "long"]);
+export const difficultyEnum = pgEnum("difficulty", ["easy", "medium", "hard"]);
+export const paperMediumEnum = pgEnum("paper_medium", [
+  "en",
+  "ur",
+  "ar",
+  "dual_en_ur",
+  "dual_en_ar",
+]);
+export const layoutModeEnum = pgEnum("layout_mode", ["1-P", "2-P"]);
+export const paperStatusEnum = pgEnum("paper_status", ["draft", "published"]);
+export const mockLanguageEnum = pgEnum("mock_language", ["en", "ar", "ur"]);
+
+export const institutes = pgTable("institutes", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  name: text("name").notNull(),
+  city: text("city").notNull(),
+  country: text("country").notNull(),
+  logoUrl: text("logo_url"),
+  subscriptionPlan: text("subscription_plan").notNull().default("pro"),
+  subscriptionExpiresAt: timestamp("subscription_expires_at", {
+    withTimezone: true,
+  }).notNull(),
+  maxPapersQuota: integer("max_papers_quota").notNull().default(50),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const users = pgTable(
+  "users",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    instituteId: uuid("institute_id")
+      .notNull()
+      .references(() => institutes.id, { onDelete: "cascade" }),
+    fullName: text("full_name").notNull(),
+    email: text("email").notNull(),
+    passwordHash: text("password_hash").notNull(),
+    role: userRoleEnum("role").notNull().default("teacher"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("users_email_uidx").on(t.email),
+    index("users_institute_idx").on(t.instituteId),
+  ],
+);
+
+export const sessions = pgTable(
+  "sessions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    tokenHash: text("token_hash").notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    uniqueIndex("sessions_token_hash_uidx").on(t.tokenHash),
+    index("sessions_user_idx").on(t.userId),
+  ],
+);
+
+export const curricula = pgTable(
+  "curricula",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    slug: text("slug").notNull(),
+    region: regionEnum("region").notNull(),
+    nameEn: text("name_en").notNull(),
+    nameAr: text("name_ar").notNull(),
+    nameUr: text("name_ur").notNull(),
+  },
+  (t) => [uniqueIndex("curricula_slug_uidx").on(t.slug)],
+);
+
+export const grades = pgTable(
+  "grades",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    curriculumId: uuid("curriculum_id")
+      .notNull()
+      .references(() => curricula.id, { onDelete: "cascade" }),
+    slug: text("slug").notNull(),
+    nameEn: text("name_en").notNull(),
+    nameAr: text("name_ar").notNull(),
+    nameUr: text("name_ur").notNull(),
+    sortOrder: integer("sort_order").notNull().default(0),
+  },
+  (t) => [
+    uniqueIndex("grades_curriculum_slug_uidx").on(t.curriculumId, t.slug),
+    index("grades_curriculum_idx").on(t.curriculumId),
+  ],
+);
+
+export const subjects = pgTable(
+  "subjects",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    gradeId: uuid("grade_id")
+      .notNull()
+      .references(() => grades.id, { onDelete: "cascade" }),
+    slug: text("slug").notNull(),
+    nameEn: text("name_en").notNull(),
+    nameAr: text("name_ar").notNull(),
+    nameUr: text("name_ur").notNull(),
+  },
+  (t) => [
+    uniqueIndex("subjects_grade_slug_uidx").on(t.gradeId, t.slug),
+    index("subjects_grade_idx").on(t.gradeId),
+  ],
+);
+
+export const chapters = pgTable(
+  "chapters",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    subjectId: uuid("subject_id")
+      .notNull()
+      .references(() => subjects.id, { onDelete: "cascade" }),
+    slug: text("slug").notNull(),
+    nameEn: text("name_en").notNull(),
+    nameAr: text("name_ar").notNull(),
+    nameUr: text("name_ur").notNull(),
+    sortOrder: integer("sort_order").notNull().default(0),
+  },
+  (t) => [
+    uniqueIndex("chapters_subject_slug_uidx").on(t.subjectId, t.slug),
+    index("chapters_subject_idx").on(t.subjectId),
+  ],
+);
+
+export const questions = pgTable(
+  "questions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    chapterId: uuid("chapter_id")
+      .notNull()
+      .references(() => chapters.id, { onDelete: "cascade" }),
+    curriculumId: uuid("curriculum_id")
+      .notNull()
+      .references(() => curricula.id, { onDelete: "cascade" }),
+    questionType: questionTypeEnum("question_type").notNull().default("mcq"),
+    difficulty: difficultyEnum("difficulty").notNull().default("medium"),
+    marks: integer("marks").notNull().default(1),
+    stemEn: text("stem_en").notNull(),
+    stemUr: text("stem_ur"),
+    stemAr: text("stem_ar"),
+    optionsEn: jsonb("options_en").$type<string[] | null>(),
+    optionsUr: jsonb("options_ur").$type<string[] | null>(),
+    optionsAr: jsonb("options_ar").$type<string[] | null>(),
+    correctOptionIndex: integer("correct_option_index"),
+    answerKeyEn: text("answer_key_en"),
+    answerKeyUr: text("answer_key_ur"),
+    answerKeyAr: text("answer_key_ar"),
+    explanationEn: text("explanation_en"),
+    explanationAr: text("explanation_ar"),
+    boardTag: text("board_tag"),
+    isCustom: boolean("is_custom").notNull().default(false),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index("questions_chapter_idx").on(t.chapterId),
+    index("questions_curriculum_idx").on(t.curriculumId),
+    index("questions_type_idx").on(t.questionType),
+    index("questions_difficulty_idx").on(t.difficulty),
+    uniqueIndex("questions_chapter_stem_uidx").on(t.chapterId, t.stemEn),
+  ],
+);
+
+export const papers = pgTable(
+  "papers",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    instituteId: uuid("institute_id")
+      .notNull()
+      .references(() => institutes.id, { onDelete: "cascade" }),
+    createdBy: uuid("created_by")
+      .notNull()
+      .references(() => users.id, { onDelete: "restrict" }),
+    title: text("title").notNull(),
+    curriculumId: uuid("curriculum_id")
+      .notNull()
+      .references(() => curricula.id),
+    subjectId: uuid("subject_id")
+      .notNull()
+      .references(() => subjects.id),
+    medium: paperMediumEnum("medium").notNull().default("en"),
+    layoutMode: layoutModeEnum("layout_mode").notNull().default("1-P"),
+    watermarkText: text("watermark_text"),
+    showAnswerKey: boolean("show_answer_key").notNull().default(false),
+    showOmrSheet: boolean("show_omr_sheet").notNull().default(false),
+    totalMarks: integer("total_marks").notNull().default(0),
+    status: paperStatusEnum("status").notNull().default("draft"),
+    headerJson: jsonb("header_json").$type<Record<string, string> | null>(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index("papers_institute_idx").on(t.instituteId),
+    index("papers_curriculum_idx").on(t.curriculumId),
+    uniqueIndex("papers_institute_title_uidx").on(t.instituteId, t.title),
+  ],
+);
+
+export const paperQuestions = pgTable(
+  "paper_questions",
+  {
+    paperId: uuid("paper_id")
+      .notNull()
+      .references(() => papers.id, { onDelete: "cascade" }),
+    questionId: uuid("question_id")
+      .notNull()
+      .references(() => questions.id, { onDelete: "restrict" }),
+    sortOrder: integer("sort_order").notNull().default(0),
+    marksOverride: integer("marks_override"),
+  },
+  (t) => [
+    primaryKey({ columns: [t.paperId, t.questionId] }),
+    index("paper_questions_paper_idx").on(t.paperId),
+  ],
+);
+
+export const mockExams = pgTable(
+  "mock_exams",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    paperId: uuid("paper_id").references(() => papers.id, { onDelete: "set null" }),
+    instituteId: uuid("institute_id")
+      .notNull()
+      .references(() => institutes.id, { onDelete: "cascade" }),
+    title: text("title").notNull(),
+    curriculumId: uuid("curriculum_id")
+      .notNull()
+      .references(() => curricula.id),
+    language: mockLanguageEnum("language").notNull().default("en"),
+    durationMinutes: integer("duration_minutes").notNull().default(30),
+    totalMarks: integer("total_marks").notNull().default(0),
+    shuffleQuestions: boolean("shuffle_questions").notNull().default(false),
+    accessCode: text("access_code").notNull(),
+    isActive: boolean("is_active").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("mock_exams_access_code_uidx").on(t.accessCode),
+    index("mock_exams_institute_idx").on(t.instituteId),
+  ],
+);
+
+export const mockExamQuestions = pgTable(
+  "mock_exam_questions",
+  {
+    mockExamId: uuid("mock_exam_id")
+      .notNull()
+      .references(() => mockExams.id, { onDelete: "cascade" }),
+    questionId: uuid("question_id")
+      .notNull()
+      .references(() => questions.id, { onDelete: "restrict" }),
+    sortOrder: integer("sort_order").notNull().default(0),
+    marks: integer("marks").notNull().default(1),
+  },
+  (t) => [
+    primaryKey({ columns: [t.mockExamId, t.questionId] }),
+    index("mock_exam_questions_exam_idx").on(t.mockExamId),
+  ],
+);
+
+export const mockAttempts = pgTable(
+  "mock_attempts",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    mockExamId: uuid("mock_exam_id")
+      .notNull()
+      .references(() => mockExams.id, { onDelete: "cascade" }),
+    studentName: text("student_name").notNull(),
+    studentEmail: text("student_email").notNull(),
+    startedAt: timestamp("started_at", { withTimezone: true }).defaultNow().notNull(),
+    submittedAt: timestamp("submitted_at", { withTimezone: true }),
+    score: integer("score"),
+    totalMarks: integer("total_marks"),
+    percentage: numeric("percentage", { precision: 5, scale: 2 }),
+    timeSpentSeconds: integer("time_spent_seconds"),
+    breakdownJson: jsonb("breakdown_json").$type<Record<string, unknown> | null>(),
+  },
+  (t) => [index("mock_attempts_exam_idx").on(t.mockExamId)],
+);
+
+export const mockAnswers = pgTable(
+  "mock_answers",
+  {
+    attemptId: uuid("attempt_id")
+      .notNull()
+      .references(() => mockAttempts.id, { onDelete: "cascade" }),
+    questionId: uuid("question_id")
+      .notNull()
+      .references(() => questions.id, { onDelete: "restrict" }),
+    selectedOptionIndex: integer("selected_option_index"),
+    isCorrect: boolean("is_correct"),
+    flagged: boolean("flagged").notNull().default(false),
+  },
+  (t) => [primaryKey({ columns: [t.attemptId, t.questionId] })],
+);

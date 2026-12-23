@@ -1,0 +1,80 @@
+import { and, eq, inArray } from "drizzle-orm";
+import { db } from "@/db";
+import { paperQuestions, papers, questions } from "@/db/schema";
+import { error, json, withUser } from "@/lib/http";
+import { getPaperById } from "@/lib/papers";
+
+type Ctx = { params: Promise<{ id: string }> };
+
+export async function GET(_request: Request, ctx: Ctx) {
+  const auth = await withUser();
+  if (auth.response) return auth.response;
+  const { id } = await ctx.params;
+  const paper = await getPaperById(id, auth.user.instituteId);
+  if (!paper) return error("Paper not found", 404);
+  return json({ paper });
+}
+
+export async function PUT(request: Request, ctx: Ctx) {
+  const auth = await withUser();
+  if (auth.response) return auth.response;
+  const { id } = await ctx.params;
+  const existing = await getPaperById(id, auth.user.instituteId);
+  if (!existing) return error("Paper not found", 404);
+  const body = await request.json();
+  const questionIds: string[] = Array.isArray(body.questionIds)
+    ? body.questionIds
+    : existing.questions?.map((q) => q.id) ?? [];
+  const qRows = questionIds.length
+    ? await db.select().from(questions).where(inArray(questions.id, questionIds))
+    : [];
+  const totalMarks = questionIds.reduce((sum, qid) => {
+    const q = qRows.find((row) => row.id === qid);
+    return sum + (q?.marks ?? 0);
+  }, 0);
+
+  await db
+    .update(papers)
+    .set({
+      title: body.title ?? existing.title,
+      curriculumId: body.curriculumId ?? existing.curriculumId,
+      subjectId: body.subjectId ?? existing.subjectId,
+      medium: body.medium ?? existing.medium,
+      layoutMode: body.layoutMode ?? existing.layoutMode,
+      watermarkText: body.watermarkText ?? existing.watermarkText,
+      showAnswerKey: body.showAnswerKey ?? existing.showAnswerKey,
+      showOmrSheet: body.showOmrSheet ?? existing.showOmrSheet,
+      totalMarks,
+      status: body.status ?? existing.status,
+      headerJson: body.headerJson ?? existing.headerJson,
+      updatedAt: new Date(),
+    })
+    .where(and(eq(papers.id, id), eq(papers.instituteId, auth.user.instituteId)));
+
+  if (Array.isArray(body.questionIds)) {
+    await db.delete(paperQuestions).where(eq(paperQuestions.paperId, id));
+    if (questionIds.length) {
+      await db.insert(paperQuestions).values(
+        questionIds.map((questionId, index) => ({
+          paperId: id,
+          questionId,
+          sortOrder: index,
+          marksOverride: qRows.find((q) => q.id === questionId)?.marks ?? 1,
+        })),
+      );
+    }
+  }
+
+  const paper = await getPaperById(id, auth.user.instituteId);
+  return json({ paper });
+}
+
+export async function DELETE(_request: Request, ctx: Ctx) {
+  const auth = await withUser();
+  if (auth.response) return auth.response;
+  const { id } = await ctx.params;
+  await db
+    .delete(papers)
+    .where(and(eq(papers.id, id), eq(papers.instituteId, auth.user.instituteId)));
+  return json({ ok: true });
+}

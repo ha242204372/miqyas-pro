@@ -1,0 +1,59 @@
+import { inArray } from "drizzle-orm";
+import { db } from "@/db";
+import { paperQuestions, papers, questions } from "@/db/schema";
+import { error, json, withUser } from "@/lib/http";
+import { listPapers } from "@/lib/papers";
+
+export async function GET() {
+  const auth = await withUser();
+  if (auth.response) return auth.response;
+  const items = await listPapers(auth.user.instituteId);
+  return json({ papers: items });
+}
+
+export async function POST(request: Request) {
+  const auth = await withUser();
+  if (auth.response) return auth.response;
+  const body = await request.json();
+  if (!body.title || !body.curriculumId || !body.subjectId) {
+    return error("title, curriculumId and subjectId are required");
+  }
+  const questionIds: string[] = Array.isArray(body.questionIds) ? body.questionIds : [];
+  if (!questionIds.length) return error("Select at least one question");
+
+  const qRows = await db.select().from(questions).where(inArray(questions.id, questionIds));
+  const totalMarks = questionIds.reduce((sum, id) => {
+    const q = qRows.find((row) => row.id === id);
+    return sum + (q?.marks ?? 0);
+  }, 0);
+
+  const inserted = await db
+    .insert(papers)
+    .values({
+      instituteId: auth.user.instituteId,
+      createdBy: auth.user.id,
+      title: body.title,
+      curriculumId: body.curriculumId,
+      subjectId: body.subjectId,
+      medium: body.medium ?? "en",
+      layoutMode: body.layoutMode ?? "1-P",
+      watermarkText: body.watermarkText ?? null,
+      showAnswerKey: Boolean(body.showAnswerKey),
+      showOmrSheet: Boolean(body.showOmrSheet),
+      totalMarks,
+      status: body.status ?? "draft",
+      headerJson: body.headerJson ?? null,
+    })
+    .returning();
+
+  await db.insert(paperQuestions).values(
+    questionIds.map((questionId, index) => ({
+      paperId: inserted[0].id,
+      questionId,
+      sortOrder: index,
+      marksOverride: qRows.find((q) => q.id === questionId)?.marks ?? 1,
+    })),
+  );
+
+  return json({ paper: inserted[0] }, 201);
+}

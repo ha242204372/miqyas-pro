@@ -1,0 +1,49 @@
+import type { Metadata } from "next";
+import {
+  IBM_Plex_Sans_Arabic,
+  Noto_Naskh_Arabic,
+  Noto_Nastaliq_Urdu,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
+import "./globals.css";
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+});
+
+const ibmArabic = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-ibm-arabic",
+});
+
+const naskh = Noto_Naskh_Arabic({
+  subsets: ["arabic"],
+  weight: ["400", "600", "700"],
+  variable: "--font-naskh",
+});
+
+const nastaliq = Noto_Nastaliq_Urdu({
+  subsets: ["arabic"],
+  weight: ["400", "700"],
+  variable: "--font-nastaliq",
+});
+
+export const metadata: Metadata = {
+  title: "Miqyas Pro — Exam Paper Generator & Mock Exams",
+  description:
+    "Pakistan and GCC exam paper builder with dual-medium KaTeX rendering and timed online mock exams.",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body
+        className={`${jakarta.variable} ${ibmArabic.variable} ${naskh.variable} ${nastaliq.variable} antialiased`}
+      >
+        {children}
+      </body>
+    </html>
+  );
+}
