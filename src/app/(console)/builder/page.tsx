@@ -64,6 +64,8 @@ function BuilderInner() {
   const [dirty, setDirty] = useState(false);
   const [message, setMessage] = useState("");
   const [instituteName, setInstituteName] = useState("Miqyas Demo Academy");
+  const [instituteAddress, setInstituteAddress] = useState("Lahore, Pakistan");
+  const [logoData, setLogoData] = useState<string | null>("/logo.svg");
   const [syllabusTag, setSyllabusTag] = useState("");
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [presetName, setPresetName] = useState("");
@@ -104,6 +106,8 @@ function BuilderInner() {
       .then((r) => r.json())
       .then((d) => {
         if (d.branding?.nameEn) setInstituteName(d.branding.nameEn);
+        if (d.branding?.address) setInstituteAddress(d.branding.address);
+        if (d.branding?.logoData) setLogoData(d.branding.logoData);
         if (d.branding?.watermarkText) setWatermark(d.branding.watermarkText);
       })
       .catch(() => undefined);
@@ -276,7 +280,7 @@ function BuilderInner() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
-    const data = await res.json();
+    const data = await res.json().catch(() => ({ error: "Save failed" }));
     if (!res.ok) {
       setMessage(data.error ?? "Save failed");
       return null;
@@ -493,39 +497,33 @@ function BuilderInner() {
             ))}
           </div>
           <div className="glass-panel overflow-hidden p-3 sm:p-6">
-            {answerKeyOnly ? (
-              <div className="a4-sheet mx-auto max-w-3xl bg-white p-8 text-slate-900">
-                <h2 className="text-center text-lg font-bold">{instituteName}</h2>
-                <p className="text-center text-sm">{title} · Answer Key · Set {activeSet}</p>
-                <ol className="mt-4 space-y-1 text-sm">
-                  {previewQuestions.map((q, i) => (
-                    <li key={q.id}>{i + 1}. {q.answerKeyEn || (q.correctOptionIndex !== null ? String.fromCharCode(65 + q.correctOptionIndex) : "—")}</li>
-                  ))}
-                </ol>
-              </div>
-            ) : (
-              <ScaledPreview>
-                <PaperPreview
-                  instituteName={instituteName}
-                  title={title}
-                  subtitle={`${curriculum?.nameEn ?? ""} ${subject?.nameEn ?? ""}`}
-                  medium={medium}
-                  layoutMode={layoutMode}
-                  watermarkText={watermark}
-                  showAnswerKey={showAnswerKey}
-                  showOmrSheet={showOmr}
-                  totalMarks={totalMarks}
-                  questions={previewQuestions}
-                  setLabel={activeSet}
-                  qrValue={showQr ? `${typeof window !== "undefined" ? window.location.origin : ""}/practice` : undefined}
-                  orPairing={orPairing}
-                  answerSpace={answerSpace}
-                  twoUp={twoUp}
-                  showRubric={showRubric}
-                  showAnswerKeySheet={showAnswerKey}
-                />
-              </ScaledPreview>
-            )}
+            <ScaledPreview>
+              <PaperPreview
+                instituteName={instituteName}
+                instituteAddress={instituteAddress}
+                logoData={logoData}
+                classLabel={(grade?.nameEn ?? "").replace(/^Class\s+/i, "")}
+                subjectLabel={subject?.nameEn}
+                title={title}
+                subtitle={`${curriculum?.nameEn ?? ""} ${subject?.nameEn ?? ""}`}
+                medium={medium}
+                layoutMode={layoutMode}
+                watermarkText={watermark}
+                showAnswerKey={showAnswerKey}
+                showOmrSheet={showOmr}
+                totalMarks={totalMarks}
+                questions={previewQuestions}
+                setLabel={setCount > 1 ? activeSet : undefined}
+                qrValue={showQr ? `${typeof window !== "undefined" ? window.location.origin : ""}/practice` : undefined}
+                orPairing={orPairing}
+                answerSpace={answerSpace}
+                twoUp={twoUp}
+                showRubric={showRubric}
+                showAnswerKeySheet={showAnswerKey || answerKeyOnly}
+                answerKeyOnly={answerKeyOnly}
+                durationLabel="45 Min"
+              />
+            </ScaledPreview>
           </div>
         </div>
       ) : null}

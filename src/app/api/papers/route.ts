@@ -27,7 +27,9 @@ export async function POST(request: Request) {
     return sum + (q?.marks ?? 0);
   }, 0);
 
-  const inserted = await db
+  let inserted;
+  try {
+    inserted = await db
     .insert(papers)
     .values({
       instituteId: auth.user.instituteId,
@@ -52,6 +54,13 @@ export async function POST(request: Request) {
       studioJson: body.studioJson ?? null,
     })
     .returning();
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "";
+    if (message.includes("papers_institute_title_uidx") || message.includes("duplicate key")) {
+      return error("A paper with this title already exists. Rename the paper and save again.", 409);
+    }
+    throw err;
+  }
 
   await db.insert(paperQuestions).values(
     questionIds.map((questionId, index) => ({

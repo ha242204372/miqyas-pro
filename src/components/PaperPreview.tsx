@@ -1,8 +1,7 @@
 "use client";
 
-import { BidiMath, dirFor, fontFor, optionLabels } from "./BidiMath";
+import { BidiMath, optionLabels } from "./BidiMath";
 import { OmrSheet } from "./OmrSheet";
-import { QrMark } from "./QrMark";
 import type { Medium, QuestionDTO } from "@/lib/types";
 
 type PreviewQuestion = QuestionDTO & {
@@ -22,118 +21,210 @@ function optionsFor(q: PreviewQuestion, lang: "en" | "ur" | "ar") {
   return q.optionsEn;
 }
 
+function todayLabel() {
+  const now = new Date();
+  const dd = String(now.getDate()).padStart(2, "0");
+  const mm = String(now.getMonth() + 1).padStart(2, "0");
+  return `${dd}-${mm}-${now.getFullYear()}`;
+}
+
+function answerLetter(q: PreviewQuestion) {
+  if (q.correctOptionIndex === null || q.correctOptionIndex === undefined) return "—";
+  return String.fromCharCode(65 + q.correctOptionIndex);
+}
+
+function AcademyEmblem() {
+  return (
+    <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="#1e293b" />
+      <circle cx="32" cy="32" r="24" fill="none" stroke="#f8fafc" strokeWidth="2" />
+      <path d="M20 40V24h7.2c5.2 0 8.4 2.8 8.4 7.2S32.4 38.4 27.2 38.4H25V40H20zm5-6.2h1.6c2.2 0 3.4-1.1 3.4-2.8s-1.2-2.8-3.4-2.8H25v5.6z" fill="#fff" />
+      <path d="M38 40V24h5.4c4.6 0 7.4 2.5 7.4 6.4 0 2.5-1.2 4.4-3.3 5.4L51 40h-5.6l-3.2-5.6H41.4V40H38zm3.4-9.6h1.4c1.8 0 2.8-.8 2.8-2.2s-1-2.2-2.8-2.2h-1.4v4.4z" fill="#a7f3d0" />
+    </svg>
+  );
+}
+
 function AnswerSpace({ style }: { style: string }) {
   if (style === "ruled") {
     return (
-      <div className="mt-2 space-y-2">
-        {Array.from({ length: 3 }).map((_, i) => (
-          <div key={i} className="h-5 border-b border-slate-400" />
+      <div className="mt-1 space-y-1">
+        {Array.from({ length: 2 }).map((_, i) => (
+          <div key={i} className="h-4 border-b border-slate-400" />
         ))}
       </div>
     );
   }
   if (style === "boxes") {
     return (
-      <div className="mt-2 grid grid-cols-8 gap-1">
-        {Array.from({ length: 16 }).map((_, i) => (
-          <div key={i} className="h-6 border border-slate-500" />
+      <div className="mt-1 grid grid-cols-8 gap-1">
+        {Array.from({ length: 8 }).map((_, i) => (
+          <div key={i} className="h-5 border border-slate-500" />
         ))}
       </div>
     );
   }
-  if (style === "shaded") {
-    return <div className="mt-2 h-16 rounded bg-slate-200" />;
-  }
-  return <div className="mt-2 h-10" />;
+  if (style === "shaded") return <div className="mt-1 h-10 rounded bg-slate-200" />;
+  return <div className="mt-1 h-6" />;
 }
 
-function QuestionBlock({
+function SectionBanner({
+  number,
+  instruction,
+  count,
+  marks,
+}: {
+  number: number;
+  instruction: string;
+  count: number;
+  marks: number;
+}) {
+  return (
+    <div className="mb-2 mt-3 flex items-center justify-between gap-2 border-b-[1.5px] border-[#cbd5e1] pb-1">
+      <span className="bg-[#334155] px-2 py-0.5 text-[11px] font-bold text-white">Question No. {number}</span>
+      <span className="flex-1 text-center text-[12px] font-bold text-slate-900">{instruction}</span>
+      <span className="bg-[#cbd5e1] px-2 py-0.5 text-[11px] font-bold text-slate-900">
+        {count} x {marks} = {count * marks}
+      </span>
+    </div>
+  );
+}
+
+function McqRow({
   q,
   index,
-  lang,
+  medium,
   showAnswerKey,
-  answerSpace,
 }: {
   q: PreviewQuestion;
   index: number;
-  lang: "en" | "ur" | "ar";
+  medium: Medium;
   showAnswerKey: boolean;
-  answerSpace: string;
 }) {
-  const dir = dirFor(lang);
+  const dualUr = medium === "dual_en_ur";
+  const dualAr = medium === "dual_en_ar";
+  const lang: "en" | "ur" | "ar" = medium === "ur" ? "ur" : medium === "ar" ? "ar" : "en";
   const labels = optionLabels(lang);
-  const type = q.displayType ?? q.questionType;
   const options = optionsFor(q, lang) ?? [];
   return (
-    <article className={`mb-4 ${fontFor(lang)}`} dir={dir}>
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0 text-[15px] leading-7">
-          <bdi dir="ltr" className="mr-1 font-semibold">
-            {index + 1}.
-          </bdi>
-          <BidiMath text={stemFor(q, lang)} dir={dir} />
-        </div>
-        <bdi dir="ltr" className="shrink-0 text-xs text-slate-500">
-          [{q.marksOverride ?? q.marks}]
-        </bdi>
+    <article className="paper-question-row mb-1.5 flex gap-2">
+      <div className="flex h-6 w-6 shrink-0 items-center justify-center bg-[#e2e8f0] text-[11px] font-bold text-slate-900">
+        {index + 1}
       </div>
-      {type === "mcq" && (
-        <ol className="mt-2 space-y-1">
-          {options.map((opt, i) => (
-            <li key={i} className="flex gap-2 text-sm">
-              <bdi dir={dir} className="w-8 shrink-0 font-semibold">
-                {labels[i] ?? i + 1})
-              </bdi>
-              <BidiMath text={opt} dir={dir} />
-            </li>
+      <div className="min-w-0 flex-1">
+        <div className="text-[12.5px] leading-snug text-[#0f172a]">
+          <BidiMath text={stemFor(q, lang)} dir={lang === "en" ? "ltr" : "rtl"} />
+        </div>
+        {dualUr && q.stemUr ? (
+          <div className="font-urdu mt-1 mb-1.5 block w-full pt-1 pb-1 text-right text-[12px] text-[#0f172a]" dir="rtl">
+            {q.stemUr}
+          </div>
+        ) : null}
+        {dualAr && q.stemAr ? (
+          <div className="mt-0.5 block w-full text-right text-[12px] leading-snug text-[#0f172a]" dir="rtl">
+            {q.stemAr}
+          </div>
+        ) : null}
+        <div className="mt-0.5 grid grid-cols-4 gap-x-2 gap-y-0.5">
+          {(dualUr || dualAr ? q.optionsEn ?? options : options).map((opt, i) => (
+            <div key={i} className="min-w-0 text-[11.5px] leading-snug text-slate-900">
+              <bdi className="mr-1 font-bold">({(dualUr || dualAr ? ["A", "B", "C", "D"] : labels)[i] ?? String.fromCharCode(65 + i)})</bdi>
+              <span>{opt}</span>
+            </div>
           ))}
-        </ol>
-      )}
-      {type !== "mcq" ? <AnswerSpace style={answerSpace} /> : null}
-      {showAnswerKey && (
-        <p className="mt-1 text-xs text-emerald-700">
-          Answer:{" "}
-          <BidiMath
-            text={
-              lang === "ur"
-                ? q.answerKeyUr || q.answerKeyEn
-                : lang === "ar"
-                  ? q.answerKeyAr || q.answerKeyEn
-                  : q.answerKeyEn
-            }
-            dir={dir}
-          />
-        </p>
-      )}
+        </div>
+        {showAnswerKey ? (
+          <p className="mt-0.5 text-[10px] text-emerald-800">
+            {answerLetter(q)} · {q.answerKeyEn || "—"}
+          </p>
+        ) : null}
+      </div>
     </article>
+  );
+}
+
+function SubjectiveRow({
+  q,
+  index,
+  medium,
+  answerSpace,
+  showAnswerKey,
+}: {
+  q: PreviewQuestion;
+  index: number;
+  medium: Medium;
+  answerSpace: string;
+  showAnswerKey: boolean;
+}) {
+  const lang: "en" | "ur" | "ar" = medium === "ur" ? "ur" : medium === "ar" ? "ar" : "en";
+  return (
+    <article className="paper-question-row mb-2 flex gap-2">
+      <div className="flex h-6 w-6 shrink-0 items-center justify-center bg-[#e2e8f0] text-[11px] font-bold text-slate-900">
+        {index + 1}
+      </div>
+      <div className="min-w-0 flex-1">
+        <div className="text-[12.5px] leading-snug text-[#0f172a]">
+          <BidiMath text={stemFor(q, lang)} dir={lang === "en" ? "ltr" : "rtl"} />
+        </div>
+        {(medium === "dual_en_ur" && q.stemUr) || (medium === "dual_en_ar" && q.stemAr) ? (
+          <div className="font-urdu mt-1 mb-1 text-right text-[12px] leading-[2.1]" dir="rtl">
+            {medium === "dual_en_ar" ? q.stemAr || "" : q.stemUr || ""}
+          </div>
+        ) : null}
+        <AnswerSpace style={answerSpace} />
+        {showAnswerKey ? <p className="text-[10px] text-emerald-800">{q.answerKeyEn || "—"}</p> : null}
+      </div>
+    </article>
+  );
+}
+
+export function AnswerKeyGrid({ questions }: { questions: PreviewQuestion[] }) {
+  return (
+    <section className="mt-4">
+      <div className="mb-2 border-b border-[#cbd5e1] pb-1">
+        <span className="bg-[#334155] px-2 py-0.5 text-[11px] font-bold text-white">Answer Key</span>
+      </div>
+      <div className="grid grid-cols-[repeat(15,minmax(0,1fr))] gap-x-1 gap-y-1 text-[11px] text-slate-900">
+        {questions.map((q, i) => (
+          <div key={q.id} className="whitespace-nowrap">
+            <bdi className="font-bold">{i + 1}</bdi> {answerLetter(q)}
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
 
 export function PaperPreview({
   instituteName,
+  instituteAddress,
+  logoData,
+  classLabel,
+  subjectLabel,
   title,
   subtitle,
   medium,
-  layoutMode,
   watermarkText,
   showAnswerKey,
   showOmrSheet,
   totalMarks,
   questions,
-  marginMm = 12,
+  marginMm = 10,
   setLabel,
-  qrValue,
-  orPairing = false,
   answerSpace = "normal",
-  twoUp = false,
   showRubric = false,
   showAnswerKeySheet = false,
+  answerKeyOnly = false,
+  durationLabel = "—",
 }: {
   instituteName: string;
+  instituteAddress?: string | null;
+  logoData?: string | null;
+  classLabel?: string;
+  subjectLabel?: string;
   title: string;
   subtitle?: string;
   medium: Medium;
-  layoutMode: "1-P" | "2-P";
+  layoutMode?: "1-P" | "2-P";
   watermarkText?: string | null;
   showAnswerKey: boolean;
   showOmrSheet: boolean;
@@ -147,118 +238,125 @@ export function PaperPreview({
   twoUp?: boolean;
   showRubric?: boolean;
   showAnswerKeySheet?: boolean;
+  answerKeyOnly?: boolean;
+  durationLabel?: string;
 }) {
-  const dualUr = medium === "dual_en_ur";
-  const dualAr = medium === "dual_en_ar";
-  const singleLang: "en" | "ur" | "ar" =
-    medium === "ur" ? "ur" : medium === "ar" ? "ar" : "en";
+  const sections = [
+    {
+      number: 1,
+      type: "mcq" as const,
+      instruction: "Choose the correct answer.",
+      items: questions.filter((q) => (q.displayType ?? q.questionType) === "mcq"),
+    },
+    {
+      number: 2,
+      type: "short" as const,
+      instruction: "Write short answers to the following questions.",
+      items: questions.filter((q) => (q.displayType ?? q.questionType) === "short"),
+    },
+    {
+      number: 3,
+      type: "long" as const,
+      instruction: "Attempt detailed questions as directed.",
+      items: questions.filter((q) => (q.displayType ?? q.questionType) === "long"),
+    },
+  ].filter((section) => section.items.length);
+
+  const classSubject = [classLabel, subjectLabel ? `(${subjectLabel})` : ""].filter(Boolean).join(" ") || subtitle || title;
+  let runningIndex = 0;
 
   return (
-    <div
-      className={`a4-sheet relative mx-auto overflow-hidden bg-white text-slate-900 ${twoUp ? "two-up-sheet" : ""}`}
-      style={{ padding: `${marginMm}mm` }}
-    >
-      {watermarkText ? (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center" style={{ opacity: 0.07 }}>
-          <span className="rotate-[-28deg] text-6xl font-black tracking-widest">{watermarkText}</span>
-        </div>
-      ) : null}
-      <header className="relative mb-5 border-b-2 border-indigo-800 pb-3">
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex-1 text-center">
-            <div className="text-xs uppercase tracking-[0.2em] text-indigo-700">Miqyas Pro</div>
-            <h1 className="mt-1 text-xl font-bold">{instituteName}</h1>
-            <h2 className="text-lg font-semibold">{title || "Untitled paper"}</h2>
-            {subtitle ? <p className="text-sm text-slate-600">{subtitle}</p> : null}
-            {setLabel ? <p className="mt-1 text-sm font-bold">Set {setLabel}</p> : null}
-            <div className="mt-2 flex flex-wrap justify-center gap-4 text-xs text-slate-600">
-              <span>
-                Time: <bdi dir="ltr">______</bdi>
-              </span>
-              <span>
-                Total marks: <bdi dir="ltr">{totalMarks}</bdi>
-              </span>
-              <span>
-                Medium: <bdi dir="ltr">{medium}</bdi>
-              </span>
+    <div className="a4-sheet relative mx-auto overflow-hidden bg-white text-slate-900" style={{ padding: `${marginMm}mm` }}>
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center" style={{ opacity: 0.08 }}>
+        {logoData ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={logoData} alt="" className="h-40 w-40 rounded-full object-cover" />
+        ) : (
+          <span className="text-5xl font-black tracking-widest text-slate-700">{watermarkText || instituteName}</span>
+        )}
+      </div>
+
+      <header className="relative mb-2">
+        <div className="grid grid-cols-[64px_1fr_150px] items-center gap-3">
+          <div className="h-16 w-16 overflow-hidden rounded-full">
+            {logoData ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={logoData} alt="" className="h-16 w-16 rounded-full object-cover" />
+            ) : (
+              <AcademyEmblem />
+            )}
+          </div>
+          <div className="text-center">
+            <h1 className="text-xl font-bold uppercase tracking-wide text-slate-900">{instituteName}</h1>
+            <p className="text-xs text-slate-600">{instituteAddress || subtitle || title}</p>
+          </div>
+          <div className="space-y-1">
+            <div className="flex items-center justify-between rounded-full bg-[#f1f5f9] px-3 py-1">
+              <span className="text-[9px] font-semibold tracking-[0.18em] text-slate-500">M A R K S</span>
+              <bdi className="text-sm font-bold text-slate-900">{totalMarks}</bdi>
+            </div>
+            <div className="flex items-center justify-between rounded-full bg-[#f1f5f9] px-3 py-1">
+              <span className="text-[9px] font-semibold tracking-[0.18em] text-slate-500">T I M E</span>
+              <bdi className="text-sm font-bold text-slate-900">{durationLabel}</bdi>
             </div>
           </div>
-          {qrValue ? <QrMark value={qrValue} /> : null}
+        </div>
+
+        <div className="mt-2 flex items-center justify-between rounded-full border-[1.5px] border-[#1e293b] px-3.5 py-1">
+          <span className="text-sm font-bold text-slate-900">{classSubject}</span>
+          <span className="rounded-full bg-[#334155] px-3 py-0.5 text-xs font-semibold text-white">
+            {todayLabel()}
+            {setLabel ? ` · Set ${setLabel}` : ""}
+          </span>
+        </div>
+
+        <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-[12px] text-slate-900">
+          <span>Name ..........................</span>
+          <span>Roll No ..............</span>
+          <span>Section ..............</span>
         </div>
       </header>
 
-      <div
-        className={`relative ${
-          twoUp || (layoutMode === "2-P" && !dualUr && !dualAr) ? "columns-2 gap-8" : ""
-        }`}
-      >
-        {questions.map((q, index) => {
-          const subjective = (q.displayType ?? q.questionType) !== "mcq";
-          const showOr = orPairing && subjective && index % 2 === 1;
-          return (
-            <div key={`${q.id}-${index}`}>
-              {showOr ? (
-                <p className="my-2 text-center text-sm font-bold tracking-wide">
-                  OR / یا / أو
-                </p>
-              ) : null}
-              {dualUr || dualAr ? (
-                <div className="mb-5 grid grid-cols-2 gap-4 border-b border-dashed border-slate-200 pb-4">
-                  <QuestionBlock q={q} index={index} lang="en" showAnswerKey={showAnswerKey} answerSpace={answerSpace} />
-                  <QuestionBlock
-                    q={q}
-                    index={index}
-                    lang={dualUr ? "ur" : "ar"}
-                    showAnswerKey={showAnswerKey}
-                    answerSpace={answerSpace}
-                  />
-                </div>
-              ) : (
-                <QuestionBlock
-                  q={q}
-                  index={index}
-                  lang={singleLang}
-                  showAnswerKey={showAnswerKey}
-                  answerSpace={answerSpace}
-                />
-              )}
-            </div>
-          );
-        })}
-        {!questions.length && (
-          <p className="py-16 text-center text-sm text-slate-400">
-            Select chapters and questions to preview the A4 paper.
-          </p>
-        )}
-      </div>
+      {answerKeyOnly ? (
+        <AnswerKeyGrid questions={questions} />
+      ) : (
+        <div className="relative">
+          {sections.map((section) => {
+            const marks = section.items[0]?.marksOverride ?? section.items[0]?.marks ?? 1;
+            return (
+              <section key={section.type}>
+                <SectionBanner number={section.number} instruction={section.instruction} count={section.items.length} marks={marks} />
+                {section.items.map((q) => {
+                  const index = runningIndex;
+                  runningIndex += 1;
+                  return section.type === "mcq" ? (
+                    <McqRow key={q.id} q={q} index={index} medium={medium} showAnswerKey={showAnswerKey && !showAnswerKeySheet} />
+                  ) : (
+                    <SubjectiveRow key={q.id} q={q} index={index} medium={medium} answerSpace={answerSpace} showAnswerKey={showAnswerKey && !showAnswerKeySheet} />
+                  );
+                })}
+              </section>
+            );
+          })}
+          {!questions.length ? <p className="py-16 text-center text-sm text-slate-400">Select chapters and questions to preview the A4 paper.</p> : null}
+        </div>
+      )}
 
       {showOmrSheet && questions.some((q) => (q.displayType ?? q.questionType) === "mcq") ? (
         <OmrSheet title={`${title}${setLabel ? ` · Set ${setLabel}` : ""}`} count={questions.filter((q) => (q.displayType ?? q.questionType) === "mcq").length} />
       ) : null}
 
-      {showAnswerKeySheet ? (
-        <section className="print-break mt-8 border-t-2 border-slate-800 pt-4">
-          <h2 className="text-center text-lg font-bold">Answer Key {setLabel ? `· Set ${setLabel}` : ""}</h2>
-          <ol className="mt-3 space-y-1 text-sm">
-            {questions.map((q, i) => (
-              <li key={q.id}>
-                {i + 1}. {q.answerKeyEn || (q.correctOptionIndex !== null ? String.fromCharCode(65 + q.correctOptionIndex) : "—")}
-              </li>
-            ))}
-          </ol>
-        </section>
-      ) : null}
+      {showAnswerKeySheet && !answerKeyOnly ? <AnswerKeyGrid questions={questions} /> : null}
 
       {showRubric ? (
-        <section className="print-break mt-8">
-          <h2 className="mb-2 text-center text-lg font-bold">Marking Rubric</h2>
+        <section className="print-break mt-6">
+          <h2 className="mb-2 text-center text-sm font-bold">Marking Rubric</h2>
           <table className="w-full border-collapse text-xs">
             <thead>
               <tr>
                 <th className="border border-slate-400 p-1">Q</th>
                 <th className="border border-slate-400 p-1">SLO / Topic</th>
                 <th className="border border-slate-400 p-1">Marks</th>
-                <th className="border border-slate-400 p-1">Criteria</th>
               </tr>
             </thead>
             <tbody>
@@ -267,9 +365,6 @@ export function PaperPreview({
                   <td className="border border-slate-400 p-1">{i + 1}</td>
                   <td className="border border-slate-400 p-1">{q.chapterName ?? "General"}</td>
                   <td className="border border-slate-400 p-1">{q.marksOverride ?? q.marks}</td>
-                  <td className="border border-slate-400 p-1">
-                    {q.questionType === "mcq" ? "1 mark for the correct option" : "Award marks for method, accuracy and conclusion"}
-                  </td>
                 </tr>
               ))}
             </tbody>
