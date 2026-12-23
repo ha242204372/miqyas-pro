@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { GlassCard3D } from "@/components/GlassCard3D";
 import { pairingTotals, parseNoticeText, type PairingRow, type SmartRow } from "@/lib/syllabus-parser";
+import { OFFICIAL_PDF_LIBRARY } from "@/data/official-pk-schemes";
 import { SYLLABUS_PRESETS } from "@/lib/syllabus-presets";
 import type { CatalogCurriculum } from "@/lib/types";
 
@@ -39,7 +40,7 @@ const PAIRING_CSV = `chapter_no,chapter_title,mcq,short,long_slot,marks
 `;
 
 export default function SyllabiPage() {
-  const [tab, setTab] = useState<"file" | "paste" | "presets">("file");
+  const [tab, setTab] = useState<"file" | "paste" | "presets" | "pdfs">("file");
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [schemes, setSchemes] = useState<Scheme[]>([]);
   const [catalog, setCatalog] = useState<CatalogCurriculum[]>([]);
@@ -52,7 +53,7 @@ export default function SyllabiPage() {
   const [hint, setHint] = useState("");
   const [message, setMessage] = useState("");
   const [dragOver, setDragOver] = useState(false);
-  const [presetGroup, setPresetGroup] = useState<"all" | "9th" | "11th" | "FBISE" | "GCC">("all");
+  const [presetGroup, setPresetGroup] = useState<"all" | "9th" | "10th" | "11th" | "12th" | "FBISE" | "GCC">("all");
   const [presetQuery, setPresetQuery] = useState("");
 
   const curriculum = catalog.find((c) => c.id === curriculumId);
@@ -192,6 +193,7 @@ export default function SyllabiPage() {
             ["file", "Upload File"],
             ["paste", "Quick Paste"],
             ["presets", "Official Presets"],
+            ["pdfs", "Official PDF Library"],
           ].map(([id, label]) => (
             <button key={id} type="button" onClick={() => setTab(id as typeof tab)} className={tab === id ? "btn-primary px-3 py-2 text-sm" : "btn-ghost px-3 py-2 text-sm"}>
               {label}
@@ -199,6 +201,7 @@ export default function SyllabiPage() {
           ))}
         </div>
 
+        {tab !== "pdfs" ? (
         <div className="mb-4 grid gap-3 md:grid-cols-3">
           <select className="rounded-xl px-3 py-2" value={curriculumId} onChange={(e) => setCurriculumId(e.target.value)}>
             {catalog.map((c) => (
@@ -216,6 +219,7 @@ export default function SyllabiPage() {
           </select>
           <input className="rounded-xl px-3 py-2" value={nameEn} onChange={(e) => setNameEn(e.target.value)} />
         </div>
+        ) : null}
 
         {tab === "file" ? (
           <div
@@ -257,7 +261,7 @@ export default function SyllabiPage() {
         {tab === "presets" ? (
           <div className="space-y-3">
             <div className="flex flex-wrap gap-2">
-              {(["all", "9th", "11th", "FBISE", "GCC"] as const).map((group) => (
+              {(["all", "9th", "10th", "11th", "12th", "FBISE", "GCC"] as const).map((group) => (
                 <button key={group} type="button" onClick={() => setPresetGroup(group)} className={presetGroup === group ? "btn-primary px-3 py-1.5 text-sm" : "btn-ghost px-3 py-1.5 text-sm"}>
                   {group === "all" ? "All" : group}
                 </button>
@@ -268,12 +272,12 @@ export default function SyllabiPage() {
               type="button"
               className="btn-emerald px-4 py-2 text-sm"
               onClick={async () => {
-                const targets = SYLLABUS_PRESETS.filter((p) => p.group === "9th" || p.group === "11th");
+                const targets = SYLLABUS_PRESETS.filter((p) => p.group === "9th" || p.group === "10th" || p.group === "11th" || p.group === "12th");
                 for (const preset of targets) await importPreset(preset.id);
-                setMessage(`Imported ${targets.length} official 9th/11th schemes.`);
+                setMessage(`Imported ${targets.length} official Grades 9–12 schemes.`);
               }}
             >
-              Import All 9th/11th Official Schemes
+              Import All Grades 9–12 Official Schemes
             </button>
             <div className="grid gap-2 md:grid-cols-2">
               {SYLLABUS_PRESETS.filter((preset) => (presetGroup === "all" || preset.group === presetGroup) && preset.name.toLowerCase().includes(presetQuery.toLowerCase())).map((preset) => (
@@ -287,9 +291,39 @@ export default function SyllabiPage() {
           </div>
         ) : null}
 
+        {tab === "pdfs" ? (
+          <div className="space-y-3">
+            <div>
+              <h2 className="font-semibold text-white">Official PDF Library (Grades 9–12)</h2>
+              <p className="text-sm text-slate-300">PECTAA pairing schemes and Smart Syllabus / ALP PDFs hosted in Miqyas Pro.</p>
+            </div>
+            <div className="grid gap-3 md:grid-cols-2">
+              {OFFICIAL_PDF_LIBRARY.map((pdf) => (
+                <div key={pdf.filename} className="rounded-2xl border border-white/15 bg-white/5 p-4">
+                  <div className="mb-2 flex flex-wrap items-center gap-2">
+                    <span className="rounded-full bg-indigo-400/20 px-2 py-0.5 text-xs text-indigo-100">Grade {pdf.grade}</span>
+                    <span className="rounded-full bg-emerald-400/15 px-2 py-0.5 text-xs text-emerald-100">{pdf.category}</span>
+                  </div>
+                  <p className="break-all text-sm font-medium text-white">{pdf.filename}</p>
+                  <p className="mt-1 text-xs text-slate-400">{pdf.pages} pages · {(pdf.sizeBytes / (1024 * 1024)).toFixed(2)} MB</p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <a className="btn-primary px-3 py-1.5 text-sm" href={pdf.href} target="_blank" rel="noreferrer">
+                      View PDF
+                    </a>
+                    <a className="btn-ghost px-3 py-1.5 text-sm" href={pdf.href} download={pdf.filename}>
+                      Download PDF
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : null}
+
         {hint ? <p className="mt-3 text-sm text-amber-200">{hint}</p> : null}
       </GlassCard3D>
 
+      {tab !== "pdfs" ? (
       <GlassCard3D className="overflow-x-auto p-5" tilt={false}>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-semibold text-white">Editable preview</h2>
@@ -364,6 +398,7 @@ export default function SyllabiPage() {
         </button>
         {message ? <p className="mt-2 text-sm text-emerald-200">{message}</p> : null}
       </GlassCard3D>
+      ) : null}
 
       <div className="grid gap-4 xl:grid-cols-2">
         {schemes.map((scheme) => (

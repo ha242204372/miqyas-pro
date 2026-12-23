@@ -37,9 +37,9 @@ async function ensureSubject(db: Db, curriculumSlug: string, gradeSlug: string, 
         .values({
           curriculumId: curriculum.id,
           slug: gradeSlug,
-          nameEn: gradeSlug === "11" ? "Class 11" : `Class ${gradeSlug}`,
-          nameAr: gradeSlug === "11" ? "الصف الحادي عشر" : `الصف ${gradeSlug}`,
-          nameUr: gradeSlug === "11" ? "جماعت یازدہم" : `جماعت ${gradeSlug}`,
+          nameEn: gradeSlug === "10" ? "Class 10" : gradeSlug === "11" ? "Class 11" : gradeSlug === "12" ? "Class 12" : `Class ${gradeSlug}`,
+          nameAr: gradeSlug === "10" ? "الصف العاشر" : gradeSlug === "11" ? "الصف الحادي عشر" : gradeSlug === "12" ? "الصف الثاني عشر" : `الصف ${gradeSlug}`,
+          nameUr: gradeSlug === "10" ? "جماعت دہم" : gradeSlug === "11" ? "جماعت یازدہم" : gradeSlug === "12" ? "جماعت دوازدہم" : `جماعت ${gradeSlug}`,
           sortOrder: Number(gradeSlug) || 0,
         })
         .returning()

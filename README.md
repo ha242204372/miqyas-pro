@@ -80,7 +80,7 @@ PostgreSQL 17 is the compose database image. The app reads only `DATABASE_URL`.
 ## Architecture notes
 
 - Schema lives in `src/db/schema.ts` with matching SQL in `drizzle/0000_init.sql` and `drizzle/0001_phase2_knowledge.sql`
-- `/ingest` extracts questions from images or pasted text; `/syllabi` manages ALP and blueprint profiles
+- `/ingest` extracts questions from images or pasted text; `/syllabi` manages ALP and blueprint profiles, official Grades 9–12 presets, and the hosted PECTAA PDF library
 - `scripts/db-setup.mjs` creates the database if needed, applies migrations, then seeds
 - Papers are saved only when you click **Save Paper**
 - DOCX export: `GET /api/papers/[id]/export/docx`

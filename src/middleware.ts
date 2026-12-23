@@ -15,6 +15,7 @@ const PUBLIC_PREFIXES = [
   "/favicon",
   "/logo.svg",
   "/katex",
+  "/official-pdfs",
 ];
 
 export function middleware(request: NextRequest) {
@@ -44,5 +45,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|.*\\.(?:svg|png|jpg|ico|woff2)$).*)"],
+  matcher: ["/((?!_next/static|_next/image|.*\\.(?:svg|png|jpg|jpeg|webp|ico|woff2|pdf)$).*)"],
 };

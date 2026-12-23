@@ -343,7 +343,8 @@ function BuilderInner() {
                 if (subjectSlug && !p.slug.includes(subjectSlug) && !p.slug.includes(subjectSlug.replace("mathematics", "math"))) return false;
                 return true;
               }
-              if (gradeSlug && (p.slug.includes("pectaa-") || p.slug.includes("ptb-9-") || p.slug.includes("ptb-10-") || p.slug.includes("ptb-11-"))) return false;
+              if (gradeSlug && (p.slug.includes("pectaa-") || p.slug.includes("ptb-9-") || p.slug.includes("ptb-10-") || p.slug.includes("ptb-11-") || p.slug.includes("ptb-12-"))) return false;
+              if (gradeSlug && gradeSlug !== "9" && (p.slug === "ptb-pairing-2026" || p.slug === "ptb-alp-2026")) return false;
               return true;
             })
             .map((p) => (
