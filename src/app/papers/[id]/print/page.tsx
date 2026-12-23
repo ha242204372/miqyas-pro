@@ -24,12 +24,12 @@ export default function PrintPaperPage() {
   if (!paper) return <p className="p-8">Preparing print view…</p>;
 
   return (
-    <div className="min-h-screen bg-slate-100 py-6">
+    <div className="print-root py-6">
       <div className="no-print mx-auto mb-4 flex max-w-4xl justify-end gap-2 px-4">
         <button
           type="button"
           onClick={() => window.print()}
-          className="rounded-xl bg-indigo-700 px-4 py-2 text-sm font-semibold text-white"
+          className="btn-primary px-4 py-2 text-sm"
         >
           Print / Save PDF
         </button>

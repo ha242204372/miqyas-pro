@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 import { BidiMath, dirFor, fontFor, optionLabels } from "@/components/BidiMath";
+import { GlassCard3D } from "@/components/GlassCard3D";
 import type { QuestionDTO } from "@/lib/types";
 
 type Exam = {
@@ -144,38 +145,38 @@ export default function MockRunnerPage() {
     setResult(data.result);
   }
 
-  if (error && !exam) return <p className="p-8 text-rose-700">{error}</p>;
-  if (!exam) return <p className="p-8">Loading exam…</p>;
+  if (error && !exam) return <p className="app-canvas p-8 text-rose-200">{error}</p>;
+  if (!exam) return <p className="app-canvas p-8 text-slate-200">Loading exam…</p>;
 
   if (result) {
     return (
-      <div className="mx-auto max-w-4xl space-y-5 px-4 py-8">
-        <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">Auto-graded result</p>
-          <h1 className="text-2xl font-bold">{result.examTitle}</h1>
-          <p className="mt-2 text-4xl font-black text-indigo-800">
+      <div className="app-canvas mx-auto max-w-4xl space-y-5 px-4 py-8">
+        <GlassCard3D className="p-6" tilt={false}>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-200">Auto-graded result</p>
+          <h1 className="text-2xl font-bold text-white">{result.examTitle}</h1>
+          <p className="mt-2 text-4xl font-black text-indigo-200">
             {result.score}/{result.totalMarks} · {result.percentage}%
           </p>
-          <p className="text-sm text-slate-500">Time spent: {result.timeSpentSeconds}s</p>
-        </div>
-        <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-          <h2 className="mb-3 font-semibold">Chapter / topic accuracy</h2>
-          <div className="space-y-2">
+          <p className="text-sm text-slate-300">Time spent: {result.timeSpentSeconds}s</p>
+        </GlassCard3D>
+        <GlassCard3D className="p-6" tilt={false}>
+          <h2 className="mb-3 font-semibold text-white">Chapter / topic accuracy</h2>
+          <div className="space-y-3">
             {Object.entries(result.breakdown).map(([chapter, row]) => (
               <div key={chapter}>
-                <div className="flex justify-between text-sm">
+                <div className="flex justify-between text-sm text-slate-100">
                   <span>{chapter}</span>
                   <span>
                     {row.correct}/{row.total} · {row.accuracy}%
                   </span>
                 </div>
-                <div className="h-2 rounded-full bg-slate-100">
-                  <div className="h-2 rounded-full bg-emerald-600" style={{ width: `${row.accuracy}%` }} />
+                <div className="quota-track mt-1 h-2.5 overflow-hidden rounded-full">
+                  <div className="quota-fill h-full rounded-full" style={{ width: `${row.accuracy}%` }} />
                 </div>
               </div>
             ))}
           </div>
-        </div>
+        </GlassCard3D>
         <div className="space-y-3">
           {result.review.map((item, i) => {
             const reviewLang = result.language;
@@ -183,23 +184,23 @@ export default function MockRunnerPage() {
             const reviewStem =
               reviewLang === "ur" ? item.stemUr || item.stemEn : reviewLang === "ar" ? item.stemAr || item.stemEn : item.stemEn;
             return (
-              <article key={item.questionId} className={`rounded-2xl bg-white p-4 ring-1 ${item.isCorrect ? "ring-emerald-200" : "ring-rose-200"}`}>
-                <p className="text-xs text-slate-500">
+              <GlassCard3D key={item.questionId} className={`p-4 ${item.isCorrect ? "ring-1 ring-emerald-300/40" : "ring-1 ring-rose-300/40"}`} tilt={false}>
+                <p className="text-xs text-slate-300">
                   Q{i + 1} · {item.chapterName} · {item.isCorrect ? "Correct" : "Incorrect"}
                 </p>
-                <p className={fontFor(reviewLang)} dir={reviewDir}>
+                <p className={`${fontFor(reviewLang)} text-white`} dir={reviewDir}>
                   <BidiMath text={reviewStem} dir={reviewDir} />
                 </p>
-                <p className="mt-2 text-sm text-slate-600">
+                <p className="mt-2 text-sm text-slate-200">
                   Your answer: {item.selectedOptionIndex === null ? "—" : optionLabels(reviewLang)[item.selectedOptionIndex]} ·
                   Correct: {item.correctOptionIndex === null ? "—" : optionLabels(reviewLang)[item.correctOptionIndex]}
                 </p>
                 {item.explanationEn || item.explanationAr ? (
-                  <p className="mt-1 text-sm text-slate-500">
+                  <p className="mt-1 text-sm text-slate-300">
                     <BidiMath text={reviewLang === "ar" ? item.explanationAr || item.explanationEn : item.explanationEn} dir={reviewDir} />
                   </p>
                 ) : null}
-              </article>
+              </GlassCard3D>
             );
           })}
         </div>
@@ -209,17 +210,26 @@ export default function MockRunnerPage() {
 
   if (!attemptId) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
-        <form onSubmit={start} className="w-full max-w-md space-y-3 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-          <h1 className="text-xl font-bold">{exam.title}</h1>
-          <p className="text-sm text-slate-500">
+      <div className="app-canvas flex min-h-screen items-center justify-center px-4">
+        <form onSubmit={start} className="glass-panel w-full max-w-md space-y-3 p-6">
+          <h1 className="text-xl font-bold text-white">{exam.title}</h1>
+          <p className="text-sm text-slate-300">
             {exam.durationMinutes} minutes · {questions.length} questions · {exam.totalMarks} marks
           </p>
-          <input className="w-full rounded-xl border px-3 py-2" value={name} onChange={(e) => setName(e.target.value)} placeholder="Student name" />
-          <input className="w-full rounded-xl border px-3 py-2" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" />
-          <input className="w-full rounded-xl border px-3 py-2" value={code} onChange={(e) => setCode(e.target.value)} placeholder="Access code" />
-          {error ? <p className="text-sm text-rose-600">{error}</p> : null}
-          <button className="w-full rounded-xl bg-indigo-700 py-2.5 font-semibold text-white">Begin timed exam</button>
+          <label className="block text-sm text-slate-100">
+            Student name
+            <input className="mt-1 w-full rounded-xl px-3 py-2" value={name} onChange={(e) => setName(e.target.value)} />
+          </label>
+          <label className="block text-sm text-slate-100">
+            Email
+            <input className="mt-1 w-full rounded-xl px-3 py-2" value={email} onChange={(e) => setEmail(e.target.value)} />
+          </label>
+          <label className="block text-sm text-slate-100">
+            Access code
+            <input className="mt-1 w-full rounded-xl px-3 py-2" value={code} onChange={(e) => setCode(e.target.value)} />
+          </label>
+          {error ? <p className="text-sm text-rose-300">{error}</p> : null}
+          <button className="btn-primary w-full py-2.5">Begin timed exam</button>
         </form>
       </div>
     );
@@ -229,20 +239,20 @@ export default function MockRunnerPage() {
   const ss = String(remaining % 60).padStart(2, "0");
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="sticky top-0 z-20 flex items-center justify-between border-b bg-white px-4 py-3">
+    <div className="app-canvas min-h-screen">
+      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-white/10 bg-slate-950/50 px-4 py-3 backdrop-blur-xl">
         <div>
-          <p className="text-sm font-semibold">{exam.title}</p>
-          <p className="text-xs text-slate-500">
+          <p className="text-sm font-semibold text-white">{exam.title}</p>
+          <p className="text-xs text-slate-300">
             Question {index + 1} of {questions.length}
           </p>
         </div>
-        <div className="rounded-xl bg-slate-900 px-3 py-2 font-mono text-white">
+        <div className="glass-panel rounded-xl px-3 py-2 font-mono text-white">
           {mm}:{ss}
         </div>
       </header>
       <div className="mx-auto grid max-w-6xl gap-4 px-4 py-5 lg:grid-cols-[1fr_220px]">
-        <section className={`rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 ${fontFor(lang)}`} dir={dir}>
+        <section className={`glass-panel p-5 ${fontFor(lang)}`} dir={dir}>
           {current ? (
             <>
               <p className="text-lg leading-8">
@@ -254,8 +264,8 @@ export default function MockRunnerPage() {
                     key={i}
                     type="button"
                     onClick={() => setAnswers((prev) => ({ ...prev, [current.id]: i }))}
-                    className={`flex w-full items-start gap-3 rounded-2xl border px-3 py-3 text-left ${
-                      answers[current.id] === i ? "border-indigo-600 bg-indigo-50" : "border-slate-200"
+                    className={`flex w-full items-start gap-3 rounded-2xl border px-3 py-3 text-left text-white ${
+                      answers[current.id] === i ? "border-indigo-300 bg-indigo-400/20" : "border-white/15 bg-white/5"
                     }`}
                   >
                     <span className="font-semibold">{labels[i]}</span>
@@ -264,33 +274,33 @@ export default function MockRunnerPage() {
                 ))}
               </div>
               <div className="mt-5 flex flex-wrap gap-2">
-                <button type="button" disabled={index === 0} onClick={() => setIndex((i) => i - 1)} className="rounded-xl border px-3 py-2 text-sm">
+                <button type="button" disabled={index === 0} onClick={() => setIndex((i) => i - 1)} className="btn-ghost px-3 py-2 text-sm">
                   Previous
                 </button>
                 <button
                   type="button"
                   disabled={index === questions.length - 1}
                   onClick={() => setIndex((i) => i + 1)}
-                  className="rounded-xl border px-3 py-2 text-sm"
+                  className="btn-ghost px-3 py-2 text-sm"
                 >
                   Next
                 </button>
                 <button
                   type="button"
                   onClick={() => setFlagged((prev) => ({ ...prev, [current.id]: !prev[current.id] }))}
-                  className="rounded-xl border px-3 py-2 text-sm"
+                  className="btn-ghost px-3 py-2 text-sm"
                 >
                   {flagged[current.id] ? "Unflag" : "Flag"}
                 </button>
-                <button type="button" onClick={() => submit()} className="rounded-xl bg-emerald-700 px-4 py-2 text-sm font-semibold text-white">
+                <button type="button" onClick={() => submit()} className="btn-emerald px-4 py-2 text-sm">
                   Submit exam
                 </button>
               </div>
             </>
           ) : null}
         </section>
-        <aside className="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
-          <p className="mb-3 text-sm font-semibold">Palette</p>
+        <aside className="glass-panel p-4">
+          <p className="mb-3 text-sm font-semibold text-white">Palette</p>
           <div className="grid grid-cols-5 gap-2">
             {questions.map((q, i) => {
               const answered = answers[q.id] !== undefined && answers[q.id] !== null;
@@ -301,12 +311,12 @@ export default function MockRunnerPage() {
                   onClick={() => setIndex(i)}
                   className={`h-9 rounded-lg text-xs font-semibold ${
                     flagged[q.id]
-                      ? "bg-amber-200"
+                      ? "bg-amber-300 text-slate-900"
                       : answered
-                        ? "bg-emerald-600 text-white"
+                        ? "bg-emerald-500 text-white shadow-[0_0_16px_rgba(16,185,129,0.45)]"
                         : i === index
-                          ? "bg-indigo-700 text-white"
-                          : "bg-slate-100"
+                          ? "bg-indigo-500 text-white shadow-[0_0_16px_rgba(99,102,241,0.45)]"
+                          : "bg-white/10 text-slate-100"
                   }`}
                 >
                   {i + 1}

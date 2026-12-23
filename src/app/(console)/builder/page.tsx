@@ -189,7 +189,7 @@ function BuilderInner() {
               markDirty();
             }}
             className={`flex-1 rounded-xl px-3 py-2 text-sm font-semibold ${
-              region === r ? "bg-indigo-700 text-white" : "bg-slate-100"
+              region === r ? "btn-primary" : "btn-ghost"
             }`}
           >
             {r === "PK" ? "Pakistan Boards" : "GCC Exams"}
@@ -199,7 +199,7 @@ function BuilderInner() {
       <label className="block text-sm">
         Curriculum
         <select
-          className="mt-1 w-full rounded-xl border px-3 py-2"
+          className="mt-1 w-full rounded-xl px-3 py-2"
           value={curriculumId}
           onChange={(e) => {
             setCurriculumId(e.target.value);
@@ -220,7 +220,7 @@ function BuilderInner() {
       <label className="block text-sm">
         Grade / Track
         <select
-          className="mt-1 w-full rounded-xl border px-3 py-2"
+          className="mt-1 w-full rounded-xl px-3 py-2"
           value={gradeId}
           onChange={(e) => {
             setGradeId(e.target.value);
@@ -239,7 +239,7 @@ function BuilderInner() {
       <label className="block text-sm">
         Subject
         <select
-          className="mt-1 w-full rounded-xl border px-3 py-2"
+          className="mt-1 w-full rounded-xl px-3 py-2"
           value={subjectId}
           onChange={(e) => {
             setSubjectId(e.target.value);
@@ -278,7 +278,7 @@ function BuilderInner() {
         <label className="text-sm">
           Difficulty
           <select
-            className="mt-1 w-full rounded-xl border px-3 py-2"
+            className="mt-1 w-full rounded-xl px-3 py-2"
             value={difficulty}
             onChange={(e) => setDifficulty(e.target.value)}
           >
@@ -293,13 +293,13 @@ function BuilderInner() {
           <input
             type="number"
             min={1}
-            className="mt-1 w-full rounded-xl border px-3 py-2"
+            className="mt-1 w-full rounded-xl px-3 py-2"
             value={autoCount}
             onChange={(e) => setAutoCount(Number(e.target.value))}
           />
         </label>
       </div>
-      <button type="button" onClick={autoPick} className="w-full rounded-xl bg-slate-900 py-2 text-sm text-white">
+          <button type="button" onClick={autoPick} className="btn-ghost w-full py-2 text-sm">
         Auto-pick questions
       </button>
       <div className="max-h-56 space-y-2 overflow-auto rounded-xl border p-2">
@@ -324,7 +324,7 @@ function BuilderInner() {
       <label className="block text-sm">
         Paper title
         <input
-          className="mt-1 w-full rounded-xl border px-3 py-2"
+          className="mt-1 w-full rounded-xl px-3 py-2"
           value={title}
           onChange={(e) => {
             setTitle(e.target.value);
@@ -335,7 +335,7 @@ function BuilderInner() {
       <label className="block text-sm">
         Medium
         <select
-          className="mt-1 w-full rounded-xl border px-3 py-2"
+          className="mt-1 w-full rounded-xl px-3 py-2"
           value={medium}
           onChange={(e) => {
             setMedium(e.target.value as Medium);
@@ -352,7 +352,7 @@ function BuilderInner() {
       <label className="block text-sm">
         Layout
         <select
-          className="mt-1 w-full rounded-xl border px-3 py-2"
+          className="mt-1 w-full rounded-xl px-3 py-2"
           value={layoutMode}
           onChange={(e) => {
             setLayoutMode(e.target.value as "1-P" | "2-P");
@@ -366,7 +366,7 @@ function BuilderInner() {
       <label className="block text-sm">
         Watermark
         <input
-          className="mt-1 w-full rounded-xl border px-3 py-2"
+          className="mt-1 w-full rounded-xl px-3 py-2"
           value={watermark}
           onChange={(e) => {
             setWatermark(e.target.value);
@@ -378,7 +378,7 @@ function BuilderInner() {
         Margins (mm)
         <input
           type="number"
-          className="mt-1 w-full rounded-xl border px-3 py-2"
+          className="mt-1 w-full rounded-xl px-3 py-2"
           value={marginMm}
           onChange={(e) => setMarginMm(Number(e.target.value))}
         />
@@ -412,37 +412,37 @@ function BuilderInner() {
     <div className="space-y-4">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-700">Paper builder</p>
-          <h1 className="text-2xl font-bold">Interactive exam paper</h1>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-200">Paper builder</p>
+          <h1 className="text-2xl font-bold text-white">Interactive exam paper</h1>
         </div>
         <div className="flex flex-wrap gap-2">
           {dirty ? (
-            <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">
+            <span className="rounded-full border border-amber-300/40 bg-amber-400/15 px-3 py-1 text-xs font-semibold text-amber-100">
               Unsaved changes
             </span>
           ) : savedId ? (
-            <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800">
+            <span className="rounded-full border border-emerald-300/40 bg-emerald-400/15 px-3 py-1 text-xs font-semibold text-emerald-100">
               Saved
             </span>
           ) : null}
           <button
             type="button"
-            className="rounded-xl border px-3 py-2 text-sm lg:hidden"
+            className="btn-ghost px-3 py-2 text-sm lg:hidden"
             onClick={() => setDrawer(true)}
           >
             Paper design
           </button>
-          <button type="button" onClick={savePaper} className="rounded-xl bg-indigo-700 px-4 py-2 text-sm font-semibold text-white">
+          <button type="button" onClick={savePaper} className="btn-primary px-4 py-2 text-sm">
             Save Paper
           </button>
-          <button type="button" onClick={publishMock} className="rounded-xl bg-emerald-700 px-4 py-2 text-sm font-semibold text-white">
+          <button type="button" onClick={publishMock} className="btn-emerald px-4 py-2 text-sm">
             Publish as Online Mock Exam
           </button>
           {savedId ? (
             <>
               <a
                 href={`/api/papers/${savedId}/export/docx`}
-                className="rounded-xl border px-3 py-2 text-sm"
+                className="btn-ghost px-3 py-2 text-sm"
               >
                 DOCX
               </a>
@@ -450,7 +450,7 @@ function BuilderInner() {
                 href={`/papers/${savedId}/print`}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-xl border px-3 py-2 text-sm"
+                className="btn-ghost px-3 py-2 text-sm"
               >
                 Print / PDF
               </a>
@@ -458,13 +458,13 @@ function BuilderInner() {
           ) : null}
         </div>
       </div>
-      {message ? <p className="rounded-xl bg-slate-100 px-3 py-2 text-sm">{message}</p> : null}
+      {message ? <p className="glass-panel px-3 py-2 text-sm text-slate-100">{message}</p> : null}
 
       <div className="grid gap-5 xl:grid-cols-[340px_1fr]">
-        <aside className="hidden rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 xl:block">
+        <aside className="glass-panel hidden p-4 xl:block">
           {controls}
         </aside>
-        <div className="overflow-hidden rounded-2xl bg-slate-200/70 p-3 sm:p-6">
+        <div className="glass-panel overflow-hidden p-3 sm:p-6">
           <ScaledPreview>
             <PaperPreview
               instituteName={instituteName}
@@ -485,8 +485,8 @@ function BuilderInner() {
 
       {drawer && (
         <div className="fixed inset-0 z-40 xl:hidden">
-          <button className="absolute inset-0 bg-slate-900/40" onClick={() => setDrawer(false)} />
-          <div className="absolute right-0 top-0 h-full w-[min(100%,360px)] overflow-auto bg-white p-4 shadow-xl">
+          <button className="absolute inset-0 bg-slate-950/70" onClick={() => setDrawer(false)} />
+          <div className="glass-drawer absolute right-0 top-0 h-full w-full overflow-auto p-4">
             <div className="mb-3 flex items-center justify-between">
               <strong>Paper design</strong>
               <button type="button" onClick={() => setDrawer(false)}>

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BookOpen, FileStack, Timer } from "lucide-react";
+import { DashboardHero3D } from "@/components/DashboardHero3D";
+import { GlassCard3D } from "@/components/GlassCard3D";
 
 type Dashboard = {
   institute: { name: string; city: string; country: string; plan: string; expiresAt: string };
@@ -33,9 +35,9 @@ export default function DashboardPage() {
   }, []);
 
   if (error) {
-    return <p className="rounded-xl bg-rose-50 p-4 text-rose-700">{error}</p>;
+    return <p className="glass-panel p-4 text-rose-200">{error}</p>;
   }
-  if (!data) return <p className="text-slate-500">Loading live metrics…</p>;
+  if (!data) return <p className="text-slate-300">Loading live metrics…</p>;
 
   const cards = [
     { label: "Question bank", value: data.metrics.questions },
@@ -46,58 +48,70 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-700">Dashboard</p>
-          <h1 className="text-2xl font-bold text-slate-900">{data.institute.name}</h1>
-          <p className="text-sm text-slate-500">
-            {data.institute.city}, {data.institute.country} · {data.institute.plan.toUpperCase()} plan
-          </p>
+      <GlassCard3D className="p-5 sm:p-6" tilt>
+        <div className="grid items-center gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-200">Dashboard</p>
+            <h1 className="mt-1 text-3xl font-bold text-white">{data.institute.name}</h1>
+            <p className="mt-1 text-sm text-slate-300">
+              {data.institute.city}, {data.institute.country} · {data.institute.plan.toUpperCase()} plan
+            </p>
+            <div className="mt-4 inline-flex rounded-2xl border border-white/15 bg-white/8 px-4 py-3 text-sm text-slate-100">
+              Subscription: <strong className="mx-1 text-white">{data.metrics.daysRemaining}</strong> days remaining
+            </div>
+          </div>
+          <DashboardHero3D />
         </div>
-        <div className="rounded-2xl bg-white px-4 py-3 text-sm shadow-sm ring-1 ring-slate-200">
-          Subscription: <strong>{data.metrics.daysRemaining}</strong> days remaining
-        </div>
-      </div>
+      </GlassCard3D>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {cards.map((c) => (
-          <div key={c.label} className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-            <p className="text-sm text-slate-500">{c.label}</p>
-            <p className="mt-2 text-3xl font-bold text-slate-900">{c.value}</p>
-          </div>
+          <GlassCard3D key={c.label} className="p-5">
+            <p className="text-sm text-slate-300">{c.label}</p>
+            <p className="mt-2 text-3xl font-bold text-white">{c.value}</p>
+          </GlassCard3D>
         ))}
       </div>
 
-      <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-        <div className="mb-2 flex items-center justify-between text-sm">
+      <GlassCard3D className="p-5" tilt={false}>
+        <div className="mb-2 flex items-center justify-between text-sm text-slate-200">
           <span className="font-medium">Paper quota usage</span>
           <span>
             {data.metrics.quotaUsed} / {data.metrics.quotaMax}
           </span>
         </div>
-        <div className="h-3 overflow-hidden rounded-full bg-slate-100">
-          <div
-            className="h-full rounded-full bg-emerald-600"
-            style={{ width: `${data.metrics.quotaPercent}%` }}
-          />
+        <div className="quota-track h-3 overflow-hidden rounded-full">
+          <div className="quota-fill h-full rounded-full" style={{ width: `${Math.max(data.metrics.quotaPercent, 4)}%` }} />
         </div>
-      </div>
+      </GlassCard3D>
 
       <div className="grid gap-4 md:grid-cols-3">
-        <Link href="/builder" className="rounded-2xl bg-indigo-700 p-5 text-white shadow-sm">
-          <FileStack className="mb-3" />
-          <h2 className="text-lg font-semibold">Create Exam Paper (PK & GCC)</h2>
-          <p className="mt-1 text-sm text-indigo-100">Dual-medium A4 builder with KaTeX preview.</p>
+        <Link href="/builder">
+          <GlassCard3D className="h-full p-5">
+            <span className="glass-icon-badge mb-3 text-indigo-100">
+              <FileStack size={18} />
+            </span>
+            <h2 className="text-lg font-semibold text-white">Create Exam Paper (PK & GCC)</h2>
+            <p className="mt-1 text-sm text-slate-300">Dual-medium A4 builder with KaTeX preview.</p>
+          </GlassCard3D>
         </Link>
-        <Link href="/mock" className="rounded-2xl bg-emerald-700 p-5 text-white shadow-sm">
-          <Timer className="mb-3" />
-          <h2 className="text-lg font-semibold">Launch Online Mock Exam</h2>
-          <p className="mt-1 text-sm text-emerald-100">Timed runner with instant auto-grading.</p>
+        <Link href="/mock">
+          <GlassCard3D className="h-full p-5">
+            <span className="glass-icon-badge mb-3 text-emerald-100">
+              <Timer size={18} />
+            </span>
+            <h2 className="text-lg font-semibold text-white">Launch Online Mock Exam</h2>
+            <p className="mt-1 text-sm text-slate-300">Timed runner with instant auto-grading.</p>
+          </GlassCard3D>
         </Link>
-        <Link href="/questions" className="rounded-2xl bg-slate-900 p-5 text-white shadow-sm">
-          <BookOpen className="mb-3" />
-          <h2 className="text-lg font-semibold">Browse Question Bank</h2>
-          <p className="mt-1 text-sm text-slate-300">Search Pakistan and GCC items in EN / UR / AR.</p>
+        <Link href="/questions">
+          <GlassCard3D className="h-full p-5">
+            <span className="glass-icon-badge mb-3 text-slate-100">
+              <BookOpen size={18} />
+            </span>
+            <h2 className="text-lg font-semibold text-white">Browse Question Bank</h2>
+            <p className="mt-1 text-sm text-slate-300">Search Pakistan and GCC items in EN / UR / AR.</p>
+          </GlassCard3D>
         </Link>
       </div>
     </div>

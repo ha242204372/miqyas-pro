@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { BidiMath } from "@/components/BidiMath";
+import { GlassCard3D } from "@/components/GlassCard3D";
 import type { CatalogCurriculum, QuestionDTO } from "@/lib/types";
 
 export default function QuestionsPage() {
@@ -77,16 +78,16 @@ export default function QuestionsPage() {
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-700">Question bank</p>
-        <h1 className="text-2xl font-bold">Search, filter, and add items</h1>
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-200">Question bank</p>
+        <h1 className="text-2xl font-bold text-white">Search, filter, and add items</h1>
       </div>
-      <div className="grid gap-3 md:grid-cols-3 xl:grid-cols-6">
-        <select className="rounded-xl border px-3 py-2" value={region} onChange={(e) => setRegion(e.target.value)}>
+      <div className="glass-panel grid gap-3 p-3 md:grid-cols-3 xl:grid-cols-6">
+        <select className="rounded-xl px-3 py-2" value={region} onChange={(e) => setRegion(e.target.value)}>
           <option value="">All regions</option>
           <option value="PK">Pakistan</option>
           <option value="GCC">GCC</option>
         </select>
-        <select className="rounded-xl border px-3 py-2" value={curriculumId} onChange={(e) => setCurriculumId(e.target.value)}>
+        <select className="rounded-xl px-3 py-2" value={curriculumId} onChange={(e) => setCurriculumId(e.target.value)}>
           <option value="">Curriculum</option>
           {curricula.map((c) => (
             <option key={c.id} value={c.id}>
@@ -94,7 +95,7 @@ export default function QuestionsPage() {
             </option>
           ))}
         </select>
-        <select className="rounded-xl border px-3 py-2" value={subjectId} onChange={(e) => setSubjectId(e.target.value)}>
+        <select className="rounded-xl px-3 py-2" value={subjectId} onChange={(e) => setSubjectId(e.target.value)}>
           <option value="">Subject</option>
           {subjects.map((s) => (
             <option key={s.id} value={s.id}>
@@ -102,7 +103,7 @@ export default function QuestionsPage() {
             </option>
           ))}
         </select>
-        <select className="rounded-xl border px-3 py-2" value={chapterId} onChange={(e) => setChapterId(e.target.value)}>
+        <select className="rounded-xl px-3 py-2" value={chapterId} onChange={(e) => setChapterId(e.target.value)}>
           <option value="">Chapter</option>
           {chapters.map((ch) => (
             <option key={ch.id} value={ch.id}>
@@ -110,13 +111,13 @@ export default function QuestionsPage() {
             </option>
           ))}
         </select>
-        <select className="rounded-xl border px-3 py-2" value={type} onChange={(e) => setType(e.target.value)}>
+        <select className="rounded-xl px-3 py-2" value={type} onChange={(e) => setType(e.target.value)}>
           <option value="">Type</option>
           <option value="mcq">MCQ</option>
           <option value="short">Short</option>
           <option value="long">Long</option>
         </select>
-        <select className="rounded-xl border px-3 py-2" value={difficulty} onChange={(e) => setDifficulty(e.target.value)}>
+        <select className="rounded-xl px-3 py-2" value={difficulty} onChange={(e) => setDifficulty(e.target.value)}>
           <option value="">Difficulty</option>
           <option value="easy">Easy</option>
           <option value="medium">Medium</option>
@@ -125,27 +126,27 @@ export default function QuestionsPage() {
       </div>
       <div className="flex gap-2">
         <input
-          className="flex-1 rounded-xl border px-3 py-2"
+          className="glass-input flex-1 rounded-xl px-3 py-2"
           placeholder="Search stems"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
-        <button type="button" onClick={load} className="rounded-xl bg-slate-900 px-4 py-2 text-sm text-white">
+        <button type="button" onClick={load} className="btn-ghost px-4 py-2 text-sm">
           Search
         </button>
       </div>
 
-      <form onSubmit={onSubmit} className="grid gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 lg:grid-cols-2">
+      <form onSubmit={onSubmit} className="glass-panel grid gap-4 p-4 lg:grid-cols-2">
         <div className="space-y-2">
           <h2 className="font-semibold">Add custom question</h2>
-          <textarea className="w-full rounded-xl border p-2 text-sm" rows={2} value={stemEn} onChange={(e) => setStemEn(e.target.value)} />
-          <textarea className="font-urdu w-full rounded-xl border p-2 text-sm" dir="rtl" rows={2} value={stemUr} onChange={(e) => setStemUr(e.target.value)} />
-          <textarea className="font-arabic w-full rounded-xl border p-2 text-sm" dir="rtl" rows={2} value={stemAr} onChange={(e) => setStemAr(e.target.value)} />
-          <button className="rounded-xl bg-indigo-700 px-4 py-2 text-sm font-semibold text-white">Save custom question</button>
-          {message ? <p className="text-sm text-emerald-700">{message}</p> : null}
+          <textarea className="w-full rounded-xl p-2 text-sm" rows={2} value={stemEn} onChange={(e) => setStemEn(e.target.value)} />
+          <textarea className="font-urdu w-full rounded-xl p-2 text-sm" dir="rtl" rows={2} value={stemUr} onChange={(e) => setStemUr(e.target.value)} />
+          <textarea className="font-arabic w-full rounded-xl p-2 text-sm" dir="rtl" rows={2} value={stemAr} onChange={(e) => setStemAr(e.target.value)} />
+          <button className="btn-primary px-4 py-2 text-sm">Save custom question</button>
+          {message ? <p className="text-sm text-emerald-200">{message}</p> : null}
         </div>
-        <div className="rounded-xl bg-slate-50 p-3">
-          <p className="mb-2 text-xs font-semibold uppercase text-slate-500">Live KaTeX preview</p>
+        <div className="rounded-xl border border-white/10 bg-white/5 p-3 text-slate-100">
+          <p className="mb-2 text-xs font-semibold uppercase text-slate-300">Live KaTeX preview</p>
           <p className="mb-2">
             <BidiMath text={stemEn} />
           </p>
@@ -160,19 +161,19 @@ export default function QuestionsPage() {
 
       <div className="space-y-3">
         {questions.map((q) => (
-          <article key={q.id} className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
-            <p className="text-xs text-slate-500">
+          <GlassCard3D key={q.id} className="p-4" tilt={false}>
+            <p className="text-xs text-slate-300">
               {q.curriculumName} · {q.subjectName} · {q.chapterName} · {q.questionType} · {q.difficulty}
             </p>
             <p className="mt-1">
               <BidiMath text={q.stemEn} />
             </p>
             {q.stemUr ? (
-              <p className="font-urdu mt-1 text-slate-700" dir="rtl">
+              <p className="font-urdu mt-1 text-slate-100" dir="rtl">
                 <BidiMath text={q.stemUr} dir="rtl" />
               </p>
             ) : null}
-          </article>
+          </GlassCard3D>
         ))}
       </div>
     </div>

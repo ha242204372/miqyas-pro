@@ -1,8 +1,8 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense } from "react";
+import { GlassCard3D } from "@/components/GlassCard3D";
 
 function LoginForm() {
   const router = useRouter();
@@ -42,53 +42,46 @@ function LoginForm() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-950 px-4">
-      <div className="w-full max-w-md rounded-3xl bg-white p-8 shadow-2xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-indigo-700">Miqyas Pro</p>
-        <h1 className="mt-2 text-2xl font-bold text-slate-900">Sign in to the institute console</h1>
-        <p className="mt-2 text-sm text-slate-500">
+    <div className="login-canvas flex min-h-screen items-center justify-center px-4">
+      <GlassCard3D className="w-full max-w-md p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-indigo-200">Miqyas Pro</p>
+        <h1 className="mt-2 text-2xl font-bold text-white">Sign in to the institute console</h1>
+        <p className="mt-2 text-sm text-slate-300">
           Pakistan boards and GCC exam tracks, dual-medium papers, and timed mock exams.
         </p>
         <form onSubmit={onSubmit} className="mt-6 space-y-4">
-          <label className="block text-sm font-medium">
+          <label className="block text-sm font-medium text-slate-100">
             Email
             <input
-              className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2"
+              className="mt-1 w-full rounded-xl px-3 py-2"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               type="email"
               required
             />
           </label>
-          <label className="block text-sm font-medium">
+          <label className="block text-sm font-medium text-slate-100">
             Password
             <input
-              className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2"
+              className="mt-1 w-full rounded-xl px-3 py-2"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               type="password"
               required
             />
           </label>
-          {error ? <p className="text-sm text-rose-600">{error}</p> : null}
-          <button
-            disabled={loading}
-            className="w-full rounded-xl bg-indigo-700 py-2.5 font-semibold text-white hover:bg-indigo-800"
-          >
+          {error ? <p className="text-sm text-rose-300">{error}</p> : null}
+          <button disabled={loading} className="btn-primary w-full py-2.5">
             {loading ? "Signing in…" : "Sign in"}
           </button>
         </form>
-        <button
-          type="button"
-          onClick={demo}
-          className="mt-3 w-full rounded-xl border border-emerald-200 bg-emerald-50 py-2.5 text-sm font-semibold text-emerald-800"
-        >
+        <button type="button" onClick={demo} className="btn-ghost mt-3 w-full py-2.5 text-sm">
           1-click demo admin sign-in
         </button>
-        <p className="mt-4 text-xs text-slate-500">
+        <p className="mt-4 text-xs text-slate-400">
           Demo credentials are documented in README.md after <code>npm run db:setup</code>.
         </p>
-      </div>
+      </GlassCard3D>
     </div>
   );
 }

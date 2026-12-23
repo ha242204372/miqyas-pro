@@ -13,15 +13,33 @@
   --color-brand-2: #047857;
 }
 
+:root {
+  --bg-midnight: #070b16;
+  --glass-fill: rgba(15, 23, 42, 0.62);
+  --glass-fill-strong: rgba(8, 12, 24, 0.94);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-highlight: rgba(255, 255, 255, 0.38);
+  --text-primary: #f8fafc;
+  --text-muted: #cbd5e1;
+  --accent-indigo: #a5b4fc;
+  --accent-emerald: #6ee7b7;
+}
+
 html,
 body {
   min-height: 100%;
-  background: #f8fafc;
-  color: #0f172a;
+  color: var(--text-primary);
+  background: var(--bg-midnight);
 }
 
 body {
   font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  background-image:
+    radial-gradient(980px 560px at 6% -8%, rgba(79, 70, 229, 0.42), transparent 58%),
+    radial-gradient(860px 520px at 96% 4%, rgba(16, 185, 129, 0.28), transparent 55%),
+    radial-gradient(700px 420px at 50% 110%, rgba(30, 41, 59, 0.9), transparent 60%),
+    linear-gradient(180deg, #070b16 0%, #0b1220 48%, #08101c 100%);
+  background-attachment: fixed;
 }
 
 .font-urdu {
@@ -43,11 +61,236 @@ bdi {
   font-size: 1.05em;
 }
 
+.app-canvas {
+  min-height: 100vh;
+  color: var(--text-primary);
+}
+
+.glass-panel,
+.glass-card {
+  position: relative;
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    0 18px 50px rgba(2, 6, 23, 0.38);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-panel {
+  border-radius: 1.25rem;
+}
+
+.glass-drawer {
+  background: #080c18;
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    0 18px 50px rgba(2, 6, 23, 0.5);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.glass-card {
+  border-radius: 1.35rem;
+  overflow: hidden;
+}
+
+.glass-sheen {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--sheen-x, 50%) var(--sheen-y, 0%),
+    rgba(255, 255, 255, 0.18),
+    transparent 42%
+  );
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.glass-card-3d:hover .glass-sheen,
+.glass-card-3d:focus-within .glass-sheen {
+  opacity: 1;
+}
+
+.glass-icon-badge {
+  display: inline-flex;
+  height: 2.5rem;
+  width: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.9rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 24px rgba(2, 6, 23, 0.28);
+  transform: translateZ(28px);
+}
+
+.glass-input,
+.glass-panel input,
+.glass-panel select,
+.glass-panel textarea,
+.glass-card input,
+.glass-card select,
+.glass-card textarea,
+.app-canvas input,
+.app-canvas select,
+.app-canvas textarea,
+.login-canvas input {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+  outline: none;
+}
+
+.glass-panel input::placeholder,
+.glass-panel textarea::placeholder,
+.app-canvas input::placeholder,
+.login-canvas input::placeholder {
+  color: #94a3b8;
+}
+
+.glass-panel option,
+.app-canvas option,
+.login-canvas option {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.btn-primary,
+.btn-emerald,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.9rem;
+  font-weight: 650;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #6366f1, #4338ca);
+  color: white;
+  box-shadow: 0 10px 24px rgba(67, 56, 202, 0.35);
+}
+
+.btn-emerald {
+  background: linear-gradient(180deg, #10b981, #047857);
+  color: white;
+  box-shadow: 0 10px 24px rgba(4, 120, 87, 0.32);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+}
+
+.nav-pill-active {
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.95), rgba(16, 185, 129, 0.55));
+  color: white;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 10px 24px rgba(67, 56, 202, 0.28);
+}
+
+.quota-track {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.quota-fill {
+  background: linear-gradient(90deg, #34d399, #818cf8);
+}
+
+.hero-scene {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  min-height: 240px;
+}
+
+.hero-stack {
+  position: relative;
+  height: 240px;
+  transform-style: preserve-3d;
+}
+
+.hero-layer {
+  position: absolute;
+  inset: 18px 24px auto auto;
+  width: min(100%, 280px);
+  border-radius: 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 50px rgba(2, 6, 23, 0.35);
+}
+
+.hero-layer-back {
+  height: 168px;
+  transform: rotateX(18deg) rotateY(-28deg) translateZ(-30px);
+  opacity: 0.55;
+}
+
+.hero-layer-mid {
+  height: 176px;
+  transform: rotateX(16deg) rotateY(-22deg) translateZ(8px);
+  opacity: 0.8;
+}
+
+.hero-layer-front {
+  height: 188px;
+  padding: 1rem 1.1rem;
+  transform: rotateX(12deg) rotateY(-16deg) translateZ(42px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(15, 23, 42, 0.45));
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.hero-float {
+  animation: float-soft 6s ease-in-out infinite;
+}
+
 .a4-sheet {
   width: 210mm;
   min-height: 297mm;
-  background: white;
+  background: #ffffff !important;
+  color: #0f172a !important;
   box-shadow: 0 10px 40px rgba(15, 23, 42, 0.12);
+}
+
+.a4-sheet .katex,
+.a4-sheet .katex * {
+  color: #0f172a !important;
+}
+
+.print-root {
+  min-height: 100vh;
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+.print-root .btn-primary {
+  color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-float,
+  .glass-card-3d,
+  .btn-primary,
+  .btn-emerald,
+  .btn-ghost {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
 }
 
 @media print {
@@ -56,8 +299,10 @@ bdi {
     margin: 12mm;
   }
   html,
-  body {
+  body,
+  .print-root {
     background: white !important;
+    color: #0f172a !important;
   }
   .no-print {
     display: none !important;

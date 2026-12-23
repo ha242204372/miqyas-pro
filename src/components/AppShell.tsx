@@ -43,7 +43,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             href={item.href}
             onClick={() => setOpen(false)}
             className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
-              active ? "bg-indigo-600 text-white" : "text-slate-600 hover:bg-slate-100"
+              active ? "nav-pill-active" : "text-slate-200 hover:bg-white/8"
             }`}
           >
             <Icon size={18} />
@@ -55,29 +55,29 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="no-print sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-white/90 px-4 py-3 backdrop-blur lg:hidden">
+    <div className="app-canvas">
+      <header className="no-print sticky top-0 z-30 flex items-center justify-between border-b border-white/10 bg-slate-950/45 px-4 py-3 backdrop-blur-xl lg:hidden">
         <div className="flex items-center gap-2">
           <button
             type="button"
-            className="rounded-lg border border-slate-200 p-2"
+            className="rounded-lg border border-white/15 p-2 text-white"
             onClick={() => setOpen(true)}
             aria-label="Open menu"
           >
             <Menu size={18} />
           </button>
-          <span className="font-semibold text-slate-900">Miqyas Pro</span>
+          <span className="font-semibold text-white">Miqyas Pro</span>
         </div>
-        <span className="rounded-full bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-700">
-          PK + GCC
+        <span className="rounded-full border border-white/15 bg-white/8 px-2 py-1 text-xs font-medium text-emerald-200">
+          EN / AR / UR
         </span>
       </header>
 
       {open && (
         <div className="fixed inset-0 z-40 lg:hidden">
-          <button className="absolute inset-0 bg-slate-900/40" onClick={() => setOpen(false)} />
-          <aside className="absolute left-0 top-0 h-full w-72 bg-white shadow-xl">
-            <div className="flex items-center justify-between border-b px-4 py-3">
+          <button className="absolute inset-0 bg-slate-950/70" onClick={() => setOpen(false)} />
+          <aside className="glass-drawer absolute left-0 top-0 h-full w-[min(100%,18rem)]">
+            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
               <strong>Miqyas Pro</strong>
               <button type="button" onClick={() => setOpen(false)} aria-label="Close menu">
                 <X size={18} />
@@ -88,18 +88,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      <div className="lg:grid lg:grid-cols-[240px_1fr]">
-        <aside className="no-print sticky top-0 hidden h-screen border-r border-slate-200 bg-white lg:flex lg:flex-col">
-          <div className="border-b px-5 py-5">
-            <div className="text-lg font-bold tracking-tight text-indigo-800">Miqyas Pro</div>
-            <p className="mt-1 text-xs text-slate-500">Pakistan + GCC assessment suite</p>
+      <div className="lg:grid lg:grid-cols-[250px_1fr]">
+        <aside className="no-print sticky top-0 hidden h-screen border-r border-white/10 bg-slate-950/35 backdrop-blur-xl lg:flex lg:flex-col">
+          <div className="border-b border-white/10 px-5 py-5">
+            <div className="text-lg font-bold tracking-tight text-white">Miqyas Pro</div>
+            <p className="mt-1 text-xs text-slate-300">Pakistan + GCC assessment suite</p>
+            <div className="mt-3 flex gap-1.5 text-[10px] font-semibold tracking-wide">
+              <span className="rounded-full border border-white/15 px-2 py-0.5 text-slate-100">EN</span>
+              <span className="rounded-full border border-white/15 px-2 py-0.5 text-slate-100">AR</span>
+              <span className="rounded-full border border-white/15 px-2 py-0.5 text-slate-100">UR</span>
+            </div>
           </div>
           {nav}
           <div className="mt-auto p-3">
             <button
               type="button"
               onClick={logout}
-              className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm text-slate-600 hover:bg-slate-100"
+              className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm text-slate-200 hover:bg-white/8"
             >
               <LogOut size={16} />
               Sign out
