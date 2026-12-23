@@ -43,6 +43,12 @@ export const syllabusProfileTypeEnum = pgEnum("syllabus_profile_type", [
   "alp",
   "pairing_scheme",
   "gcc_blueprint",
+  "board_blueprint",
+]);
+export const smartSyllabusStatusEnum = pgEnum("smart_syllabus_status", [
+  "included",
+  "partial",
+  "excluded",
 ]);
 export const knowledgeSourceTypeEnum = pgEnum("knowledge_source_type", [
   "book_image",
@@ -172,6 +178,9 @@ export const chapters = pgTable(
     nameAr: text("name_ar").notNull(),
     nameUr: text("name_ur").notNull(),
     sortOrder: integer("sort_order").notNull().default(0),
+    smartSyllabusStatus: smartSyllabusStatusEnum("smart_syllabus_status")
+      .notNull()
+      .default("included"),
   },
   (t) => [
     uniqueIndex("chapters_subject_slug_uidx").on(t.subjectId, t.slug),
@@ -245,6 +254,13 @@ export const papers = pgTable(
     totalMarks: integer("total_marks").notNull().default(0),
     status: paperStatusEnum("status").notNull().default("draft"),
     headerJson: jsonb("header_json").$type<Record<string, string> | null>(),
+    setCount: integer("set_count").notNull().default(1),
+    orPairing: boolean("or_pairing").notNull().default(false),
+    answerSpace: text("answer_space").notNull().default("normal"),
+    twoUp: boolean("two_up").notNull().default(false),
+    showRubric: boolean("show_rubric").notNull().default(false),
+    showQr: boolean("show_qr").notNull().default(true),
+    studioJson: jsonb("studio_json").$type<Record<string, unknown> | null>(),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
   },
@@ -459,4 +475,23 @@ export const aiQuestionDrafts = pgTable(
     index("ai_question_drafts_status_idx").on(t.status),
     uniqueIndex("ai_question_drafts_source_stem_uidx").on(t.sourceId, t.stemEn),
   ],
+);
+
+export const readyPapers = pgTable(
+  "ready_papers",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    slug: text("slug").notNull(),
+    title: text("title").notNull(),
+    curriculumSlug: text("curriculum_slug").notNull(),
+    classLabel: text("class_label").notNull(),
+    subjectLabel: text("subject_label").notNull(),
+    medium: text("medium").notNull().default("en"),
+    paperId: uuid("paper_id").references(() => papers.id, { onDelete: "set null" }),
+    syllabusSlug: text("syllabus_slug"),
+    descriptionEn: text("description_en"),
+    isPublic: boolean("is_public").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [uniqueIndex("ready_papers_slug_uidx").on(t.slug)],
 );

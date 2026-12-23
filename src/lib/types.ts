@@ -11,6 +11,7 @@ export type CatalogChapter = {
   nameEn: string;
   nameAr: string;
   nameUr: string;
+  smartSyllabusStatus?: "included" | "partial" | "excluded";
 };
 
 export type CatalogSubject = {
@@ -65,6 +66,7 @@ export type QuestionDTO = {
   sloId?: string | null;
   syllabusTags?: string[];
   chapterName?: string;
+  smartSyllabusStatus?: "included" | "partial" | "excluded";
   subjectName?: string;
   curriculumName?: string;
   region?: Region;
@@ -83,6 +85,13 @@ export type PaperDTO = {
   totalMarks: number;
   status: "draft" | "published";
   headerJson: Record<string, string> | null;
+  setCount?: number;
+  orPairing?: boolean;
+  answerSpace?: string;
+  twoUp?: boolean;
+  showRubric?: boolean;
+  showQr?: boolean;
+  studioJson?: Record<string, unknown> | null;
   createdAt: string;
   updatedAt: string;
   curriculumName?: string;

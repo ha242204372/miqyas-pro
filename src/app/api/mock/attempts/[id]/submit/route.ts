@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import {
   chapters,
+  learningOutcomes,
   mockAnswers,
   mockAttempts,
   mockExamQuestions,
@@ -31,17 +32,22 @@ export async function POST(request: Request, ctx: Ctx) {
       question: questions,
       marks: mockExamQuestions.marks,
       chapterName: chapters.nameEn,
+      sloCode: learningOutcomes.code,
+      sloTitle: learningOutcomes.titleEn,
+      sloTitleUr: learningOutcomes.titleUr,
       sortOrder: mockExamQuestions.sortOrder,
     })
     .from(mockExamQuestions)
     .innerJoin(questions, eq(mockExamQuestions.questionId, questions.id))
     .innerJoin(chapters, eq(questions.chapterId, chapters.id))
+    .leftJoin(learningOutcomes, eq(questions.sloId, learningOutcomes.id))
     .where(eq(mockExamQuestions.mockExamId, attempt.mockExamId));
   qRows.sort((a, b) => a.sortOrder - b.sortOrder);
 
   const answerMap = new Map((body.answers ?? []).map((a) => [a.questionId, a]));
   let score = 0;
   const breakdown: Record<string, { correct: number; total: number; accuracy: number }> = {};
+  const sloBreakdown: Record<string, { code: string; title: string; titleUr: string | null; correct: number; total: number; accuracy: number }> = {};
   const review = [];
 
   for (const row of qRows) {
@@ -56,6 +62,17 @@ export async function POST(request: Request, ctx: Ctx) {
     breakdown[chapter] ??= { correct: 0, total: 0, accuracy: 0 };
     breakdown[chapter].total += 1;
     if (isCorrect) breakdown[chapter].correct += 1;
+    const sloKey = row.sloCode || chapter;
+    sloBreakdown[sloKey] ??= {
+      code: row.sloCode || chapter,
+      title: row.sloTitle || chapter,
+      titleUr: row.sloTitleUr ?? null,
+      correct: 0,
+      total: 0,
+      accuracy: 0,
+    };
+    sloBreakdown[sloKey].total += 1;
+    if (isCorrect) sloBreakdown[sloKey].correct += 1;
 
     await db
       .insert(mockAnswers)
@@ -96,6 +113,11 @@ export async function POST(request: Request, ctx: Ctx) {
   for (const key of Object.keys(breakdown)) {
     breakdown[key].accuracy = Math.round((breakdown[key].correct / breakdown[key].total) * 100);
   }
+  for (const key of Object.keys(sloBreakdown)) {
+    sloBreakdown[key].accuracy = Math.round((sloBreakdown[key].correct / sloBreakdown[key].total) * 100);
+  }
+  const weakSlos = Object.values(sloBreakdown).filter((s) => s.accuracy < 60);
+  const strongSlos = Object.values(sloBreakdown).filter((s) => s.accuracy >= 80);
 
   const totalMarks = exam?.totalMarks ?? qRows.reduce((s, r) => s + r.marks, 0);
   const percentage = totalMarks === 0 ? 0 : Number(((score / totalMarks) * 100).toFixed(2));
@@ -111,7 +133,7 @@ export async function POST(request: Request, ctx: Ctx) {
       totalMarks,
       percentage: String(percentage),
       timeSpentSeconds,
-      breakdownJson: breakdown,
+      breakdownJson: { chapters: breakdown, slos: sloBreakdown, weakSlos, strongSlos },
     })
     .where(eq(mockAttempts.id, attempt.id));
 
@@ -123,6 +145,9 @@ export async function POST(request: Request, ctx: Ctx) {
       percentage,
       timeSpentSeconds,
       breakdown,
+      sloBreakdown,
+      weakSlos,
+      strongSlos,
       review,
       studentName: attempt.studentName,
       examTitle: exam?.title,

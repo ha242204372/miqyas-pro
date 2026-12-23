@@ -21,6 +21,9 @@ type Result = {
   percentage: number;
   timeSpentSeconds: number;
   breakdown: Record<string, { correct: number; total: number; accuracy: number }>;
+  sloBreakdown?: Record<string, { code: string; title: string; titleUr: string | null; correct: number; total: number; accuracy: number }>;
+  weakSlos?: { code: string; title: string; titleUr: string | null; accuracy: number }[];
+  strongSlos?: { code: string; title: string; titleUr: string | null; accuracy: number }[];
   review: {
     questionId: string;
     chapterName: string;
@@ -55,6 +58,7 @@ export default function MockRunnerPage() {
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState("");
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     fetch(`/api/mock/${params.id}`)
@@ -158,6 +162,59 @@ export default function MockRunnerPage() {
             {result.score}/{result.totalMarks} · {result.percentage}%
           </p>
           <p className="text-sm text-slate-300">Time spent: {result.timeSpentSeconds}s</p>
+        </GlassCard3D>
+        <GlassCard3D className="p-6" tilt={false}>
+          <h2 className="mb-3 font-semibold text-white">Parent / school scorecard</h2>
+          <p className="text-sm text-slate-200">
+            Score {result.score}/{result.totalMarks} · {result.percentage}% 
+          </p>
+          <p className="font-urdu mt-1 text-slate-100" dir="rtl">
+            اسکور {result.score}/{result.totalMarks} · {result.percentage}%
+          </p>
+          <div className="mt-3 grid gap-3 md:grid-cols-2">
+            <div>
+              <p className="text-xs font-semibold uppercase text-rose-200">Weak SLOs (&lt; 60%)</p>
+              {(result.weakSlos ?? []).map((s) => (
+                <p key={s.code} className="text-sm text-slate-100">
+                  {s.code} · {s.title} · {s.accuracy}%
+                </p>
+              ))}
+              {!(result.weakSlos ?? []).length ? <p className="text-sm text-slate-400">None</p> : null}
+            </div>
+            <div>
+              <p className="text-xs font-semibold uppercase text-emerald-200">Strong SLOs (≥ 80%)</p>
+              {(result.strongSlos ?? []).map((s) => (
+                <p key={s.code} className="text-sm text-slate-100">
+                  {s.code} · {s.title} · {s.accuracy}%
+                </p>
+              ))}
+              {!(result.strongSlos ?? []).length ? <p className="text-sm text-slate-400">None</p> : null}
+            </div>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <a
+              className="btn-emerald px-3 py-2 text-sm"
+              target="_blank"
+              rel="noreferrer"
+              href={`https://wa.me/?text=${encodeURIComponent(
+                `Miqyas Pro scorecard\n${result.examTitle}\nScore: ${result.score}/${result.totalMarks} (${result.percentage}%)\nWeak SLOs: ${(result.weakSlos ?? []).map((s) => s.title).join(", ") || "None"}\nStrong SLOs: ${(result.strongSlos ?? []).map((s) => s.title).join(", ") || "None"}\nاسکور: ${result.percentage}%\nکمزور اسباق: ${(result.weakSlos ?? []).map((s) => s.titleUr || s.title).join("، ") || "کوئی نہیں"}\nPractice: /practice`,
+              )}`}
+            >
+              Share via WhatsApp
+            </a>
+            <button
+              type="button"
+              className="btn-ghost px-3 py-2 text-sm"
+              onClick={async () => {
+                await navigator.clipboard.writeText(
+                  `${result.examTitle} · ${result.score}/${result.totalMarks} (${result.percentage}%) · Weak: ${(result.weakSlos ?? []).map((s) => s.title).join(", ") || "None"}`,
+                );
+                setCopied(true);
+              }}
+            >
+              {copied ? "Copied" : "Copy Scorecard"}
+            </button>
+          </div>
         </GlassCard3D>
         <GlassCard3D className="p-6" tilt={false}>
           <h2 className="mb-3 font-semibold text-white">Chapter / topic accuracy</h2>

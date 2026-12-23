@@ -258,6 +258,23 @@ bdi {
   animation: float-soft 6s ease-in-out infinite;
 }
 
+.two-up-sheet {
+  width: 210mm;
+}
+
+.smart-badge-included {
+  background: rgba(16, 185, 129, 0.18);
+  color: #a7f3d0;
+}
+.smart-badge-partial {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fde68a;
+}
+.smart-badge-excluded {
+  background: rgba(244, 63, 94, 0.18);
+  color: #fecdd3;
+}
+
 .a4-sheet {
   width: 210mm;
   min-height: 297mm;
@@ -290,6 +307,12 @@ bdi {
     animation: none !important;
     transition: none !important;
     transform: none !important;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  .a4-sheet {
+    max-width: 100%;
   }
 }
 

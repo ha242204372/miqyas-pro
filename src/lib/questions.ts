@@ -9,6 +9,7 @@ export function mapQuestion(row: {
   subjectName?: string | null;
   curriculumName?: string | null;
   region?: "PK" | "GCC" | null;
+  smartSyllabusStatus?: "included" | "partial" | "excluded" | null;
 }): QuestionDTO {
   const q = row.question;
   return {
@@ -35,6 +36,7 @@ export function mapQuestion(row: {
     sloId: q.sloId,
     syllabusTags: q.syllabusTags ?? [],
     chapterName: row.chapterName ?? undefined,
+    smartSyllabusStatus: row.smartSyllabusStatus ?? undefined,
     subjectName: row.subjectName ?? undefined,
     curriculumName: row.curriculumName ?? undefined,
     region: row.region ?? undefined,
@@ -89,6 +91,7 @@ export async function queryQuestions(filters: {
     .select({
       question: questions,
       chapterName: chapters.nameEn,
+      smartSyllabusStatus: chapters.smartSyllabusStatus,
       subjectName: subjects.nameEn,
       curriculumName: curricula.nameEn,
       region: curricula.region,

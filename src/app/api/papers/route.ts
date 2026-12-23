@@ -43,6 +43,13 @@ export async function POST(request: Request) {
       totalMarks,
       status: body.status ?? "draft",
       headerJson: body.headerJson ?? null,
+      setCount: Number(body.setCount ?? 1),
+      orPairing: Boolean(body.orPairing),
+      answerSpace: body.answerSpace ?? "normal",
+      twoUp: Boolean(body.twoUp),
+      showRubric: Boolean(body.showRubric),
+      showQr: body.showQr !== false,
+      studioJson: body.studioJson ?? null,
     })
     .returning();
 

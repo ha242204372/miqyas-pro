@@ -314,17 +314,17 @@ const catalog: Catalog[] = [
     ],
   },
   {
-    slug: "emsat",
+    slug: "ib",
     region: "GCC",
-    nameEn: "UAE EmSAT",
-    nameAr: "إمسات الإمارات",
-    nameUr: "متحدہ عرب امارات ایم سیٹ",
+    nameEn: "IB Diploma / MYP",
+    nameAr: "البكالوريا الدولية",
+    nameUr: "آئی بی ڈپلومہ",
     grades: [
       {
-        slug: "12",
-        nameEn: "Grade 12",
-        nameAr: "الصف الثاني عشر",
-        nameUr: "جماعت دوازدہم",
+        slug: "dp",
+        nameEn: "Diploma Programme",
+        nameAr: "برنامج الدبلوم",
+        nameUr: "ڈپلومہ پروگرام",
         subjects: [
           {
             slug: "mathematics",
@@ -335,13 +335,59 @@ const catalog: Catalog[] = [
               { slug: "algebra", nameEn: "Algebra", nameAr: "الجبر", nameUr: "الجبر" },
             ],
           },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "sat",
+    region: "GCC",
+    nameEn: "SAT",
+    nameAr: "اختبار SAT",
+    nameUr: "ایس اے ٹی",
+    grades: [
+      {
+        slug: "sat",
+        nameEn: "SAT Track",
+        nameAr: "مسار SAT",
+        nameUr: "SAT ٹریک",
+        subjects: [
           {
-            slug: "physics",
-            nameEn: "Physics",
-            nameAr: "الفيزياء",
-            nameUr: "طبیعیات",
+            slug: "mathematics",
+            nameEn: "Mathematics",
+            nameAr: "الرياضيات",
+            nameUr: "ریاضی",
             chapters: [
-              { slug: "mechanics", nameEn: "Mechanics", nameAr: "الميكانيكا", nameUr: "میکانکس" },
+              { slug: "algebra", nameEn: "Heart of Algebra", nameAr: "الجبر", nameUr: "الجبر" },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "job-tests",
+    region: "PK",
+    nameEn: "PPSC / FPSC / NTS Job Tests",
+    nameAr: "اختبارات الوظائف",
+    nameUr: "پی پی ایس سی / ایف پی ایس سی / این ٹی ایس",
+    grades: [
+      {
+        slug: "general",
+        nameEn: "General Recruitment",
+        nameAr: "التوظيف العام",
+        nameUr: "عمومی بھرتی",
+        subjects: [
+          {
+            slug: "general",
+            nameEn: "General Ability",
+            nameAr: "القدرة العامة",
+            nameUr: "عمومی قابلیت",
+            chapters: [
+              { slug: "gk", nameEn: "General Knowledge", nameAr: "معلومات عامة", nameUr: "عمومی معلومات" },
+              { slug: "quantitative", nameEn: "Quantitative", nameAr: "كمي", nameUr: "مقداری" },
+              { slug: "analytical", nameEn: "Analytical", nameAr: "تحليلي", nameUr: "تجزیاتی" },
+              { slug: "pakistan-affairs", nameEn: "Pakistan Affairs", nameAr: "شؤون باكستان", nameUr: "امور پاکستان" },
             ],
           },
         ],
@@ -750,6 +796,8 @@ async function main() {
 
   const { seedPhase2 } = await import("./seed-phase2");
   await seedPhase2(db, institute.id);
+  const { seedPhase3 } = await import("./seed-phase3");
+  await seedPhase3(db, institute.id, adminId!);
 
   const qCount = await db.select().from(questions);
   const tagged = qCount.filter((q) => (q.syllabusTags ?? []).length > 0).length;

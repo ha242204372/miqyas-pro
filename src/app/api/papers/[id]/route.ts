@@ -47,6 +47,13 @@ export async function PUT(request: Request, ctx: Ctx) {
       totalMarks,
       status: body.status ?? existing.status,
       headerJson: body.headerJson ?? existing.headerJson,
+      setCount: body.setCount ?? existing.setCount ?? 1,
+      orPairing: body.orPairing ?? existing.orPairing ?? false,
+      answerSpace: body.answerSpace ?? existing.answerSpace ?? "normal",
+      twoUp: body.twoUp ?? existing.twoUp ?? false,
+      showRubric: body.showRubric ?? existing.showRubric ?? false,
+      showQr: body.showQr ?? existing.showQr ?? true,
+      studioJson: body.studioJson ?? existing.studioJson ?? null,
       updatedAt: new Date(),
     })
     .where(and(eq(papers.id, id), eq(papers.instituteId, auth.user.instituteId)));

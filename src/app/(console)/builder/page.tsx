@@ -7,6 +7,7 @@ import { PaperPreview } from "@/components/PaperPreview";
 import { ScaledPreview } from "@/components/ScaledPreview";
 import { BidiMath } from "@/components/BidiMath";
 import type { CatalogCurriculum, Medium, QuestionDTO } from "@/lib/types";
+import { buildPaperSet, SET_LABELS, type PaperSetLabel } from "@/lib/paper-sets";
 
 function BuilderInner() {
   const router = useRouter();
@@ -37,6 +38,15 @@ function BuilderInner() {
   const [instituteName, setInstituteName] = useState("Miqyas Demo Academy");
   const [syllabusTag, setSyllabusTag] = useState("");
   const [profiles, setProfiles] = useState<{ slug: string; nameEn: string }[]>([]);
+  const [excludeSmartCuts, setExcludeSmartCuts] = useState(false);
+  const [setCount, setSetCount] = useState(4);
+  const [activeSet, setActiveSet] = useState<PaperSetLabel>("A");
+  const [orPairing, setOrPairing] = useState(false);
+  const [answerSpace, setAnswerSpace] = useState("normal");
+  const [twoUp, setTwoUp] = useState(false);
+  const [showRubric, setShowRubric] = useState(true);
+  const [showQr, setShowQr] = useState(true);
+  const [converted, setConverted] = useState<Record<string, "short" | "long">>({});
 
   useEffect(() => {
     fetch("/api/catalog")
@@ -96,7 +106,10 @@ function BuilderInner() {
   const subject = grade?.subjects.find((s) => s.id === subjectId);
 
   useEffect(() => {
-    if (!chapterIds.length) return;
+    if (!chapterIds.length) {
+      setBank([]);
+      return;
+    }
     const qs = new URLSearchParams({ chapterIds: chapterIds.join(",") });
     if (difficulty) qs.set("difficulty", difficulty);
     if (syllabusTag) qs.set("syllabusTag", syllabusTag);
@@ -113,6 +126,14 @@ function BuilderInner() {
     const map = new Map(bank.map((q) => [q.id, q]));
     return selected.map((id) => map.get(id)).filter(Boolean) as QuestionDTO[];
   }, [bank, selected]);
+
+  const previewQuestions = useMemo(() => {
+    const withTypes = selectedQuestions.map((q) => ({
+      ...q,
+      displayType: converted[q.id] ?? q.questionType,
+    }));
+    return buildPaperSet(withTypes, activeSet, savedId ?? title);
+  }, [selectedQuestions, converted, activeSet, savedId, title]);
 
   const totalMarks = selectedQuestions.reduce((s, q) => s + q.marks, 0);
 
@@ -170,6 +191,13 @@ function BuilderInner() {
       showOmrSheet: showOmr,
       questionIds: selected,
       headerJson: { institute: instituteName },
+      setCount,
+      orPairing,
+      answerSpace,
+      twoUp,
+      showRubric,
+      showQr,
+      studioJson: { converted },
     };
     const res = await fetch(savedId ? `/api/papers/${savedId}` : "/api/papers", {
       method: savedId ? "PUT" : "POST",
@@ -321,10 +349,31 @@ function BuilderInner() {
                 }}
               />
               {ch.nameEn}
+              {ch.smartSyllabusStatus && ch.smartSyllabusStatus !== "included" ? (
+                <span className={`rounded-full px-2 py-0.5 text-[10px] ${ch.smartSyllabusStatus === "partial" ? "smart-badge-partial" : "smart-badge-excluded"}`}>
+                  {ch.smartSyllabusStatus === "partial" ? "Partly Excluded" : "Excluded"}
+                </span>
+              ) : (
+                <span className="smart-badge-included rounded-full px-2 py-0.5 text-[10px]">In 2027</span>
+              )}
             </label>
           ))}
         </div>
       </div>
+      <label className="flex items-center gap-2 text-sm">
+        <input
+          type="checkbox"
+          checked={excludeSmartCuts}
+          onChange={(e) => {
+            const on = e.target.checked;
+            setExcludeSmartCuts(on);
+            if (on && subject) {
+              setChapterIds(subject.chapters.filter((ch) => ch.smartSyllabusStatus !== "excluded").map((ch) => ch.id));
+            }
+          }}
+        />
+        Exclude Smart Syllabus 2027 Cuts
+      </label>
       <div className="grid grid-cols-2 gap-2">
         <label className="text-sm">
           Difficulty
@@ -459,6 +508,40 @@ function BuilderInner() {
         />
         Include OMR sheet
       </label>
+      <label className="block text-sm">
+        Paper sets
+        <select className="mt-1 w-full rounded-xl px-3 py-2" value={setCount} onChange={(e) => setSetCount(Number(e.target.value))}>
+          <option value={1}>Set A only</option>
+          <option value={2}>Sets A–B</option>
+          <option value={3}>Sets A–C</option>
+          <option value={4}>Sets A–D</option>
+        </select>
+      </label>
+      <label className="flex items-center gap-2 text-sm">
+        <input type="checkbox" checked={orPairing} onChange={(e) => setOrPairing(e.target.checked)} />
+        OR-pair subjective questions
+      </label>
+      <label className="block text-sm">
+        Answer space style
+        <select className="mt-1 w-full rounded-xl px-3 py-2" value={answerSpace} onChange={(e) => setAnswerSpace(e.target.value)}>
+          <option value="normal">Normal</option>
+          <option value="ruled">Ruled Lines</option>
+          <option value="boxes">Boxes</option>
+          <option value="shaded">Shaded</option>
+        </select>
+      </label>
+      <label className="flex items-center gap-2 text-sm">
+        <input type="checkbox" checked={twoUp} onChange={(e) => setTwoUp(e.target.checked)} />
+        2-Up double print
+      </label>
+      <label className="flex items-center gap-2 text-sm">
+        <input type="checkbox" checked={showRubric} onChange={(e) => setShowRubric(e.target.checked)} />
+        Marking rubric
+      </label>
+      <label className="flex items-center gap-2 text-sm">
+        <input type="checkbox" checked={showQr} onChange={(e) => setShowQr(e.target.checked)} />
+        QR code on paper
+      </label>
     </div>
   );
 
@@ -519,6 +602,37 @@ function BuilderInner() {
           {controls}
         </aside>
         <div className="glass-panel overflow-hidden p-3 sm:p-6">
+          <div className="mb-3 flex flex-wrap gap-2">
+            {SET_LABELS.slice(0, setCount).map((label) => (
+              <button
+                key={label}
+                type="button"
+                onClick={() => setActiveSet(label)}
+                className={activeSet === label ? "btn-primary px-3 py-1 text-sm" : "btn-ghost px-3 py-1 text-sm"}
+              >
+                Set {label}
+              </button>
+            ))}
+          </div>
+          <div className="mb-3 flex flex-wrap gap-2">
+            {selectedQuestions
+              .filter((q) => q.questionType !== "mcq")
+              .map((q) => (
+                <button
+                  key={q.id}
+                  type="button"
+                  className="btn-ghost px-2 py-1 text-xs"
+                  onClick={() =>
+                    setConverted((prev) => ({
+                      ...prev,
+                      [q.id]: (prev[q.id] ?? q.questionType) === "short" ? "long" : "short",
+                    }))
+                  }
+                >
+                  Convert {q.questionType} ↔ {converted[q.id] ?? q.questionType}
+                </button>
+              ))}
+          </div>
           <ScaledPreview>
             <PaperPreview
               instituteName={instituteName}
@@ -530,8 +644,15 @@ function BuilderInner() {
               showAnswerKey={showAnswerKey}
               showOmrSheet={showOmr}
               totalMarks={totalMarks}
-              questions={selectedQuestions}
+              questions={previewQuestions}
               marginMm={marginMm}
+              setLabel={activeSet}
+              qrValue={showQr ? `${typeof window !== "undefined" ? window.location.origin : ""}/practice` : undefined}
+              orPairing={orPairing}
+              answerSpace={answerSpace}
+              twoUp={twoUp}
+              showRubric={showRubric}
+              showAnswerKeySheet={showAnswerKey}
             />
           </ScaledPreview>
         </div>

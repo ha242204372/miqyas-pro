@@ -8,6 +8,7 @@ import {
 } from "docx";
 import { error, withUser } from "@/lib/http";
 import { getPaperById } from "@/lib/papers";
+import { buildPaperSet, SET_LABELS } from "@/lib/paper-sets";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -44,7 +45,16 @@ export async function GET(_request: Request, ctx: Ctx) {
     new Paragraph({ text: "" }),
   ];
 
-  (paper.questions ?? []).forEach((q, index) => {
+  const setCount = Math.min(4, Math.max(1, paper.setCount ?? 1));
+  for (const setLabel of SET_LABELS.slice(0, setCount)) {
+    const setQuestions = buildPaperSet(paper.questions ?? [], setLabel, paper.id);
+    children.push(
+      new Paragraph({
+        heading: HeadingLevel.HEADING_2,
+        children: [new TextRun({ text: `Set ${setLabel}`, bold: true })],
+      }),
+    );
+    setQuestions.forEach((q, index) => {
     const stem =
       paper.medium === "ur"
         ? q.stemUr || q.stemEn
@@ -111,7 +121,45 @@ export async function GET(_request: Request, ctx: Ctx) {
         }),
       );
     }
-  });
+    });
+    children.push(new Paragraph({ text: "" }));
+    children.push(
+      new Paragraph({
+        heading: HeadingLevel.HEADING_2,
+        children: [new TextRun({ text: `Answer Key · Set ${setLabel}`, bold: true })],
+      }),
+    );
+    setQuestions.forEach((q, index) => {
+      children.push(
+        new Paragraph({
+          children: [
+            new TextRun(
+              `${index + 1}. ${stripMath(q.answerKeyEn) || String.fromCharCode(65 + (q.correctOptionIndex ?? 0))}`,
+            ),
+          ],
+        }),
+      );
+    });
+    if (paper.showRubric) {
+      children.push(
+        new Paragraph({
+          heading: HeadingLevel.HEADING_2,
+          children: [new TextRun({ text: `Marking Rubric · Set ${setLabel}`, bold: true })],
+        }),
+      );
+      setQuestions.forEach((q, index) => {
+        children.push(
+          new Paragraph({
+            children: [
+              new TextRun(
+                `Q${index + 1} · ${q.chapterName ?? "General"} · ${q.marksOverride ?? q.marks} marks`,
+              ),
+            ],
+          }),
+        );
+      });
+    }
+  }
 
   const doc = new Document({
     sections: [{ properties: {}, children }],

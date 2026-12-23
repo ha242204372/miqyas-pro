@@ -4,8 +4,12 @@ import type { NextRequest } from "next/server";
 const PUBLIC_PREFIXES = [
   "/login",
   "/mock",
+  "/e-sheet",
+  "/ready-papers",
+  "/practice",
   "/api/auth",
   "/api/mock",
+  "/api/public",
   "/_next",
   "/favicon",
   "/logo.svg",
@@ -14,6 +18,9 @@ const PUBLIC_PREFIXES = [
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  if (pathname.endsWith("/print")) {
+    return NextResponse.next();
+  }
   if (PUBLIC_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`) || pathname.startsWith(p))) {
     return NextResponse.next();
   }

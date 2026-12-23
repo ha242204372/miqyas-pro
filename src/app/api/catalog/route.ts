@@ -48,6 +48,7 @@ export async function GET() {
                   nameEn: ch.nameEn,
                   nameAr: ch.nameAr,
                   nameUr: ch.nameUr,
+                  smartSyllabusStatus: ch.smartSyllabusStatus,
                 })),
             })),
         })),
