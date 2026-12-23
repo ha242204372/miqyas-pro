@@ -1,19 +1,48 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense } from "react";
 import { PaperPreview } from "@/components/PaperPreview";
 import { ScaledPreview } from "@/components/ScaledPreview";
 import { BidiMath } from "@/components/BidiMath";
 import type { CatalogCurriculum, Medium, QuestionDTO } from "@/lib/types";
 import { buildPaperSet, SET_LABELS, type PaperSetLabel } from "@/lib/paper-sets";
 
+type Profile = {
+  slug: string;
+  nameEn: string;
+  curriculumId?: string;
+  profileType?: string;
+  rulesJson?: {
+    counts?: { mcq?: number; short?: number; long?: number };
+    smartRows?: { chapterNo: number; chapterTitle: string; status: string }[];
+    pairingRows?: { chapterNo: number; chapterTitle: string; mcq: number; short: number; longSlot: string }[];
+  };
+};
+
+const STEPS = [
+  [1, "Target & Syllabus"],
+  [2, "Smart Assemble & Swap"],
+  [3, "Multi-Output Studio"],
+] as const;
+
+function profileMatches(profile: Profile, curriculumId: string, gradeSlug?: string, subjectSlug?: string) {
+  if (curriculumId && profile.curriculumId && profile.curriculumId !== curriculumId) return false;
+  if (gradeSlug && (profile.slug.includes(`-${gradeSlug}-`) || profile.slug.includes(`pectaa-${gradeSlug}-`) || profile.slug.includes(`ptb-${gradeSlug}-`))) {
+    if (subjectSlug && !profile.slug.includes(subjectSlug) && !profile.slug.includes(subjectSlug.replace("mathematics", "math"))) return false;
+    return true;
+  }
+  if (gradeSlug && (profile.slug.includes("pectaa-") || profile.slug.includes("ptb-9-") || profile.slug.includes("ptb-10-") || profile.slug.includes("ptb-11-") || profile.slug.includes("ptb-12-"))) return false;
+  if (gradeSlug && gradeSlug !== "9" && (profile.slug === "ptb-pairing-2026" || profile.slug === "ptb-alp-2026")) return false;
+  return Boolean(gradeSlug);
+}
+
 function BuilderInner() {
   const router = useRouter();
   const params = useSearchParams();
   const paperId = params.get("paperId");
 
+  const [step, setStep] = useState<1 | 2 | 3>(1);
   const [catalog, setCatalog] = useState<CatalogCurriculum[]>([]);
   const [region, setRegion] = useState<"PK" | "GCC">("PK");
   const [curriculumId, setCurriculumId] = useState("");
@@ -22,31 +51,32 @@ function BuilderInner() {
   const [chapterIds, setChapterIds] = useState<string[]>([]);
   const [bank, setBank] = useState<QuestionDTO[]>([]);
   const [selected, setSelected] = useState<string[]>([]);
-  const [difficulty, setDifficulty] = useState("");
-  const [autoCount, setAutoCount] = useState(6);
+  const [pinned, setPinned] = useState<string[]>([]);
+  const [counts, setCounts] = useState({ mcq: 12, short: 0, long: 0 });
   const [title, setTitle] = useState("Untitled paper");
   const [medium, setMedium] = useState<Medium>("dual_en_ur");
   const [layoutMode, setLayoutMode] = useState<"1-P" | "2-P">("1-P");
   const [watermark, setWatermark] = useState("MIQYAS PRO");
   const [showAnswerKey, setShowAnswerKey] = useState(false);
+  const [answerKeyOnly, setAnswerKeyOnly] = useState(false);
   const [showOmr, setShowOmr] = useState(true);
-  const [marginMm, setMarginMm] = useState(12);
   const [savedId, setSavedId] = useState<string | null>(paperId);
   const [dirty, setDirty] = useState(false);
-  const [drawer, setDrawer] = useState(false);
   const [message, setMessage] = useState("");
   const [instituteName, setInstituteName] = useState("Miqyas Demo Academy");
   const [syllabusTag, setSyllabusTag] = useState("");
-  const [profiles, setProfiles] = useState<{ slug: string; nameEn: string; curriculumId?: string }[]>([]);
-  const [excludeSmartCuts, setExcludeSmartCuts] = useState(false);
+  const [profiles, setProfiles] = useState<Profile[]>([]);
+  const [presetName, setPresetName] = useState("");
   const [setCount, setSetCount] = useState(4);
   const [activeSet, setActiveSet] = useState<PaperSetLabel>("A");
-  const [orPairing, setOrPairing] = useState(false);
-  const [answerSpace, setAnswerSpace] = useState("normal");
-  const [twoUp, setTwoUp] = useState(false);
-  const [showRubric, setShowRubric] = useState(true);
-  const [showQr, setShowQr] = useState(true);
-  const [converted, setConverted] = useState<Record<string, "short" | "long">>({});
+  const orPairing = false;
+  const answerSpace = "normal";
+  const twoUp = false;
+  const showRubric = true;
+  const showQr = true;
+  const [mockLink, setMockLink] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [filled, setFilled] = useState({ mcq: 0, short: 0, long: 0 });
 
   useEffect(() => {
     fetch("/api/catalog")
@@ -56,26 +86,20 @@ function BuilderInner() {
         setCatalog(items);
         if (paperId) return;
         const ptb = items.find((c) => c.slug === "ptb");
-        const grade = ptb?.grades[0];
-        const physics = grade?.subjects.find((s) => s.slug === "physics");
-        if (ptb && grade && physics) {
+        const grade = ptb?.grades.find((g) => g.slug === "9") ?? ptb?.grades[0];
+        const biology = grade?.subjects.find((s) => s.slug === "biology") ?? grade?.subjects[0];
+        if (ptb && grade && biology) {
           setRegion("PK");
           setCurriculumId(ptb.id);
           setGradeId(grade.id);
-          setSubjectId(physics.id);
-          setChapterIds(physics.chapters.map((ch) => ch.id));
-          setTitle("PTB Class 9 Physics Dual-Medium Test");
-          setMedium("dual_en_ur");
+          setSubjectId(biology.id);
+          setChapterIds(biology.chapters.filter((ch) => ch.smartSyllabusStatus !== "excluded").map((ch) => ch.id));
+          setTitle(`PTB ${grade.nameEn} ${biology.nameEn}`);
         }
       });
     fetch("/api/syllabi")
       .then((r) => r.json())
-      .then((d) => setProfiles((d.profiles ?? []).map((p: { slug: string; nameEn: string; curriculumId?: string }) => ({ slug: p.slug, nameEn: p.nameEn, curriculumId: p.curriculumId }))));
-    fetch("/api/auth/me")
-      .then((r) => r.json())
-      .then((d) => {
-        if (d.user?.instituteName) setInstituteName(d.user.instituteName);
-      });
+      .then((d) => setProfiles(d.profiles ?? []));
     fetch("/api/branding")
       .then((r) => r.json())
       .then((d) => {
@@ -103,89 +127,131 @@ function BuilderInner() {
         setShowOmr(p.showOmrSheet);
         setSelected((p.questions ?? []).map((q: QuestionDTO) => q.id));
         setBank(p.questions ?? []);
+        setStep(3);
         setDirty(false);
       });
   }, [paperId]);
 
   const curricula = catalog.filter((c) => c.region === region);
   const curriculum = catalog.find((c) => c.id === curriculumId);
-  const grade = curriculum?.grades.find((g) => g.id === gradeId);
+  const grade = curriculum?.grades.find((g) => g.id === gradeId) ?? curriculum?.grades.find((g) => g.subjects.some((s) => s.id === subjectId));
   const subject = grade?.subjects.find((s) => s.id === subjectId);
+  const matchingProfiles = profiles.filter((p) => profileMatches(p, curriculumId, grade?.slug, subject?.slug));
+  const pairingProfile = matchingProfiles.find((p) => (p.rulesJson?.counts?.mcq ?? 0) > 0 || (p.rulesJson?.pairingRows?.length ?? 0) > 0);
+  const alpProfile = matchingProfiles.find((p) => (p.rulesJson?.smartRows?.length ?? 0) > 0);
 
   useEffect(() => {
     if (!chapterIds.length) {
       setBank([]);
       return;
     }
-    const qs = new URLSearchParams({ chapterIds: chapterIds.join(",") });
-    if (difficulty) qs.set("difficulty", difficulty);
-    if (syllabusTag) qs.set("syllabusTag", syllabusTag);
+    const qs = new URLSearchParams({ chapterIds: chapterIds.join(","), limit: "400" });
+    if (subjectId) qs.set("subjectId", subjectId);
     fetch(`/api/questions?${qs}`)
       .then((r) => r.json())
-      .then((d) => {
-        const items = (d.questions ?? []) as QuestionDTO[];
-        setBank(items);
-        setSelected((prev) => (prev.length ? prev : items.filter((q) => q.questionType === "mcq").slice(0, 6).map((q) => q.id)));
-      });
-  }, [chapterIds, difficulty, syllabusTag]);
+      .then((d) => setBank((d.questions ?? []) as QuestionDTO[]));
+  }, [chapterIds, subjectId]);
 
   const selectedQuestions = useMemo(() => {
     const map = new Map(bank.map((q) => [q.id, q]));
     return selected.map((id) => map.get(id)).filter(Boolean) as QuestionDTO[];
   }, [bank, selected]);
 
-  const previewQuestions = useMemo(() => {
-    const withTypes = selectedQuestions.map((q) => ({
-      ...q,
-      displayType: converted[q.id] ?? q.questionType,
-    }));
-    return buildPaperSet(withTypes, activeSet, savedId ?? title);
-  }, [selectedQuestions, converted, activeSet, savedId, title]);
-
+  const previewQuestions = useMemo(() => buildPaperSet(selectedQuestions, activeSet, savedId ?? title), [selectedQuestions, activeSet, savedId, title]);
   const totalMarks = selectedQuestions.reduce((s, q) => s + q.marks, 0);
+  const difficultyBalance = {
+    easy: selectedQuestions.filter((q) => q.difficulty === "easy").length,
+    medium: selectedQuestions.filter((q) => q.difficulty === "medium").length,
+    hard: selectedQuestions.filter((q) => q.difficulty === "hard").length,
+  };
+  const duplicateGuard = new Set(selected).size === selected.length;
+  const smartCoverage = selectedQuestions.length
+    ? Math.round((selectedQuestions.filter((q) => q.smartSyllabus2027 || q.smartSyllabusStatus !== "excluded").length / selectedQuestions.length) * 100)
+    : 0;
 
   function markDirty() {
     setDirty(true);
   }
 
-  function autoPick() {
-    const pool = bank.filter((q) => !difficulty || q.difficulty === difficulty);
-    const picked = pool.slice(0, autoCount).map((q) => q.id);
-    setSelected(picked);
+  function applyOfficialPreset() {
+    if (!subject) return;
+    const smartRows = alpProfile?.rulesJson?.smartRows ?? [];
+    const included = subject.chapters.filter((ch) => {
+      const row = smartRows.find((item) => item.chapterTitle && (ch.nameEn.toLowerCase().includes(item.chapterTitle.toLowerCase()) || item.chapterTitle.toLowerCase().includes(ch.nameEn.toLowerCase())));
+      if (row) return row.status !== "excluded";
+      return ch.smartSyllabusStatus !== "excluded";
+    });
+    const nextCounts = pairingProfile?.rulesJson?.counts;
+    setChapterIds(included.map((ch) => ch.id));
+    setCounts({
+      mcq: nextCounts?.mcq || 12,
+      short: nextCounts?.short || 0,
+      long: nextCounts?.long || 0,
+    });
+    setSyllabusTag(pairingProfile?.slug || alpProfile?.slug || "");
+    setPresetName(pairingProfile?.nameEn || alpProfile?.nameEn || "Official ALP / Smart Syllabus 2027");
+    setTitle(`${curriculum?.nameEn ?? "Board"} ${grade?.nameEn ?? ""} ${subject.nameEn}`.trim());
+    setSelected([]);
+    setPinned([]);
     markDirty();
+    setMessage(`Applied ${pairingProfile?.nameEn || alpProfile?.nameEn || "official preset"}: ${included.length} chapters, ${nextCounts?.mcq ?? 12} MCQ / ${nextCounts?.short ?? 0} short / ${nextCounts?.long ?? 0} long.`);
   }
 
-  async function generateByBlueprint(slug = syllabusTag) {
-    if (!slug) {
-      setMessage("Select a syllabus / ALP profile first.");
-      return;
-    }
-    const res = await fetch("/api/syllabi/generate", {
+  async function assemble(keepPinned = true) {
+    setBusy(true);
+    const res = await fetch("/api/builder/assemble", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ slug, chapterIds, subjectId }),
+      body: JSON.stringify({
+        subjectId,
+        chapterIds,
+        syllabusTag,
+        counts,
+        pinnedIds: keepPinned ? pinned : [],
+      }),
+    });
+    const data = await res.json();
+    setBusy(false);
+    if (!res.ok) {
+      setMessage(data.error ?? "Assembly failed");
+      return;
+    }
+    const questions = (data.questions ?? []) as QuestionDTO[];
+    setBank((prev) => {
+      const map = new Map(prev.map((q) => [q.id, q]));
+      for (const q of questions) map.set(q.id, q);
+      return Array.from(map.values());
+    });
+    setSelected(questions.map((q) => q.id));
+    setFilled(data.filled ?? { mcq: 0, short: 0, long: 0 });
+    markDirty();
+    const shortfall = (data.filled?.mcq ?? 0) < counts.mcq || (data.filled?.short ?? 0) < counts.short || (data.filled?.long ?? 0) < counts.long;
+    setMessage(`Assembled ${questions.length} questions. Filled ${data.filled?.mcq ?? 0}/${counts.mcq} MCQ, ${data.filled?.short ?? 0}/${counts.short} short, ${data.filled?.long ?? 0}/${counts.long} long.${shortfall ? " Some requested types are not in the selected chapters yet." : ""}`);
+  }
+
+  async function swapQuestion(question: QuestionDTO) {
+    const res = await fetch("/api/builder/swap", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ questionId: question.id, selectedIds: selected, syllabusTag }),
     });
     const data = await res.json();
     if (!res.ok) {
-      setMessage(data.error ?? "Blueprint generation failed");
+      setMessage(data.error ?? "Swap failed");
       return;
     }
-    setSelected(data.questionIds ?? []);
-    if (data.questions?.length) {
-      setBank((prev) => {
-        const map = new Map(prev.map((q) => [q.id, q]));
-        for (const q of data.questions) map.set(q.id, q);
-        return Array.from(map.values());
-      });
-    }
+    const next = data.question as QuestionDTO;
+    setBank((prev) => (prev.some((q) => q.id === next.id) ? prev : [...prev, next]));
+    setSelected((prev) => prev.map((id) => (id === question.id ? next.id : id)));
+    setPinned((prev) => prev.filter((id) => id !== question.id));
     markDirty();
-    setMessage(`Loaded pairing scheme ${slug}: ${data.questionIds?.length ?? 0} questions.`);
+    setMessage("Swapped in an unused question from the same chapter and type.");
   }
 
   async function savePaper() {
     if (!curriculumId || !subjectId || !selected.length) {
       setMessage("Choose curriculum, subject and at least one question.");
-      return;
+      return null;
     }
     const payload = {
       title,
@@ -204,7 +270,6 @@ function BuilderInner() {
       twoUp,
       showRubric,
       showQr,
-      studioJson: { converted },
     };
     const res = await fetch(savedId ? `/api/papers/${savedId}` : "/api/papers", {
       method: savedId ? "PUT" : "POST",
@@ -214,497 +279,256 @@ function BuilderInner() {
     const data = await res.json();
     if (!res.ok) {
       setMessage(data.error ?? "Save failed");
-      return;
+      return null;
     }
     const id = data.paper.id as string;
     setSavedId(id);
     setDirty(false);
     setMessage("Paper saved.");
     router.replace(`/builder?paperId=${id}`);
+    return id;
   }
 
   async function publishMock() {
-    if (!savedId) {
-      setMessage("Save the paper before publishing a mock exam.");
-      return;
-    }
-    const res = await fetch(`/api/papers/${savedId}/publish-mock`, {
+    const id = savedId ?? (await savePaper());
+    if (!id) return;
+    const res = await fetch("/api/mock", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ durationMinutes: 30 }),
+      body: JSON.stringify({ paperId: id, durationMinutes: 30 }),
     });
     const data = await res.json();
     if (!res.ok) {
       setMessage(data.error ?? "Publish failed");
       return;
     }
+    const link = `${window.location.origin}${data.mockPath ?? `/mock/${data.mockExam.id}`}`;
+    setMockLink(link);
     setMessage(`Mock published. Access code ${data.mockExam.accessCode}`);
   }
-
-  const controls = (
-    <div className="space-y-4">
-      <div className="flex gap-2">
-        {(["PK", "GCC"] as const).map((r) => (
-          <button
-            key={r}
-            type="button"
-            onClick={() => {
-              setRegion(r);
-              setCurriculumId("");
-              setGradeId("");
-              setSubjectId("");
-              setChapterIds([]);
-              markDirty();
-            }}
-            className={`flex-1 rounded-xl px-3 py-2 text-sm font-semibold ${
-              region === r ? "btn-primary" : "btn-ghost"
-            }`}
-          >
-            {r === "PK" ? "Pakistan Boards" : "GCC Exams"}
-          </button>
-        ))}
-      </div>
-      <label className="block text-sm">
-        Curriculum
-        <select
-          className="mt-1 w-full rounded-xl px-3 py-2"
-          value={curriculumId}
-          onChange={(e) => {
-            setCurriculumId(e.target.value);
-            setGradeId("");
-            setSubjectId("");
-            setChapterIds([]);
-            markDirty();
-          }}
-        >
-          <option value="">Select</option>
-          {curricula.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.nameEn}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="block text-sm">
-        Grade / Track
-        <select
-          className="mt-1 w-full rounded-xl px-3 py-2"
-          value={gradeId}
-          onChange={(e) => {
-            setGradeId(e.target.value);
-            setSubjectId("");
-            setChapterIds([]);
-          }}
-        >
-          <option value="">Select</option>
-          {curriculum?.grades.map((g) => (
-            <option key={g.id} value={g.id}>
-              {g.nameEn}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="block text-sm">
-        Subject
-        <select
-          className="mt-1 w-full rounded-xl px-3 py-2"
-          value={subjectId}
-          onChange={(e) => {
-            setSubjectId(e.target.value);
-            setChapterIds([]);
-            markDirty();
-          }}
-        >
-          <option value="">Select</option>
-          {grade?.subjects.map((s) => (
-            <option key={s.id} value={s.id}>
-              {s.nameEn}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="block text-sm">
-        Syllabus / ALP filter
-        <select
-          className="mt-1 w-full rounded-xl px-3 py-2"
-          value={syllabusTag}
-          onChange={(e) => {
-            setSyllabusTag(e.target.value);
-            setSelected([]);
-          }}
-        >
-          <option value="">All Syllabus</option>
-          {profiles
-            .filter((p) => {
-              if (curriculumId && p.curriculumId && p.curriculumId !== curriculumId) return false;
-              const gradeSlug = grade?.slug;
-              const subjectSlug = subject?.slug;
-              if (gradeSlug && (p.slug.includes(`-${gradeSlug}-`) || p.slug.includes(`pectaa-${gradeSlug}-`) || p.slug.includes(`ptb-${gradeSlug}-`))) {
-                if (subjectSlug && !p.slug.includes(subjectSlug) && !p.slug.includes(subjectSlug.replace("mathematics", "math"))) return false;
-                return true;
-              }
-              if (gradeSlug && (p.slug.includes("pectaa-") || p.slug.includes("ptb-9-") || p.slug.includes("ptb-10-") || p.slug.includes("ptb-11-") || p.slug.includes("ptb-12-"))) return false;
-              if (gradeSlug && gradeSlug !== "9" && (p.slug === "ptb-pairing-2026" || p.slug === "ptb-alp-2026")) return false;
-              return true;
-            })
-            .map((p) => (
-            <option key={p.slug} value={p.slug}>
-              {p.nameEn}
-            </option>
-          ))}
-        </select>
-      </label>
-      <div>
-        <p className="mb-2 text-sm font-medium">Chapters</p>
-        <div className="max-h-40 space-y-1 overflow-auto rounded-xl border p-2">
-          {subject?.chapters.map((ch) => (
-            <label key={ch.id} className="flex items-center gap-2 text-sm">
-              <input
-                type="checkbox"
-                checked={chapterIds.includes(ch.id)}
-                onChange={(e) => {
-                  setChapterIds((prev) =>
-                    e.target.checked ? [...prev, ch.id] : prev.filter((id) => id !== ch.id),
-                  );
-                }}
-              />
-              {ch.nameEn}
-              {ch.smartSyllabusStatus && ch.smartSyllabusStatus !== "included" ? (
-                <span className={`rounded-full px-2 py-0.5 text-[10px] ${ch.smartSyllabusStatus === "partial" ? "smart-badge-partial" : "smart-badge-excluded"}`}>
-                  {ch.smartSyllabusStatus === "partial" ? "Partly Excluded" : "Excluded"}
-                </span>
-              ) : (
-                <span className="smart-badge-included rounded-full px-2 py-0.5 text-[10px]">In 2027</span>
-              )}
-            </label>
-          ))}
-        </div>
-      </div>
-      <label className="flex items-center gap-2 text-sm">
-        <input
-          type="checkbox"
-          checked={excludeSmartCuts}
-          onChange={(e) => {
-            const on = e.target.checked;
-            setExcludeSmartCuts(on);
-            if (on && subject) {
-              setChapterIds(subject.chapters.filter((ch) => ch.smartSyllabusStatus !== "excluded").map((ch) => ch.id));
-            }
-          }}
-        />
-        Exclude Smart Syllabus 2027 Cuts
-      </label>
-      <div className="grid grid-cols-2 gap-2">
-        <label className="text-sm">
-          Difficulty
-          <select
-            className="mt-1 w-full rounded-xl px-3 py-2"
-            value={difficulty}
-            onChange={(e) => setDifficulty(e.target.value)}
-          >
-            <option value="">Any</option>
-            <option value="easy">Easy</option>
-            <option value="medium">Medium</option>
-            <option value="hard">Hard</option>
-          </select>
-        </label>
-        <label className="text-sm">
-          Auto-pick count
-          <input
-            type="number"
-            min={1}
-            className="mt-1 w-full rounded-xl px-3 py-2"
-            value={autoCount}
-            onChange={(e) => setAutoCount(Number(e.target.value))}
-          />
-        </label>
-      </div>
-          <button type="button" onClick={autoPick} className="btn-ghost w-full py-2 text-sm">
-            Auto-pick questions
-          </button>
-          <button type="button" onClick={() => generateByBlueprint()} className="btn-primary w-full py-2 text-sm">
-            Auto-Generate by Blueprint
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              const pairing =
-                profiles.find((p) => p.slug === syllabusTag) ||
-                profiles.find((p) => /pairing|2027|fbise|qudurat/.test(p.slug));
-              if (pairing) setSyllabusTag(pairing.slug);
-              generateByBlueprint(pairing?.slug ?? syllabusTag);
-            }}
-            className="btn-emerald w-full py-2 text-sm"
-          >
-            Load Pairing Scheme
-          </button>
-      <div className="max-h-56 space-y-2 overflow-auto rounded-xl border p-2">
-        {bank.map((q) => (
-          <label key={q.id} className="flex items-start gap-2 text-xs">
-            <input
-              type="checkbox"
-              checked={selected.includes(q.id)}
-              onChange={(e) => {
-                setSelected((prev) =>
-                  e.target.checked ? [...prev, q.id] : prev.filter((id) => id !== q.id),
-                );
-                markDirty();
-              }}
-            />
-            <span>
-              <BidiMath text={q.stemEn} />
-            </span>
-          </label>
-        ))}
-      </div>
-      <label className="block text-sm">
-        Paper title
-        <input
-          className="mt-1 w-full rounded-xl px-3 py-2"
-          value={title}
-          onChange={(e) => {
-            setTitle(e.target.value);
-            markDirty();
-          }}
-        />
-      </label>
-      <label className="block text-sm">
-        Medium
-        <select
-          className="mt-1 w-full rounded-xl px-3 py-2"
-          value={medium}
-          onChange={(e) => {
-            setMedium(e.target.value as Medium);
-            markDirty();
-          }}
-        >
-          <option value="en">English</option>
-          <option value="ur">Urdu</option>
-          <option value="ar">Arabic</option>
-          <option value="dual_en_ur">Dual EN + UR</option>
-          <option value="dual_en_ar">Dual EN + AR</option>
-        </select>
-      </label>
-      <label className="block text-sm">
-        Layout
-        <select
-          className="mt-1 w-full rounded-xl px-3 py-2"
-          value={layoutMode}
-          onChange={(e) => {
-            setLayoutMode(e.target.value as "1-P" | "2-P");
-            markDirty();
-          }}
-        >
-          <option value="1-P">1-P</option>
-          <option value="2-P">2-P</option>
-        </select>
-      </label>
-      <label className="block text-sm">
-        Watermark
-        <input
-          className="mt-1 w-full rounded-xl px-3 py-2"
-          value={watermark}
-          onChange={(e) => {
-            setWatermark(e.target.value);
-            markDirty();
-          }}
-        />
-      </label>
-      <label className="block text-sm">
-        Margins (mm)
-        <input
-          type="number"
-          className="mt-1 w-full rounded-xl px-3 py-2"
-          value={marginMm}
-          onChange={(e) => setMarginMm(Number(e.target.value))}
-        />
-      </label>
-      <label className="flex items-center gap-2 text-sm">
-        <input
-          type="checkbox"
-          checked={showAnswerKey}
-          onChange={(e) => {
-            setShowAnswerKey(e.target.checked);
-            markDirty();
-          }}
-        />
-        Show answer key
-      </label>
-      <label className="flex items-center gap-2 text-sm">
-        <input
-          type="checkbox"
-          checked={showOmr}
-          onChange={(e) => {
-            setShowOmr(e.target.checked);
-            markDirty();
-          }}
-        />
-        Include OMR sheet
-      </label>
-      <label className="block text-sm">
-        Paper sets
-        <select className="mt-1 w-full rounded-xl px-3 py-2" value={setCount} onChange={(e) => setSetCount(Number(e.target.value))}>
-          <option value={1}>Set A only</option>
-          <option value={2}>Sets A–B</option>
-          <option value={3}>Sets A–C</option>
-          <option value={4}>Sets A–D</option>
-        </select>
-      </label>
-      <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={orPairing} onChange={(e) => setOrPairing(e.target.checked)} />
-        OR-pair subjective questions
-      </label>
-      <label className="block text-sm">
-        Answer space style
-        <select className="mt-1 w-full rounded-xl px-3 py-2" value={answerSpace} onChange={(e) => setAnswerSpace(e.target.value)}>
-          <option value="normal">Normal</option>
-          <option value="ruled">Ruled Lines</option>
-          <option value="boxes">Boxes</option>
-          <option value="shaded">Shaded</option>
-        </select>
-      </label>
-      <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={twoUp} onChange={(e) => setTwoUp(e.target.checked)} />
-        2-Up double print
-      </label>
-      <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={showRubric} onChange={(e) => setShowRubric(e.target.checked)} />
-        Marking rubric
-      </label>
-      <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={showQr} onChange={(e) => setShowQr(e.target.checked)} />
-        QR code on paper
-      </label>
-    </div>
-  );
 
   return (
     <div className="space-y-4">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-200">Paper builder</p>
-          <h1 className="text-2xl font-bold text-white">Interactive exam paper</h1>
+          <h1 className="text-2xl font-bold text-white">3-step paper generation</h1>
         </div>
         <div className="flex flex-wrap gap-2">
-          {dirty ? (
-            <span className="rounded-full border border-amber-300/40 bg-amber-400/15 px-3 py-1 text-xs font-semibold text-amber-100">
-              Unsaved changes
-            </span>
-          ) : savedId ? (
-            <span className="rounded-full border border-emerald-300/40 bg-emerald-400/15 px-3 py-1 text-xs font-semibold text-emerald-100">
-              Saved
-            </span>
-          ) : null}
-          <button
-            type="button"
-            className="btn-ghost px-3 py-2 text-sm lg:hidden"
-            onClick={() => setDrawer(true)}
-          >
-            Paper design
-          </button>
-          <button type="button" onClick={savePaper} className="btn-primary px-4 py-2 text-sm">
-            Save Paper
-          </button>
-          <button type="button" onClick={publishMock} className="btn-emerald px-4 py-2 text-sm">
-            Publish as Online Mock Exam
-          </button>
-          {savedId ? (
-            <>
-              <a
-                href={`/api/papers/${savedId}/export/docx`}
-                className="btn-ghost px-3 py-2 text-sm"
-              >
-                DOCX
-              </a>
-              <a
-                href={`/papers/${savedId}/print`}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-ghost px-3 py-2 text-sm"
-              >
-                Print / PDF
-              </a>
-            </>
-          ) : null}
+          {dirty ? <span className="rounded-full border border-amber-300/40 bg-amber-400/15 px-3 py-1 text-xs font-semibold text-amber-100">Unsaved changes</span> : null}
+          <button type="button" onClick={() => savePaper()} className="btn-primary px-4 py-2 text-sm">Save Paper</button>
         </div>
+      </div>
+
+      <div className="grid gap-2 md:grid-cols-3">
+        {STEPS.map(([id, label]) => (
+          <button key={id} type="button" onClick={() => setStep(id)} className={step === id ? "btn-primary px-3 py-3 text-left text-sm" : "btn-ghost px-3 py-3 text-left text-sm"}>
+            {id}. {label}
+          </button>
+        ))}
       </div>
       {message ? <p className="glass-panel px-3 py-2 text-sm text-slate-100">{message}</p> : null}
 
-      <div className="grid gap-5 xl:grid-cols-[340px_1fr]">
-        <aside className="glass-panel hidden p-4 xl:block">
-          {controls}
-        </aside>
-        <div className="glass-panel overflow-hidden p-3 sm:p-6">
-          <div className="mb-3 flex flex-wrap gap-2">
-            {SET_LABELS.slice(0, setCount).map((label) => (
-              <button
-                key={label}
-                type="button"
-                onClick={() => setActiveSet(label)}
-                className={activeSet === label ? "btn-primary px-3 py-1 text-sm" : "btn-ghost px-3 py-1 text-sm"}
-              >
-                Set {label}
+      {step === 1 ? (
+        <div className="glass-panel space-y-4 p-4">
+          <div className="flex gap-2">
+            {(["PK", "GCC"] as const).map((r) => (
+              <button key={r} type="button" onClick={() => { setRegion(r); setCurriculumId(""); setGradeId(""); setSubjectId(""); setChapterIds([]); }} className={`flex-1 rounded-xl px-3 py-2 text-sm font-semibold ${region === r ? "btn-primary" : "btn-ghost"}`}>
+                {r === "PK" ? "Pakistan Boards" : "GCC Exams"}
               </button>
             ))}
           </div>
-          <div className="mb-3 flex flex-wrap gap-2">
-            {selectedQuestions
-              .filter((q) => q.questionType !== "mcq")
-              .map((q) => (
-                <button
-                  key={q.id}
-                  type="button"
-                  className="btn-ghost px-2 py-1 text-xs"
-                  onClick={() =>
-                    setConverted((prev) => ({
-                      ...prev,
-                      [q.id]: (prev[q.id] ?? q.questionType) === "short" ? "long" : "short",
-                    }))
-                  }
-                >
-                  Convert {q.questionType} ↔ {converted[q.id] ?? q.questionType}
-                </button>
-              ))}
+          <div className="grid gap-3 md:grid-cols-3">
+            <label className="text-sm">Board / Curriculum
+              <select className="mt-1 w-full rounded-xl px-3 py-2" value={curriculumId} onChange={(e) => { setCurriculumId(e.target.value); setGradeId(""); setSubjectId(""); setChapterIds([]); }}>
+                <option value="">Select</option>
+                {curricula.map((c) => <option key={c.id} value={c.id}>{c.nameEn}</option>)}
+              </select>
+            </label>
+            <label className="text-sm">Class
+              <select className="mt-1 w-full rounded-xl px-3 py-2" value={gradeId} onChange={(e) => { setGradeId(e.target.value); setSubjectId(""); setChapterIds([]); }}>
+                <option value="">Select</option>
+                {curriculum?.grades.map((g) => <option key={g.id} value={g.id}>{g.nameEn}</option>)}
+              </select>
+            </label>
+            <label className="text-sm">Subject
+              <select className="mt-1 w-full rounded-xl px-3 py-2" value={subjectId} onChange={(e) => {
+                const next = grade?.subjects.find((s) => s.id === e.target.value);
+                setSubjectId(e.target.value);
+                setChapterIds(next?.chapters.filter((ch) => ch.smartSyllabusStatus !== "excluded").map((ch) => ch.id) ?? []);
+                if (next && grade) setTitle(`${curriculum?.nameEn ?? ""} ${grade.nameEn} ${next.nameEn}`.trim());
+              }}>
+                <option value="">Select</option>
+                {grade?.subjects.map((s) => <option key={s.id} value={s.id}>{s.nameEn}</option>)}
+              </select>
+            </label>
           </div>
-          <ScaledPreview>
-            <PaperPreview
-              instituteName={instituteName}
-              title={title}
-              subtitle={`${curriculum?.nameEn ?? ""} ${subject?.nameEn ?? ""}`}
-              medium={medium}
-              layoutMode={layoutMode}
-              watermarkText={watermark}
-              showAnswerKey={showAnswerKey}
-              showOmrSheet={showOmr}
-              totalMarks={totalMarks}
-              questions={previewQuestions}
-              marginMm={marginMm}
-              setLabel={activeSet}
-              qrValue={showQr ? `${typeof window !== "undefined" ? window.location.origin : ""}/practice` : undefined}
-              orPairing={orPairing}
-              answerSpace={answerSpace}
-              twoUp={twoUp}
-              showRubric={showRubric}
-              showAnswerKeySheet={showAnswerKey}
-            />
-          </ScaledPreview>
-        </div>
-      </div>
 
-      {drawer && (
-        <div className="fixed inset-0 z-40 xl:hidden">
-          <button className="absolute inset-0 bg-slate-950/70" onClick={() => setDrawer(false)} />
-          <div className="glass-drawer absolute right-0 top-0 h-full w-full overflow-auto p-4">
-            <div className="mb-3 flex items-center justify-between">
-              <strong>Paper design</strong>
-              <button type="button" onClick={() => setDrawer(false)}>
-                Close
-              </button>
+          {curriculumId && gradeId && subjectId ? (
+            <button type="button" className="btn-emerald w-full py-3 text-sm" onClick={applyOfficialPreset}>
+              Apply Official ALP / Smart Syllabus 2027 Preset
+            </button>
+          ) : null}
+          {presetName ? <p className="text-sm text-emerald-200">Active preset: {presetName}</p> : null}
+
+          <div>
+            <p className="mb-2 text-sm font-medium">Chapters</p>
+            <div className="grid max-h-56 gap-1 overflow-auto rounded-xl border p-2 md:grid-cols-2">
+              {subject?.chapters.map((ch) => (
+                <label key={ch.id} className="flex items-center gap-2 text-sm">
+                  <input type="checkbox" checked={chapterIds.includes(ch.id)} onChange={(e) => setChapterIds((prev) => e.target.checked ? [...prev, ch.id] : prev.filter((id) => id !== ch.id))} />
+                  {ch.nameEn}
+                  <span className={`rounded-full px-2 py-0.5 text-[10px] ${ch.smartSyllabusStatus === "excluded" ? "smart-badge-excluded" : ch.smartSyllabusStatus === "partial" ? "smart-badge-partial" : "smart-badge-included"}`}>
+                    {ch.smartSyllabusStatus === "excluded" ? "Excluded" : ch.smartSyllabusStatus === "partial" ? "Partial" : "In 2027"}
+                  </span>
+                </label>
+              ))}
             </div>
-            {controls}
+          </div>
+          <div className="grid gap-3 md:grid-cols-3">
+            {(["mcq", "short", "long"] as const).map((key) => (
+              <label key={key} className="text-sm uppercase">{key} count
+                <input type="number" min={0} className="mt-1 w-full rounded-xl px-3 py-2" value={counts[key]} onChange={(e) => setCounts((prev) => ({ ...prev, [key]: Number(e.target.value) }))} />
+              </label>
+            ))}
+          </div>
+          <button type="button" className="btn-primary px-4 py-2 text-sm" onClick={() => { setStep(2); assemble(false); }}>
+            Continue to Smart Assemble
+          </button>
+        </div>
+      ) : null}
+
+      {step === 2 ? (
+        <div className="space-y-3">
+          <div className="glass-panel flex flex-wrap gap-3 p-3 text-sm text-slate-100">
+            <span>Total marks: {totalMarks}</span>
+            <span>Easy {difficultyBalance.easy} · Medium {difficultyBalance.medium} · Hard {difficultyBalance.hard}</span>
+            <span className="smart-badge-included rounded-full px-2 py-0.5 text-xs">Smart Syllabus 2027 · {smartCoverage}%</span>
+            <span>{duplicateGuard ? "Duplicate Guard: clear" : "Duplicate Guard: duplicate found"}</span>
+            <span>Filled {filled.mcq}/{counts.mcq} MCQ · {filled.short}/{counts.short} short · {filled.long}/{counts.long} long</span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className="btn-primary px-4 py-2 text-sm" disabled={busy} onClick={() => assemble(true)}>{busy ? "Assembling…" : "Smart Auto-Assemble"}</button>
+            <button type="button" className="btn-ghost px-4 py-2 text-sm" onClick={() => assemble(true)}>Reshuffle unpinned</button>
+            <button type="button" className="btn-emerald px-4 py-2 text-sm" onClick={() => setStep(3)}>Open Multi-Output Studio</button>
+          </div>
+          <div className="space-y-2">
+            {selectedQuestions.map((q, index) => (
+              <div key={q.id} className="glass-panel flex flex-col gap-2 p-3 md:flex-row md:items-start md:justify-between">
+                <div className="text-sm text-slate-100">
+                  <p className="text-xs uppercase text-indigo-200">{index + 1}. {q.questionType} · {q.difficulty} · {q.marks} mark · {q.chapterName}</p>
+                  <BidiMath text={q.stemEn} />
+                  {q.stemUr ? <p className="font-urdu mt-1 text-slate-200" dir="rtl">{q.stemUr}</p> : null}
+                  {showAnswerKey ? <p className="mt-1 text-xs text-emerald-200">Key: {q.answerKeyEn || (q.correctOptionIndex !== null ? String.fromCharCode(65 + q.correctOptionIndex) : "—")}</p> : null}
+                </div>
+                <div className="flex gap-2">
+                  <button type="button" className="btn-ghost px-3 py-1 text-xs" onClick={() => swapQuestion(q)}>Swap</button>
+                  <button type="button" className={pinned.includes(q.id) ? "btn-primary px-3 py-1 text-xs" : "btn-ghost px-3 py-1 text-xs"} onClick={() => setPinned((prev) => prev.includes(q.id) ? prev.filter((id) => id !== q.id) : [...prev, q.id])}>
+                    {pinned.includes(q.id) ? "Pinned" : "Pin / Lock"}
+                  </button>
+                </div>
+              </div>
+            ))}
+            {!selectedQuestions.length ? <p className="text-sm text-slate-300">Assemble a paper to review, swap, and pin questions.</p> : null}
+          </div>
+          <label className="flex items-center gap-2 text-sm text-slate-100">
+            <input type="checkbox" checked={showAnswerKey} onChange={(e) => setShowAnswerKey(e.target.checked)} />
+            Show teacher answer key from question_answers
+          </label>
+        </div>
+      ) : null}
+
+      {step === 3 ? (
+        <div className="space-y-3">
+          <div className="glass-panel flex flex-wrap gap-2 p-3">
+            <button type="button" className={setCount === 4 ? "btn-primary px-3 py-2 text-sm" : "btn-ghost px-3 py-2 text-sm"} onClick={() => setSetCount(setCount === 4 ? 1 : 4)}>
+              Set A–D Anti-Cheat Variants
+            </button>
+            <button type="button" className={answerKeyOnly ? "btn-primary px-3 py-2 text-sm" : "btn-ghost px-3 py-2 text-sm"} onClick={() => { setAnswerKeyOnly((v) => !v); setShowAnswerKey(true); }}>
+              Separate Answer Key
+            </button>
+            <a href="/e-sheet" target="_blank" rel="noreferrer" className="btn-ghost px-3 py-2 text-sm">Official PTB 2027 OSM E-Sheet</a>
+            <button type="button" className="btn-ghost px-3 py-2 text-sm" onClick={async () => {
+              const id = savedId ?? (await savePaper());
+              if (id) window.open(`/api/papers/${id}/export/docx`, "_blank");
+            }}>Export .docx</button>
+            <button type="button" className="btn-ghost px-3 py-2 text-sm" onClick={async () => {
+              const id = savedId ?? (await savePaper());
+              if (id) window.open(`/api/papers/${id}/export/docx?part=key`, "_blank");
+            }}>Export answer key .docx</button>
+            <button type="button" className="btn-emerald px-3 py-2 text-sm" onClick={publishMock}>Publish as Timed CBT Mock Exam</button>
+          </div>
+          {mockLink ? (
+            <div className="glass-panel flex flex-wrap items-center gap-2 p-3 text-sm text-slate-100">
+              <a href={mockLink} className="text-emerald-200 underline">{mockLink}</a>
+              <button type="button" className="btn-ghost px-3 py-1 text-xs" onClick={() => navigator.clipboard.writeText(mockLink)}>Copy mock link</button>
+            </div>
+          ) : null}
+          <div className="grid gap-3 md:grid-cols-4">
+            <label className="text-sm text-slate-100 md:col-span-2">Paper title
+              <input className="mt-1 w-full rounded-xl px-3 py-2" value={title} onChange={(e) => { setTitle(e.target.value); markDirty(); }} />
+            </label>
+            <label className="text-sm text-slate-100">Medium
+              <select className="mt-1 w-full rounded-xl px-3 py-2" value={medium} onChange={(e) => setMedium(e.target.value as Medium)}>
+                <option value="en">English</option>
+                <option value="ur">Urdu</option>
+                <option value="ar">Arabic</option>
+                <option value="dual_en_ur">Dual EN + UR</option>
+                <option value="dual_en_ar">Dual EN + AR</option>
+              </select>
+            </label>
+            <label className="text-sm text-slate-100">Layout
+              <select className="mt-1 w-full rounded-xl px-3 py-2" value={layoutMode} onChange={(e) => setLayoutMode(e.target.value as "1-P" | "2-P")}>
+                <option value="1-P">1-P</option>
+                <option value="2-P">2-P</option>
+              </select>
+            </label>
+            <label className="flex items-end gap-2 text-sm text-slate-100">
+              <input type="checkbox" checked={showOmr} onChange={(e) => setShowOmr(e.target.checked)} /> Include OMR
+            </label>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {SET_LABELS.slice(0, setCount).map((label) => (
+              <button key={label} type="button" onClick={() => setActiveSet(label)} className={activeSet === label ? "btn-primary px-3 py-1 text-sm" : "btn-ghost px-3 py-1 text-sm"}>Set {label}</button>
+            ))}
+          </div>
+          <div className="glass-panel overflow-hidden p-3 sm:p-6">
+            {answerKeyOnly ? (
+              <div className="a4-sheet mx-auto max-w-3xl bg-white p-8 text-slate-900">
+                <h2 className="text-center text-lg font-bold">{instituteName}</h2>
+                <p className="text-center text-sm">{title} · Answer Key · Set {activeSet}</p>
+                <ol className="mt-4 space-y-1 text-sm">
+                  {previewQuestions.map((q, i) => (
+                    <li key={q.id}>{i + 1}. {q.answerKeyEn || (q.correctOptionIndex !== null ? String.fromCharCode(65 + q.correctOptionIndex) : "—")}</li>
+                  ))}
+                </ol>
+              </div>
+            ) : (
+              <ScaledPreview>
+                <PaperPreview
+                  instituteName={instituteName}
+                  title={title}
+                  subtitle={`${curriculum?.nameEn ?? ""} ${subject?.nameEn ?? ""}`}
+                  medium={medium}
+                  layoutMode={layoutMode}
+                  watermarkText={watermark}
+                  showAnswerKey={showAnswerKey}
+                  showOmrSheet={showOmr}
+                  totalMarks={totalMarks}
+                  questions={previewQuestions}
+                  setLabel={activeSet}
+                  qrValue={showQr ? `${typeof window !== "undefined" ? window.location.origin : ""}/practice` : undefined}
+                  orPairing={orPairing}
+                  answerSpace={answerSpace}
+                  twoUp={twoUp}
+                  showRubric={showRubric}
+                  showAnswerKeySheet={showAnswerKey}
+                />
+              </ScaledPreview>
+            )}
           </div>
         </div>
-      )}
+      ) : null}
     </div>
   );
 }

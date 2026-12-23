@@ -17,13 +17,14 @@ function stripMath(text: string | null | undefined) {
   return (text ?? "").replace(/\$([^$]+)\$/g, "$1");
 }
 
-export async function GET(_request: Request, ctx: Ctx) {
+export async function GET(request: Request, ctx: Ctx) {
   const auth = await withUser();
   if (auth.response) return auth.response;
   const { id } = await ctx.params;
   const paper = await getPaperById(id, auth.user.instituteId);
   if (!paper) return error("Paper not found", 404);
   const branding = await getBranding(auth.user.instituteId);
+  const keyOnly = new URL(request.url).searchParams.get("part") === "key";
 
   const rtl = paper.medium === "ur" || paper.medium === "ar";
   const children: Paragraph[] = [
@@ -56,7 +57,7 @@ export async function GET(_request: Request, ctx: Ctx) {
         children: [new TextRun({ text: `Set ${setLabel}`, bold: true })],
       }),
     );
-    setQuestions.forEach((q, index) => {
+    if (!keyOnly) setQuestions.forEach((q, index) => {
     const stem =
       paper.medium === "ur"
         ? q.stemUr || q.stemEn
@@ -171,7 +172,7 @@ export async function GET(_request: Request, ctx: Ctx) {
     headers: {
       "Content-Type":
         "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-      "Content-Disposition": `attachment; filename="${paper.title.replace(/[^\w\-]+/g, "_")}.docx"`,
+      "Content-Disposition": `attachment; filename="${paper.title.replace(/[^\w\-]+/g, "_")}${keyOnly ? "_answer_key" : ""}.docx"`,
     },
   });
 }

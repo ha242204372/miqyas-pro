@@ -1,7 +1,9 @@
+import { randomBytes } from "crypto";
 import { desc, eq } from "drizzle-orm";
 import { db } from "@/db";
-import { curricula, mockExamQuestions, mockExams } from "@/db/schema";
-import { json } from "@/lib/http";
+import { curricula, mockExamQuestions, mockExams, papers } from "@/db/schema";
+import { error, json, withUser } from "@/lib/http";
+import { getPaperById } from "@/lib/papers";
 
 export async function GET() {
   const rows = await db
@@ -34,4 +36,53 @@ export async function GET() {
     });
   }
   return json({ exams });
+}
+
+export async function POST(request: Request) {
+  const auth = await withUser();
+  if (auth.response) return auth.response;
+  const body = (await request.json()) as {
+    paperId?: string;
+    durationMinutes?: number;
+    language?: "en" | "ar" | "ur";
+  };
+  if (!body.paperId) return error("paperId is required");
+  const paper = await getPaperById(body.paperId, auth.user.instituteId);
+  if (!paper) return error("Paper not found", 404);
+  const mcqs = (paper.questions ?? []).filter((q) => q.questionType === "mcq");
+  if (!mcqs.length) return error("Online mocks require at least one MCQ");
+
+  const language =
+    body.language ??
+    (paper.medium === "ar" || paper.medium === "dual_en_ar"
+      ? "ar"
+      : paper.medium === "ur" || paper.medium === "dual_en_ur"
+        ? "ur"
+        : "en");
+  const accessCode = `MQ-${randomBytes(3).toString("hex").toUpperCase()}`;
+  const inserted = await db
+    .insert(mockExams)
+    .values({
+      paperId: paper.id,
+      instituteId: auth.user.instituteId,
+      title: paper.title,
+      curriculumId: paper.curriculumId,
+      language,
+      durationMinutes: body.durationMinutes ?? 30,
+      totalMarks: mcqs.reduce((s, q) => s + (q.marksOverride ?? q.marks), 0),
+      shuffleQuestions: false,
+      accessCode,
+      isActive: true,
+    })
+    .returning();
+  await db.insert(mockExamQuestions).values(
+    mcqs.map((q, i) => ({
+      mockExamId: inserted[0].id,
+      questionId: q.id,
+      sortOrder: i + 1,
+      marks: q.marksOverride ?? q.marks,
+    })),
+  );
+  await db.update(papers).set({ status: "published", updatedAt: new Date() }).where(eq(papers.id, paper.id));
+  return json({ mockExam: inserted[0], mockPath: `/mock/${inserted[0].id}` }, 201);
 }
