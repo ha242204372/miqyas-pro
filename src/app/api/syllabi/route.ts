@@ -14,9 +14,10 @@ export async function GET() {
     .from(syllabusProfiles)
     .innerJoin(curricula, eq(syllabusProfiles.curriculumId, curricula.id))
     .orderBy(desc(syllabusProfiles.createdAt));
+  const activeProfiles = profiles.filter((row) => row.profile.isActive);
   const slos = await db.select().from(learningOutcomes);
   return json({
-    profiles: profiles.map((row) => ({
+    profiles: activeProfiles.map((row) => ({
       ...row.profile,
       curriculumName: row.curriculumName,
     })),

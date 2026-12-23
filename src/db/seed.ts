@@ -85,6 +85,34 @@ const catalog: Catalog[] = [
           },
         ],
       },
+      {
+        slug: "10",
+        nameEn: "Class 10",
+        nameAr: "الصف العاشر",
+        nameUr: "جماعت دہم",
+        subjects: [
+          {
+            slug: "physics",
+            nameEn: "Physics",
+            nameAr: "الفيزياء",
+            nameUr: "طبیعیات",
+            chapters: [
+              { slug: "shm", nameEn: "Simple Harmonic Motion", nameAr: "الحركة التوافقية", nameUr: "سادہ ہارمونک حرکت" },
+              { slug: "sound", nameEn: "Sound", nameAr: "الصوت", nameUr: "آواز" },
+            ],
+          },
+          {
+            slug: "chemistry",
+            nameEn: "Chemistry",
+            nameAr: "الكيمياء",
+            nameUr: "کیمیا",
+            chapters: [
+              { slug: "acids-bases", nameEn: "Acids, Bases and Salts", nameAr: "الأحماض والقواعد", nameUr: "تیزاب، اساس اور نمکیات" },
+              { slug: "organic", nameEn: "Organic Chemistry", nameAr: "الكيمياء العضوية", nameUr: "نامیاتی کیمیا" },
+            ],
+          },
+        ],
+      },
     ],
   },
   {

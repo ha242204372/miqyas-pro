@@ -155,15 +155,15 @@ function BuilderInner() {
     markDirty();
   }
 
-  async function generateByBlueprint() {
-    if (!syllabusTag) {
+  async function generateByBlueprint(slug = syllabusTag) {
+    if (!slug) {
       setMessage("Select a syllabus / ALP profile first.");
       return;
     }
     const res = await fetch("/api/syllabi/generate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ slug: syllabusTag, chapterIds, subjectId }),
+      body: JSON.stringify({ slug, chapterIds, subjectId }),
     });
     const data = await res.json();
     if (!res.ok) {
@@ -179,7 +179,7 @@ function BuilderInner() {
       });
     }
     markDirty();
-    setMessage(`Blueprint selected ${data.questionIds?.length ?? 0} questions.`);
+    setMessage(`Loaded pairing scheme ${slug}: ${data.questionIds?.length ?? 0} questions.`);
   }
 
   async function savePaper() {
@@ -409,8 +409,21 @@ function BuilderInner() {
           <button type="button" onClick={autoPick} className="btn-ghost w-full py-2 text-sm">
             Auto-pick questions
           </button>
-          <button type="button" onClick={generateByBlueprint} className="btn-primary w-full py-2 text-sm">
+          <button type="button" onClick={() => generateByBlueprint()} className="btn-primary w-full py-2 text-sm">
             Auto-Generate by Blueprint
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              const pairing =
+                profiles.find((p) => p.slug === syllabusTag) ||
+                profiles.find((p) => /pairing|2027|fbise|qudurat/.test(p.slug));
+              if (pairing) setSyllabusTag(pairing.slug);
+              generateByBlueprint(pairing?.slug ?? syllabusTag);
+            }}
+            className="btn-emerald w-full py-2 text-sm"
+          >
+            Load Pairing Scheme
           </button>
       <div className="max-h-56 space-y-2 overflow-auto rounded-xl border p-2">
         {bank.map((q) => (

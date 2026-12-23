@@ -164,6 +164,7 @@ export default function QuestionsPage() {
           <GlassCard3D key={q.id} className="p-4" tilt={false}>
             <p className="text-xs text-slate-300">
               {q.curriculumName} · {q.subjectName} · {q.chapterName} · {q.questionType} · {q.difficulty}
+              {q.smartSyllabus2027 ? ` · Smart Syllabus 2027 · ${q.smartSyllabusStatus ?? "included"}` : ""}
             </p>
             <p className="mt-1">
               <BidiMath text={q.stemEn} />

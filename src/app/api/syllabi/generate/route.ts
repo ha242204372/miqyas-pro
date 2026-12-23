@@ -22,13 +22,21 @@ export async function POST(request: Request) {
     counts?: { mcq?: number; short?: number; long?: number };
   };
   const counts = rules.counts ?? { mcq: 6, short: 0, long: 0 };
-  const pool = await queryQuestions({
+  let pool = await queryQuestions({
     curriculumId: profile.curriculumId,
     subjectId: body.subjectId,
     chapterIds: body.chapterIds,
     syllabusTag: profile.slug,
     limit: 300,
   });
+  if (!pool.length) {
+    pool = await queryQuestions({
+      curriculumId: profile.curriculumId,
+      subjectId: body.subjectId,
+      chapterIds: body.chapterIds,
+      limit: 300,
+    });
+  }
 
   const pick = (type: "mcq" | "short" | "long", n: number) =>
     pool.filter((q) => q.questionType === type).slice(0, Math.max(0, n));

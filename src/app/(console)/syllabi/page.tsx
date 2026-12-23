@@ -1,15 +1,15 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { GlassCard3D } from "@/components/GlassCard3D";
+import { pairingTotals, parseNoticeText, type PairingRow, type SmartRow } from "@/lib/syllabus-parser";
+import { SYLLABUS_PRESETS } from "@/lib/syllabus-presets";
 import type { CatalogCurriculum } from "@/lib/types";
 
 type Profile = {
   id: string;
   slug: string;
   nameEn: string;
-  nameAr: string;
-  nameUr: string;
   academicYear: string;
   profileType: string;
   descriptionEn: string | null;
@@ -17,30 +17,52 @@ type Profile = {
   rulesJson: {
     counts?: { mcq?: number; short?: number; long?: number };
     chapterWeightages?: Record<string, number>;
-    includedSloCodes?: string[];
-    excludedSloCodes?: string[];
   };
 };
 
-type Slo = {
+type Scheme = {
   id: string;
-  code: string;
-  titleEn: string;
-  isAlpIncluded: boolean;
+  slug: string;
+  nameEn: string;
+  kind: string;
+  academicYear: string;
+  rowsJson: Record<string, unknown>[];
 };
 
+const SMART_CSV = `chapter_no,chapter_title,status,included_topics,excluded_topics
+1,Kinematics,included,"1.1, 1.2","
+2,Dynamics,partial,"2.1","2.4"
+`;
+const PAIRING_CSV = `chapter_no,chapter_title,mcq,short,long_slot,marks
+1,Kinematics,4,3,Q5(a),18
+2,Dynamics,4,3,Q5(b),18
+`;
+
 export default function SyllabiPage() {
+  const [tab, setTab] = useState<"file" | "paste" | "presets">("file");
   const [profiles, setProfiles] = useState<Profile[]>([]);
-  const [slos, setSlos] = useState<Slo[]>([]);
+  const [schemes, setSchemes] = useState<Scheme[]>([]);
   const [catalog, setCatalog] = useState<CatalogCurriculum[]>([]);
   const [curriculumId, setCurriculumId] = useState("");
+  const [subjectId, setSubjectId] = useState("");
+  const [nameEn, setNameEn] = useState("Imported Smart Syllabus 2027");
+  const [paste, setPaste] = useState("Ch 1: 2 MCQ, 3 Short, Long Q5(a)\nCh 1 - Included: 1.1, 1.2 | Excluded: 1.3");
+  const [smartRows, setSmartRows] = useState<SmartRow[]>([]);
+  const [pairingRows, setPairingRows] = useState<PairingRow[]>([]);
+  const [hint, setHint] = useState("");
   const [message, setMessage] = useState("");
+  const [dragOver, setDragOver] = useState(false);
+
+  const curriculum = catalog.find((c) => c.id === curriculumId);
+  const subjects = curriculum?.grades.flatMap((g) => g.subjects.map((s) => ({ ...s, grade: g.nameEn }))) ?? [];
+  const totals = useMemo(() => pairingTotals(pairingRows), [pairingRows]);
 
   async function load() {
-    const res = await fetch("/api/syllabi");
-    const data = await res.json();
-    setProfiles(data.profiles ?? []);
-    setSlos(data.slos ?? []);
+    const [syllabi, imported] = await Promise.all([fetch("/api/syllabi"), fetch("/api/syllabi/import")]);
+    const syllabiData = await syllabi.json();
+    const importData = await imported.json();
+    setProfiles(syllabiData.profiles ?? []);
+    setSchemes(importData.schemes ?? []);
   }
 
   useEffect(() => {
@@ -50,94 +72,128 @@ export default function SyllabiPage() {
       .then((d) => {
         const items = (d.catalog ?? []) as CatalogCurriculum[];
         setCatalog(items);
-        setCurriculumId(items.find((c) => c.slug === "ptb")?.id ?? items[0]?.id ?? "");
+        const ptb = items.find((c) => c.slug === "ptb") ?? items[0];
+        setCurriculumId(ptb?.id ?? "");
+        setSubjectId(ptb?.grades[0]?.subjects[0]?.id ?? "");
       });
   }, []);
 
-  async function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const form = new FormData(e.currentTarget);
-    const res = await fetch("/api/syllabi", {
+  function applyParsed(parsed: { smartRows?: SmartRow[]; pairingRows?: PairingRow[] }, nextHint = "") {
+    setSmartRows(parsed.smartRows ?? []);
+    setPairingRows(parsed.pairingRows ?? []);
+    setHint(nextHint);
+  }
+
+  async function onFile(file: File) {
+    const form = new FormData();
+    form.set("file", file);
+    const res = await fetch("/api/syllabi/extract", { method: "POST", body: form });
+    const data = await res.json();
+    if (!res.ok) {
+      setMessage(data.error ?? "Unable to read file");
+      return;
+    }
+    applyParsed(data.parsed ?? {}, data.hint ?? "");
+    if (data.extractedText && !(data.parsed?.smartRows?.length || data.parsed?.pairingRows?.length)) {
+      setPaste(data.extractedText);
+    }
+    setNameEn(file.name.replace(/\.[^.]+$/, ""));
+  }
+
+  function downloadCsv(kind: "smart" | "pairing") {
+    const blob = new Blob([kind === "smart" ? SMART_CSV : PAIRING_CSV], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = kind === "smart" ? "smart-syllabus-sample.csv" : "pairing-scheme-sample.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  async function saveScheme(source: string) {
+    const res = await fetch("/api/syllabi/import", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         curriculumId,
-        slug: String(form.get("slug") || ""),
-        nameEn: String(form.get("nameEn") || ""),
-        profileType: String(form.get("profileType") || "alp"),
-        academicYear: String(form.get("academicYear") || "2026"),
-        rulesText: String(form.get("rulesText") || ""),
-        batchTag: form.get("batchTag") === "on",
+        subjectId,
+        nameEn,
+        academicYear: "2027",
+        source,
+        smartRows,
+        pairingRows,
       }),
     });
     const data = await res.json();
-    setMessage(res.ok ? "Syllabus profile saved." : data.error);
+    setMessage(res.ok ? data.message : data.error);
     if (res.ok) load();
+  }
+
+  async function importPreset(id: string) {
+    const preset = SYLLABUS_PRESETS.find((p) => p.id === id);
+    if (!preset) return;
+    const cur = catalog.find((c) => c.slug === preset.curriculumSlug);
+    const subject = cur?.grades.find((g) => g.slug === preset.gradeSlug)?.subjects.find((s) => s.slug === preset.subjectSlug);
+    setCurriculumId(cur?.id ?? curriculumId);
+    setSubjectId(subject?.id ?? subjectId);
+    setNameEn(preset.name);
+    setSmartRows(preset.smartRows);
+    setPairingRows(preset.pairingRows);
+    const res = await fetch("/api/syllabi/import", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        curriculumId: cur?.id ?? curriculumId,
+        subjectId: subject?.id,
+        nameEn: preset.name,
+        slug: preset.id,
+        academicYear: preset.academicYear,
+        source: "preset",
+        smartRows: preset.smartRows,
+        pairingRows: preset.pairingRows,
+      }),
+    });
+    const data = await res.json();
+    setMessage(res.ok ? `${preset.name}: ${data.message}` : data.error);
+    if (res.ok) load();
+  }
+
+  async function removeScheme(id: string) {
+    await fetch(`/api/syllabi/import/${id}`, { method: "DELETE" });
+    load();
+  }
+
+  async function editScheme(scheme: Scheme) {
+    const smart = (scheme.rowsJson ?? []).filter((r) => "status" in r) as unknown as SmartRow[];
+    const pairing = (scheme.rowsJson ?? []).filter((r) => "mcq" in r) as unknown as PairingRow[];
+    setNameEn(scheme.nameEn);
+    setSmartRows(smart);
+    setPairingRows(pairing);
+    setMessage(`Editing ${scheme.nameEn}. Update the preview table, then Save & Sync.`);
   }
 
   return (
     <div className="space-y-5">
       <div>
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-200">Syllabus engine</p>
-        <h1 className="text-2xl font-bold text-white">ALP, pairing schemes, and GCC blueprints</h1>
-      </div>
-
-      <div className="grid gap-4 xl:grid-cols-3">
-        {profiles.map((profile) => (
-          <GlassCard3D key={profile.id} className="p-5">
-            <p className="text-xs font-semibold uppercase text-emerald-200">
-              {profile.profileType.replace("_", " ")} · {profile.academicYear}
-            </p>
-            <h2 className="mt-1 text-lg font-semibold text-white">{profile.nameEn}</h2>
-            <p className="text-sm text-slate-300">{profile.curriculumName}</p>
-            <p className="mt-2 text-sm text-slate-300">{profile.descriptionEn}</p>
-            <dl className="mt-3 grid grid-cols-3 gap-2 text-sm">
-              <div>
-                <dt className="text-slate-400">MCQ</dt>
-                <dd className="font-semibold text-white">{profile.rulesJson.counts?.mcq ?? 0}</dd>
-              </div>
-              <div>
-                <dt className="text-slate-400">Short</dt>
-                <dd className="font-semibold text-white">{profile.rulesJson.counts?.short ?? 0}</dd>
-              </div>
-              <div>
-                <dt className="text-slate-400">Long</dt>
-                <dd className="font-semibold text-white">{profile.rulesJson.counts?.long ?? 0}</dd>
-              </div>
-            </dl>
-            <div className="mt-3">
-              <p className="text-xs font-semibold uppercase text-slate-400">Chapter weightage</p>
-              <ul className="mt-1 space-y-1 text-sm text-slate-200">
-                {Object.entries(profile.rulesJson.chapterWeightages ?? {}).map(([chapter, weight]) => (
-                  <li key={chapter} className="flex justify-between">
-                    <span>{chapter}</span>
-                    <span>{weight}%</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="mt-3 max-h-64 overflow-auto text-xs text-slate-200">
-              {(profile.rulesJson.includedSloCodes ?? []).map((code) => {
-                const slo = slos.find((s) => s.code === code);
-                return (
-                  <p key={code}>
-                    ✓ {code} {slo ? `· ${slo.titleEn}` : ""}
-                  </p>
-                );
-              })}
-              {(profile.rulesJson.excludedSloCodes ?? []).map((code) => (
-                <p key={code} className="text-rose-200">
-                  ✕ {code}
-                </p>
-              ))}
-            </div>
-          </GlassCard3D>
-        ))}
+        <h1 className="text-2xl font-bold text-white">Smart Syllabus 2027 and pairing scheme upload</h1>
+        <p className="text-sm text-slate-300">اسمارٹ نصاب اور پیئرنگ اسکیم — upload, paste, or import an official preset.</p>
       </div>
 
       <GlassCard3D className="p-5" tilt={false}>
-        <h2 className="mb-3 font-semibold text-white">Create / import syllabus profile</h2>
-        <form onSubmit={onSubmit} className="grid gap-3 md:grid-cols-2">
+        <div className="mb-4 flex flex-wrap gap-2">
+          {[
+            ["file", "Upload File"],
+            ["paste", "Quick Paste"],
+            ["presets", "Official Presets"],
+          ].map(([id, label]) => (
+            <button key={id} type="button" onClick={() => setTab(id as typeof tab)} className={tab === id ? "btn-primary px-3 py-2 text-sm" : "btn-ghost px-3 py-2 text-sm"}>
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <div className="mb-4 grid gap-3 md:grid-cols-3">
           <select className="rounded-xl px-3 py-2" value={curriculumId} onChange={(e) => setCurriculumId(e.target.value)}>
             {catalog.map((c) => (
               <option key={c.id} value={c.id}>
@@ -145,28 +201,171 @@ export default function SyllabiPage() {
               </option>
             ))}
           </select>
-          <input name="slug" required placeholder="slug e.g. ptb-alp-2027" className="rounded-xl px-3 py-2" />
-          <input name="nameEn" required placeholder="Profile name" className="rounded-xl px-3 py-2" />
-          <select name="profileType" className="rounded-xl px-3 py-2">
-            <option value="alp">ALP</option>
-            <option value="pairing_scheme">Pairing scheme</option>
-            <option value="gcc_blueprint">GCC blueprint</option>
+          <select className="rounded-xl px-3 py-2" value={subjectId} onChange={(e) => setSubjectId(e.target.value)}>
+            {subjects.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.grade} · {s.nameEn}
+              </option>
+            ))}
           </select>
-          <input name="academicYear" defaultValue="2026" className="rounded-xl px-3 py-2" />
-          <label className="flex items-center gap-2 text-sm text-slate-200">
-            <input type="checkbox" name="batchTag" />
-            Batch-tag matching curriculum questions
-          </label>
-          <textarea
-            name="rulesText"
-            rows={6}
-            className="rounded-xl p-3 text-sm md:col-span-2"
-            placeholder='Paste JSON rules or lines like "MCQ 8", "Short 4", "Long 2"'
-          />
-          <button className="btn-primary px-4 py-2 text-sm md:col-span-2">Save syllabus profile</button>
-        </form>
+          <input className="rounded-xl px-3 py-2" value={nameEn} onChange={(e) => setNameEn(e.target.value)} />
+        </div>
+
+        {tab === "file" ? (
+          <div
+            className={`rounded-2xl border border-dashed p-6 text-center ${dragOver ? "border-emerald-300 bg-emerald-400/10" : "border-white/20"}`}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setDragOver(true);
+            }}
+            onDragLeave={() => setDragOver(false)}
+            onDrop={(e) => {
+              e.preventDefault();
+              setDragOver(false);
+              const file = e.dataTransfer.files[0];
+              if (file) onFile(file);
+            }}
+          >
+            <p className="text-white">Drag and drop PNG, JPG, WEBP, PDF, CSV or JSON</p>
+            <input className="mt-3 w-full text-sm" type="file" accept=".png,.jpg,.jpeg,.webp,.pdf,.csv,.json" onChange={(e) => e.target.files?.[0] && onFile(e.target.files[0])} />
+            <div className="mt-3 flex flex-wrap justify-center gap-2">
+              <button type="button" className="btn-ghost px-3 py-2 text-sm" onClick={() => downloadCsv("smart")}>
+                Download Sample CSV · Smart Syllabus
+              </button>
+              <button type="button" className="btn-ghost px-3 py-2 text-sm" onClick={() => downloadCsv("pairing")}>
+                Download Sample CSV · Pairing Scheme
+              </button>
+            </div>
+          </div>
+        ) : null}
+
+        {tab === "paste" ? (
+          <div className="space-y-3">
+            <textarea className="w-full rounded-xl p-3 text-sm" rows={6} value={paste} onChange={(e) => setPaste(e.target.value)} />
+            <button type="button" className="btn-primary px-4 py-2 text-sm" onClick={() => applyParsed(parseNoticeText(paste))}>
+              Auto-Parse
+            </button>
+          </div>
+        ) : null}
+
+        {tab === "presets" ? (
+          <div className="grid gap-2 md:grid-cols-2">
+            {SYLLABUS_PRESETS.map((preset) => (
+              <button key={preset.id} type="button" className="btn-ghost px-3 py-3 text-left text-sm" onClick={() => importPreset(preset.id)}>
+                {preset.name}
+              </button>
+            ))}
+          </div>
+        ) : null}
+
+        {hint ? <p className="mt-3 text-sm text-amber-200">{hint}</p> : null}
+      </GlassCard3D>
+
+      <GlassCard3D className="overflow-x-auto p-5" tilt={false}>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-semibold text-white">Editable preview</h2>
+          <span className="smart-badge-included rounded-full px-2 py-0.5 text-xs">Smart Syllabus 2027</span>
+        </div>
+        <h3 className="mb-2 text-sm font-semibold text-slate-200">Smart Syllabus rows</h3>
+        <table className="mb-4 w-full min-w-[640px] text-left text-sm">
+          <thead>
+            <tr className="text-slate-300">
+              <th className="p-2">Chapter #</th>
+              <th className="p-2">Chapter Title</th>
+              <th className="p-2">Status</th>
+              <th className="p-2">Included Topics</th>
+              <th className="p-2">Excluded Topics</th>
+            </tr>
+          </thead>
+          <tbody>
+            {smartRows.map((row, i) => (
+              <tr key={`s-${i}`}>
+                <td className="p-1"><input className="w-16 rounded px-2 py-1" value={row.chapterNo} onChange={(e) => setSmartRows((prev) => prev.map((r, idx) => (idx === i ? { ...r, chapterNo: Number(e.target.value) } : r)))} /></td>
+                <td className="p-1"><input className="w-full rounded px-2 py-1" value={row.chapterTitle} onChange={(e) => setSmartRows((prev) => prev.map((r, idx) => (idx === i ? { ...r, chapterTitle: e.target.value } : r)))} /></td>
+                <td className="p-1">
+                  <select className="rounded px-2 py-1" value={row.status} onChange={(e) => setSmartRows((prev) => prev.map((r, idx) => (idx === i ? { ...r, status: e.target.value as SmartRow["status"] } : r)))}>
+                    <option value="included">Included</option>
+                    <option value="partial">Partial</option>
+                    <option value="excluded">Excluded</option>
+                  </select>
+                </td>
+                <td className="p-1"><input className="w-full rounded px-2 py-1" value={row.includedTopics} onChange={(e) => setSmartRows((prev) => prev.map((r, idx) => (idx === i ? { ...r, includedTopics: e.target.value } : r)))} /></td>
+                <td className="p-1"><input className="w-full rounded px-2 py-1" value={row.excludedTopics} onChange={(e) => setSmartRows((prev) => prev.map((r, idx) => (idx === i ? { ...r, excludedTopics: e.target.value } : r)))} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <button type="button" className="btn-ghost mb-4 px-3 py-1 text-xs" onClick={() => setSmartRows((prev) => [...prev, { chapterNo: prev.length + 1, chapterTitle: "", status: "included", includedTopics: "", excludedTopics: "" }])}>
+          Add smart syllabus row
+        </button>
+
+        <h3 className="mb-2 text-sm font-semibold text-slate-200">Pairing Scheme rows</h3>
+        <table className="w-full min-w-[640px] text-left text-sm">
+          <thead>
+            <tr className="text-slate-300">
+              <th className="p-2">Chapter #</th>
+              <th className="p-2">Title</th>
+              <th className="p-2">MCQs</th>
+              <th className="p-2">Short Qs</th>
+              <th className="p-2">Long slot</th>
+              <th className="p-2">Marks</th>
+            </tr>
+          </thead>
+          <tbody>
+            {pairingRows.map((row, i) => (
+              <tr key={`p-${i}`}>
+                <td className="p-1"><input className="w-16 rounded px-2 py-1" value={row.chapterNo} onChange={(e) => setPairingRows((prev) => prev.map((r, idx) => (idx === i ? { ...r, chapterNo: Number(e.target.value) } : r)))} /></td>
+                <td className="p-1"><input className="w-full rounded px-2 py-1" value={row.chapterTitle} onChange={(e) => setPairingRows((prev) => prev.map((r, idx) => (idx === i ? { ...r, chapterTitle: e.target.value } : r)))} /></td>
+                <td className="p-1"><input className="w-16 rounded px-2 py-1" value={row.mcq} onChange={(e) => setPairingRows((prev) => prev.map((r, idx) => (idx === i ? { ...r, mcq: Number(e.target.value) } : r)))} /></td>
+                <td className="p-1"><input className="w-16 rounded px-2 py-1" value={row.short} onChange={(e) => setPairingRows((prev) => prev.map((r, idx) => (idx === i ? { ...r, short: Number(e.target.value) } : r)))} /></td>
+                <td className="p-1"><input className="w-24 rounded px-2 py-1" value={row.longSlot} onChange={(e) => setPairingRows((prev) => prev.map((r, idx) => (idx === i ? { ...r, longSlot: e.target.value } : r)))} /></td>
+                <td className="p-1"><input className="w-16 rounded px-2 py-1" value={row.marks} onChange={(e) => setPairingRows((prev) => prev.map((r, idx) => (idx === i ? { ...r, marks: Number(e.target.value) } : r)))} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-2 text-sm text-slate-200">
+          Live total: {totals.mcq} MCQ · {totals.short} Short · {totals.long} Long · {totals.marks} marks
+        </p>
+        <button type="button" className="btn-ghost mt-2 px-3 py-1 text-xs" onClick={() => setPairingRows((prev) => [...prev, { chapterNo: prev.length + 1, chapterTitle: "", mcq: 0, short: 0, longSlot: "", marks: 0 }])}>
+          Add pairing row
+        </button>
+        <button type="button" className="btn-primary mt-4 px-4 py-2 text-sm" onClick={() => saveScheme(tab)}>
+          Save & Sync to System
+        </button>
         {message ? <p className="mt-2 text-sm text-emerald-200">{message}</p> : null}
       </GlassCard3D>
+
+      <div className="grid gap-4 xl:grid-cols-2">
+        {schemes.map((scheme) => (
+          <GlassCard3D key={scheme.id} className="p-5">
+            <p className="text-xs uppercase text-emerald-200">{scheme.kind} · {scheme.academicYear}</p>
+            <h2 className="text-lg font-semibold text-white">{scheme.nameEn}</h2>
+            <p className="text-sm text-slate-300">{scheme.slug}</p>
+            <div className="mt-3 flex gap-2">
+              <button type="button" className="btn-ghost px-3 py-1 text-xs" onClick={() => editScheme(scheme)}>
+                Edit
+              </button>
+              <button type="button" className="btn-ghost px-3 py-1 text-xs" onClick={() => removeScheme(scheme.id)}>
+                Delete
+              </button>
+            </div>
+          </GlassCard3D>
+        ))}
+      </div>
+
+      <div className="grid gap-4 xl:grid-cols-3">
+        {profiles.filter((profile) => !schemes.some((scheme) => scheme.slug === profile.slug)).map((profile) => (
+          <GlassCard3D key={profile.id} className="p-5">
+            <p className="text-xs font-semibold uppercase text-emerald-200">
+              {profile.profileType.replace("_", " ")} · {profile.academicYear}
+            </p>
+            <h2 className="mt-1 text-lg font-semibold text-white">{profile.nameEn}</h2>
+            <p className="text-sm text-slate-300">{profile.curriculumName}</p>
+            <p className="mt-2 text-sm text-slate-300">{profile.descriptionEn}</p>
+          </GlassCard3D>
+        ))}
+      </div>
     </div>
   );
 }

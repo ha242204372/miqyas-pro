@@ -21,7 +21,7 @@ const NAV = [
   { href: "/builder", label: "Paper Builder", icon: FileStack },
   { href: "/papers", label: "Saved Papers", icon: ClipboardList },
   { href: "/mock", label: "Mock Exams", icon: Timer },
-  { href: "/questions", label: "Question Bank", icon: BookOpen },
+  { href: "/bank", label: "Question Bank", icon: BookOpen },
   { href: "/ingest", label: "Book & Image Ingest", icon: ScanText },
   { href: "/syllabi", label: "ALP & Blueprints", icon: Library },
   { href: "/e-sheet", label: "E-Sheet 2027", icon: ClipboardList },

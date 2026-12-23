@@ -217,6 +217,10 @@ export const questions = pgTable(
     isCustom: boolean("is_custom").notNull().default(false),
     sloId: uuid("slo_id"),
     syllabusTags: text("syllabus_tags").array().notNull().default([]),
+    smartSyllabusStatus: smartSyllabusStatusEnum("smart_syllabus_status")
+      .notNull()
+      .default("included"),
+    smartSyllabus2027: boolean("smart_syllabus_2027").notNull().default(false),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   },
   (t) => [
@@ -610,5 +614,32 @@ export const lessonPlans = pgTable(
   (t) => [
     index("lesson_plans_institute_idx").on(t.instituteId),
     uniqueIndex("lesson_plans_institute_title_uidx").on(t.instituteId, t.title),
+  ],
+);
+
+export const syllabusSchemes = pgTable(
+  "syllabus_schemes",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    instituteId: uuid("institute_id")
+      .notNull()
+      .references(() => institutes.id, { onDelete: "cascade" }),
+    curriculumId: uuid("curriculum_id")
+      .notNull()
+      .references(() => curricula.id, { onDelete: "cascade" }),
+    subjectId: uuid("subject_id").references(() => subjects.id, { onDelete: "set null" }),
+    profileId: uuid("profile_id").references(() => syllabusProfiles.id, { onDelete: "set null" }),
+    slug: text("slug").notNull(),
+    nameEn: text("name_en").notNull(),
+    kind: text("kind").notNull().default("smart_syllabus"),
+    academicYear: text("academic_year").notNull().default("2027"),
+    source: text("source").notNull().default("manual"),
+    rowsJson: jsonb("rows_json").$type<Record<string, unknown>[]>().notNull().default([]),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("syllabus_schemes_institute_slug_uidx").on(t.instituteId, t.slug),
+    index("syllabus_schemes_institute_idx").on(t.instituteId),
   ],
 );
