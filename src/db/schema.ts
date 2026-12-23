@@ -215,7 +215,7 @@ export const questions = pgTable(
     explanationAr: text("explanation_ar"),
     boardTag: text("board_tag"),
     isCustom: boolean("is_custom").notNull().default(false),
-    sloId: uuid("slo_id"),
+    sloId: uuid("slo_id").references(() => learningOutcomes.id, { onDelete: "set null" }),
     syllabusTags: text("syllabus_tags").array().notNull().default([]),
     smartSyllabusStatus: smartSyllabusStatusEnum("smart_syllabus_status")
       .notNull()
@@ -508,15 +508,6 @@ export const schools = pgTable(
       .notNull()
       .references(() => institutes.id, { onDelete: "cascade" }),
     nameEn: text("name_en").notNull(),
-    nameUr: text("name_ur").notNull().default(""),
-    nameAr: text("name_ar").notNull().default(""),
-    tagline: text("tagline"),
-    address: text("address"),
-    contactWhatsapp: text("contact_whatsapp"),
-    logoData: text("logo_data"),
-    watermarkText: text("watermark_text"),
-    watermarkOpacity: real("watermark_opacity").notNull().default(0.07),
-    headerStyle: text("header_style").notNull().default("classic"),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   },
   (t) => [uniqueIndex("schools_institute_uidx").on(t.instituteId)],

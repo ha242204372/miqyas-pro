@@ -10,15 +10,32 @@ import {
   users,
 } from "@/db/schema";
 import { hashPassword } from "@/lib/auth";
+import { getBranding } from "@/lib/branding";
 import { error, json, withUser } from "@/lib/http";
 
 export async function GET() {
   const auth = await withUser();
   if (auth.response) return auth.response;
 
-  const school = (
+  const schoolRow = (
     await db.select().from(schools).where(eq(schools.instituteId, auth.user.instituteId)).limit(1)
   )[0];
+  const branding = await getBranding(auth.user.instituteId);
+  const school = schoolRow
+    ? {
+        ...schoolRow,
+        nameEn: branding.nameEn || schoolRow.nameEn,
+        nameUr: branding.nameUr,
+        nameAr: branding.nameAr,
+        tagline: branding.tagline,
+        address: branding.address,
+        contactWhatsapp: branding.contactWhatsapp,
+        logoData: branding.logoData,
+        watermarkText: branding.watermarkText,
+        watermarkOpacity: branding.watermarkOpacity,
+        headerStyle: branding.headerStyle,
+      }
+    : null;
   const staff = await db
     .select({
       id: users.id,

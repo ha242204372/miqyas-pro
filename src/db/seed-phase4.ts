@@ -40,15 +40,6 @@ export async function seedPhase4(db: Db, instituteId: string, adminId: string) {
   const schoolValues = {
     instituteId,
     nameEn: "Miqyas Demo Academy",
-    nameUr: "مقیاس ڈیمو اکیڈمی",
-    nameAr: "أكاديمية مقياس التجريبية",
-    tagline: "Pakistan + GCC assessment suite",
-    address: "Lahore, Pakistan",
-    contactWhatsapp: "0300-0000000",
-    logoData: "/logo.svg",
-    watermarkText: "Miqyas Pro",
-    watermarkOpacity: 0.07,
-    headerStyle: "classic",
   };
 
   let school = (await db.select().from(schools).where(eq(schools.instituteId, instituteId)).limit(1))[0];
@@ -62,15 +53,15 @@ export async function seedPhase4(db: Db, instituteId: string, adminId: string) {
     instituteId,
     schoolId: school.id,
     nameEn: schoolValues.nameEn,
-    nameUr: schoolValues.nameUr,
-    nameAr: schoolValues.nameAr,
-    tagline: schoolValues.tagline,
-    address: schoolValues.address,
-    contactWhatsapp: schoolValues.contactWhatsapp,
-    logoData: schoolValues.logoData,
-    watermarkText: schoolValues.watermarkText,
-    watermarkOpacity: schoolValues.watermarkOpacity,
-    headerStyle: schoolValues.headerStyle,
+    nameUr: "مقیاس ڈیمو اکیڈمی",
+    nameAr: "أكاديمية مقياس التجريبية",
+    tagline: "Pakistan + GCC assessment suite",
+    address: "Lahore, Pakistan",
+    contactWhatsapp: "0300-0000000",
+    logoData: "/logo.svg",
+    watermarkText: "Miqyas Pro",
+    watermarkOpacity: 0.07,
+    headerStyle: "classic",
     updatedAt: new Date(),
   };
   const existingBrand = (

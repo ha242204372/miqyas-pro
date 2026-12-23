@@ -42,21 +42,13 @@ export async function PUT(request: Request) {
     await db.select().from(schools).where(eq(schools.instituteId, auth.user.instituteId)).limit(1)
   )[0];
   if (school) {
-    await db
-      .update(schools)
-      .set({
-        nameEn: values.nameEn,
-        nameUr: values.nameUr,
-        nameAr: values.nameAr,
-        tagline: values.tagline,
-        address: values.address,
-        contactWhatsapp: values.contactWhatsapp,
-        logoData: values.logoData,
-        watermarkText: values.watermarkText,
-        watermarkOpacity: values.watermarkOpacity,
-        headerStyle: values.headerStyle,
-      })
-      .where(eq(schools.id, school.id));
+    await db.update(schools).set({ nameEn: values.nameEn }).where(eq(schools.id, school.id));
+    if (!existing?.schoolId) {
+      await db
+        .update(brandingSettings)
+        .set({ schoolId: school.id })
+        .where(eq(brandingSettings.instituteId, auth.user.instituteId));
+    }
   }
 
   return json({ branding: await getBranding(auth.user.instituteId) });
