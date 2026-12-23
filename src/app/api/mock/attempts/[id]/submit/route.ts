@@ -7,9 +7,11 @@ import {
   mockAttempts,
   mockExamQuestions,
   mockExams,
+  questionAnswers,
   questions,
 } from "@/db/schema";
 import { error, json } from "@/lib/http";
+import { resolveAnswer } from "@/lib/question-answers";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -30,6 +32,7 @@ export async function POST(request: Request, ctx: Ctx) {
   const qRows = await db
     .select({
       question: questions,
+      answer: questionAnswers,
       marks: mockExamQuestions.marks,
       chapterName: chapters.nameEn,
       sloCode: learningOutcomes.code,
@@ -39,6 +42,7 @@ export async function POST(request: Request, ctx: Ctx) {
     })
     .from(mockExamQuestions)
     .innerJoin(questions, eq(mockExamQuestions.questionId, questions.id))
+    .leftJoin(questionAnswers, eq(questionAnswers.questionId, questions.id))
     .innerJoin(chapters, eq(questions.chapterId, chapters.id))
     .leftJoin(learningOutcomes, eq(questions.sloId, learningOutcomes.id))
     .where(eq(mockExamQuestions.mockExamId, attempt.mockExamId));
@@ -53,10 +57,11 @@ export async function POST(request: Request, ctx: Ctx) {
   for (const row of qRows) {
     const given = answerMap.get(row.question.id);
     const selected = given?.selectedOptionIndex ?? null;
+    const key = resolveAnswer(row.question, row.answer);
     const isCorrect =
       selected !== null &&
-      row.question.correctOptionIndex !== null &&
-      selected === row.question.correctOptionIndex;
+      key.correctOptionIndex !== null &&
+      selected === key.correctOptionIndex;
     if (isCorrect) score += row.marks;
     const chapter = row.chapterName;
     breakdown[chapter] ??= { correct: 0, total: 0, accuracy: 0 };
@@ -102,10 +107,11 @@ export async function POST(request: Request, ctx: Ctx) {
       optionsUr: row.question.optionsUr,
       optionsAr: row.question.optionsAr,
       selectedOptionIndex: selected,
-      correctOptionIndex: row.question.correctOptionIndex,
+      correctOptionIndex: key.correctOptionIndex,
       isCorrect,
-      explanationEn: row.question.explanationEn,
-      explanationAr: row.question.explanationAr,
+      explanationEn: key.explanationEn,
+      explanationUr: key.explanationUr ?? null,
+      explanationAr: key.explanationAr,
       marks: row.marks,
     });
   }

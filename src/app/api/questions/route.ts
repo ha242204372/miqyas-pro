@@ -3,6 +3,7 @@ import { chapters, questions } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { error, json, withUser } from "@/lib/http";
 import { queryQuestions } from "@/lib/questions";
+import { upsertQuestionAnswer } from "@/lib/question-answers";
 
 export async function GET(request: Request) {
   const auth = await withUser();
@@ -78,5 +79,13 @@ export async function POST(request: Request) {
       isCustom: true,
     })
     .returning();
+  await upsertQuestionAnswer(inserted[0].id, {
+    correctOptionIndex: inserted[0].correctOptionIndex,
+    answerKeyEn: inserted[0].answerKeyEn,
+    answerKeyUr: inserted[0].answerKeyUr,
+    answerKeyAr: inserted[0].answerKeyAr,
+    explanationEn: inserted[0].explanationEn,
+    explanationAr: inserted[0].explanationAr,
+  });
   return json({ question: inserted[0] }, 201);
 }

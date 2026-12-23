@@ -38,6 +38,7 @@ export async function GET(_request: Request, ctx: Ctx) {
       answerKeyUr: null,
       answerKeyAr: null,
       explanationEn: null,
+      explanationUr: null,
       explanationAr: null,
     }));
 

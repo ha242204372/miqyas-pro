@@ -831,6 +831,10 @@ async function main() {
   const { seedPhase4 } = await import("./seed-phase4");
   await seedPhase4(db, institute.id, adminId!);
   await seedOfficialSchemes(db, institute.id);
+  const { seedBio9Chapter2 } = await import("./seed-bio9-ch2");
+  await seedBio9Chapter2(db, institute.id);
+  const { backfillMissingQuestionAnswers } = await import("../lib/question-answers");
+  await backfillMissingQuestionAnswers();
 
   const qCount = await db.select().from(questions);
   const tagged = qCount.filter((q) => (q.syllabusTags ?? []).length > 0).length;

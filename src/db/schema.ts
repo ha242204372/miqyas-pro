@@ -233,6 +233,27 @@ export const questions = pgTable(
   ],
 );
 
+export const questionAnswers = pgTable(
+  "question_answers",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    questionId: uuid("question_id")
+      .notNull()
+      .references(() => questions.id, { onDelete: "cascade" }),
+    correctOptionIndex: integer("correct_option_index"),
+    correctOptionLetter: text("correct_option_letter"),
+    answerKeyEn: text("answer_key_en"),
+    answerKeyUr: text("answer_key_ur"),
+    answerKeyAr: text("answer_key_ar"),
+    explanationEn: text("explanation_en"),
+    explanationUr: text("explanation_ur"),
+    explanationAr: text("explanation_ar"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [uniqueIndex("question_answers_question_id_uidx").on(t.questionId)],
+);
+
 export const papers = pgTable(
   "papers",
   {

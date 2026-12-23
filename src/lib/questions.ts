@@ -1,6 +1,7 @@
 import { and, eq, ilike, inArray, or, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { chapters, curricula, grades, questions, subjects } from "@/db/schema";
+import { chapters, curricula, grades, questionAnswers, questions, subjects } from "@/db/schema";
+import { resolveAnswer } from "./question-answers";
 import type { QuestionDTO } from "./types";
 
 export function mapQuestion(row: {
@@ -10,8 +11,10 @@ export function mapQuestion(row: {
   curriculumName?: string | null;
   region?: "PK" | "GCC" | null;
   smartSyllabusStatus?: "included" | "partial" | "excluded" | null;
+  answer?: typeof questionAnswers.$inferSelect | null;
 }): QuestionDTO {
   const q = row.question;
+  const answer = resolveAnswer(q, row.answer);
   return {
     id: q.id,
     chapterId: q.chapterId,
@@ -25,12 +28,13 @@ export function mapQuestion(row: {
     optionsEn: q.optionsEn,
     optionsUr: q.optionsUr,
     optionsAr: q.optionsAr,
-    correctOptionIndex: q.correctOptionIndex,
-    answerKeyEn: q.answerKeyEn,
-    answerKeyUr: q.answerKeyUr,
-    answerKeyAr: q.answerKeyAr,
-    explanationEn: q.explanationEn,
-    explanationAr: q.explanationAr,
+    correctOptionIndex: answer.correctOptionIndex,
+    answerKeyEn: answer.answerKeyEn,
+    answerKeyUr: answer.answerKeyUr,
+    answerKeyAr: answer.answerKeyAr,
+    explanationEn: answer.explanationEn,
+    explanationUr: answer.explanationUr ?? null,
+    explanationAr: answer.explanationAr,
     boardTag: q.boardTag,
     isCustom: q.isCustom,
     sloId: q.sloId,
@@ -91,6 +95,7 @@ export async function queryQuestions(filters: {
   const rows = await db
     .select({
       question: questions,
+      answer: questionAnswers,
       chapterName: chapters.nameEn,
       smartSyllabusStatus: chapters.smartSyllabusStatus,
       subjectName: subjects.nameEn,
@@ -98,6 +103,7 @@ export async function queryQuestions(filters: {
       region: curricula.region,
     })
     .from(questions)
+    .leftJoin(questionAnswers, eq(questionAnswers.questionId, questions.id))
     .innerJoin(chapters, eq(questions.chapterId, chapters.id))
     .innerJoin(subjects, eq(chapters.subjectId, subjects.id))
     .innerJoin(grades, eq(subjects.gradeId, grades.id))

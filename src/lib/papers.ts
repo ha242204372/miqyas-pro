@@ -5,6 +5,7 @@ import {
   curricula,
   paperQuestions,
   papers,
+  questionAnswers,
   questions,
   subjects,
 } from "@/db/schema";
@@ -31,12 +32,14 @@ export async function getPaperById(id: string, instituteId?: string): Promise<Pa
   const qRows = await db
     .select({
       question: questions,
+      answer: questionAnswers,
       sortOrder: paperQuestions.sortOrder,
       marksOverride: paperQuestions.marksOverride,
       chapterName: chapters.nameEn,
     })
     .from(paperQuestions)
     .innerJoin(questions, eq(paperQuestions.questionId, questions.id))
+    .leftJoin(questionAnswers, eq(questionAnswers.questionId, questions.id))
     .innerJoin(chapters, eq(questions.chapterId, chapters.id))
     .where(eq(paperQuestions.paperId, id));
 
@@ -69,7 +72,7 @@ export async function getPaperById(id: string, instituteId?: string): Promise<Pa
     questions: qRows
       .sort((a, b) => a.sortOrder - b.sortOrder)
       .map((r) => ({
-        ...mapQuestion({ question: r.question, chapterName: r.chapterName }),
+        ...mapQuestion({ question: r.question, answer: r.answer, chapterName: r.chapterName }),
         sortOrder: r.sortOrder,
         marksOverride: r.marksOverride,
       })),

@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { aiQuestionDrafts, chapters, curricula, grades, knowledgeSources, questions, subjects } from "@/db/schema";
 import { error, json, withUser } from "@/lib/http";
+import { upsertQuestionAnswer } from "@/lib/question-answers";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -50,6 +51,14 @@ export async function POST(_request: Request, ctx: Ctx) {
       syllabusTags: draft.syllabusTags ?? [],
     })
     .returning();
+  await upsertQuestionAnswer(inserted[0].id, {
+    correctOptionIndex: inserted[0].correctOptionIndex,
+    answerKeyEn: inserted[0].answerKeyEn,
+    answerKeyUr: inserted[0].answerKeyUr,
+    answerKeyAr: inserted[0].answerKeyAr,
+    explanationEn: inserted[0].explanationEn,
+    explanationAr: inserted[0].explanationAr,
+  });
 
   await db.update(aiQuestionDrafts).set({ status: "approved" }).where(eq(aiQuestionDrafts.id, id));
   await db

@@ -58,6 +58,7 @@ Seeded mock access codes:
 - `GAT-QUANT-1` — Saudi Qudurat Quantitative Mock #1
 - `PTB-PHY-9` — PTB Class 9 Physics Dual-Medium Test
 - `IGCSE-PHY-1` — IGCSE Physics Core Mock
+- `BIO9-CH2` — PTB Class 9 Biology Chapter 2 Biodiversity (42 MCQs, 45 minutes)
 
 ## Scripts
 
@@ -79,7 +80,7 @@ PostgreSQL 17 is the compose database image. The app reads only `DATABASE_URL`.
 
 ## Architecture notes
 
-- Schema lives in `src/db/schema.ts` with matching SQL in `drizzle/0000_init.sql` through `drizzle/0005_strict_3nf_cleanup.sql`. White-label branding is stored only in `branding_settings`.
+- Schema lives in `src/db/schema.ts` with matching SQL in `drizzle/0000_init.sql` through `drizzle/0006_question_answers.sql`. White-label branding is stored only in `branding_settings`. Answer keys and explanations are stored in `question_answers`.
 - `/ingest` extracts questions from images or pasted text; `/syllabi` manages ALP and blueprint profiles, official Grades 9–12 presets, and the hosted PECTAA PDF library
 - `scripts/db-setup.mjs` creates the database if needed, applies migrations, then seeds
 - Papers are saved only when you click **Save Paper**

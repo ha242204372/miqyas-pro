@@ -60,6 +60,7 @@ export type QuestionDTO = {
   answerKeyUr: string | null;
   answerKeyAr: string | null;
   explanationEn: string | null;
+  explanationUr?: string | null;
   explanationAr: string | null;
   boardTag: string | null;
   isCustom: boolean;
