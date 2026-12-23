@@ -18,6 +18,7 @@ export async function GET(request: Request) {
     type: url.searchParams.get("type"),
     difficulty: url.searchParams.get("difficulty"),
     search: url.searchParams.get("search"),
+    syllabusTag: url.searchParams.get("syllabusTag"),
     limit: Number(url.searchParams.get("limit") ?? 200),
   });
   return json({ questions: items });

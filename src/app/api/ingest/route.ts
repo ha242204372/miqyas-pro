@@ -1,0 +1,113 @@
+import { desc, eq } from "drizzle-orm";
+import { db } from "@/db";
+import { aiQuestionDrafts, knowledgeSources, questions } from "@/db/schema";
+import { extractQuestions, extractorBadge, extractorMode, similarity } from "@/lib/ai-extractor";
+import { error, json, withUser } from "@/lib/http";
+
+export async function GET() {
+  const auth = await withUser();
+  if (auth.response) return auth.response;
+  const sources = await db
+    .select()
+    .from(knowledgeSources)
+    .where(eq(knowledgeSources.instituteId, auth.user.instituteId))
+    .orderBy(desc(knowledgeSources.createdAt));
+  const drafts = await db
+    .select()
+    .from(aiQuestionDrafts)
+    .orderBy(desc(aiQuestionDrafts.createdAt));
+  return json({
+    mode: extractorMode(),
+    badge: extractorBadge(extractorMode()),
+    sources,
+    drafts,
+  });
+}
+
+export async function POST(request: Request) {
+  const auth = await withUser();
+  if (auth.response) return auth.response;
+  const body = (await request.json()) as {
+    title?: string;
+    curriculumId?: string;
+    subjectId?: string;
+    chapterId?: string;
+    syllabusTag?: string;
+    sourceType?: "book_image" | "past_paper_image" | "syllabus_text" | "raw_text";
+    fileName?: string;
+    mimeType?: string;
+    imageDataUrl?: string;
+    text?: string;
+  };
+  if (!body.curriculumId) return error("curriculumId is required");
+  if (!body.text && !body.imageDataUrl) return error("Provide an image or pasted text");
+
+  const extracted = await extractQuestions({
+    text: body.text,
+    imageDataUrl: body.imageDataUrl,
+  });
+
+  const source = (
+    await db
+      .insert(knowledgeSources)
+      .values({
+        instituteId: auth.user.instituteId,
+        curriculumId: body.curriculumId,
+        subjectId: body.subjectId || null,
+        title: body.title || body.fileName || "Untitled source",
+        sourceType: body.sourceType ?? (body.imageDataUrl ? "book_image" : "raw_text"),
+        fileName: body.fileName || null,
+        mimeType: body.mimeType || null,
+        imageDataUrl: body.imageDataUrl || null,
+        extractedText: body.text || extracted.drafts.map((d) => d.stemEn).join("\n\n") || null,
+        status: extracted.drafts.length ? "processed" : "pending",
+      })
+      .returning()
+  )[0];
+
+  const existing = await db.select({ id: questions.id, stemEn: questions.stemEn }).from(questions);
+  const created = [];
+  for (const draft of extracted.drafts) {
+    let best = { score: 0, id: null as string | null };
+    for (const q of existing) {
+      const score = similarity(draft.stemEn, q.stemEn);
+      if (score > best.score) best = { score, id: q.id };
+    }
+    const inserted = await db
+      .insert(aiQuestionDrafts)
+      .values({
+        sourceId: source.id,
+        chapterId: body.chapterId || null,
+        questionType: draft.questionType,
+        difficulty: draft.difficulty,
+        marks: draft.marks,
+        stemEn: draft.stemEn,
+        stemUr: draft.stemUr ?? null,
+        stemAr: draft.stemAr ?? null,
+        optionsEn: draft.optionsEn ?? null,
+        optionsUr: draft.optionsUr ?? null,
+        optionsAr: draft.optionsAr ?? null,
+        correctOptionIndex: draft.correctOptionIndex ?? null,
+        answerKeyEn: draft.answerKeyEn ?? null,
+        answerKeyUr: draft.answerKeyUr ?? null,
+        answerKeyAr: draft.answerKeyAr ?? null,
+        explanationEn: draft.explanationEn ?? null,
+        explanationAr: draft.explanationAr ?? null,
+        latexValid: draft.latexValid,
+        duplicateScore: Number(best.score.toFixed(3)),
+        duplicateOfQuestionId: best.score >= 0.72 ? best.id : null,
+        syllabusTags: body.syllabusTag ? [body.syllabusTag] : [],
+        status: "pending_review",
+      })
+      .returning();
+    if (inserted[0]) created.push(inserted[0]);
+  }
+
+  return json({
+    source,
+    drafts: created,
+    mode: extracted.mode,
+    badge: extractorBadge(extracted.mode),
+    note: extracted.note ?? null,
+  });
+}

@@ -62,6 +62,8 @@ export type QuestionDTO = {
   explanationAr: string | null;
   boardTag: string | null;
   isCustom: boolean;
+  sloId?: string | null;
+  syllabusTags?: string[];
   chapterName?: string;
   subjectName?: string;
   curriculumName?: string;

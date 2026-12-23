@@ -9,7 +9,9 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  ScanText,
   Timer,
+  Library,
   X,
 } from "lucide-react";
 import { useState } from "react";
@@ -20,6 +22,8 @@ const NAV = [
   { href: "/papers", label: "Saved Papers", icon: ClipboardList },
   { href: "/mock", label: "Mock Exams", icon: Timer },
   { href: "/questions", label: "Question Bank", icon: BookOpen },
+  { href: "/ingest", label: "Book & Image Ingest", icon: ScanText },
+  { href: "/syllabi", label: "ALP & Blueprints", icon: Library },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {

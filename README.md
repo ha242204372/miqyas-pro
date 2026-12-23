@@ -4,6 +4,8 @@ Production-grade Pakistan + GCC exam paper generator and online timed mock exam 
 
 Phase 1 rebuilds the PakTestSolutions workflow and adds GCC curricula (Saudi Qudurat, Saudi Tahsili, Cambridge IGCSE / O & A Levels, UAE EmSAT) plus interactive auto-graded mock exams.
 
+Phase 2 adds SLOs, ALP / pairing / GCC blueprint profiles, book-image-text ingestion, and a review queue. Extraction uses `AI_API_KEY` / `AI_BASE_URL` / `AI_MODEL` when configured, otherwise a local structured parser.
+
 ## Stack (portable, no vendor lock-in)
 
 - Next.js 15 App Router, React 19, TypeScript, Tailwind CSS v4, KaTeX
@@ -77,7 +79,8 @@ PostgreSQL 17 is the compose database image. The app reads only `DATABASE_URL`.
 
 ## Architecture notes
 
-- Schema lives in `src/db/schema.ts` with matching SQL in `drizzle/0000_init.sql`
+- Schema lives in `src/db/schema.ts` with matching SQL in `drizzle/0000_init.sql` and `drizzle/0001_phase2_knowledge.sql`
+- `/ingest` extracts questions from images or pasted text; `/syllabi` manages ALP and blueprint profiles
 - `scripts/db-setup.mjs` creates the database if needed, applies migrations, then seeds
 - Papers are saved only when you click **Save Paper**
 - DOCX export: `GET /api/papers/[id]/export/docx`

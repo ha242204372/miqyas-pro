@@ -748,8 +748,12 @@ async function main() {
     totalMarks: igcsePaper.totalMarks,
   });
 
+  const { seedPhase2 } = await import("./seed-phase2");
+  await seedPhase2(db, institute.id);
+
   const qCount = await db.select().from(questions);
-  console.log(`Seed complete. Questions: ${qCount.length}`);
+  const tagged = qCount.filter((q) => (q.syllabusTags ?? []).length > 0).length;
+  console.log(`Seed complete. Questions: ${qCount.length}. Tagged: ${tagged}`);
   await pool.end();
 }
 

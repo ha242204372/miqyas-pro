@@ -35,6 +35,8 @@ function BuilderInner() {
   const [drawer, setDrawer] = useState(false);
   const [message, setMessage] = useState("");
   const [instituteName, setInstituteName] = useState("Miqyas Demo Academy");
+  const [syllabusTag, setSyllabusTag] = useState("");
+  const [profiles, setProfiles] = useState<{ slug: string; nameEn: string }[]>([]);
 
   useEffect(() => {
     fetch("/api/catalog")
@@ -56,6 +58,9 @@ function BuilderInner() {
           setMedium("dual_en_ur");
         }
       });
+    fetch("/api/syllabi")
+      .then((r) => r.json())
+      .then((d) => setProfiles((d.profiles ?? []).map((p: { slug: string; nameEn: string }) => ({ slug: p.slug, nameEn: p.nameEn }))));
     fetch("/api/auth/me")
       .then((r) => r.json())
       .then((d) => {
@@ -94,6 +99,7 @@ function BuilderInner() {
     if (!chapterIds.length) return;
     const qs = new URLSearchParams({ chapterIds: chapterIds.join(",") });
     if (difficulty) qs.set("difficulty", difficulty);
+    if (syllabusTag) qs.set("syllabusTag", syllabusTag);
     fetch(`/api/questions?${qs}`)
       .then((r) => r.json())
       .then((d) => {
@@ -101,7 +107,7 @@ function BuilderInner() {
         setBank(items);
         setSelected((prev) => (prev.length ? prev : items.filter((q) => q.questionType === "mcq").slice(0, 6).map((q) => q.id)));
       });
-  }, [chapterIds, difficulty]);
+  }, [chapterIds, difficulty, syllabusTag]);
 
   const selectedQuestions = useMemo(() => {
     const map = new Map(bank.map((q) => [q.id, q]));
@@ -119,6 +125,33 @@ function BuilderInner() {
     const picked = pool.slice(0, autoCount).map((q) => q.id);
     setSelected(picked);
     markDirty();
+  }
+
+  async function generateByBlueprint() {
+    if (!syllabusTag) {
+      setMessage("Select a syllabus / ALP profile first.");
+      return;
+    }
+    const res = await fetch("/api/syllabi/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ slug: syllabusTag, chapterIds, subjectId }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      setMessage(data.error ?? "Blueprint generation failed");
+      return;
+    }
+    setSelected(data.questionIds ?? []);
+    if (data.questions?.length) {
+      setBank((prev) => {
+        const map = new Map(prev.map((q) => [q.id, q]));
+        for (const q of data.questions) map.set(q.id, q);
+        return Array.from(map.values());
+      });
+    }
+    markDirty();
+    setMessage(`Blueprint selected ${data.questionIds?.length ?? 0} questions.`);
   }
 
   async function savePaper() {
@@ -255,6 +288,24 @@ function BuilderInner() {
           ))}
         </select>
       </label>
+      <label className="block text-sm">
+        Syllabus / ALP filter
+        <select
+          className="mt-1 w-full rounded-xl px-3 py-2"
+          value={syllabusTag}
+          onChange={(e) => {
+            setSyllabusTag(e.target.value);
+            setSelected([]);
+          }}
+        >
+          <option value="">All Syllabus</option>
+          {profiles.map((p) => (
+            <option key={p.slug} value={p.slug}>
+              {p.nameEn}
+            </option>
+          ))}
+        </select>
+      </label>
       <div>
         <p className="mb-2 text-sm font-medium">Chapters</p>
         <div className="max-h-40 space-y-1 overflow-auto rounded-xl border p-2">
@@ -300,8 +351,11 @@ function BuilderInner() {
         </label>
       </div>
           <button type="button" onClick={autoPick} className="btn-ghost w-full py-2 text-sm">
-        Auto-pick questions
-      </button>
+            Auto-pick questions
+          </button>
+          <button type="button" onClick={generateByBlueprint} className="btn-primary w-full py-2 text-sm">
+            Auto-Generate by Blueprint
+          </button>
       <div className="max-h-56 space-y-2 overflow-auto rounded-xl border p-2">
         {bank.map((q) => (
           <label key={q.id} className="flex items-start gap-2 text-xs">

@@ -32,6 +32,8 @@ export function mapQuestion(row: {
     explanationAr: q.explanationAr,
     boardTag: q.boardTag,
     isCustom: q.isCustom,
+    sloId: q.sloId,
+    syllabusTags: q.syllabusTags ?? [],
     chapterName: row.chapterName ?? undefined,
     subjectName: row.subjectName ?? undefined,
     curriculumName: row.curriculumName ?? undefined,
@@ -48,6 +50,7 @@ export async function queryQuestions(filters: {
   type?: string | null;
   difficulty?: string | null;
   search?: string | null;
+  syllabusTag?: string | null;
   limit?: number;
 }) {
   const conditions = [];
@@ -67,6 +70,9 @@ export async function queryQuestions(filters: {
     filters.difficulty === "hard"
   ) {
     conditions.push(eq(questions.difficulty, filters.difficulty));
+  }
+  if (filters.syllabusTag) {
+    conditions.push(sql`${filters.syllabusTag} = ANY(${questions.syllabusTags})`);
   }
   if (filters.search) {
     const term = `%${filters.search}%`;
