@@ -7,6 +7,7 @@ import { ScaledPreview } from "@/components/ScaledPreview";
 import { BidiMath } from "@/components/BidiMath";
 import type { CatalogCurriculum, Medium, QuestionDTO } from "@/lib/types";
 import { buildPaperSet, SET_LABELS, type PaperSetLabel } from "@/lib/paper-sets";
+import { formatPaperDuration, paperDurationMinutes } from "@/lib/paper-duration";
 
 type Profile = {
   slug: string;
@@ -74,8 +75,8 @@ function BuilderInner() {
   const orPairing = false;
   const answerSpace = "normal";
   const twoUp = false;
-  const showRubric = true;
   const showQr = true;
+  const [durationMinutes, setDurationMinutes] = useState("");
   const [mockLink, setMockLink] = useState("");
   const [busy, setBusy] = useState(false);
   const [filled, setFilled] = useState({ mcq: 0, short: 0, long: 0 });
@@ -129,8 +130,12 @@ function BuilderInner() {
         setWatermark(p.watermarkText ?? "");
         setShowAnswerKey(p.showAnswerKey);
         setShowOmr(p.showOmrSheet);
+        const savedDuration = paperDurationMinutes(p.studioJson);
+        setDurationMinutes(savedDuration ? String(savedDuration) : "");
         setSelected((p.questions ?? []).map((q: QuestionDTO) => q.id));
         setBank(p.questions ?? []);
+        const loadedChapters = [...new Set(((p.questions ?? []) as QuestionDTO[]).map((q) => q.chapterId).filter((id): id is string => Boolean(id)))];
+        if (loadedChapters.length) setChapterIds(loadedChapters);
         setStep(3);
         setDirty(false);
       });
@@ -146,7 +151,7 @@ function BuilderInner() {
 
   useEffect(() => {
     if (!chapterIds.length) {
-      setBank([]);
+      if (!paperId) setBank([]);
       return;
     }
     const qs = new URLSearchParams({ chapterIds: chapterIds.join(","), limit: "400" });
@@ -154,7 +159,7 @@ function BuilderInner() {
     fetch(`/api/questions?${qs}`)
       .then((r) => r.json())
       .then((d) => setBank((d.questions ?? []) as QuestionDTO[]));
-  }, [chapterIds, subjectId]);
+  }, [chapterIds, subjectId, paperId]);
 
   const selectedQuestions = useMemo(() => {
     const map = new Map(bank.map((q) => [q.id, q]));
@@ -267,20 +272,33 @@ function BuilderInner() {
       showAnswerKey,
       showOmrSheet: showOmr,
       questionIds: selected,
-      headerJson: { institute: instituteName },
+      headerJson: {
+        institute: instituteName,
+        classLabel: (grade?.nameEn ?? "").replace(/^Class\s+/i, ""),
+        subjectLabel: subject?.nameEn ?? "",
+      },
       setCount,
       orPairing,
       answerSpace,
       twoUp,
-      showRubric,
       showQr,
+      studioJson: { durationMinutes: paperDurationMinutes({ durationMinutes }) },
     };
-    const res = await fetch(savedId ? `/api/papers/${savedId}` : "/api/papers", {
-      method: savedId ? "PUT" : "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    const data = await res.json().catch(() => ({ error: "Save failed" }));
+    const save = (body: typeof payload) =>
+      fetch(savedId ? `/api/papers/${savedId}` : "/api/papers", {
+        method: savedId ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+    let res = await save(payload);
+    let data = await res.json().catch(() => ({ error: "Save failed" }));
+    let savedTitle = title;
+    if (res.status === 409 && !savedId) {
+      savedTitle = `${title} ${Date.now()}`;
+      setTitle(savedTitle);
+      res = await save({ ...payload, title: savedTitle });
+      data = await res.json().catch(() => ({ error: "Save failed" }));
+    }
     if (!res.ok) {
       setMessage(data.error ?? "Save failed");
       return null;
@@ -288,7 +306,7 @@ function BuilderInner() {
     const id = data.paper.id as string;
     setSavedId(id);
     setDirty(false);
-    setMessage("Paper saved.");
+    setMessage(savedTitle === title ? "Paper saved." : `Paper saved as “${savedTitle}” because that title already existed.`);
     router.replace(`/builder?paperId=${id}`);
     return id;
   }
@@ -299,7 +317,7 @@ function BuilderInner() {
     const res = await fetch("/api/mock", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ paperId: id, durationMinutes: 30 }),
+      body: JSON.stringify({ paperId: id, durationMinutes: paperDurationMinutes({ durationMinutes }) ?? 30 }),
     });
     const data = await res.json();
     if (!res.ok) {
@@ -454,12 +472,16 @@ function BuilderInner() {
             <a href="/e-sheet" target="_blank" rel="noreferrer" className="btn-ghost px-3 py-2 text-sm">Official PTB 2027 OSM E-Sheet</a>
             <button type="button" className="btn-ghost px-3 py-2 text-sm" onClick={async () => {
               const id = savedId ?? (await savePaper());
-              if (id) window.open(`/api/papers/${id}/export/docx`, "_blank");
-            }}>Export .docx</button>
+              if (id) window.location.href = `/api/papers/${id}/export/pdf?mode=paper&set=${activeSet}`;
+            }}>Download Paper PDF</button>
             <button type="button" className="btn-ghost px-3 py-2 text-sm" onClick={async () => {
               const id = savedId ?? (await savePaper());
-              if (id) window.open(`/api/papers/${id}/export/docx?part=key`, "_blank");
-            }}>Export answer key .docx</button>
+              if (id) window.location.href = `/api/papers/${id}/export/pdf?mode=key&set=${activeSet}`;
+            }}>Download Answer Key PDF</button>
+            <button type="button" className="btn-ghost px-3 py-2 text-sm" onClick={async () => {
+              const id = savedId ?? (await savePaper());
+              if (id) window.open(`/papers/${id}/print`, "_blank");
+            }}>Print A4</button>
             <button type="button" className="btn-emerald px-3 py-2 text-sm" onClick={publishMock}>Publish as Timed CBT Mock Exam</button>
           </div>
           {mockLink ? (
@@ -486,6 +508,9 @@ function BuilderInner() {
                 <option value="1-P">1-P</option>
                 <option value="2-P">2-P</option>
               </select>
+            </label>
+            <label className="text-sm text-slate-100">Time (minutes)
+              <input className="mt-1 w-full rounded-xl px-3 py-2" inputMode="numeric" placeholder="—" value={durationMinutes} onChange={(e) => { setDurationMinutes(e.target.value.replace(/[^\d]/g, "")); markDirty(); }} />
             </label>
             <label className="flex items-end gap-2 text-sm text-slate-100">
               <input type="checkbox" checked={showOmr} onChange={(e) => setShowOmr(e.target.checked)} /> Include OMR
@@ -518,10 +543,9 @@ function BuilderInner() {
                 orPairing={orPairing}
                 answerSpace={answerSpace}
                 twoUp={twoUp}
-                showRubric={showRubric}
                 showAnswerKeySheet={showAnswerKey || answerKeyOnly}
                 answerKeyOnly={answerKeyOnly}
-                durationLabel="45 Min"
+                durationLabel={formatPaperDuration(durationMinutes)}
               />
             </ScaledPreview>
           </div>

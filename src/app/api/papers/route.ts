@@ -55,8 +55,16 @@ export async function POST(request: Request) {
     })
     .returning();
   } catch (err) {
-    const message = err instanceof Error ? err.message : "";
-    if (message.includes("papers_institute_title_uidx") || message.includes("duplicate key")) {
+    const parts: string[] = [];
+    let current: unknown = err;
+    for (let i = 0; i < 4 && current; i += 1) {
+      if (current instanceof Error) parts.push(current.message);
+      if (typeof current === "object" && current && "code" in current) parts.push(String((current as { code?: string }).code));
+      if (typeof current === "object" && current && "constraint" in current) parts.push(String((current as { constraint?: string }).constraint));
+      current = typeof current === "object" && current && "cause" in current ? (current as { cause?: unknown }).cause : null;
+    }
+    const message = parts.join(" ");
+    if (message.includes("23505") || message.includes("papers_institute_title_uidx") || message.includes("duplicate key")) {
       return error("A paper with this title already exists. Rename the paper and save again.", 409);
     }
     throw err;

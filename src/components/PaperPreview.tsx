@@ -211,7 +211,6 @@ export function PaperPreview({
   marginMm = 10,
   setLabel,
   answerSpace = "normal",
-  showRubric = false,
   showAnswerKeySheet = false,
   answerKeyOnly = false,
   durationLabel = "—",
@@ -236,7 +235,6 @@ export function PaperPreview({
   orPairing?: boolean;
   answerSpace?: string;
   twoUp?: boolean;
-  showRubric?: boolean;
   showAnswerKeySheet?: boolean;
   answerKeyOnly?: boolean;
   durationLabel?: string;
@@ -347,30 +345,6 @@ export function PaperPreview({
       ) : null}
 
       {showAnswerKeySheet && !answerKeyOnly ? <AnswerKeyGrid questions={questions} /> : null}
-
-      {showRubric ? (
-        <section className="print-break mt-6">
-          <h2 className="mb-2 text-center text-sm font-bold">Marking Rubric</h2>
-          <table className="w-full border-collapse text-xs">
-            <thead>
-              <tr>
-                <th className="border border-slate-400 p-1">Q</th>
-                <th className="border border-slate-400 p-1">SLO / Topic</th>
-                <th className="border border-slate-400 p-1">Marks</th>
-              </tr>
-            </thead>
-            <tbody>
-              {questions.map((q, i) => (
-                <tr key={q.id}>
-                  <td className="border border-slate-400 p-1">{i + 1}</td>
-                  <td className="border border-slate-400 p-1">{q.chapterName ?? "General"}</td>
-                  <td className="border border-slate-400 p-1">{q.marksOverride ?? q.marks}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
-      ) : null}
     </div>
   );
 }
