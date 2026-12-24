@@ -833,6 +833,8 @@ async function main() {
   await seedOfficialSchemes(db, institute.id);
   const { seedBio9Chapter2 } = await import("./seed-bio9-ch2");
   await seedBio9Chapter2(db, institute.id);
+  const { seedPtbNineToTwelve } = await import("./seed-ptb-9-12");
+  await seedPtbNineToTwelve(db);
   const { backfillMissingQuestionAnswers } = await import("../lib/question-answers");
   await backfillMissingQuestionAnswers();
 
