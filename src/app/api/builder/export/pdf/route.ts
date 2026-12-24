@@ -4,7 +4,9 @@ import { chapters, curricula, questionAnswers, questions, subjects } from "@/db/
 import { eq } from "drizzle-orm";
 import { getBranding } from "@/lib/branding";
 import { error, withUser } from "@/lib/http";
+import { findPdfBrowser, renderUrlToPdf } from "@/lib/paper-pdf";
 import { renderPaperPdfFallback } from "@/lib/paper-pdf-fallback";
+import { dropPaperPreview, storePaperPreview } from "@/lib/paper-preview-store";
 import type { PaperSetLabel } from "@/lib/paper-sets";
 import { mapQuestion } from "@/lib/questions";
 import type { PaperDTO } from "@/lib/types";
@@ -74,14 +76,34 @@ export async function POST(request: Request) {
   };
 
   const branding = await getBranding(auth.user.instituteId);
-  const bytes = await renderPaperPdfFallback({
-    paper,
-    mode,
-    setLabel,
-    instituteName: branding.nameEn || paper.headerJson?.institute || "Miqyas Demo Academy",
-    instituteAddress: branding.address,
-  });
-  if (bytes.subarray(0, 5).toString() !== "%PDF-") return error("PDF export did not produce a valid PDF", 500);
+  const token = storePaperPreview(paper);
+  const printUrl = new URL(`/papers/preview/${token}/print`, url.origin);
+  printUrl.searchParams.set("mode", mode);
+  printUrl.searchParams.set("set", setLabel);
+
+  let bytes: Buffer | null = null;
+  try {
+    const browser = await findPdfBrowser();
+    if (browser) {
+      try {
+        bytes = await renderUrlToPdf(printUrl.toString(), browser);
+      } catch {
+        bytes = null;
+      }
+    }
+    if (!bytes) {
+      bytes = await renderPaperPdfFallback({
+        paper,
+        mode,
+        setLabel,
+        instituteName: branding.nameEn || paper.headerJson?.institute || "Miqyas Demo Academy",
+        instituteAddress: branding.address,
+      });
+    }
+  } finally {
+    dropPaperPreview(token);
+  }
+  if (!bytes || bytes.subarray(0, 5).toString() !== "%PDF-") return error("PDF export did not produce a valid PDF", 500);
   const filename = `${paper.title.replace(/[^\w\-]+/g, "_")}${mode === "key" ? "_answer_key" : ""}.pdf`;
   return new Response(new Uint8Array(bytes), {
     headers: {
