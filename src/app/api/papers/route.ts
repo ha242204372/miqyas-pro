@@ -1,8 +1,23 @@
-import { inArray } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import { paperQuestions, papers, questions } from "@/db/schema";
 import { error, json, withUser } from "@/lib/http";
 import { listPapers } from "@/lib/papers";
+
+async function uniqueTitle(instituteId: string, title: string) {
+  const base = title.trim() || "Untitled paper";
+  let candidate = base;
+  for (let n = 2; n < 1000; n += 1) {
+    const existing = await db
+      .select({ id: papers.id })
+      .from(papers)
+      .where(and(eq(papers.instituteId, instituteId), eq(papers.title, candidate)))
+      .limit(1);
+    if (!existing[0]) return candidate;
+    candidate = `${base} (${n})`;
+  }
+  return `${base} ${Date.now()}`;
+}
 
 export async function GET() {
   const auth = await withUser();
@@ -28,13 +43,14 @@ export async function POST(request: Request) {
   }, 0);
 
   let inserted;
+  const title = await uniqueTitle(auth.user.instituteId, String(body.title));
   try {
     inserted = await db
     .insert(papers)
     .values({
       instituteId: auth.user.instituteId,
       createdBy: auth.user.id,
-      title: body.title,
+      title,
       curriculumId: body.curriculumId,
       subjectId: body.subjectId,
       medium: body.medium ?? "en",
@@ -65,9 +81,35 @@ export async function POST(request: Request) {
     }
     const message = parts.join(" ");
     if (message.includes("23505") || message.includes("papers_institute_title_uidx") || message.includes("duplicate key")) {
-      return error("A paper with this title already exists. Rename the paper and save again.", 409);
+      const retryTitle = `${title} ${Date.now()}`;
+      inserted = await db
+        .insert(papers)
+        .values({
+          instituteId: auth.user.instituteId,
+          createdBy: auth.user.id,
+          title: retryTitle,
+          curriculumId: body.curriculumId,
+          subjectId: body.subjectId,
+          medium: body.medium ?? "en",
+          layoutMode: body.layoutMode ?? "1-P",
+          watermarkText: body.watermarkText ?? null,
+          showAnswerKey: Boolean(body.showAnswerKey),
+          showOmrSheet: Boolean(body.showOmrSheet),
+          totalMarks,
+          status: body.status ?? "draft",
+          headerJson: body.headerJson ?? null,
+          setCount: Number(body.setCount ?? 1),
+          orPairing: Boolean(body.orPairing),
+          answerSpace: body.answerSpace ?? "normal",
+          twoUp: Boolean(body.twoUp),
+          showRubric: Boolean(body.showRubric),
+          showQr: body.showQr !== false,
+          studioJson: body.studioJson ?? null,
+        })
+        .returning();
+    } else {
+      throw err;
     }
-    throw err;
   }
 
   await db.insert(paperQuestions).values(

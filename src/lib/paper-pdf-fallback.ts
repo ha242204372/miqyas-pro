@@ -1,0 +1,176 @@
+import { readFile } from "node:fs/promises";
+import fontkit from "@pdf-lib/fontkit";
+import { PDFDocument, rgb, type PDFFont } from "pdf-lib";
+import { formatPaperDuration, paperDurationMinutes } from "./paper-duration";
+import { buildPaperSet, type PaperSetLabel } from "./paper-sets";
+import type { PaperDTO, QuestionDTO } from "./types";
+import { hasArabicScript, shapeUrdu } from "./urdu-pdf";
+
+type PreviewQuestion = QuestionDTO & { marksOverride?: number | null };
+
+const PAGE = { width: 595.28, height: 841.89 };
+const MARGIN = 32;
+
+function plain(text: string | null | undefined) {
+  return (text ?? "")
+    .replace(/\$\$([\s\S]+?)\$\$/g, "$1")
+    .replace(/\$([^$]+)\$/g, "$1")
+    .replace(/\\mathrm\{([^}]+)\}/g, "$1")
+    .replace(/\\,/g, " ")
+    .replace(/\\ /g, " ")
+    .replace(/[{}]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function wrap(text: string, font: PDFFont, size: number, width: number) {
+  const words = text.split(/\s+/).filter(Boolean);
+  const lines: string[] = [];
+  let current = "";
+  for (const word of words) {
+    const next = current ? `${current} ${word}` : word;
+    if (font.widthOfTextAtSize(next, size) <= width) current = next;
+    else {
+      if (current) lines.push(current);
+      current = word;
+    }
+  }
+  if (current) lines.push(current);
+  return lines.length ? lines : [""];
+}
+
+function answerLetter(q: PreviewQuestion) {
+  if (q.correctOptionIndex === null || q.correctOptionIndex === undefined) return "-";
+  return String.fromCharCode(65 + q.correctOptionIndex);
+}
+
+async function loadFonts(pdf: PDFDocument) {
+  pdf.registerFontkit(fontkit);
+  const latinBytes = await readFile("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf").catch(() => null);
+  const urduBytes = await readFile("/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf").catch(() => null);
+  const latin = latinBytes ? await pdf.embedFont(latinBytes, { subset: true }) : await pdf.embedFont("Helvetica");
+  const urdu = urduBytes ? await pdf.embedFont(urduBytes, { subset: true }) : latin;
+  return { latin, urdu };
+}
+
+export async function renderPaperPdfFallback(input: {
+  paper: PaperDTO;
+  mode: "paper" | "key";
+  setLabel: PaperSetLabel;
+  instituteName: string;
+  instituteAddress?: string | null;
+}) {
+  const pdf = await PDFDocument.create();
+  const fonts = await loadFonts(pdf);
+  const questions = buildPaperSet(input.paper.questions ?? [], input.setLabel, input.paper.id) as PreviewQuestion[];
+  const duration = formatPaperDuration(paperDurationMinutes(input.paper.studioJson));
+  const classLabel = input.paper.headerJson?.classLabel || "";
+  const subjectLabel = input.paper.headerJson?.subjectLabel || input.paper.subjectName || "";
+  const classSubject = [classLabel, subjectLabel ? `(${subjectLabel})` : ""].filter(Boolean).join(" ") || input.paper.title;
+
+  let page = pdf.addPage([PAGE.width, PAGE.height]);
+  let y = PAGE.height - MARGIN;
+
+  const ensure = (needed: number) => {
+    if (y - needed > MARGIN) return;
+    page = pdf.addPage([PAGE.width, PAGE.height]);
+    y = PAGE.height - MARGIN;
+  };
+
+  const draw = (text: string, x: number, size: number, font: PDFFont, color = rgb(0.06, 0.09, 0.16)) => {
+    page.drawText(text, { x, y: y - size, size, font, color });
+  };
+
+  const drawUrdu = (text: string, right: number, size: number) => {
+    const shaped = shapeUrdu(plain(text));
+    const width = fonts.urdu.widthOfTextAtSize(shaped, size);
+    page.drawText(shaped, { x: right - width, y: y - size, size, font: fonts.urdu, color: rgb(0.06, 0.09, 0.16) });
+  };
+
+  // Header
+  draw(input.instituteName.toUpperCase(), MARGIN, 14, fonts.latin);
+  y -= 18;
+  draw(input.instituteAddress || input.paper.title, MARGIN, 9, fonts.latin, rgb(0.28, 0.33, 0.4));
+  const marks = `MARKS  ${input.paper.totalMarks}`;
+  const time = `TIME  ${duration}`;
+  page.drawText(marks, { x: PAGE.width - MARGIN - fonts.latin.widthOfTextAtSize(marks, 10), y: PAGE.height - MARGIN - 12, size: 10, font: fonts.latin });
+  page.drawText(time, { x: PAGE.width - MARGIN - fonts.latin.widthOfTextAtSize(time, 10), y: PAGE.height - MARGIN - 26, size: 10, font: fonts.latin });
+  y -= 16;
+  page.drawRectangle({ x: MARGIN, y: y - 18, width: PAGE.width - MARGIN * 2, height: 20, borderColor: rgb(0.12, 0.16, 0.23), borderWidth: 1 });
+  page.drawText(classSubject, { x: MARGIN + 8, y: y - 14, size: 10, font: fonts.latin, color: rgb(0.06, 0.09, 0.16) });
+  const date = new Date();
+  const dateLabel = `${String(date.getDate()).padStart(2, "0")}-${String(date.getMonth() + 1).padStart(2, "0")}-${date.getFullYear()}${(input.paper.setCount ?? 1) > 1 ? `  Set ${input.setLabel}` : ""}`;
+  const dateWidth = fonts.latin.widthOfTextAtSize(dateLabel, 9);
+  page.drawRectangle({ x: PAGE.width - MARGIN - 16 - dateWidth, y: y - 16, width: dateWidth + 12, height: 14, color: rgb(0.2, 0.25, 0.33) });
+  page.drawText(dateLabel, { x: PAGE.width - MARGIN - 10 - dateWidth, y: y - 13, size: 9, font: fonts.latin, color: rgb(1, 1, 1) });
+  y -= 28;
+  draw("Name ..........................    Roll No ..............    Section ..............", MARGIN, 9, fonts.latin);
+  y -= 18;
+
+  const sections = [
+    { number: 1, type: "mcq" as const, instruction: "Choose the correct answer.", items: questions.filter((q) => q.questionType === "mcq") },
+    { number: 2, type: "short" as const, instruction: "Write short answers to the following questions.", items: questions.filter((q) => q.questionType === "short") },
+    { number: 3, type: "long" as const, instruction: "Attempt detailed questions as directed.", items: questions.filter((q) => q.questionType === "long") },
+  ].filter((section) => section.items.length);
+
+  let running = 0;
+  const drawBanner = (number: number, instruction: string, count: number, marksEach: number) => {
+    ensure(22);
+    page.drawRectangle({ x: MARGIN, y: y - 14, width: 78, height: 14, color: rgb(0.2, 0.25, 0.33) });
+    page.drawText(`Question No. ${number}`, { x: MARGIN + 4, y: y - 11, size: 8, font: fonts.latin, color: rgb(1, 1, 1) });
+    page.drawText(instruction, { x: MARGIN + 88, y: y - 11, size: 8, font: fonts.latin });
+    const tally = `${count} x ${marksEach} = ${count * marksEach}`;
+    page.drawText(tally, { x: PAGE.width - MARGIN - fonts.latin.widthOfTextAtSize(tally, 8), y: y - 11, size: 8, font: fonts.latin });
+    y -= 20;
+  };
+
+  if (input.mode === "key") {
+    drawBanner(1, "Answer Key", questions.length, 1);
+    questions.forEach((q, index) => {
+      ensure(14);
+      draw(`${index + 1}  ${answerLetter(q)}   ${plain(q.answerKeyEn) || "-"}`, MARGIN, 9, fonts.latin);
+      y -= 12;
+    });
+  } else {
+    for (const section of sections) {
+      const marksEach = section.items[0]?.marksOverride ?? section.items[0]?.marks ?? 1;
+      drawBanner(section.number, section.instruction, section.items.length, marksEach);
+      for (const q of section.items) {
+        running += 1;
+        const stem = plain(q.stemEn);
+        const lines = wrap(`${running}. ${stem}`, fonts.latin, 9, PAGE.width - MARGIN * 2 - 8);
+        const urdu = input.paper.medium === "dual_en_ur" || input.paper.medium === "ur" ? plain(q.stemUr) : "";
+        const optionLines = section.type === "mcq" ? 1 : 2;
+        ensure(lines.length * 12 + (urdu ? 16 : 0) + optionLines * 12 + 8);
+        for (const line of lines) {
+          draw(line, MARGIN, 9, fonts.latin);
+          y -= 12;
+        }
+        if (urdu && hasArabicScript(urdu)) {
+          drawUrdu(urdu, PAGE.width - MARGIN, 9);
+          y -= 14;
+        }
+        if (section.type === "mcq") {
+          const options = q.optionsEn ?? [];
+          const col = (PAGE.width - MARGIN * 2) / 4;
+          options.slice(0, 4).forEach((opt, i) => {
+            const label = `(${String.fromCharCode(65 + i)}) ${plain(opt)}`;
+            page.drawText(label.slice(0, 42), { x: MARGIN + i * col, y: y - 9, size: 8, font: fonts.latin });
+          });
+          y -= 14;
+        } else {
+          page.drawLine({ start: { x: MARGIN, y: y - 8 }, end: { x: PAGE.width - MARGIN, y: y - 8 }, thickness: 0.4, color: rgb(0.6, 0.64, 0.7) });
+          y -= 16;
+        }
+      }
+    }
+    if (input.paper.showOmrSheet && questions.some((q) => q.questionType === "mcq")) {
+      ensure(28);
+      draw("OMR: shade one bubble for each MCQ.", MARGIN, 9, fonts.latin);
+      y -= 16;
+    }
+  }
+
+  const bytes = await pdf.save();
+  return Buffer.from(bytes);
+}

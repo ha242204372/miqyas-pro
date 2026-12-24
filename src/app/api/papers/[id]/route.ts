@@ -33,10 +33,20 @@ export async function PUT(request: Request, ctx: Ctx) {
     return sum + (q?.marks ?? 0);
   }, 0);
 
+  let nextTitle = body.title ?? existing.title;
+  if (body.title && body.title !== existing.title) {
+    const clash = await db
+      .select({ id: papers.id })
+      .from(papers)
+      .where(and(eq(papers.instituteId, auth.user.instituteId), eq(papers.title, body.title)))
+      .limit(1);
+    if (clash[0] && clash[0].id !== id) nextTitle = `${body.title} (${Date.now()})`;
+  }
+
   await db
     .update(papers)
     .set({
-      title: body.title ?? existing.title,
+      title: nextTitle,
       curriculumId: body.curriculumId ?? existing.curriculumId,
       subjectId: body.subjectId ?? existing.subjectId,
       medium: body.medium ?? existing.medium,

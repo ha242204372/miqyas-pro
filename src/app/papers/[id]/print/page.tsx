@@ -7,6 +7,26 @@ import { formatPaperDuration, paperDurationMinutes } from "@/lib/paper-duration"
 import { buildPaperSet, SET_LABELS, type PaperSetLabel } from "@/lib/paper-sets";
 import type { PaperDTO } from "@/lib/types";
 
+async function downloadPdf(paperId: string, mode: "paper" | "key", setLabel: PaperSetLabel, onError: (message: string) => void) {
+  const res = await fetch(`/api/papers/${paperId}/export/pdf?mode=${mode}&set=${setLabel}`);
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({ error: "PDF export failed" }));
+    onError(data.error ?? "PDF export failed");
+    return;
+  }
+  const blob = await res.blob();
+  const href = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  const disposition = res.headers.get("Content-Disposition") ?? "";
+  const match = disposition.match(/filename="([^"]+)"/);
+  link.href = href;
+  link.download = match?.[1] ?? (mode === "key" ? "answer-key.pdf" : "paper.pdf");
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(href);
+}
+
 export default function PrintPaperPage() {
   const params = useParams<{ id: string }>();
   const [paper, setPaper] = useState<PaperDTO | null>(null);
@@ -59,12 +79,20 @@ export default function PrintPaperPage() {
             Set {label}
           </button>
         ))}
-        <a href={`/api/papers/${paper.id}/export/pdf?mode=paper&set=${activeSet}`} className="rounded-full bg-indigo-700 px-4 py-2 text-sm font-semibold text-white">
+        <button
+          type="button"
+          className="rounded-full bg-indigo-700 px-4 py-2 text-sm font-semibold text-white"
+          onClick={() => downloadPdf(paper.id, "paper", activeSet, setError)}
+        >
           Download Paper PDF
-        </a>
-        <a href={`/api/papers/${paper.id}/export/pdf?mode=key&set=${activeSet}`} className="rounded-full border border-slate-400 bg-white px-4 py-2 text-sm font-semibold text-slate-800">
+        </button>
+        <button
+          type="button"
+          className="rounded-full border border-slate-400 bg-white px-4 py-2 text-sm font-semibold text-slate-800"
+          onClick={() => downloadPdf(paper.id, "key", activeSet, setError)}
+        >
           Download Answer Key PDF
-        </a>
+        </button>
         <button type="button" onClick={() => window.print()} className="rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white">
           Print A4
         </button>

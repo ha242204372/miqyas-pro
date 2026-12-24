@@ -290,29 +290,50 @@ function BuilderInner() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
-    let res = await save(payload);
-    let data = await res.json().catch(() => ({ error: "Save failed" }));
-    let savedTitle = title;
-    if (res.status === 409 && !savedId) {
-      savedTitle = `${title} ${Date.now()}`;
-      setTitle(savedTitle);
-      res = await save({ ...payload, title: savedTitle });
-      data = await res.json().catch(() => ({ error: "Save failed" }));
-    }
+    const res = await save(payload);
+    const data = await res.json().catch(() => ({ error: "Save failed" }));
     if (!res.ok) {
       setMessage(data.error ?? "Save failed");
       return null;
     }
     const id = data.paper.id as string;
+    const savedTitle = (data.paper.title as string) || title;
+    if (savedTitle !== title) setTitle(savedTitle);
     setSavedId(id);
     setDirty(false);
     setMessage(savedTitle === title ? "Paper saved." : `Paper saved as “${savedTitle}” because that title already existed.`);
     router.replace(`/builder?paperId=${id}`);
-    return id;
+    return { id, title: savedTitle };
+  }
+
+  async function downloadPdf(mode: "paper" | "key") {
+    const saved = savedId && !dirty ? { id: savedId, title } : await savePaper();
+    if (!saved) return;
+    setMessage(mode === "key" ? "Preparing answer key PDF…" : "Preparing paper PDF…");
+    const res = await fetch(`/api/papers/${saved.id}/export/pdf?mode=${mode}&set=${activeSet}`);
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({ error: "PDF export failed" }));
+      setMessage(data.error ?? "PDF export failed");
+      return;
+    }
+    const blob = await res.blob();
+    const href = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    const disposition = res.headers.get("Content-Disposition") ?? "";
+    const match = disposition.match(/filename="([^"]+)"/);
+    link.href = href;
+    link.download = match?.[1] ?? (mode === "key" ? "answer-key.pdf" : "paper.pdf");
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(href);
+    const downloaded = mode === "key" ? "Answer key PDF downloaded." : "Paper PDF downloaded.";
+    setMessage(saved.title !== title ? `${downloaded} Saved as “${saved.title}”.` : downloaded);
   }
 
   async function publishMock() {
-    const id = savedId ?? (await savePaper());
+    const saved = savedId ? { id: savedId } : await savePaper();
+    const id = saved?.id;
     if (!id) return;
     const res = await fetch("/api/mock", {
       method: "POST",
@@ -470,17 +491,11 @@ function BuilderInner() {
               Separate Answer Key
             </button>
             <a href="/e-sheet" target="_blank" rel="noreferrer" className="btn-ghost px-3 py-2 text-sm">Official PTB 2027 OSM E-Sheet</a>
+            <button type="button" className="btn-ghost px-3 py-2 text-sm" onClick={() => downloadPdf("paper")}>Download Paper PDF</button>
+            <button type="button" className="btn-ghost px-3 py-2 text-sm" onClick={() => downloadPdf("key")}>Download Answer Key PDF</button>
             <button type="button" className="btn-ghost px-3 py-2 text-sm" onClick={async () => {
-              const id = savedId ?? (await savePaper());
-              if (id) window.location.href = `/api/papers/${id}/export/pdf?mode=paper&set=${activeSet}`;
-            }}>Download Paper PDF</button>
-            <button type="button" className="btn-ghost px-3 py-2 text-sm" onClick={async () => {
-              const id = savedId ?? (await savePaper());
-              if (id) window.location.href = `/api/papers/${id}/export/pdf?mode=key&set=${activeSet}`;
-            }}>Download Answer Key PDF</button>
-            <button type="button" className="btn-ghost px-3 py-2 text-sm" onClick={async () => {
-              const id = savedId ?? (await savePaper());
-              if (id) window.open(`/papers/${id}/print`, "_blank");
+              const saved = savedId ? { id: savedId } : await savePaper();
+              if (saved?.id) window.open(`/papers/${saved.id}/print`, "_blank");
             }}>Print A4</button>
             <button type="button" className="btn-emerald px-3 py-2 text-sm" onClick={publishMock}>Publish as Timed CBT Mock Exam</button>
           </div>

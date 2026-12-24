@@ -1,6 +1,9 @@
 import { error, withUser } from "@/lib/http";
+import { getBranding } from "@/lib/branding";
 import { getPaperById } from "@/lib/papers";
-import { renderUrlToPdf } from "@/lib/paper-pdf";
+import { findPdfBrowser, renderUrlToPdf } from "@/lib/paper-pdf";
+import { renderPaperPdfFallback } from "@/lib/paper-pdf-fallback";
+import type { PaperSetLabel } from "@/lib/paper-sets";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -16,13 +19,35 @@ export async function GET(request: Request, ctx: Ctx) {
 
   const url = new URL(request.url);
   const mode = url.searchParams.get("mode") === "key" ? "key" : "paper";
-  const set = url.searchParams.get("set");
+  const requestedSet = url.searchParams.get("set");
+  const setLabel: PaperSetLabel = requestedSet === "B" || requestedSet === "C" || requestedSet === "D" ? requestedSet : "A";
   const printUrl = new URL(`/papers/${id}/print`, url.origin);
   printUrl.searchParams.set("mode", mode);
-  if (set) printUrl.searchParams.set("set", set);
+  printUrl.searchParams.set("set", setLabel);
 
   try {
-    const bytes = await renderUrlToPdf(printUrl.toString());
+    const browser = await findPdfBrowser();
+    let bytes: Buffer | null = null;
+    if (browser) {
+      try {
+        bytes = await renderUrlToPdf(printUrl.toString(), browser);
+      } catch {
+        bytes = null;
+      }
+    }
+    if (!bytes) {
+      const branding = await getBranding(auth.user.instituteId);
+      bytes = await renderPaperPdfFallback({
+        paper,
+        mode,
+        setLabel,
+        instituteName: branding.nameEn || paper.headerJson?.institute || "Miqyas Demo Academy",
+        instituteAddress: branding.address,
+      });
+    }
+    if (bytes.subarray(0, 5).toString() !== "%PDF-") {
+      return error("PDF export did not produce a valid PDF", 500);
+    }
     const filename = `${paper.title.replace(/[^\w\-]+/g, "_")}${mode === "key" ? "_answer_key" : ""}.pdf`;
     return new Response(new Uint8Array(bytes), {
       headers: {
