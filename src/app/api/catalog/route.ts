@@ -1,5 +1,6 @@
 import { db } from "@/db";
-import { chapters, curricula, grades, subjects } from "@/db/schema";
+import { chapters, countries, curricula, grades, subjects } from "@/db/schema";
+import { marketRegion } from "@/lib/catalog-refs";
 import { json, withUser } from "@/lib/http";
 import type { CatalogCurriculum } from "@/lib/types";
 
@@ -7,18 +8,20 @@ export async function GET() {
   const auth = await withUser();
   if (auth.response) return auth.response;
 
-  const [cRows, gRows, sRows, chRows] = await Promise.all([
+  const [cRows, countryRows, gRows, sRows, chRows] = await Promise.all([
     db.select().from(curricula),
+    db.select().from(countries),
     db.select().from(grades),
     db.select().from(subjects),
     db.select().from(chapters),
   ]);
+  const countryById = new Map(countryRows.map((country) => [country.id, country]));
 
   const catalog: CatalogCurriculum[] = cRows
     .map((c) => ({
       id: c.id,
       slug: c.slug,
-      region: c.region,
+      region: marketRegion(countryById.get(c.countryId)?.isoCode),
       nameEn: c.nameEn,
       nameAr: c.nameAr,
       nameUr: c.nameUr,

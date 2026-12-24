@@ -1,6 +1,7 @@
 import { inArray } from "drizzle-orm";
 import { db } from "@/db";
-import { chapters, curricula, questionAnswers, questions, subjects } from "@/db/schema";
+import { chapters, countries, curricula, questionAnswers, questions, questionTypes, subjects } from "@/db/schema";
+import { marketRegion } from "@/lib/catalog-refs";
 import { eq } from "drizzle-orm";
 import { getBranding } from "@/lib/branding";
 import { error, withUser } from "@/lib/http";
@@ -31,10 +32,12 @@ export async function POST(request: Request) {
   const rows = await db
     .select({
       question: questions,
+      questionType: questionTypes.code,
       answer: questionAnswers,
       chapterName: chapters.nameEn,
     })
     .from(questions)
+    .innerJoin(questionTypes, eq(questions.questionTypeId, questionTypes.id))
     .innerJoin(chapters, eq(questions.chapterId, chapters.id))
     .leftJoin(questionAnswers, eq(questionAnswers.questionId, questions.id))
     .where(inArray(questions.id, questionIds));
@@ -43,6 +46,9 @@ export async function POST(request: Request) {
   if (!ordered.length) return error("No questions found for this paper", 404);
 
   const curriculum = (await db.select().from(curricula).where(eq(curricula.id, body.curriculumId)).limit(1))[0];
+  const country = curriculum
+    ? (await db.select().from(countries).where(eq(countries.id, curriculum.countryId)).limit(1))[0]
+    : null;
   const subject = (await db.select().from(subjects).where(eq(subjects.id, body.subjectId)).limit(1))[0];
   const paper: PaperDTO = {
     id: "studio-preview",
@@ -67,9 +73,14 @@ export async function POST(request: Request) {
     updatedAt: new Date().toISOString(),
     curriculumName: curriculum?.nameEn,
     subjectName: subject?.nameEn,
-    region: curriculum?.region,
+    region: marketRegion(country?.isoCode),
     questions: ordered.map((row, index) => ({
-      ...mapQuestion({ question: row.question, answer: row.answer, chapterName: row.chapterName }),
+      ...mapQuestion({
+        question: row.question,
+        questionType: row.questionType as import("@/lib/types").QuestionType,
+        answer: row.answer,
+        chapterName: row.chapterName,
+      }),
       sortOrder: index,
       marksOverride: row.question.marks,
     })),

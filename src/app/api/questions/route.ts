@@ -4,6 +4,7 @@ import { eq } from "drizzle-orm";
 import { error, json, withUser } from "@/lib/http";
 import { queryQuestions } from "@/lib/questions";
 import { upsertQuestionAnswer } from "@/lib/question-answers";
+import { questionTypeId } from "@/lib/catalog-refs";
 
 export async function GET(request: Request) {
   const auth = await withUser();
@@ -57,7 +58,7 @@ export async function POST(request: Request) {
     .values({
       chapterId: body.chapterId,
       curriculumId: node[0].curriculumId,
-      questionType: body.questionType ?? "mcq",
+      questionTypeId: await questionTypeId(body.questionType ?? "mcq"),
       difficulty: body.difficulty ?? "medium",
       marks: Number(body.marks ?? 1),
       stemEn: body.stemEn,

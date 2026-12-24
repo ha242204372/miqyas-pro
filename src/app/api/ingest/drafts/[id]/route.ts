@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { aiQuestionDrafts } from "@/db/schema";
 import { validateLatex } from "@/lib/ai-extractor";
+import { questionTypeId } from "@/lib/catalog-refs";
 import { error, json, withUser } from "@/lib/http";
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -17,7 +18,9 @@ export async function PATCH(request: Request, ctx: Ctx) {
   const updated = await db
     .update(aiQuestionDrafts)
     .set({
-      questionType: body.questionType ?? existing.questionType,
+      questionTypeId: body.questionType
+        ? await questionTypeId(body.questionType)
+        : existing.questionTypeId,
       difficulty: body.difficulty ?? existing.difficulty,
       marks: body.marks ?? existing.marks,
       stemEn,

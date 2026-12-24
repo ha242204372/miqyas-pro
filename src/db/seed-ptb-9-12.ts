@@ -13,6 +13,7 @@ import {
   questions,
   subjects,
 } from "./schema";
+import { questionTypeCode, questionTypeId } from "../lib/catalog-refs";
 
 type Db = ReturnType<typeof drizzle>;
 type QType = "mcq" | "short" | "long";
@@ -257,7 +258,7 @@ async function upsertQuestion(db: Db, item: SeedQuestion) {
   const values = {
     chapterId: node.chapter.id,
     curriculumId: node.curriculum.id,
-    questionType: item.questionType,
+    questionTypeId: await questionTypeId(item.questionType),
     difficulty: item.difficulty,
     marks: item.marks,
     stemEn: item.stemEn,
@@ -303,7 +304,7 @@ async function rewriteQuestion(db: Db, questionId: string, item: SeedQuestion) {
     .set({
       chapterId: node.chapter.id,
       curriculumId: node.curriculum.id,
-      questionType: item.questionType,
+      questionTypeId: await questionTypeId(item.questionType),
       difficulty: item.difficulty,
       marks: item.marks,
       stemEn: item.stemEn,
@@ -385,7 +386,7 @@ async function cleanPlaceholderQuestions(db: Db, bank: SeedQuestion[]) {
     if (!referenced.has(id)) continue;
     const row = questionRows.find((item) => item.id === id);
     if (!row) continue;
-    await rewriteQuestion(db, id, await nextReplacement(row.questionType));
+    await rewriteQuestion(db, id, await nextReplacement(await questionTypeCode(row.questionTypeId)));
   }
 
   const deleteIds = placeholderIds.filter((id) => !referenced.has(id));

@@ -1,11 +1,13 @@
 import { and, eq, ilike, inArray, or, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { chapters, curricula, grades, questionAnswers, questions, subjects } from "@/db/schema";
+import { chapters, countries, curricula, grades, questionAnswers, questions, questionTypes, subjects } from "@/db/schema";
+import { marketRegionSql, questionTypeId } from "./catalog-refs";
 import { resolveAnswer } from "./question-answers";
-import type { QuestionDTO } from "./types";
+import type { QuestionDTO, QuestionType } from "./types";
 
 export function mapQuestion(row: {
   question: typeof questions.$inferSelect;
+  questionType: QuestionType;
   chapterName?: string | null;
   subjectName?: string | null;
   curriculumName?: string | null;
@@ -19,7 +21,7 @@ export function mapQuestion(row: {
     id: q.id,
     chapterId: q.chapterId,
     curriculumId: q.curriculumId,
-    questionType: q.questionType,
+    questionType: row.questionType,
     difficulty: q.difficulty,
     marks: q.marks,
     stemEn: q.stemEn,
@@ -66,10 +68,16 @@ export async function queryQuestions(filters: {
   if (filters.chapterIds?.length) conditions.push(inArray(questions.chapterId, filters.chapterIds));
   if (filters.subjectId) conditions.push(eq(subjects.id, filters.subjectId));
   if (filters.region === "PK" || filters.region === "GCC") {
-    conditions.push(eq(curricula.region, filters.region));
+    conditions.push(sql`${marketRegionSql} = ${filters.region}`);
   }
-  if (filters.type === "mcq" || filters.type === "short" || filters.type === "long") {
-    conditions.push(eq(questions.questionType, filters.type));
+  if (
+    filters.type === "mcq" ||
+    filters.type === "short" ||
+    filters.type === "long" ||
+    filters.type === "numerical" ||
+    filters.type === "example"
+  ) {
+    conditions.push(eq(questionTypes.code, filters.type));
   }
   if (
     filters.difficulty === "easy" ||
@@ -95,21 +103,32 @@ export async function queryQuestions(filters: {
   const rows = await db
     .select({
       question: questions,
+      questionType: questionTypes.code,
       answer: questionAnswers,
       chapterName: chapters.nameEn,
       smartSyllabusStatus: chapters.smartSyllabusStatus,
       subjectName: subjects.nameEn,
       curriculumName: curricula.nameEn,
-      region: curricula.region,
+      region: marketRegionSql,
     })
     .from(questions)
+    .innerJoin(questionTypes, eq(questions.questionTypeId, questionTypes.id))
     .leftJoin(questionAnswers, eq(questionAnswers.questionId, questions.id))
     .innerJoin(chapters, eq(questions.chapterId, chapters.id))
     .innerJoin(subjects, eq(chapters.subjectId, subjects.id))
     .innerJoin(grades, eq(subjects.gradeId, grades.id))
     .innerJoin(curricula, eq(questions.curriculumId, curricula.id))
+    .innerJoin(countries, eq(curricula.countryId, countries.id))
     .where(conditions.length ? and(...conditions) : sql`true`)
     .limit(filters.limit ?? 200);
 
-  return rows.map(mapQuestion);
+  return rows.map((row) =>
+    mapQuestion({
+      ...row,
+      questionType: row.questionType as QuestionType,
+      region: row.region,
+    }),
+  );
 }
+
+export { questionTypeId };

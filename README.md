@@ -74,6 +74,8 @@ npm run db:setup
 
 `npm run db:setup` is safe to run again. It does not wipe the question bank.
 
+The same command applies `drizzle/0010_question_types_countries.sql`. That migration adds `question_types`, `subject_question_types`, and `countries`, moves questions and drafts onto `question_type_id`, and points each curriculum at `country_id`. Existing questions stay in place. Already applied migrations are skipped on later runs.
+
 Seeded mock access codes:
 
 - `GAT-QUANT-1` — Saudi Qudurat Quantitative Mock #1

@@ -1,7 +1,8 @@
 import { randomBytes } from "crypto";
 import { desc, eq } from "drizzle-orm";
 import { db } from "@/db";
-import { curricula, mockExamQuestions, mockExams, papers } from "@/db/schema";
+import { countries, curricula, mockExamQuestions, mockExams, papers } from "@/db/schema";
+import { marketRegionSql } from "@/lib/catalog-refs";
 import { error, json, withUser } from "@/lib/http";
 import { getPaperById } from "@/lib/papers";
 
@@ -10,10 +11,11 @@ export async function GET() {
     .select({
       exam: mockExams,
       curriculumName: curricula.nameEn,
-      region: curricula.region,
+      region: marketRegionSql,
     })
     .from(mockExams)
     .innerJoin(curricula, eq(mockExams.curriculumId, curricula.id))
+    .innerJoin(countries, eq(curricula.countryId, countries.id))
     .where(eq(mockExams.isActive, true))
     .orderBy(desc(mockExams.createdAt));
 

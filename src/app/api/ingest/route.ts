@@ -1,6 +1,7 @@
 import { and, desc, eq } from "drizzle-orm";
 import { db } from "@/db";
-import { aiQuestionDrafts, knowledgeSources, questions } from "@/db/schema";
+import { aiQuestionDrafts, knowledgeSources, questions, questionTypes } from "@/db/schema";
+import { questionTypeId } from "@/lib/catalog-refs";
 import { extractQuestions, extractorBadge, extractorMode, similarity } from "@/lib/ai-extractor";
 import { error, json, withUser } from "@/lib/http";
 
@@ -13,15 +14,16 @@ export async function GET() {
     .where(eq(knowledgeSources.instituteId, auth.user.instituteId))
     .orderBy(desc(knowledgeSources.createdAt));
   const drafts = await db
-    .select({ draft: aiQuestionDrafts })
+    .select({ draft: aiQuestionDrafts, questionType: questionTypes.code })
     .from(aiQuestionDrafts)
+    .innerJoin(questionTypes, eq(aiQuestionDrafts.questionTypeId, questionTypes.id))
     .innerJoin(knowledgeSources, eq(aiQuestionDrafts.sourceId, knowledgeSources.id))
     .where(eq(knowledgeSources.instituteId, auth.user.instituteId))
     .orderBy(desc(aiQuestionDrafts.createdAt));
   const seenPending = new Set<string>();
   const uniqueDrafts = [];
   for (const row of [...drafts].reverse()) {
-    const draft = row.draft;
+    const draft = { ...row.draft, questionType: row.questionType };
     if (draft.status === "pending_review") {
       const key = draft.stemEn.trim().toLowerCase();
       if (seenPending.has(key)) continue;
@@ -81,8 +83,9 @@ export async function POST(request: Request) {
 
   const existing = await db.select({ id: questions.id, stemEn: questions.stemEn }).from(questions);
   const pending = await db
-    .select({ draft: aiQuestionDrafts })
+    .select({ draft: aiQuestionDrafts, questionType: questionTypes.code })
     .from(aiQuestionDrafts)
+    .innerJoin(questionTypes, eq(aiQuestionDrafts.questionTypeId, questionTypes.id))
     .innerJoin(knowledgeSources, eq(aiQuestionDrafts.sourceId, knowledgeSources.id))
     .where(and(eq(knowledgeSources.instituteId, auth.user.instituteId), eq(aiQuestionDrafts.status, "pending_review")));
   const created = [];
@@ -93,7 +96,7 @@ export async function POST(request: Request) {
     seen.add(stemKey);
     const already = pending.find((row) => row.draft.stemEn.trim().toLowerCase() === stemKey);
     if (already) {
-      created.push(already.draft);
+      created.push({ ...already.draft, questionType: already.questionType });
       continue;
     }
     let best = { score: 0, id: null as string | null };
@@ -106,7 +109,7 @@ export async function POST(request: Request) {
       .values({
         sourceId: source.id,
         chapterId: body.chapterId || null,
-        questionType: draft.questionType,
+        questionTypeId: await questionTypeId(draft.questionType),
         difficulty: draft.difficulty,
         marks: draft.marks,
         stemEn: draft.stemEn,

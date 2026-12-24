@@ -8,9 +8,11 @@ import {
   knowledgeSources,
   learningOutcomes,
   questions,
+  questionTypes,
   subjects,
   syllabusProfiles,
 } from "./schema";
+import { questionTypeId } from "../lib/catalog-refs";
 
 type Db = ReturnType<typeof drizzle>;
 
@@ -217,17 +219,19 @@ export async function seedPhase2(db: Db, instituteId: string) {
   const qRows = await db
     .select({
       question: questions,
+      questionType: questionTypes.code,
       chapterSlug: chapters.slug,
       curriculumSlug: curricula.slug,
     })
     .from(questions)
+    .innerJoin(questionTypes, eq(questions.questionTypeId, questionTypes.id))
     .innerJoin(chapters, eq(questions.chapterId, chapters.id))
     .innerJoin(subjects, eq(chapters.subjectId, subjects.id))
     .innerJoin(grades, eq(subjects.gradeId, grades.id))
     .innerJoin(curricula, eq(grades.curriculumId, curricula.id));
 
   for (const row of qRows) {
-    const code = sloForQuestion(row.chapterSlug, row.question.stemEn, row.question.questionType);
+    const code = sloForQuestion(row.chapterSlug, row.question.stemEn, row.questionType);
     await db
       .update(questions)
       .set({
@@ -330,8 +334,10 @@ export async function seedPhase2(db: Db, instituteId: string) {
       .where(and(eq(aiQuestionDrafts.sourceId, draft.sourceId), eq(aiQuestionDrafts.stemEn, draft.stemEn)))
       .limit(1);
     if (!existing[0]) {
+      const { questionType, ...draftRow } = draft;
       await db.insert(aiQuestionDrafts).values({
-        ...draft,
+        ...draftRow,
+        questionTypeId: await questionTypeId(questionType),
         stemUr: draft.stemUr ?? null,
         stemAr: draft.stemAr ?? null,
         optionsEn: draft.optionsEn ?? null,

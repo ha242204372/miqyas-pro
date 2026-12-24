@@ -30,7 +30,7 @@ export async function POST(_request: Request, ctx: Ctx) {
     .values({
       chapterId: draft.chapterId,
       curriculumId: node[0].curriculumId,
-      questionType: draft.questionType,
+      questionTypeId: draft.questionTypeId,
       difficulty: draft.difficulty,
       marks: draft.marks,
       stemEn: draft.stemEn,

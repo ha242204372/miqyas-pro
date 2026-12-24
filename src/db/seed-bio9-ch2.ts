@@ -10,6 +10,7 @@ import {
   questions,
   subjects,
 } from "./schema";
+import { questionTypeId } from "../lib/catalog-refs";
 
 type Db = ReturnType<typeof drizzle>;
 
@@ -487,7 +488,7 @@ export async function seedBio9Chapter2(db: Db, instituteId: string) {
     const values = {
       chapterId: node.chapter.id,
       curriculumId: node.curriculum.id,
-      questionType: "mcq" as const,
+      questionTypeId: await questionTypeId("mcq"),
       difficulty: "medium" as const,
       marks: 1,
       stemEn: item.stemEn,

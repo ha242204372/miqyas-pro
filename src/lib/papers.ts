@@ -2,15 +2,18 @@ import { and, desc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import {
   chapters,
+  countries,
   curricula,
   paperQuestions,
   papers,
   questionAnswers,
   questions,
+  questionTypes,
   subjects,
 } from "@/db/schema";
+import { marketRegionSql } from "./catalog-refs";
 import { mapQuestion } from "./questions";
-import type { PaperDTO } from "./types";
+import type { PaperDTO, QuestionType } from "./types";
 
 export async function getPaperById(id: string, instituteId?: string): Promise<PaperDTO | null> {
   const conditions = [eq(papers.id, id)];
@@ -20,10 +23,11 @@ export async function getPaperById(id: string, instituteId?: string): Promise<Pa
       paper: papers,
       curriculumName: curricula.nameEn,
       subjectName: subjects.nameEn,
-      region: curricula.region,
+      region: marketRegionSql,
     })
     .from(papers)
     .innerJoin(curricula, eq(papers.curriculumId, curricula.id))
+    .innerJoin(countries, eq(curricula.countryId, countries.id))
     .innerJoin(subjects, eq(papers.subjectId, subjects.id))
     .where(and(...conditions))
     .limit(1);
@@ -32,6 +36,7 @@ export async function getPaperById(id: string, instituteId?: string): Promise<Pa
   const qRows = await db
     .select({
       question: questions,
+      questionType: questionTypes.code,
       answer: questionAnswers,
       sortOrder: paperQuestions.sortOrder,
       marksOverride: paperQuestions.marksOverride,
@@ -39,6 +44,7 @@ export async function getPaperById(id: string, instituteId?: string): Promise<Pa
     })
     .from(paperQuestions)
     .innerJoin(questions, eq(paperQuestions.questionId, questions.id))
+    .innerJoin(questionTypes, eq(questions.questionTypeId, questionTypes.id))
     .leftJoin(questionAnswers, eq(questionAnswers.questionId, questions.id))
     .innerJoin(chapters, eq(questions.chapterId, chapters.id))
     .where(eq(paperQuestions.paperId, id));
@@ -72,7 +78,12 @@ export async function getPaperById(id: string, instituteId?: string): Promise<Pa
     questions: qRows
       .sort((a, b) => a.sortOrder - b.sortOrder)
       .map((r) => ({
-        ...mapQuestion({ question: r.question, answer: r.answer, chapterName: r.chapterName }),
+        ...mapQuestion({
+          question: r.question,
+          questionType: r.questionType as QuestionType,
+          answer: r.answer,
+          chapterName: r.chapterName,
+        }),
         sortOrder: r.sortOrder,
         marksOverride: r.marksOverride,
       })),
@@ -85,10 +96,11 @@ export async function listPapers(instituteId: string) {
       paper: papers,
       curriculumName: curricula.nameEn,
       subjectName: subjects.nameEn,
-      region: curricula.region,
+      region: marketRegionSql,
     })
     .from(papers)
     .innerJoin(curricula, eq(papers.curriculumId, curricula.id))
+    .innerJoin(countries, eq(curricula.countryId, countries.id))
     .innerJoin(subjects, eq(papers.subjectId, subjects.id))
     .where(eq(papers.instituteId, instituteId))
     .orderBy(desc(papers.updatedAt));

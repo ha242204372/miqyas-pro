@@ -13,9 +13,12 @@ import {
   paperQuestions,
   papers,
   questions,
+  questionTypes,
+  subjectQuestionTypes,
   subjects,
   users,
 } from "./schema";
+import { countryIdForSlug, questionTypeId } from "../lib/catalog-refs";
 import { seedQuestions } from "./seed-questions";
 
 const databaseUrl =
@@ -433,7 +436,7 @@ async function upsertCatalog(db: ReturnType<typeof drizzle>) {
         .insert(curricula)
         .values({
           slug: c.slug,
-          region: c.region,
+          countryId: await countryIdForSlug(c.slug),
           nameEn: c.nameEn,
           nameAr: c.nameAr,
           nameUr: c.nameUr,
@@ -443,7 +446,12 @@ async function upsertCatalog(db: ReturnType<typeof drizzle>) {
     } else {
       await db
         .update(curricula)
-        .set({ region: c.region, nameEn: c.nameEn, nameAr: c.nameAr, nameUr: c.nameUr })
+        .set({
+          countryId: await countryIdForSlug(c.slug),
+          nameEn: c.nameEn,
+          nameAr: c.nameAr,
+          nameUr: c.nameUr,
+        })
         .where(eq(curricula.id, curriculumId));
     }
 
@@ -607,7 +615,7 @@ async function main() {
     const values = {
       chapterId: node.chapterId,
       curriculumId: node.curriculumId,
-      questionType: q.questionType,
+      questionTypeId: await questionTypeId(q.questionType),
       difficulty: q.difficulty,
       marks: q.marks,
       stemEn: q.stemEn,
@@ -647,9 +655,10 @@ async function main() {
       .select({
         id: questions.id,
         marks: questions.marks,
-        questionType: questions.questionType,
+        questionType: questionTypes.code,
       })
       .from(questions)
+      .innerJoin(questionTypes, eq(questions.questionTypeId, questionTypes.id))
       .innerJoin(chapters, eq(questions.chapterId, chapters.id))
       .innerJoin(subjects, eq(chapters.subjectId, subjects.id))
       .innerJoin(grades, eq(subjects.gradeId, grades.id))
@@ -837,6 +846,20 @@ async function main() {
   await seedBio9Chapter2(db, institute.id);
   const { seedBiologyAdnan } = await import("./seed-biology-adnan");
   await seedBiologyAdnan(db);
+  const typeRows = await db.select().from(questionTypes);
+  const subjectRows = await db.select().from(subjects);
+  for (const subject of subjectRows) {
+    for (const type of typeRows) {
+      const existingLink = await db
+        .select()
+        .from(subjectQuestionTypes)
+        .where(and(eq(subjectQuestionTypes.subjectId, subject.id), eq(subjectQuestionTypes.questionTypeId, type.id)))
+        .limit(1);
+      if (!existingLink[0]) {
+        await db.insert(subjectQuestionTypes).values({ subjectId: subject.id, questionTypeId: type.id });
+      }
+    }
+  }
   const { seedPtbNineToTwelve } = await import("./seed-ptb-9-12");
   await seedPtbNineToTwelve(db);
   const { backfillMissingQuestionAnswers } = await import("../lib/question-answers");

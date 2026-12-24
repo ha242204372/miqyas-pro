@@ -20,8 +20,6 @@ export const userRoleEnum = pgEnum("user_role", [
   "teacher",
   "student",
 ]);
-export const regionEnum = pgEnum("region", ["PK", "GCC"]);
-export const questionTypeEnum = pgEnum("question_type", ["mcq", "short", "long"]);
 export const difficultyEnum = pgEnum("difficulty", ["easy", "medium", "hard"]);
 export const paperMediumEnum = pgEnum("paper_medium", [
   "en",
@@ -116,17 +114,48 @@ export const sessions = pgTable(
   ],
 );
 
+export const countries = pgTable(
+  "countries",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    isoCode: text("iso_code").notNull(),
+    nameEn: text("name_en").notNull(),
+    nameUr: text("name_ur").notNull(),
+    nameAr: text("name_ar").notNull(),
+  },
+  (t) => [uniqueIndex("countries_iso_code_uidx").on(t.isoCode)],
+);
+
 export const curricula = pgTable(
   "curricula",
   {
     id: uuid("id").defaultRandom().primaryKey(),
     slug: text("slug").notNull(),
-    region: regionEnum("region").notNull(),
+    countryId: uuid("country_id")
+      .notNull()
+      .references(() => countries.id),
     nameEn: text("name_en").notNull(),
     nameAr: text("name_ar").notNull(),
     nameUr: text("name_ur").notNull(),
   },
-  (t) => [uniqueIndex("curricula_slug_uidx").on(t.slug)],
+  (t) => [
+    uniqueIndex("curricula_slug_uidx").on(t.slug),
+    index("curricula_country_idx").on(t.countryId),
+  ],
+);
+
+export const questionTypes = pgTable(
+  "question_types",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    code: text("code").notNull(),
+    nameEn: text("name_en").notNull(),
+    nameUr: text("name_ur").notNull(),
+    nameAr: text("name_ar").notNull(),
+    sortOrder: integer("sort_order").notNull().default(0),
+    isActive: boolean("is_active").notNull().default(true),
+  },
+  (t) => [uniqueIndex("question_types_code_uidx").on(t.code)],
 );
 
 export const grades = pgTable(
@@ -166,6 +195,22 @@ export const subjects = pgTable(
   ],
 );
 
+export const subjectQuestionTypes = pgTable(
+  "subject_question_types",
+  {
+    subjectId: uuid("subject_id")
+      .notNull()
+      .references(() => subjects.id, { onDelete: "cascade" }),
+    questionTypeId: uuid("question_type_id")
+      .notNull()
+      .references(() => questionTypes.id, { onDelete: "cascade" }),
+  },
+  (t) => [
+    primaryKey({ columns: [t.subjectId, t.questionTypeId] }),
+    index("subject_question_types_type_idx").on(t.questionTypeId),
+  ],
+);
+
 export const chapters = pgTable(
   "chapters",
   {
@@ -198,7 +243,9 @@ export const questions = pgTable(
     curriculumId: uuid("curriculum_id")
       .notNull()
       .references(() => curricula.id, { onDelete: "cascade" }),
-    questionType: questionTypeEnum("question_type").notNull().default("mcq"),
+    questionTypeId: uuid("question_type_id")
+      .notNull()
+      .references(() => questionTypes.id),
     difficulty: difficultyEnum("difficulty").notNull().default("medium"),
     marks: integer("marks").notNull().default(1),
     stemEn: text("stem_en").notNull(),
@@ -226,7 +273,7 @@ export const questions = pgTable(
   (t) => [
     index("questions_chapter_idx").on(t.chapterId),
     index("questions_curriculum_idx").on(t.curriculumId),
-    index("questions_type_idx").on(t.questionType),
+    index("questions_type_id_idx").on(t.questionTypeId),
     index("questions_difficulty_idx").on(t.difficulty),
     uniqueIndex("questions_chapter_stem_uidx").on(t.chapterId, t.stemEn),
     index("questions_slo_idx").on(t.sloId),
@@ -471,7 +518,9 @@ export const aiQuestionDrafts = pgTable(
       .references(() => knowledgeSources.id, { onDelete: "cascade" }),
     chapterId: uuid("chapter_id").references(() => chapters.id, { onDelete: "set null" }),
     sloId: uuid("slo_id").references(() => learningOutcomes.id, { onDelete: "set null" }),
-    questionType: questionTypeEnum("question_type").notNull().default("mcq"),
+    questionTypeId: uuid("question_type_id")
+      .notNull()
+      .references(() => questionTypes.id),
     difficulty: difficultyEnum("difficulty").notNull().default("medium"),
     marks: integer("marks").notNull().default(1),
     stemEn: text("stem_en").notNull(),

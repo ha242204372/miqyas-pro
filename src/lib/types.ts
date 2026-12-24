@@ -1,7 +1,7 @@
 export type Region = "PK" | "GCC";
 export type Medium = "en" | "ur" | "ar" | "dual_en_ur" | "dual_en_ar";
 export type LayoutMode = "1-P" | "2-P";
-export type QuestionType = "mcq" | "short" | "long";
+export type QuestionType = "mcq" | "short" | "long" | "numerical" | "example";
 export type Difficulty = "easy" | "medium" | "hard";
 export type MockLanguage = "en" | "ar" | "ur";
 

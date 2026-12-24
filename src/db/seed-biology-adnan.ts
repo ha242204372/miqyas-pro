@@ -3,6 +3,7 @@ import path from "node:path";
 import { and, eq } from "drizzle-orm";
 import type { drizzle } from "drizzle-orm/node-postgres";
 import { chapters, curricula, grades, questionAnswers, questions, subjects } from "./schema";
+import { questionTypeId } from "../lib/catalog-refs";
 
 type Db = ReturnType<typeof drizzle>;
 
@@ -120,7 +121,7 @@ export async function seedBiologyAdnan(db: Db) {
           .values({
             chapterId: chapter.id,
             curriculumId: curriculum.id,
-            questionType: "mcq",
+            questionTypeId: await questionTypeId("mcq"),
             difficulty: "medium",
             marks: 1,
             stemEn: item.stemEn,

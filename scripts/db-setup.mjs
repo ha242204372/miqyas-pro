@@ -49,13 +49,15 @@ async function applyMigrations(client) {
       "SELECT 1 FROM schema_migrations WHERE id = $1",
       [file],
     );
+    if (applied.rowCount) {
+      console.log(`Already applied migration ${file}`);
+      continue;
+    }
     const sql = await readFile(path.join(dir, file), "utf8");
     await client.query("BEGIN");
     try {
       await client.query(sql);
-      if (applied.rowCount === 0) {
-        await client.query("INSERT INTO schema_migrations (id) VALUES ($1)", [file]);
-      }
+      await client.query("INSERT INTO schema_migrations (id) VALUES ($1)", [file]);
       await client.query("COMMIT");
       console.log(`Applied migration ${file}`);
     } catch (error) {

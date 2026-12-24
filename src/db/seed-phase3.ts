@@ -11,6 +11,7 @@ import {
   subjects,
   syllabusProfiles,
 } from "./schema";
+import { questionTypeId } from "../lib/catalog-refs";
 
 type Db = ReturnType<typeof drizzle>;
 
@@ -74,7 +75,7 @@ export async function seedPhase3(db: Db, instituteId: string, adminId: string) {
       const values = {
         chapterId: node.chapterId,
         curriculumId: node.curriculumId,
-        questionType: "mcq" as const,
+        questionTypeId: await questionTypeId("mcq"),
         difficulty: "medium" as const,
         marks: 1,
         stemEn: q.stemEn,
