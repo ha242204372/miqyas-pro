@@ -415,7 +415,33 @@ function BuilderInner() {
           {presetName ? <p className="text-sm text-emerald-200">Active preset: {presetName}</p> : null}
 
           <div>
-            <p className="mb-2 text-sm font-medium">Chapters</p>
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+              <p className="text-sm font-medium">Chapters</p>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  className="btn-ghost px-3 py-1 text-xs"
+                  disabled={!subject?.chapters.length}
+                  onClick={() => {
+                    setChapterIds(subject?.chapters.map((ch) => ch.id) ?? []);
+                    markDirty();
+                  }}
+                >
+                  Select All
+                </button>
+                <button
+                  type="button"
+                  className="btn-ghost px-3 py-1 text-xs"
+                  disabled={!chapterIds.length}
+                  onClick={() => {
+                    setChapterIds([]);
+                    markDirty();
+                  }}
+                >
+                  Unselect All
+                </button>
+              </div>
+            </div>
             <div className="grid max-h-56 gap-1 overflow-auto rounded-xl border p-2 md:grid-cols-2">
               {subject?.chapters.map((ch) => (
                 <label key={ch.id} className="flex items-center gap-2 text-sm">
