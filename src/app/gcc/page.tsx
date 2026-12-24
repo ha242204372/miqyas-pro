@@ -2,52 +2,52 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { KSA_PLANS, PRICING_NOTE, UAE_PLANS } from "@/lib/marketing-pricing";
+import { KSA_PLANS, POSITIONING, PRICING_NOTE, UAE_PLANS } from "@/lib/marketing-pricing";
 
 const COPY = {
   en: {
     brand: "Miqyas Pro GCC",
-    kicker: "Saudi Arabia and the UAE",
-    title: "Qudurat, Tahsili, Cambridge, and IB papers for Gulf schools",
-    body: "Prepare Saudi Qudurat and Tahsili practice, plus Cambridge IGCSE, A-Level, and IB papers, in English and Arabic. Pricing is shown separately for Saudi Arabia and the UAE.",
+    kicker: "For teachers, schools, and institutions",
+    title: POSITIONING,
+    body: "Miqyas Pro is for teachers and schools in Saudi Arabia and the UAE. Prepare Qudurat, Tahsili, Cambridge, and IB work from one bank, then print papers or run timed mocks. Prices are shown in SAR and AED.",
     enter: "Enter the app",
-    console: "Console",
     pakistan: "Pakistan",
+    demo: "Public demo",
     sample: "Download IGCSE sample PDF",
     pricing: "GCC pricing",
     ksa: "Saudi Arabia",
     uae: "United Arab Emirates",
     tracks: ["Saudi Qudurat", "Saudi Tahsili", "Cambridge IGCSE", "Cambridge A-Level", "IB"],
     note: PRICING_NOTE,
-    month: "per month, proposed",
-    teacher: "Teacher",
-    school: "School",
-    ksaTeacher: "One teacher for Qudurat, Tahsili, or Cambridge classes",
-    ksaSchool: "One Saudi school",
-    uaeTeacher: "One teacher for Cambridge or IB classes",
-    uaeSchool: "One UAE school",
   },
   ar: {
     brand: "مقياس برو الخليج",
-    kicker: "المملكة العربية السعودية والإمارات",
-    title: "أوراق القدرات والتحصيلي وكامبريدج والبكالوريا الدولية لمدارس الخليج",
-    body: "أعد تدريب القدرات والتحصيلي، إضافة إلى أوراق كامبريدج IGCSE والمستوى A والبكالوريا الدولية، بالعربية والإنجليزية. تظهر الأسعار بشكل منفصل للسعودية والإمارات.",
+    kicker: "للمعلمين والمدارس والمؤسسات",
+    title: "بنك واحد ومخرجان: أوراق جاهزة للطباعة واختبارات موقوتة فورية",
+    body: "مقياس برو مخصص للمعلمين والمدارس في السعودية والإمارات. أعد أوراق القدرات والتحصيلي وكامبريدج والبكالوريا الدولية من بنك واحد، ثم اطبع الأوراق أو شغّل اختبارات موقوتة. الأسعار بالريال والدرهم.",
     enter: "ادخل إلى التطبيق",
-    console: "لوحة التحكم",
     pakistan: "باكستان",
+    demo: "عرض عام",
     sample: "حمّل نموذج IGCSE بصيغة PDF",
     pricing: "أسعار الخليج",
     ksa: "المملكة العربية السعودية",
     uae: "الإمارات العربية المتحدة",
     tracks: ["القدرات", "التحصيلي", "كامبريدج IGCSE", "كامبريدج المستوى A", "البكالوريا الدولية"],
-    note: "أسعار مقترحة للتخطيط. المستودع لا يحدد أسعاراً تجارية، لذلك هذه الأرقام ليست أسعاراً مفوترة حالياً.",
-    month: "شهرياً، مقترح",
-    teacher: "معلم",
-    school: "مدرسة",
-    ksaTeacher: "معلم واحد للقدرات أو التحصيلي أو صفوف كامبريدج",
-    ksaSchool: "مدرسة سعودية واحدة",
-    uaeTeacher: "معلم واحد لصفوف كامبريدج أو البكالوريا الدولية",
-    uaeSchool: "مدرسة إماراتية واحدة",
+    note: "أسعار موصى بها / مقترحة للتخطيط من توصيات 23 ديسمبر 2026 الداخلية. هذه ليست أسعاراً مفوترة.",
+    plans: {
+      "Student Mock Pass": { name: "اشتراك اختبارات الطالب", audience: "طالب واحد يتدرب باختبارات موقوتة" },
+      "School / Center": { name: "مدرسة / مركز", audience: "مدرسة أو مركز مع مقاعد للمعلمين" },
+    },
+    prices: {
+      "SAR 49/month": "٤٩ ر.س / شهر",
+      "SAR 129/3 months": "١٢٩ ر.س / ٣ أشهر",
+      "SAR 249/year": "٢٤٩ ر.س / سنة",
+      "SAR 1,800/year (10 teacher seats)": "١٬٨٠٠ ر.س / سنة (١٠ مقاعد معلمين)",
+      "AED 35/month": "٣٥ د.إ / شهر",
+      "AED 299/year": "٢٩٩ د.إ / سنة",
+      "AED 1,800/year (10 seats)": "١٬٨٠٠ د.إ / سنة (١٠ مقاعد)",
+      "AED 3,500/year (25 seats)": "٣٬٥٠٠ د.إ / سنة (٢٥ مقعداً)",
+    },
   },
 };
 
@@ -65,8 +65,8 @@ export default function GccLandingPage() {
             <button type="button" className="btn-ghost px-3 py-1.5" onClick={() => setLang(rtl ? "en" : "ar")}>
               {rtl ? "English" : "العربية"}
             </button>
+            <Link href="/demo" className="btn-ghost px-3 py-1.5">{t.demo}</Link>
             <Link href="/pakistan" className="btn-ghost px-3 py-1.5">{t.pakistan}</Link>
-            <Link href="/" className="btn-ghost px-3 py-1.5">{t.console}</Link>
             <Link href="/login" className="btn-primary px-3 py-1.5">{t.enter}</Link>
           </nav>
         </div>
@@ -95,10 +95,13 @@ export default function GccLandingPage() {
           <div className="mt-3 grid gap-4 md:grid-cols-2">
             {KSA_PLANS.map((plan) => (
               <article key={plan.name} className="glass-panel p-5">
-                <p className="text-xs uppercase text-emerald-200">{plan.name === "Teacher" ? t.teacher : t.school}</p>
-                <p className="mt-2 text-2xl font-bold text-white">{plan.price}</p>
-                <p className="text-sm text-slate-300">{t.month}</p>
-                <p className="mt-2 text-sm text-slate-200">{plan.name === "Teacher" ? t.ksaTeacher : t.ksaSchool}</p>
+                <p className="text-xs uppercase text-emerald-200">{rtl ? COPY.ar.plans[plan.name as keyof typeof COPY.ar.plans].name : plan.name}</p>
+                <ul className="mt-2 space-y-1">
+                  {plan.prices.map((price) => (
+                    <li key={price} className="text-xl font-bold text-white">{rtl ? COPY.ar.prices[price as keyof typeof COPY.ar.prices] : price}</li>
+                  ))}
+                </ul>
+                <p className="mt-2 text-sm text-slate-200">{rtl ? COPY.ar.plans[plan.name as keyof typeof COPY.ar.plans].audience : plan.audience}</p>
               </article>
             ))}
           </div>
@@ -106,10 +109,13 @@ export default function GccLandingPage() {
           <div className="mt-3 grid gap-4 md:grid-cols-2">
             {UAE_PLANS.map((plan) => (
               <article key={plan.name} className="glass-panel p-5">
-                <p className="text-xs uppercase text-emerald-200">{plan.name === "Teacher" ? t.teacher : t.school}</p>
-                <p className="mt-2 text-2xl font-bold text-white">{plan.price}</p>
-                <p className="text-sm text-slate-300">{t.month}</p>
-                <p className="mt-2 text-sm text-slate-200">{plan.name === "Teacher" ? t.uaeTeacher : t.uaeSchool}</p>
+                <p className="text-xs uppercase text-emerald-200">{rtl ? COPY.ar.plans[plan.name as keyof typeof COPY.ar.plans].name : plan.name}</p>
+                <ul className="mt-2 space-y-1">
+                  {plan.prices.map((price) => (
+                    <li key={price} className="text-xl font-bold text-white">{rtl ? COPY.ar.prices[price as keyof typeof COPY.ar.prices] : price}</li>
+                  ))}
+                </ul>
+                <p className="mt-2 text-sm text-slate-200">{rtl ? COPY.ar.plans[plan.name as keyof typeof COPY.ar.plans].audience : plan.audience}</p>
               </article>
             ))}
           </div>

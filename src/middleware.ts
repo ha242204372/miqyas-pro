@@ -5,6 +5,8 @@ const PUBLIC_PREFIXES = [
   "/login",
   "/pakistan",
   "/gcc",
+  "/demo",
+  "/guides",
   "/mock",
   "/e-sheet",
   "/ready-papers",

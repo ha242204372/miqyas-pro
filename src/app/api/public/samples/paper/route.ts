@@ -19,7 +19,8 @@ async function samplePaperId(region: string) {
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const setParam = url.searchParams.get("set");
-  const setLabel: PaperSetLabel = setParam === "B" ? "B" : "A";
+  const setLabel: PaperSetLabel = setParam === "B" || setParam === "C" || setParam === "D" ? setParam : "A";
+  const mode = url.searchParams.get("mode") === "key" ? "key" : "paper";
   const region = url.searchParams.get("region") === "gcc" ? "gcc" : "pk";
   const paperId = await samplePaperId(region);
   if (!paperId) return error("Sample paper is not available", 404);
@@ -27,7 +28,7 @@ export async function GET(request: Request) {
   if (!paper) return error("Sample paper is not available", 404);
 
   const printUrl = new URL(`/papers/${paperId}/print`, url.origin);
-  printUrl.searchParams.set("mode", "paper");
+  printUrl.searchParams.set("mode", mode);
   printUrl.searchParams.set("set", setLabel);
 
   let bytes: Buffer | null = null;
@@ -42,7 +43,7 @@ export async function GET(request: Request) {
   if (!bytes) {
     bytes = await renderPaperPdfFallback({
       paper,
-      mode: "paper",
+      mode,
       setLabel,
       instituteName: paper.headerJson?.institute || "Miqyas Demo Academy",
       instituteAddress: "Lahore, Pakistan",
@@ -50,7 +51,7 @@ export async function GET(request: Request) {
   }
   if (bytes.subarray(0, 5).toString() !== "%PDF-") return error("Sample PDF could not be generated", 500);
 
-  const filename = `${region === "gcc" ? "igcse" : "ptb"}-sample-set-${setLabel}.pdf`;
+  const filename = `${region === "gcc" ? "igcse" : "ptb"}-sample-set-${setLabel}${mode === "key" ? "-key" : ""}.pdf`;
   return new Response(new Uint8Array(bytes), {
     headers: {
       "Content-Type": "application/pdf",
