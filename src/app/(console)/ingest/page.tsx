@@ -61,7 +61,8 @@ export default function IngestPage() {
     const pendingDrafts = (data.drafts ?? []).filter((d: Draft) => d.status === "pending_review");
     const unique = new Map<string, Draft>();
     for (const draft of pendingDrafts) {
-      if (!unique.has(draft.id)) unique.set(draft.id, draft);
+      const key = draft.stemEn.trim().toLowerCase();
+      if (!unique.has(key)) unique.set(key, draft);
     }
     setDrafts([...unique.values()]);
   }

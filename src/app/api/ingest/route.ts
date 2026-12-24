@@ -18,11 +18,23 @@ export async function GET() {
     .innerJoin(knowledgeSources, eq(aiQuestionDrafts.sourceId, knowledgeSources.id))
     .where(eq(knowledgeSources.instituteId, auth.user.instituteId))
     .orderBy(desc(aiQuestionDrafts.createdAt));
+  const seenPending = new Set<string>();
+  const uniqueDrafts = [];
+  for (const row of [...drafts].reverse()) {
+    const draft = row.draft;
+    if (draft.status === "pending_review") {
+      const key = draft.stemEn.trim().toLowerCase();
+      if (seenPending.has(key)) continue;
+      seenPending.add(key);
+    }
+    uniqueDrafts.push(draft);
+  }
+  uniqueDrafts.reverse();
   return json({
     mode: extractorMode(),
     badge: extractorBadge(extractorMode()),
     sources,
-    drafts: drafts.map((row) => row.draft),
+    drafts: uniqueDrafts,
   });
 }
 
