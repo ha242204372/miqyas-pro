@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { and, eq, inArray } from "drizzle-orm";
 import type { drizzle } from "drizzle-orm/node-postgres";
 import {
@@ -33,14 +35,16 @@ type SeedQuestion = {
   explanationUr: string;
 };
 
-type Concept = {
-  chapterSlug: string;
-  termEn: string;
-  termUr: string;
-  factEn: string;
-  factUr: string;
-  wrongEn: [string, string, string];
-  wrongUr: [string, string, string];
+type BankItem = {
+  ch: string;
+  t: QType;
+  en: string;
+  ur: string;
+  o?: string[];
+  ou?: string[];
+  c?: number;
+  a: string;
+  au: string;
 };
 
 const LETTERS = ["A", "B", "C", "D"] as const;
@@ -68,130 +72,26 @@ const QUOTAS: Record<string, { mcq: number; short: number; long: number }> = {
   "12:computer-science": { mcq: 15, short: 27, long: 5 },
 };
 
-function rotateOptions(correctEn: string, correctUr: string, wrongEn: string[], wrongUr: string[], shift: number) {
-  const optionsEn = [correctEn, ...wrongEn];
-  const optionsUr = [correctUr, ...wrongUr];
-  const index = shift % 4;
-  const rotatedEn = [...optionsEn.slice(index), ...optionsEn.slice(0, index)];
-  const rotatedUr = [...optionsUr.slice(index), ...optionsUr.slice(0, index)];
-  return { optionsEn: rotatedEn, optionsUr: rotatedUr, correctOptionIndex: (4 - index) % 4 };
-}
+const PLACEHOLDER_PATTERNS = [
+  /is a core Class/i,
+  /board answer should define/i,
+  /Use set \d+ of this chapter/i,
+  /classroom example for set/i,
+  /is best described as/i,
+  /not part of the Class \d+ syllabus/i,
+  /Which statement about .+ is correct\?/i,
+  /Choose the correct statement for /i,
+  /in one or two sentences/i,
+  /Write a short note on /i,
+  /State the main idea of /i,
+  /Include the definition, two key points/i,
+  /long-question set \d+/i,
+  /A complete answer defines the idea/i,
+];
 
-function questionsFromConcepts(grade: string, subject: string, concepts: Concept[], quota: { mcq: number; short: number; long: number }) {
-  const out: SeedQuestion[] = [];
-  const difficulties: Array<"easy" | "medium" | "hard"> = ["easy", "medium", "hard"];
-  const take = (count: number, build: (concept: Concept, index: number) => SeedQuestion) => {
-    for (let i = 0; i < count; i += 1) {
-      const concept = concepts[i % concepts.length];
-      out.push(build(concept, i));
-    }
-  };
-
-  take(quota.mcq, (concept, index) => {
-    const variant = index % 3;
-    const cycle = Math.floor(index / Math.max(concepts.length, 1));
-    const stemEn =
-      (variant === 0
-        ? `Which statement about ${concept.termEn} is correct?`
-        : variant === 1
-          ? `${concept.termEn} is best described as:`
-          : `Choose the correct statement for ${concept.termEn}.`) + (cycle ? ` Use set ${cycle + 1} of this chapter.` : "");
-    const stemUr =
-      (variant === 0
-        ? `${concept.termUr} کے بارے میں کون سا بیان درست ہے؟`
-        : variant === 1
-          ? `${concept.termUr} کی درست تعریف کون سی ہے؟`
-          : `${concept.termUr} کے لیے درست انتخاب کریں۔`) + (cycle ? ` اس باب کا سیٹ ${cycle + 1} استعمال کریں۔` : "");
-    const rotated = rotateOptions(concept.factEn, concept.factUr, concept.wrongEn, concept.wrongUr, index);
-    return {
-      grade,
-      subject,
-      chapterSlug: concept.chapterSlug,
-      questionType: "mcq",
-      marks: 1,
-      difficulty: difficulties[index % 3],
-      stemEn,
-      stemUr,
-      optionsEn: rotated.optionsEn,
-      optionsUr: rotated.optionsUr,
-      correctOptionIndex: rotated.correctOptionIndex,
-      answerKeyEn: concept.factEn,
-      answerKeyUr: concept.factUr,
-      explanationEn: concept.factEn,
-      explanationUr: concept.factUr,
-    };
-  });
-
-  take(quota.short, (concept, index) => {
-    const variant = index % 3;
-    const cycle = Math.floor(index / Math.max(concepts.length, 1));
-    const stemEn =
-      (variant === 0
-        ? `Define ${concept.termEn} in one or two sentences.`
-        : variant === 1
-          ? `Write a short note on ${concept.termEn}.`
-          : `State the main idea of ${concept.termEn} and give one supporting point.`) +
-      (cycle ? ` Add one classroom example for set ${cycle + 1}.` : "");
-    const stemUr =
-      (variant === 0
-        ? `${concept.termUr} کی ایک یا دو جملوں میں تعریف کریں۔`
-        : variant === 1
-          ? `${concept.termUr} پر مختصر نوٹ لکھیں۔`
-          : `${concept.termUr} کا بنیادی تصور لکھیں اور ایک معاون نکتہ دیں۔`) +
-      (cycle ? ` سیٹ ${cycle + 1} کے لیے ایک جماعتی مثال بھی دیں۔` : "");
-    return {
-      grade,
-      subject,
-      chapterSlug: concept.chapterSlug,
-      questionType: "short",
-      marks: 2,
-      difficulty: difficulties[index % 3],
-      stemEn,
-      stemUr,
-      answerKeyEn: concept.factEn,
-      answerKeyUr: concept.factUr,
-      explanationEn: `Award marks for the definition and one accurate supporting point about ${concept.termEn}.`,
-      explanationUr: `${concept.termUr} کی درست تعریف اور ایک صحیح نکتہ پر نمبر دیں۔`,
-    };
-  });
-
-  take(quota.long, (concept, index) => {
-    const cycle = Math.floor(index / Math.max(concepts.length, 1));
-    const stemEn =
-      `Explain ${concept.termEn} in detail. Include the definition, two key points, and one example.` +
-      (cycle ? ` This is long-question set ${cycle + 1} for the chapter.` : "");
-    const stemUr =
-      `${concept.termUr} کی تفصیل سے وضاحت کریں۔ تعریف، دو اہم نکات اور ایک مثال شامل کریں۔` +
-      (cycle ? ` یہ اس باب کے طویل سوالات کا سیٹ ${cycle + 1} ہے۔` : "");
-    return {
-      grade,
-      subject,
-      chapterSlug: concept.chapterSlug,
-      questionType: "long",
-      marks: index % 2 === 0 ? 5 : 4,
-      difficulty: difficulties[index % 3],
-      stemEn,
-      stemUr,
-      answerKeyEn: `${concept.factEn} A complete answer defines the idea, adds two accurate points, and gives one relevant example.`,
-      answerKeyUr: `${concept.factUr} مکمل جواب میں تعریف، دو درست نکات اور ایک متعلقہ مثال ہونی چاہیے۔`,
-      explanationEn: `Mark the definition, two scientific points, and one valid example for ${concept.termEn}.`,
-      explanationUr: `${concept.termUr} کی تعریف، دو سائنسی نکات اور ایک درست مثال پر نمبر دیں۔`,
-    };
-  });
-
-  return out;
-}
-
-function c(
-  chapterSlug: string,
-  termEn: string,
-  termUr: string,
-  factEn: string,
-  factUr: string,
-  wrongEn: [string, string, string],
-  wrongUr: [string, string, string],
-): Concept {
-  return { chapterSlug, termEn, termUr, factEn, factUr, wrongEn, wrongUr };
+function isPlaceholderText(value: string | null | undefined) {
+  if (!value) return false;
+  return PLACEHOLDER_PATTERNS.some((pattern) => pattern.test(value));
 }
 
 const BIO9_SHORT_LONG: SeedQuestion[] = [
@@ -246,76 +146,86 @@ const BIO9_SHORT_LONG: SeedQuestion[] = [
   explanationUr: row[5],
 }));
 
-const BANKS: Record<string, Concept[]> = {
-  "9:physics": [
-    c("physical-quantities-measurements", "physical quantity", "طبعی مقدار", "A physical quantity has a magnitude and a unit, such as length measured in metres.", "طبعی مقدار کی ایک مقدار اور ایک اکائی ہوتی ہے، جیسے لمبائی میٹر میں ناپی جاتی ہے۔", ["A physical quantity has no unit.", "Only time is a physical quantity.", "Physical quantities cannot be measured."], ["طبعی مقدار کی کوئی اکائی نہیں ہوتی۔", "صرف وقت طبعی مقدار ہے۔", "طبعی مقداریں ناپی نہیں جا سکتیں۔"]),
-    c("kinematics", "velocity", "سمتی رفتار", "Velocity is the rate of change of displacement and is a vector quantity. Its SI unit is $\\mathrm{m\\,s^{-1}}$.", "سمتی رفتار نقل مکانی کی تبدیلی کی شرح ہے اور سمتی مقدار ہے۔ اس کی ایس آئی اکائی $\\mathrm{m\\,s^{-1}}$ ہے۔", ["Velocity is always equal to distance.", "Velocity has no direction.", "Velocity is measured in newtons."], ["سمتی رفتار ہمیشہ فاصلے کے برابر ہوتی ہے۔", "سمتی رفتار کی کوئی سمت نہیں ہوتی۔", "سمتی رفتار نیوٹن میں ناپی جاتی ہے۔"]),
-    c("dynamics", "Newton's second law", "نیوٹن کا دوسرا قانون", "Newton's second law states that force equals mass times acceleration: $F = ma$.", "نیوٹن کا دوسرا قانون کہتا ہے کہ قوت کمیت اور اسراع کا حاصل ضرب ہے: $F = ma$۔", ["Force equals mass divided by acceleration.", "Force is independent of mass.", "Force is measured in joules."], ["قوت کمیت تقسیم اسراع ہے۔", "قوت کمیت سے آزاد ہے۔", "قوت جول میں ناپی جاتی ہے۔"]),
-    c("turning-effects-of-force", "moment of a force", "قوت کا معیار اثر", "The moment of a force is force multiplied by the perpendicular distance from the pivot: $\\tau = Fd$.", "قوت کا معیار اثر قوت اور محور سے عمودی فاصلے کا حاصل ضرب ہے: $\\tau = Fd$۔", ["Moment equals force plus distance.", "Moment has no unit.", "Moment is the same as speed."], ["معیار اثر قوت جمع فاصلہ ہے۔", "معیار اثر کی کوئی اکائی نہیں۔", "معیار اثر رفتار کے برابر ہے۔"]),
-    c("work-energy-and-power", "kinetic energy", "حرکی توانائی", "Kinetic energy is the energy of a moving body: $E_k = \\frac{1}{2}mv^2$.", "حرکی توانائی حرکت کرتے جسم کی توانائی ہے: $E_k = \\frac{1}{2}mv^2$۔", ["Kinetic energy depends only on height.", "Kinetic energy is measured in newtons.", "A body at rest has maximum kinetic energy."], ["حرکی توانائی صرف اونچائی پر منحصر ہے۔", "حرکی توانائی نیوٹن میں ناپی جاتی ہے۔", "ساکن جسم کی حرکی توانائی زیادہ سے زیادہ ہوتی ہے۔"]),
-    c("mechanical-properties-of-matter", "density", "کثافت", "Density is mass per unit volume: $\\rho = m/V$. Its SI unit is $\\mathrm{kg\\,m^{-3}}$.", "کثافت فی اکائی حجم کمیت ہے: $\\rho = m/V$۔ اس کی ایس آئی اکائی $\\mathrm{kg\\,m^{-3}}$ ہے۔", ["Density is volume per unit mass.", "Density is measured in newtons.", "Density does not depend on mass."], ["کثافت فی اکائی کمیت حجم ہے۔", "کثافت نیوٹن میں ناپی جاتی ہے۔", "کثافت کمیت پر منحصر نہیں۔"]),
-    c("thermal-properties-of-matter", "specific heat capacity", "خصوصی حرارتی گنجائش", "Specific heat capacity is the heat needed to raise the temperature of $1\\,\\mathrm{kg}$ of a substance by $1\\,\\mathrm{K}$.", "خصوصی حرارتی گنجائش وہ حرارت ہے جو کسی مادے کے $1\\,\\mathrm{kg}$ کا درجہ حرارت $1\\,\\mathrm{K}$ بڑھانے کے لیے درکار ہو۔", ["Specific heat is the same for all substances.", "Specific heat is measured in metres.", "Specific heat does not involve temperature."], ["تمام مادوں کی خصوصی حرارت ایک جیسی ہوتی ہے۔", "خصوصی حرارت میٹر میں ناپی جاتی ہے۔", "خصوصی حرارت کا درجہ حرارت سے تعلق نہیں۔"]),
-    c("magnetism", "magnetic field", "مقناطیسی میدان", "A magnetic field is the region around a magnet where a magnetic force can be detected.", "مقناطیسی میدان مقناطیس کے گرد وہ علاقہ ہے جہاں مقناطیسی قوت محسوس کی جا سکے۔", ["A magnetic field exists only inside a magnet.", "Magnetic fields cannot affect iron.", "A magnetic field is a type of sound wave."], ["مقناطیسی میدان صرف مقناطیس کے اندر ہوتا ہے۔", "مقناطیسی میدان لوہے پر اثر نہیں کرتا۔", "مقناطیسی میدان آواز کی لہر ہے۔"]),
-  ],
-  "9:chemistry": [
-    c("states-of-matter-and-phase-of-change", "states of matter", "مادے کی حالتیں", "Matter commonly exists as solid, liquid, or gas, and particles move more freely from solid to gas.", "مادہ عموماً ٹھوس، مائع یا گیس کی صورت میں ہوتا ہے، اور ذرات ٹھوس سے گیس کی طرف زیادہ آزادانہ حرکت کرتے ہیں۔", ["Matter has only one state.", "Gas particles do not move.", "A solid has no fixed shape or volume."], ["مادے کی صرف ایک حالت ہوتی ہے۔", "گیس کے ذرات حرکت نہیں کرتے۔", "ٹھوس کی کوئی معین شکل یا حجم نہیں ہوتا۔"]),
-    c("atomic-structure", "atom", "ایٹم", "An atom has a nucleus containing protons and neutrons, with electrons around the nucleus.", "ایٹم کے مرکزے میں پروٹون اور نیوٹرون ہوتے ہیں اور الیکٹران مرکزے کے گرد ہوتے ہیں۔", ["An atom has no nucleus.", "Electrons are found only in the nucleus.", "Protons have a negative charge."], ["ایٹم کا کوئی مرکزہ نہیں ہوتا۔", "الیکٹران صرف مرکزے میں ہوتے ہیں۔", "پروٹون پر منفی چارج ہوتا ہے۔"]),
-    c("chemical-bonding", "ionic bond", "آئینی بند", "An ionic bond forms when electrons are transferred from a metal atom to a non-metal atom.", "آئینی بند اس وقت بنتا ہے جب الیکٹران دھاتی ایٹم سے غیر دھاتی ایٹم کی طرف منتقل ہوں۔", ["An ionic bond shares electrons equally.", "Ionic bonds form only between two noble gases.", "Ionic compounds never dissolve."], ["آئینی بند میں الیکٹران برابر بانٹے جاتے ہیں۔", "آئینی بند صرف دو نوبل گیسوں کے درمیان بنتا ہے۔", "آئینی مرکبات کبھی حل نہیں ہوتے۔"]),
-    c("stoichiometry", "mole", "مول", "One mole contains $6.02 \\times 10^{23}$ particles and has a mass equal to the molar mass in grams.", "ایک مول میں $6.02 \\times 10^{23}$ ذرات ہوتے ہیں اور اس کی کمیت گرام میں مولر کمیت کے برابر ہوتی ہے۔", ["One mole always weighs 1 gram.", "A mole is a unit of temperature.", "A mole contains only one particle."], ["ایک مول کا وزن ہمیشہ 1 گرام ہوتا ہے۔", "مول درجہ حرارت کی اکائی ہے۔", "مول میں صرف ایک ذرہ ہوتا ہے۔"]),
-    c("energetics", "exothermic reaction", "حرارت زا تعامل", "An exothermic reaction releases heat to the surroundings, so the surroundings become warmer.", "حرارت زا تعامل ماحول کو حرارت دیتا ہے، اس لیے ماحول گرم ہو جاتا ہے۔", ["An exothermic reaction absorbs heat.", "Exothermic reactions never release energy.", "Exothermic means the reaction stops."], ["حرارت زا تعامل حرارت جذب کرتا ہے۔", "حرارت زا تعامل کبھی توانائی خارج نہیں کرتا۔", "حرارت زا کا مطلب تعامل کا رک جانا ہے۔"]),
-    c("equilibria", "chemical equilibrium", "کیمیائی توازن", "At chemical equilibrium, the forward and reverse reaction rates are equal and concentrations stay constant.", "کیمیائی توازن پر آگے اور الٹ تعامل کی شرحیں برابر ہوتی ہیں اور ارتکاز مستقل رہتا ہے۔", ["Equilibrium means both reactions have stopped.", "At equilibrium concentrations become zero.", "Equilibrium occurs only in solids."], ["توازن کا مطلب دونوں تعامل رک گئے ہیں۔", "توازن پر ارتکاز صفر ہو جاتا ہے۔", "توازن صرف ٹھوس میں ہوتا ہے۔"]),
-    c("acid-base-chemistry", "acid", "تیزاب", "An acid produces hydrogen ions in water and has a pH less than 7.", "تیزاب پانی میں ہائیڈروجن آئن پیدا کرتا ہے اور اس کا پی ایچ 7 سے کم ہوتا ہے۔", ["An acid has pH greater than 7.", "Acids produce only hydroxide ions.", "All acids are gases."], ["تیزاب کا پی ایچ 7 سے زیادہ ہوتا ہے۔", "تیزاب صرف ہائیڈرو آکسائیڈ آئن بناتے ہیں۔", "تمام تیزاب گیسیں ہیں۔"]),
-    c("periodic-table-and-periodicity", "periodic table", "دوری جدول", "The periodic table arranges elements by increasing atomic number and repeating chemical properties.", "دوری جدول عناصر کو بڑھتے ہوئے ایٹمی نمبر اور دہرائی جانے والی کیمیائی خصوصیات کے مطابق ترتیب دیتا ہے۔", ["Elements are arranged only by colour.", "Atomic number decreases across a period.", "The periodic table contains only metals."], ["عناصر صرف رنگ کے مطابق ترتیب دیے جاتے ہیں۔", "پیریڈ میں ایٹمی نمبر کم ہوتا ہے۔", "دوری جدول میں صرف دھاتیں ہیں۔"]),
-  ],
-  "9:mathematics": [
-    c("matrices", "matrix", "میٹرکس", "A matrix is a rectangular arrangement of numbers in rows and columns.", "میٹرکس قطاروں اور ستونوں میں اعداد کی مستطیل ترتیب ہے۔", ["A matrix must be a single number.", "A matrix has no rows.", "A matrix is always a circle."], ["میٹرکس صرف ایک عدد ہوتا ہے۔", "میٹرکس کی کوئی قطار نہیں ہوتی۔", "میٹرکس ہمیشہ دائرہ ہوتا ہے۔"]),
-    c("real-numbers", "rational number", "ناطق عدد", "A rational number can be written as $p/q$ where $p$ and $q$ are integers and $q \\neq 0$.", "ناطق عدد کو $p/q$ کی صورت میں لکھا جا سکتا ہے جہاں $p$ اور $q$ صحیح اعداد ہوں اور $q \\neq 0$۔", ["A rational number cannot be a fraction.", "Every rational number is irrational.", "Zero cannot be rational."], ["ناطق عدد کسر نہیں ہو سکتا۔", "ہر ناطق عدد غیر ناطق ہوتا ہے۔", "صفر ناطق نہیں ہو سکتا۔"]),
-    c("algebraic-expressions", "algebraic expression", "الجبری اظہار", "An algebraic expression combines variables, constants, and operations, such as $3x + 2$.", "الجبری اظہار متغیرات، مستقلات اور اعمال کا مجموعہ ہوتا ہے، جیسے $3x + 2$۔", ["An algebraic expression must contain an equals sign.", "An expression cannot have a variable.", "An expression is always a graph."], ["الجبری اظہار میں برابر کی علامت ضروری ہے۔", "اظہار میں متغیر نہیں ہو سکتا۔", "اظہار ہمیشہ گراف ہوتا ہے۔"]),
-    c("sets-and-functions", "set", "سیٹ", "A set is a well-defined collection of distinct objects.", "سیٹ اشیاء کا واضح اور ممیز مجموعہ ہے۔", ["A set must contain repeated objects only.", "A set cannot be empty.", "A set is always infinite."], ["سیٹ میں صرف دہرائے گئے اجزاء ہوتے ہیں۔", "سیٹ خالی نہیں ہو سکتا۔", "سیٹ ہمیشہ لامحدود ہوتا ہے۔"]),
-    c("factorization-and-algebraic-manipulation", "factorization", "اجزائے ضربی", "Factorization writes an expression as a product of its factors, such as $x^2 - 9 = (x-3)(x+3)$.", "اجزائے ضربی کسی اظہار کو اس کے عوامل کے حاصل ضرب کی صورت میں لکھتے ہیں، جیسے $x^2 - 9 = (x-3)(x+3)$۔", ["Factorization always adds terms.", "A prime number has many factors.", "Factorization removes all variables."], ["اجزائے ضربی ہمیشہ اجزاء جمع کرتے ہیں۔", "اولی عدد کے بہت سے عوامل ہوتے ہیں۔", "اجزائے ضربی تمام متغیرات ختم کر دیتے ہیں۔"]),
-    c("linear-equations-and-inequalities", "linear equation", "خطی مساوات", "A linear equation in one variable has the form $ax + b = 0$ with $a \\neq 0$.", "ایک متغیر والی خطی مساوات کی صورت $ax + b = 0$ ہوتی ہے جہاں $a \\neq 0$۔", ["A linear equation must have degree 2.", "A linear equation has no solution.", "A linear equation cannot use x."], ["خطی مساوات کا درجہ 2 ہونا ضروری ہے۔", "خطی مساوات کا کوئی حل نہیں ہوتا۔", "خطی مساوات میں x استعمال نہیں ہو سکتا۔"]),
-    c("trigonometry", "sine ratio", "سائن تناسب", "In a right triangle, $\\sin \\theta = \\frac{\\text{opposite}}{\\text{hypotenuse}}$.", "قائمہ مثلث میں $\\sin \\theta = \\frac{\\text{مقابل}}{\\text{وتر}}$۔", ["Sine is adjacent over opposite.", "Sine is defined only for circles.", "Sine of every angle is 1."], ["سائن متصل تقسیم مقابل ہے۔", "سائن صرف دائروں کے لیے ہے۔", "ہر زاویے کا سائن 1 ہوتا ہے۔"]),
-    c("coordinate-geometry", "distance formula", "فاصلے کا کلیہ", "The distance between $(x_1,y_1)$ and $(x_2,y_2)$ is $\\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}$.", "$(x_1,y_1)$ اور $(x_2,y_2)$ کے درمیان فاصلہ $\\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}$ ہے۔", ["Distance is always $x_2 - x_1$.", "Distance cannot use a square root.", "Distance is measured only in degrees."], ["فاصلہ ہمیشہ $x_2 - x_1$ ہوتا ہے۔", "فاصلے میں جذر استعمال نہیں ہوتا۔", "فاصلہ صرف ڈگری میں ناپا جاتا ہے۔"]),
-    c("probability", "probability", "احتمال", "The probability of an event is favourable outcomes divided by total possible outcomes, and it lies between 0 and 1.", "کسی واقعے کا احتمال موافق نتائج تقسیم کل ممکنہ نتائج ہے، اور یہ 0 اور 1 کے درمیان ہوتا ہے۔", ["Probability can be greater than 1.", "Probability is always negative.", "Probability ignores total outcomes."], ["احتمال 1 سے بڑا ہو سکتا ہے۔", "احتمال ہمیشہ منفی ہوتا ہے۔", "احتمال کل نتائج کو نظرانداز کرتا ہے۔"]),
-  ],
-  "9:computer-science": [
-    c("chapter-1", "computer system", "کمپیوٹر نظام", "A computer system includes hardware, software, data, and users working together to process information.", "کمپیوٹر نظام میں ہارڈ ویئر، سافٹ ویئر، ڈیٹا اور صارف شامل ہوتے ہیں جو مل کر معلومات پر کارروائی کرتے ہیں۔", ["A computer system is only a monitor.", "Software is a physical device.", "Users are not part of a computer system."], ["کمپیوٹر نظام صرف مانیٹر ہے۔", "سافٹ ویئر ایک طبعی آلہ ہے۔", "صارف کمپیوٹر نظام کا حصہ نہیں۔"]),
-    c("chapter-2", "input device", "ان پٹ آلہ", "An input device, such as a keyboard, sends data into the computer.", "ان پٹ آلہ، جیسے کی بورڈ، کمپیوٹر میں ڈیٹا بھیجتا ہے۔", ["A printer is an input device.", "Input devices only display results.", "A keyboard stores permanent files."], ["پرنٹر ان پٹ آلہ ہے۔", "ان پٹ آلات صرف نتائج دکھاتے ہیں۔", "کی بورڈ مستقل فائلیں محفوظ کرتا ہے۔"]),
-    c("chapter-3", "operating system", "آپریٹنگ سسٹم", "An operating system manages hardware and software resources and provides a user interface.", "آپریٹنگ سسٹم ہارڈ ویئر اور سافٹ ویئر وسائل کا انتظام کرتا ہے اور صارف کو انٹرفیس دیتا ہے۔", ["An operating system is a type of printer.", "An operating system cannot run programs.", "An operating system is only a cable."], ["آپریٹنگ سسٹم پرنٹر کی قسم ہے۔", "آپریٹنگ سسٹم پروگرام نہیں چلا سکتا۔", "آپریٹنگ سسٹم صرف تار ہے۔"]),
-    c("chapter-4", "algorithm", "الگورتھم", "An algorithm is a finite sequence of clear steps that solves a problem.", "الگورتھم واضح مراحل کا محدود سلسلہ ہے جو کسی مسئلے کو حل کرتا ہے۔", ["An algorithm never ends.", "An algorithm is a computer screen.", "An algorithm cannot solve problems."], ["الگورتھم کبھی ختم نہیں ہوتا۔", "الگورتھم کمپیوٹر اسکرین ہے۔", "الگورتھم مسائل حل نہیں کر سکتا۔"]),
-    c("chapter-5", "flowchart", "فلو چارٹ", "A flowchart is a diagram that shows the steps of an algorithm using standard symbols.", "فلو چارٹ ایک خاکہ ہے جو معیاری علامات سے الگورتھم کے مراحل دکھاتا ہے۔", ["A flowchart is a type of keyboard.", "A flowchart cannot show decisions.", "A flowchart is written only in Urdu."], ["فلو چارٹ کی بورڈ کی قسم ہے۔", "فلو چارٹ فیصلے نہیں دکھا سکتا۔", "فلو چارٹ صرف اردو میں لکھا جاتا ہے۔"]),
-    c("chapter-6", "binary number", "ثنائی عدد", "The binary number system uses only 0 and 1, and computers store data in binary form.", "ثنائی عددی نظام صرف 0 اور 1 استعمال کرتا ہے، اور کمپیوٹر ڈیٹا ثنائی صورت میں محفوظ کرتا ہے۔", ["Binary uses digits 0 to 9.", "Computers store data only as pictures.", "Binary cannot represent numbers."], ["ثنائی نظام 0 سے 9 ہندسے استعمال کرتا ہے۔", "کمپیوٹر ڈیٹا صرف تصویروں میں رکھتا ہے۔", "ثنائی نظام اعداد ظاہر نہیں کر سکتا۔"]),
-    c("chapter-7", "spreadsheet", "اسپریڈ شیٹ", "A spreadsheet organizes data in rows and columns and can calculate values with formulas.", "اسپریڈ شیٹ ڈیٹا کو قطاروں اور ستونوں میں ترتیب دیتی ہے اور کلیوں سے حساب کر سکتی ہے۔", ["A spreadsheet cannot use formulas.", "A spreadsheet is a hardware chip.", "A spreadsheet has no cells."], ["اسپریڈ شیٹ کلیے استعمال نہیں کر سکتی۔", "اسپریڈ شیٹ ہارڈ ویئر چپ ہے۔", "اسپریڈ شیٹ میں سیل نہیں ہوتے۔"]),
-    c("chapter-8", "computer network", "کمپیوٹر نیٹ ورک", "A computer network connects computers so they can share data and resources.", "کمپیوٹر نیٹ ورک کمپیوٹرز کو جوڑتا ہے تاکہ وہ ڈیٹا اور وسائل بانٹ سکیں۔", ["A network isolates every computer.", "A network is only a single keyboard.", "Networks cannot share files."], ["نیٹ ورک ہر کمپیوٹر کو الگ رکھتا ہے۔", "نیٹ ورک صرف ایک کی بورڈ ہے۔", "نیٹ ورک فائلیں نہیں بانٹ سکتا۔"]),
-  ],
-};
 
-function genericBank(
-  grade: string,
-  subject: string,
-  chaptersForSubject: { slug: string; nameEn: string; nameUr: string }[],
-): Concept[] {
-  return chaptersForSubject.map((chapter) => {
-    const topic = chapter.nameEn;
-    const topicUr = chapter.nameUr || chapter.nameEn;
-    return c(
-      chapter.slug,
-      topic,
-      topicUr,
-      `${topic} is a core Class ${grade} ${subject.replace("-", " ")} topic. A board answer should define the idea, state one key rule or process, and use a correct example or formula where relevant.`,
-      `${topicUr} جماعت ${grade} کا بنیادی موضوع ہے۔ بورڈ جواب میں تصور کی تعریف، ایک اہم اصول یا عمل، اور ضرورت ہو تو درست مثال یا کلیہ ہونا چاہیے۔`,
-      [
-        `${topic} is not part of the Class ${grade} syllabus.`,
-        `${topic} has no definition or application.`,
-        `${topic} is only a laboratory instrument.`,
-      ],
-      [
-        `${topicUr} جماعت ${grade} کے نصاب کا حصہ نہیں۔`,
-        `${topicUr} کی کوئی تعریف یا استعمال نہیں۔`,
-        `${topicUr} صرف لیبارٹری کا آلہ ہے۔`,
-      ],
-    );
-  });
+function loadRealBank(): SeedQuestion[] {
+  const files = [
+    "ptb-real-bank-9.json",
+    "ptb-real-bank-9b.json",
+    "ptb-real-bank-9c.json",
+    "ptb-real-bank-10a.json",
+    "ptb-real-bank-10b.json",
+    "ptb-real-bank-10c.json",
+    "ptb-real-bank-10d.json",
+    "ptb-real-bank-11a.json",
+    "ptb-real-bank-11b.json",
+    "ptb-real-bank-11c.json",
+    "ptb-real-bank-11d.json",
+    "ptb-real-bank-11e.json",
+    "ptb-real-bank-12a.json",
+    "ptb-real-bank-12b.json",
+    "ptb-real-bank-12c.json",
+    "ptb-real-bank-12d.json",
+    "ptb-real-bank-12e.json",
+  ];
+  const out: SeedQuestion[] = [];
+  for (const file of files) {
+    const raw = JSON.parse(readFileSync(path.join(process.cwd(), "src/db", file), "utf8")) as Record<string, BankItem[]>;
+    for (const [key, items] of Object.entries(raw)) {
+      const [grade, subject] = key.split(":");
+      for (const item of items) {
+        if (item.t === "mcq") {
+          if (!item.o || !item.ou || item.c === undefined || item.o.length !== 4 || item.ou.length !== 4) {
+            throw new Error(`MCQ options missing for ${key}: ${item.en}`);
+          }
+        }
+        out.push({
+          grade,
+          subject,
+          chapterSlug: item.ch,
+          questionType: item.t,
+          marks: item.t === "mcq" ? 1 : item.t === "short" ? 2 : 5,
+          difficulty: "medium",
+          stemEn: item.en,
+          stemUr: item.ur,
+          optionsEn: item.o,
+          optionsUr: item.ou,
+          correctOptionIndex: item.c,
+          answerKeyEn: item.a,
+          answerKeyUr: item.au,
+          explanationEn: item.a,
+          explanationUr: item.au,
+        });
+      }
+    }
+  }
+  return out;
+}
+
+function assertBankQuality(bank: SeedQuestion[]) {
+  const stems = new Set<string>();
+  const answers = new Map<string, string>();
+  for (const item of bank) {
+    const blob = [item.stemEn, item.stemUr, item.answerKeyEn, item.answerKeyUr, ...(item.optionsEn ?? []), ...(item.optionsUr ?? [])].join("\n");
+    if (isPlaceholderText(blob)) throw new Error(`Placeholder text remains in seed bank: ${item.stemEn}`);
+    const stemKey = `${item.grade}:${item.subject}:${item.stemEn}`;
+    if (stems.has(stemKey)) throw new Error(`Duplicate stem in ${item.grade} ${item.subject}: ${item.stemEn}`);
+    stems.add(stemKey);
+    if (item.questionType !== "mcq") {
+      const answerKey = `${item.grade}:${item.subject}:${item.answerKeyEn}`;
+      const previous = answers.get(answerKey);
+      if (previous) throw new Error(`Repeated answer in ${item.grade} ${item.subject}: ${item.stemEn} / ${previous}`);
+      answers.set(answerKey, item.stemEn);
+    }
+    if (!item.stemUr.trim() || !item.answerKeyUr.trim()) throw new Error(`Missing Urdu for ${item.stemEn}`);
+  }
+  for (const [key, quota] of Object.entries(QUOTAS)) {
+    const [grade, subject] = key.split(":");
+    const rows = bank.filter((item) => item.grade === grade && item.subject === subject);
+    for (const type of ["mcq", "short", "long"] as const) {
+      const count = rows.filter((item) => item.questionType === type).length;
+      if (count < quota[type]) throw new Error(`${key} has ${count} ${type} questions, needs ${quota[type]}`);
+    }
+  }
 }
 
 async function resolveChapter(db: Db, gradeSlug: string, subjectSlug: string, chapterSlug: string) {
@@ -330,11 +240,8 @@ async function resolveChapter(db: Db, gradeSlug: string, subjectSlug: string, ch
   )[0];
   if (!subject) throw new Error(`Subject ${subjectSlug} not found for grade ${gradeSlug}`);
   const chapterRows = await db.select().from(chapters).where(eq(chapters.subjectId, subject.id));
-  const chapter =
-    chapterRows.find((row) => row.slug === chapterSlug) ??
-    chapterRows.find((row) => row.smartSyllabusStatus !== "excluded") ??
-    chapterRows[0];
-  if (!chapter) throw new Error(`No chapter for ${gradeSlug} ${subjectSlug}`);
+  const chapter = chapterRows.find((row) => row.slug === chapterSlug);
+  if (!chapter) throw new Error(`Chapter ${chapterSlug} not found for ${gradeSlug} ${subjectSlug}`);
   return { curriculum, chapter };
 }
 
@@ -386,91 +293,133 @@ async function upsertQuestion(db: Db, item: SeedQuestion) {
   )[0];
   if (!existingAnswer) await db.insert(questionAnswers).values(answerValues);
   else await db.update(questionAnswers).set(answerValues).where(eq(questionAnswers.id, existingAnswer.id));
+  return row.id;
+}
+
+async function rewriteQuestion(db: Db, questionId: string, item: SeedQuestion) {
+  const node = await resolveChapter(db, item.grade, item.subject, item.chapterSlug);
+  await db
+    .update(questions)
+    .set({
+      chapterId: node.chapter.id,
+      curriculumId: node.curriculum.id,
+      questionType: item.questionType,
+      difficulty: item.difficulty,
+      marks: item.marks,
+      stemEn: item.stemEn,
+      stemUr: item.stemUr,
+      optionsEn: item.optionsEn ?? null,
+      optionsUr: item.optionsUr ?? null,
+      correctOptionIndex: item.correctOptionIndex ?? null,
+      answerKeyEn: item.answerKeyEn,
+      answerKeyUr: item.answerKeyUr,
+      explanationEn: item.explanationEn,
+      boardTag: "PTB",
+      syllabusTags: ["smart_syllabus_2027", `ptb-${item.grade}-${item.subject}`],
+      smartSyllabusStatus: "included",
+      smartSyllabus2027: true,
+    })
+    .where(eq(questions.id, questionId));
+  const answerValues = {
+    questionId,
+    correctOptionIndex: item.correctOptionIndex ?? null,
+    correctOptionLetter: item.correctOptionIndex === undefined ? null : LETTERS[item.correctOptionIndex],
+    answerKeyEn: item.answerKeyEn,
+    answerKeyUr: item.answerKeyUr,
+    explanationEn: item.explanationEn,
+    explanationUr: item.explanationUr,
+    updatedAt: new Date(),
+  };
+  const existingAnswer = (
+    await db.select().from(questionAnswers).where(eq(questionAnswers.questionId, questionId)).limit(1)
+  )[0];
+  if (!existingAnswer) await db.insert(questionAnswers).values(answerValues);
+  else await db.update(questionAnswers).set(answerValues).where(eq(questionAnswers.id, existingAnswer.id));
+}
+
+async function cleanPlaceholderQuestions(db: Db, bank: SeedQuestion[]) {
+  const answerRows = await db.select().from(questionAnswers);
+  const questionRows = await db.select().from(questions);
+  const answerByQuestion = new Map(answerRows.map((row) => [row.questionId, row]));
+  const placeholderIds = questionRows
+    .filter((row) => {
+      const answer = answerByQuestion.get(row.id);
+      const optionText = [...(row.optionsEn ?? []), ...(row.optionsUr ?? [])].join("\n");
+      return (
+        isPlaceholderText(row.stemEn) ||
+        isPlaceholderText(row.stemUr) ||
+        isPlaceholderText(row.answerKeyEn) ||
+        isPlaceholderText(row.answerKeyUr) ||
+        isPlaceholderText(row.explanationEn) ||
+        isPlaceholderText(optionText) ||
+        isPlaceholderText(answer?.answerKeyEn) ||
+        isPlaceholderText(answer?.answerKeyUr) ||
+        isPlaceholderText(answer?.explanationEn) ||
+        isPlaceholderText(answer?.explanationUr)
+      );
+    })
+    .map((row) => row.id);
+
+  if (!placeholderIds.length) return;
+
+  const paperRefs = await db.select().from(paperQuestions).where(inArray(paperQuestions.questionId, placeholderIds));
+  const mockRefs = await db.select().from(mockExamQuestions).where(inArray(mockExamQuestions.questionId, placeholderIds));
+  const referenced = new Set([...paperRefs.map((row) => row.questionId), ...mockRefs.map((row) => row.questionId)]);
+
+  const occupied = new Set(questionRows.map((row) => `${row.chapterId}::${row.stemEn}`));
+  const usedReplacement = new Set<string>();
+  const nextReplacement = async (questionType: string) => {
+    for (const item of bank) {
+      if (item.questionType !== questionType || usedReplacement.has(item.stemEn)) continue;
+      const node = await resolveChapter(db, item.grade, item.subject, item.chapterSlug);
+      const key = `${node.chapter.id}::${item.stemEn}`;
+      if (occupied.has(key)) continue;
+      usedReplacement.add(item.stemEn);
+      occupied.add(key);
+      return item;
+    }
+    throw new Error(`No replacement question available for referenced placeholder of type ${questionType}`);
+  };
+
+  for (const id of placeholderIds) {
+    if (!referenced.has(id)) continue;
+    const row = questionRows.find((item) => item.id === id);
+    if (!row) continue;
+    await rewriteQuestion(db, id, await nextReplacement(row.questionType));
+  }
+
+  const deleteIds = placeholderIds.filter((id) => !referenced.has(id));
+  if (deleteIds.length) {
+    await db.delete(mockAnswers).where(inArray(mockAnswers.questionId, deleteIds));
+    await db.delete(questionAnswers).where(inArray(questionAnswers.questionId, deleteIds));
+    await db.delete(questions).where(inArray(questions.id, deleteIds));
+  }
+}
+
+async function assertNoPlaceholders(db: Db) {
+  const rows = await db
+    .select({
+      stemEn: questions.stemEn,
+      answerKeyEn: questionAnswers.answerKeyEn,
+      explanationEn: questionAnswers.explanationEn,
+    })
+    .from(questionAnswers)
+    .innerJoin(questions, eq(questions.id, questionAnswers.questionId));
+  const bad = rows.filter(
+    (row) => isPlaceholderText(row.stemEn) || isPlaceholderText(row.answerKeyEn) || isPlaceholderText(row.explanationEn),
+  );
+  if (bad.length) {
+    throw new Error(`Placeholder questions remain after seed: ${bad.length}. Example: ${bad[0]?.stemEn}`);
+  }
 }
 
 export async function seedPtbNineToTwelve(db: Db) {
-  const curriculum = (await db.select().from(curricula).where(eq(curricula.slug, "ptb")).limit(1))[0];
-  if (!curriculum) throw new Error("PTB curriculum not found");
-
-  const bank: SeedQuestion[] = [...BIO9_SHORT_LONG];
-  for (const [key, quota] of Object.entries(QUOTAS)) {
-    if (key === "9:biology") continue;
-    const [grade, subject] = key.split(":");
-    let concepts = BANKS[key];
-    if (!concepts) {
-      const gradeRow = (
-        await db.select().from(grades).where(and(eq(grades.curriculumId, curriculum.id), eq(grades.slug, grade))).limit(1)
-      )[0];
-      const subjectRow = gradeRow
-        ? (
-            await db
-              .select()
-              .from(subjects)
-              .where(and(eq(subjects.gradeId, gradeRow.id), eq(subjects.slug, subject)))
-              .limit(1)
-          )[0]
-        : undefined;
-      const chapterRows = subjectRow
-        ? (await db.select().from(chapters).where(eq(chapters.subjectId, subjectRow.id)))
-            .filter((chapter) => chapter.smartSyllabusStatus !== "excluded")
-            .sort((a, b) => a.sortOrder - b.sortOrder || a.slug.localeCompare(b.slug))
-        : [];
-      concepts = genericBank(
-        grade,
-        subject,
-        chapterRows.map((chapter) => ({ slug: chapter.slug, nameEn: chapter.nameEn, nameUr: chapter.nameUr })),
-      );
-    }
-    if (!concepts.length) throw new Error(`No concepts for ${key}`);
-    bank.push(...questionsFromConcepts(grade, subject, concepts, quota));
-  }
-
-  if (bank.length < 300) throw new Error(`Expected at least 300 seeded questions, prepared ${bank.length}`);
+  const bank = [...BIO9_SHORT_LONG, ...loadRealBank()];
+  assertBankQuality(bank);
+  await cleanPlaceholderQuestions(db, bank);
   for (const item of bank) await upsertQuestion(db, item);
-
-  const expected = new Map<string, Set<string>>();
-  for (const item of bank) {
-    const key = `${item.grade}:${item.subject}`;
-    const stems = expected.get(key) ?? new Set<string>();
-    stems.add(item.stemEn);
-    expected.set(key, stems);
-  }
-  for (const [key, stems] of expected) {
-    const [gradeSlug, subjectSlug] = key.split(":");
-    const grade = (
-      await db.select().from(grades).where(and(eq(grades.curriculumId, curriculum.id), eq(grades.slug, gradeSlug))).limit(1)
-    )[0];
-    const subject = grade
-      ? (
-          await db
-            .select()
-            .from(subjects)
-            .where(and(eq(subjects.gradeId, grade.id), eq(subjects.slug, subjectSlug)))
-            .limit(1)
-        )[0]
-      : undefined;
-    if (!subject) continue;
-    const chapterIds = (await db.select().from(chapters).where(eq(chapters.subjectId, subject.id))).map((chapter) => chapter.id);
-    if (!chapterIds.length) continue;
-    const rows = await db.select().from(questions).where(inArray(questions.chapterId, chapterIds));
-    const staleIds = rows
-      .filter((row) => {
-        if (stems.has(row.stemEn)) return false;
-        const tags = row.syllabusTags ?? [];
-        const generated =
-          /^(Which statement about |Define |Write a short note on |State the main idea of |Explain |Choose the correct statement for )/.test(row.stemEn) ||
-          / is best described as:/.test(row.stemEn);
-        return generated && (tags.includes(`ptb-${gradeSlug}-${subjectSlug}`) || tags.includes("ptb-alp-2026") || tags.includes("smart_syllabus_2027"));
-      })
-      .map((row) => row.id);
-    if (staleIds.length) {
-      await db.delete(questionAnswers).where(inArray(questionAnswers.questionId, staleIds));
-      await db.delete(paperQuestions).where(inArray(paperQuestions.questionId, staleIds));
-      await db.delete(mockExamQuestions).where(inArray(mockExamQuestions.questionId, staleIds));
-      await db.delete(mockAnswers).where(inArray(mockAnswers.questionId, staleIds));
-      await db.delete(questions).where(inArray(questions.id, staleIds));
-    }
-  }
-
-  console.log(`Seeded PTB Class 9-12 bank: ${bank.length} questions`);
+  await cleanPlaceholderQuestions(db, bank);
+  await assertNoPlaceholders(db);
+  console.log(`Seeded PTB Class 9-12 bank: ${bank.length} genuine questions`);
 }
+
