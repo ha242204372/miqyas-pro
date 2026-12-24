@@ -3,6 +3,8 @@ import type { NextRequest } from "next/server";
 
 const PUBLIC_PREFIXES = [
   "/login",
+  "/pakistan",
+  "/gcc",
   "/mock",
   "/e-sheet",
   "/ready-papers",

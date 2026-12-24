@@ -8,6 +8,12 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
           <Link href="/" className="font-bold text-white">
             Miqyas Pro
           </Link>
+          <Link href="/pakistan" className="btn-ghost px-3 py-1.5">
+            Pakistan
+          </Link>
+          <Link href="/gcc" className="btn-ghost px-3 py-1.5">
+            GCC
+          </Link>
           <nav className="flex flex-wrap gap-2 text-sm">
             <Link href="/e-sheet" className="btn-ghost px-3 py-1.5">
               E-Sheet 2027
