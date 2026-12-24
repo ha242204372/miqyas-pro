@@ -53,6 +53,27 @@ After `npm run db:setup`:
 
 The `/login` page also offers **1-click demo admin sign-in**. Console pages and admin APIs require a signed-in session. After pulling question-bank data fixes, apply them to an existing local database with `npm run db:setup`.
 
+### Adnan Class 9 Biology MCQ bank
+
+The source papers are `Biology/ch1.pdf` through `Biology/ch10.pdf`. `npm run db:setup` loads 998 bilingual MCQs into the existing PTB Class 9 Biology chapters and writes each answer to `question_answers`. Existing questions stay in place. A repeated stem in the same chapter is skipped.
+
+On the Windows PC, from the repo root, with `DATABASE_URL` pointing at the existing local database:
+
+```bat
+git pull
+npm install
+npm run db:setup
+```
+
+If that database is the Docker Postgres on port 5433:
+
+```bat
+set DATABASE_URL=postgresql://postgres:postgres@localhost:5433/miqyas_pro
+npm run db:setup
+```
+
+`npm run db:setup` is safe to run again. It does not wipe the question bank.
+
 Seeded mock access codes:
 
 - `GAT-QUANT-1` — Saudi Qudurat Quantitative Mock #1
