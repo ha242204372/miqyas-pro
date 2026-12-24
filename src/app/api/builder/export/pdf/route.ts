@@ -1,0 +1,93 @@
+import { inArray } from "drizzle-orm";
+import { db } from "@/db";
+import { chapters, curricula, questionAnswers, questions, subjects } from "@/db/schema";
+import { eq } from "drizzle-orm";
+import { getBranding } from "@/lib/branding";
+import { error, withUser } from "@/lib/http";
+import { renderPaperPdfFallback } from "@/lib/paper-pdf-fallback";
+import type { PaperSetLabel } from "@/lib/paper-sets";
+import { mapQuestion } from "@/lib/questions";
+import type { PaperDTO } from "@/lib/types";
+
+export const runtime = "nodejs";
+export const maxDuration = 60;
+
+export async function POST(request: Request) {
+  const auth = await withUser();
+  if (auth.response) return auth.response;
+  const body = await request.json();
+  const questionIds: string[] = Array.isArray(body.questionIds) ? body.questionIds : [];
+  if (!body.title || !body.curriculumId || !body.subjectId || !questionIds.length) {
+    return error("Assemble a paper before downloading a PDF.");
+  }
+
+  const url = new URL(request.url);
+  const mode = url.searchParams.get("mode") === "key" ? "key" : "paper";
+  const requestedSet = url.searchParams.get("set");
+  const setLabel: PaperSetLabel = requestedSet === "B" || requestedSet === "C" || requestedSet === "D" ? requestedSet : "A";
+
+  const rows = await db
+    .select({
+      question: questions,
+      answer: questionAnswers,
+      chapterName: chapters.nameEn,
+    })
+    .from(questions)
+    .innerJoin(chapters, eq(questions.chapterId, chapters.id))
+    .leftJoin(questionAnswers, eq(questionAnswers.questionId, questions.id))
+    .where(inArray(questions.id, questionIds));
+  const byId = new Map(rows.map((row) => [row.question.id, row]));
+  const ordered = questionIds.map((id) => byId.get(id)).filter((row): row is NonNullable<typeof row> => Boolean(row));
+  if (!ordered.length) return error("No questions found for this paper", 404);
+
+  const curriculum = (await db.select().from(curricula).where(eq(curricula.id, body.curriculumId)).limit(1))[0];
+  const subject = (await db.select().from(subjects).where(eq(subjects.id, body.subjectId)).limit(1))[0];
+  const paper: PaperDTO = {
+    id: "studio-preview",
+    title: String(body.title),
+    curriculumId: String(body.curriculumId),
+    subjectId: String(body.subjectId),
+    medium: body.medium ?? "en",
+    layoutMode: body.layoutMode ?? "1-P",
+    watermarkText: body.watermarkText ?? null,
+    showAnswerKey: Boolean(body.showAnswerKey),
+    showOmrSheet: Boolean(body.showOmrSheet),
+    totalMarks: ordered.reduce((sum, row) => sum + row.question.marks, 0),
+    status: "draft",
+    headerJson: body.headerJson ?? null,
+    setCount: Number(body.setCount ?? 1),
+    orPairing: Boolean(body.orPairing),
+    answerSpace: body.answerSpace ?? "standard",
+    twoUp: Boolean(body.twoUp),
+    showQr: body.showQr !== false,
+    studioJson: body.studioJson ?? null,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    curriculumName: curriculum?.nameEn,
+    subjectName: subject?.nameEn,
+    region: curriculum?.region,
+    questions: ordered.map((row, index) => ({
+      ...mapQuestion({ question: row.question, answer: row.answer, chapterName: row.chapterName }),
+      sortOrder: index,
+      marksOverride: row.question.marks,
+    })),
+  };
+
+  const branding = await getBranding(auth.user.instituteId);
+  const bytes = await renderPaperPdfFallback({
+    paper,
+    mode,
+    setLabel,
+    instituteName: branding.nameEn || paper.headerJson?.institute || "Miqyas Demo Academy",
+    instituteAddress: branding.address,
+  });
+  if (bytes.subarray(0, 5).toString() !== "%PDF-") return error("PDF export did not produce a valid PDF", 500);
+  const filename = `${paper.title.replace(/[^\w\-]+/g, "_")}${mode === "key" ? "_answer_key" : ""}.pdf`;
+  return new Response(new Uint8Array(bytes), {
+    headers: {
+      "Content-Type": "application/pdf",
+      "Content-Disposition": `attachment; filename="${filename}"`,
+      "Cache-Control": "no-store",
+    },
+  });
+}

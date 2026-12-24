@@ -147,6 +147,24 @@ export async function applyQaDataFixes(db: Db) {
     }
   }
 
+  const urduFixes = [
+    { stemEn: "The factors of $x^2 - 9$ are:", stemUr: "$x^2 - 9$ کے اجزائے ضربی کیا ہیں؟" },
+    { stemEn: "Find the circumference of a circle of radius $7\\,\\mathrm{cm}$. Use $\\pi = \\frac{22}{7}$.", stemUr: "$7\\,\\mathrm{cm}$ رداس والے دائرے کا محیط معلوم کریں۔ $\\pi = \\frac{22}{7}$ استعمال کریں۔", answerKeyUr: "$C = 2\\pi r = 44\\,\\mathrm{cm}$" },
+    { stemEn: "Explain the terms wavelength, frequency and speed of sound.", stemUr: "طول موج، تعدد اور آواز کی رفتار کی وضاحت کریں۔", answerKeyUr: "v = f λ" },
+    { stemEn: "Define a base according to Arrhenius.", stemUr: "آرہینیس کے مطابق اساس کی تعریف کریں۔", answerKeyUr: "وہ مادہ جو پانی میں OH- آئن پیدا کرے۔" },
+    { stemEn: "Distinguish between scalar and vector quantities.", stemUr: "اسکیلر اور ویکٹر مقداروں میں امتیاز کریں۔", answerKeyUr: "غیر سمتی مقدار میں صرف مقدار ہوتی ہے؛ سمتی مقدار میں مقدار اور سمت دونوں ہوتی ہیں۔" },
+    { stemEn: "Define work, kinetic energy and power, and write their SI units.", stemUr: "کام، حرکی توانائی اور طاقت کی تعریف کریں اور ان کی ایس آئی اکائیاں لکھیں۔", answerKeyUr: "کام = F d، حرکی توانائی = 1/2 mv^2، طاقت = کام/وقت۔" },
+  ];
+  for (const item of urduFixes) {
+    const rows = await db.select({ id: questions.id }).from(questions).where(eq(questions.stemEn, item.stemEn));
+    for (const row of rows) {
+      await db.update(questions).set({ stemUr: item.stemUr, ...(item.answerKeyUr ? { answerKeyUr: item.answerKeyUr } : {}) }).where(eq(questions.id, row.id));
+      if (item.answerKeyUr) {
+        await db.update(questionAnswers).set({ answerKeyUr: item.answerKeyUr, updatedAt: new Date() }).where(eq(questionAnswers.questionId, row.id));
+      }
+    }
+  }
+
   for (const item of URDU_STEMS) {
     const rows = await db.select({ id: questions.id }).from(questions).where(eq(questions.stemEn, item.stemEn));
     for (const row of rows) {

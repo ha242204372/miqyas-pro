@@ -7,7 +7,7 @@ const PUBLIC_PREFIXES = [
   "/gcc",
   "/demo",
   "/guides",
-  "/mock",
+  "/mock/",
   "/e-sheet",
   "/ready-papers",
   "/practice",
@@ -27,7 +27,11 @@ export function middleware(request: NextRequest) {
   if (pathname.endsWith("/print")) {
     return NextResponse.next();
   }
-  if (PUBLIC_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`) || pathname.startsWith(p))) {
+  const isPublicMock = pathname.startsWith("/mock/");
+  if (
+    isPublicMock ||
+    PUBLIC_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`) || pathname.startsWith(p))
+  ) {
     return NextResponse.next();
   }
 

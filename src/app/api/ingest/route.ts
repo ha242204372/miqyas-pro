@@ -1,4 +1,4 @@
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { aiQuestionDrafts, knowledgeSources, questions } from "@/db/schema";
 import { extractQuestions, extractorBadge, extractorMode, similarity } from "@/lib/ai-extractor";
@@ -13,14 +13,16 @@ export async function GET() {
     .where(eq(knowledgeSources.instituteId, auth.user.instituteId))
     .orderBy(desc(knowledgeSources.createdAt));
   const drafts = await db
-    .select()
+    .select({ draft: aiQuestionDrafts })
     .from(aiQuestionDrafts)
+    .innerJoin(knowledgeSources, eq(aiQuestionDrafts.sourceId, knowledgeSources.id))
+    .where(eq(knowledgeSources.instituteId, auth.user.instituteId))
     .orderBy(desc(aiQuestionDrafts.createdAt));
   return json({
     mode: extractorMode(),
     badge: extractorBadge(extractorMode()),
     sources,
-    drafts,
+    drafts: drafts.map((row) => row.draft),
   });
 }
 
@@ -66,8 +68,22 @@ export async function POST(request: Request) {
   )[0];
 
   const existing = await db.select({ id: questions.id, stemEn: questions.stemEn }).from(questions);
+  const pending = await db
+    .select({ draft: aiQuestionDrafts })
+    .from(aiQuestionDrafts)
+    .innerJoin(knowledgeSources, eq(aiQuestionDrafts.sourceId, knowledgeSources.id))
+    .where(and(eq(knowledgeSources.instituteId, auth.user.instituteId), eq(aiQuestionDrafts.status, "pending_review")));
   const created = [];
+  const seen = new Set<string>();
   for (const draft of extracted.drafts) {
+    const stemKey = draft.stemEn.trim().toLowerCase();
+    if (!stemKey || seen.has(stemKey)) continue;
+    seen.add(stemKey);
+    const already = pending.find((row) => row.draft.stemEn.trim().toLowerCase() === stemKey);
+    if (already) {
+      created.push(already.draft);
+      continue;
+    }
     let best = { score: 0, id: null as string | null };
     for (const q of existing) {
       const score = similarity(draft.stemEn, q.stemEn);

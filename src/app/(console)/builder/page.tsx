@@ -158,7 +158,17 @@ function BuilderInner() {
     if (subjectId) qs.set("subjectId", subjectId);
     fetch(`/api/questions?${qs}`)
       .then((r) => r.json())
-      .then((d) => setBank((d.questions ?? []) as QuestionDTO[]));
+      .then((d) => {
+        const fetched = (d.questions ?? []) as QuestionDTO[];
+        setBank((prev) => {
+          if (!paperId) return fetched;
+          const map = new Map(fetched.map((q) => [q.id, q]));
+          for (const question of prev) {
+            if (!map.has(question.id)) map.set(question.id, question);
+          }
+          return [...map.values()];
+        });
+      });
   }, [chapterIds, subjectId, paperId]);
 
   const selectedQuestions = useMemo(() => {
@@ -307,13 +317,40 @@ function BuilderInner() {
   }
 
   async function downloadPdf(mode: "paper" | "key") {
-    if (!savedId || dirty) {
-      setMessage("Save the paper before downloading a PDF.");
+    if (!selected.length) {
+      setMessage("Assemble a paper before downloading a PDF.");
       return;
     }
-    const saved = { id: savedId, title };
+    const saved = savedId && !dirty ? { id: savedId, title } : null;
     setMessage(mode === "key" ? "Preparing answer key PDF…" : "Preparing paper PDF…");
-    const res = await fetch(`/api/papers/${saved.id}/export/pdf?mode=${mode}&set=${activeSet}`);
+    const res = saved
+      ? await fetch(`/api/papers/${saved.id}/export/pdf?mode=${mode}&set=${activeSet}`)
+      : await fetch(`/api/builder/export/pdf?mode=${mode}&set=${activeSet}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            title,
+            curriculumId,
+            subjectId,
+            medium,
+            layoutMode,
+            watermarkText: watermark,
+            showAnswerKey,
+            showOmrSheet: showOmr,
+            questionIds: selected,
+            headerJson: {
+              institute: instituteName,
+              classLabel: (grade?.nameEn ?? "").replace(/^Class\s+/i, ""),
+              subjectLabel: subject?.nameEn ?? "",
+            },
+            setCount,
+            orPairing,
+            answerSpace,
+            twoUp,
+            showQr,
+            studioJson: { durationMinutes: paperDurationMinutes({ durationMinutes }) },
+          }),
+        });
     if (!res.ok) {
       const data = await res.json().catch(() => ({ error: "PDF export failed" }));
       setMessage(data.error ?? "PDF export failed");
@@ -331,7 +368,7 @@ function BuilderInner() {
     link.remove();
     URL.revokeObjectURL(href);
     const downloaded = mode === "key" ? "Answer key PDF downloaded." : "Paper PDF downloaded.";
-    setMessage(saved.title !== title ? `${downloaded} Saved as “${saved.title}”.` : downloaded);
+    setMessage(saved && saved.title !== title ? `${downloaded} Saved as “${saved.title}”.` : downloaded);
   }
 
   async function publishMock() {

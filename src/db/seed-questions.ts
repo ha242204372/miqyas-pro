@@ -380,7 +380,7 @@ export const seedQuestions: SeedQuestion[] = [
     difficulty: "medium",
     marks: 1,
     stemEn: "The factors of $x^2 - 9$ are:",
-    stemUr: "$x^2 - 9$ کے اجزائے ضربی ہیں:",
+    stemUr: "$x^2 - 9$ کے اجزائے ضربی کیا ہیں؟",
     optionsEn: ["$(x-3)(x-3)$", "$(x+3)(x+3)$", "$(x-3)(x+3)$", "$(x-9)(x+1)$"],
     optionsUr: ["$(x-3)(x-3)$", "$(x+3)(x+3)$", "$(x-3)(x+3)$", "$(x-9)(x+1)$"],
     correctOptionIndex: 2,
@@ -810,7 +810,9 @@ export const seedQuestions: SeedQuestion[] = [
     difficulty: "medium",
     marks: 2,
     stemEn: "Find the circumference of a circle of radius $7\\,\\mathrm{cm}$. Use $\\pi = \\frac{22}{7}$.",
+    stemUr: "$7\\,\\mathrm{cm}$ رداس والے دائرے کا محیط معلوم کریں۔ $\\pi = \\frac{22}{7}$ استعمال کریں۔",
     answerKeyEn: "$C = 2\\pi r = 44\\,\\mathrm{cm}$",
+    answerKeyUr: "$C = 2\\pi r = 44\\,\\mathrm{cm}$",
     boardTag: "IGCSE",
   },
   // IGCSE Physics
@@ -926,7 +928,9 @@ export const seedQuestions: SeedQuestion[] = [
     difficulty: "medium",
     marks: 8,
     stemEn: "Explain the terms wavelength, frequency and speed of sound.",
+    stemUr: "طول موج، تعدد اور آواز کی رفتار کی وضاحت کریں۔",
     answerKeyEn: "v = f λ",
+    answerKeyUr: "v = f λ",
     boardTag: "PTB",
   },
   {
@@ -955,7 +959,9 @@ export const seedQuestions: SeedQuestion[] = [
     difficulty: "medium",
     marks: 2,
     stemEn: "Define a base according to Arrhenius.",
+    stemUr: "آرہینیس کے مطابق اساس کی تعریف کریں۔",
     answerKeyEn: "A substance that produces OH- ions in water.",
+    answerKeyUr: "وہ مادہ جو پانی میں OH- آئن پیدا کرے۔",
     boardTag: "PTB",
   },
   {
@@ -998,7 +1004,9 @@ export const seedQuestions: SeedQuestion[] = [
     difficulty: "medium",
     marks: 2,
     stemEn: "Distinguish between scalar and vector quantities.",
+    stemUr: "اسکیلر اور ویکٹر مقداروں میں امتیاز کریں۔",
     answerKeyEn: "A scalar has magnitude only; a vector has magnitude and direction.",
+    answerKeyUr: "غیر سمتی مقدار میں صرف مقدار ہوتی ہے؛ سمتی مقدار میں مقدار اور سمت دونوں ہوتی ہیں۔",
     boardTag: "PTB",
   },
   {
@@ -1010,7 +1018,9 @@ export const seedQuestions: SeedQuestion[] = [
     difficulty: "medium",
     marks: 8,
     stemEn: "Define work, kinetic energy and power, and write their SI units.",
+    stemUr: "کام، حرکی توانائی اور طاقت کی تعریف کریں اور ان کی ایس آئی اکائیاں لکھیں۔",
     answerKeyEn: "Work = F d, KE = 1/2 mv^2, power = work/time.",
+    answerKeyUr: "کام = F d، حرکی توانائی = 1/2 mv^2، طاقت = کام/وقت۔",
     boardTag: "PTB",
   },
 ];

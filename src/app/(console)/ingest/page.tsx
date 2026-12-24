@@ -58,7 +58,12 @@ export default function IngestPage() {
     const data = await res.json();
     setBadge(data.badge ?? badge);
     setSources(data.sources ?? []);
-    setDrafts((data.drafts ?? []).filter((d: Draft) => d.status === "pending_review"));
+    const pendingDrafts = (data.drafts ?? []).filter((d: Draft) => d.status === "pending_review");
+    const unique = new Map<string, Draft>();
+    for (const draft of pendingDrafts) {
+      if (!unique.has(draft.id)) unique.set(draft.id, draft);
+    }
+    setDrafts([...unique.values()]);
   }
 
   useEffect(() => {

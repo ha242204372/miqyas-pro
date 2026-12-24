@@ -35,7 +35,7 @@ function LoginForm() {
     const res = await fetch("/api/auth/demo", { method: "POST" });
     setLoading(false);
     if (!res.ok) {
-      setError("Demo sign-in failed. Run npm run db:setup.");
+      setError("Demo sign-in failed.");
       return;
     }
     router.push("/");
@@ -78,9 +78,6 @@ function LoginForm() {
         <button type="button" onClick={demo} className="btn-ghost mt-3 w-full py-2.5 text-sm">
           1-click demo admin sign-in
         </button>
-        <p className="mt-4 text-xs text-slate-400">
-          Demo credentials are documented in README.md after <code>npm run db:setup</code>.
-        </p>
       </GlassCard3D>
     </div>
   );

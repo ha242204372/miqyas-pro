@@ -4,6 +4,7 @@ import {
   chapters,
   curricula,
   grades,
+  paperQuestions,
   papers,
   questions,
   readyPapers,
@@ -126,9 +127,73 @@ export async function seedPhase3(db: Db, instituteId: string, adminId: string) {
   const templates = [
     { slug: "ptb-phy9-dual", title: "PTB Class 9 Physics Dual-Medium Test", curriculumSlug: "ptb", classLabel: "Class 9", subjectLabel: "Physics", medium: "dual_en_ur", paperTitle: "PTB Class 9 Physics Dual-Medium Test", syllabusSlug: "ptb-alp-2026" },
     { slug: "igcse-phy-core", title: "IGCSE Physics Core Paper", curriculumSlug: "cambridge", classLabel: "IGCSE", subjectLabel: "Physics", medium: "en", paperTitle: "IGCSE Physics Core Paper", syllabusSlug: null },
-    { slug: "job-general-ability", title: "PPSC / FPSC / NTS General Ability Practice", curriculumSlug: "job-tests", classLabel: "Job Test", subjectLabel: "General Ability", medium: "dual_en_ur", paperTitle: null, syllabusSlug: "job-tests-2026" },
-    { slug: "fbise-phy9", title: "FBISE Class 9 Physics SLO Paper", curriculumSlug: "fbise", classLabel: "Class 9", subjectLabel: "Physics", medium: "en", paperTitle: null, syllabusSlug: "fbise-2026-slo" },
+    { slug: "job-general-ability", title: "PPSC / FPSC / NTS General Ability Practice", curriculumSlug: "job-tests", classLabel: "Job Test", subjectLabel: "General Ability", medium: "dual_en_ur" as const, paperTitle: "PPSC / FPSC / NTS General Ability Practice", syllabusSlug: "job-tests-2026", gradeSlug: "general", subjectSlug: "general" },
+    { slug: "fbise-phy9", title: "FBISE Class 9 Physics SLO Paper", curriculumSlug: "fbise", classLabel: "Class 9", subjectLabel: "Physics", medium: "en" as const, paperTitle: "FBISE Class 9 Physics SLO Paper", syllabusSlug: "fbise-2026-slo", gradeSlug: "9", subjectSlug: "physics" },
   ];
+
+  async function ensureReadyPaper(title: string, curriculumSlug: string, gradeSlug: string, subjectSlug: string, medium: "en" | "dual_en_ur") {
+    const existing = (
+      await db.select().from(papers).where(and(eq(papers.instituteId, instituteId), eq(papers.title, title))).limit(1)
+    )[0];
+    if (existing) return existing.id;
+    const subject = (
+      await db
+        .select({ subjectId: subjects.id, curriculumId: curricula.id })
+        .from(subjects)
+        .innerJoin(grades, eq(subjects.gradeId, grades.id))
+        .innerJoin(curricula, eq(grades.curriculumId, curricula.id))
+        .where(and(eq(curricula.slug, curriculumSlug), eq(grades.slug, gradeSlug), eq(subjects.slug, subjectSlug)))
+        .limit(1)
+    )[0];
+    if (!subject) return null;
+    const questionRows = await db
+      .select({ id: questions.id, marks: questions.marks })
+      .from(questions)
+      .innerJoin(chapters, eq(questions.chapterId, chapters.id))
+      .where(eq(chapters.subjectId, subject.subjectId));
+    let picked = questionRows.slice(0, 8);
+    if (!picked.length && curriculumSlug === "fbise") {
+      const fallback = await db
+        .select({ id: questions.id, marks: questions.marks })
+        .from(questions)
+        .innerJoin(chapters, eq(questions.chapterId, chapters.id))
+        .innerJoin(subjects, eq(chapters.subjectId, subjects.id))
+        .innerJoin(grades, eq(subjects.gradeId, grades.id))
+        .innerJoin(curricula, eq(grades.curriculumId, curricula.id))
+        .where(and(eq(curricula.slug, "ptb"), eq(grades.slug, "9"), eq(subjects.slug, "physics")));
+      picked = fallback.slice(0, 8);
+    }
+    if (!picked.length) return null;
+    const inserted = (
+      await db
+        .insert(papers)
+        .values({
+          instituteId,
+          createdBy: adminId,
+          title,
+          curriculumId: subject.curriculumId,
+          subjectId: subject.subjectId,
+          medium,
+          layoutMode: "1-P",
+          watermarkText: "MIQYAS PRO",
+          showAnswerKey: false,
+          showOmrSheet: true,
+          totalMarks: picked.reduce((sum, row) => sum + row.marks, 0),
+          status: "published",
+          headerJson: { institute: "Miqyas Demo Academy" },
+        })
+        .returning()
+    )[0];
+    for (const [index, question] of picked.entries()) {
+      await db.insert(paperQuestions).values({
+        paperId: inserted.id,
+        questionId: question.id,
+        sortOrder: index,
+        marksOverride: question.marks,
+      });
+    }
+    return inserted.id;
+  }
 
   for (const t of templates) {
     let paperId: string | null = null;
@@ -141,6 +206,9 @@ export async function seedPhase3(db: Db, instituteId: string, adminId: string) {
           .limit(1)
       )[0];
       paperId = paper?.id ?? null;
+      if (!paperId && "gradeSlug" in t && t.gradeSlug && t.subjectSlug) {
+        paperId = await ensureReadyPaper(t.paperTitle, t.curriculumSlug, t.gradeSlug, t.subjectSlug, t.medium);
+      }
     }
     const existing = await db.select().from(readyPapers).where(eq(readyPapers.slug, t.slug)).limit(1);
     const values = {
@@ -159,5 +227,4 @@ export async function seedPhase3(db: Db, instituteId: string, adminId: string) {
     else await db.update(readyPapers).set(values).where(eq(readyPapers.id, existing[0].id));
   }
 
-  void adminId;
 }

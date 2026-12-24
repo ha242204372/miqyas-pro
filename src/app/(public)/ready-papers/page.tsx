@@ -96,9 +96,7 @@ export default function ReadyPapersPage() {
                   </Link>
                 </>
               ) : (
-                <Link href="/builder" className="btn-primary px-3 py-1.5">
-                  Open in Paper Studio
-                </Link>
+                <span className="text-sm text-slate-300">Studio paper is not linked yet.</span>
               )}
             </div>
           </GlassCard3D>
