@@ -27,6 +27,15 @@ export default function SettingsPage() {
 
   async function save() {
     if (!branding) return;
+    if (!branding.nameEn.trim()) {
+      setMessage("Institute name (EN) is required.");
+      return;
+    }
+    const opacity = Number(branding.watermarkOpacity);
+    if (!Number.isFinite(opacity) || opacity < 0 || opacity > 0.3) {
+      setMessage("Watermark opacity must be between 0 and 0.3.");
+      return;
+    }
     const res = await fetch("/api/branding", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },

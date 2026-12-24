@@ -51,7 +51,7 @@ After `npm run db:setup`:
 - Email: `admin@miqyas.local`
 - Password: `MiqyasPro-Admin-2026`
 
-The `/login` page also offers **1-click demo admin sign-in**. In development, `ALLOW_DEV_EXPLORATION=true` lets you open the dashboard, builder, and question bank without signing in.
+The `/login` page also offers **1-click demo admin sign-in**. Console pages and admin APIs require a signed-in session. After pulling question-bank data fixes, apply them to an existing local database with `npm run db:setup`.
 
 Seeded mock access codes:
 

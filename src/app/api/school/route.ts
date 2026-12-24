@@ -105,7 +105,13 @@ export async function GET() {
     const latest = attempts
       .filter((a) => a.studentEmail === row.studentEmail && a.submittedAt)
       .sort((a, b) => (b.submittedAt?.getTime() ?? 0) - (a.submittedAt?.getTime() ?? 0))[0];
-    const weak = analytics.filter((s) => s.accuracy < 60).map((s) => s.title);
+    const studentSlos = (latest?.breakdownJson?.slos ?? {}) as Record<string, { title?: string; correct?: number; total?: number }>;
+    const weak = latest
+      ? Object.values(studentSlos)
+          .filter((slo) => (slo.total ?? 0) > 0 && ((slo.correct ?? 0) / (slo.total ?? 1)) * 100 < 60)
+          .map((slo) => slo.title ?? "")
+          .filter(Boolean)
+      : [];
     const text = `Miqyas Pro scorecard\n${row.studentName}\nScore: ${latest?.score ?? "—"}/${latest?.totalMarks ?? "—"} (${latest?.percentage ?? "—"}%)\nWeak SLOs: ${weak.join(", ") || "None"}`;
     return {
       id: row.enrollment.studentUserId,

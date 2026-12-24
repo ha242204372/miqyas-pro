@@ -15,11 +15,15 @@ export async function PUT(request: Request) {
   if (auth.response) return auth.response;
   if (auth.user.role === "student") return error("Only staff can update branding", 403);
   const body = await request.json();
-  if (!body.nameEn) return error("Institute name is required");
+  if (!String(body.nameEn ?? "").trim()) return error("Institute name is required");
+  const watermarkOpacity = Number(body.watermarkOpacity ?? 0.07);
+  if (!Number.isFinite(watermarkOpacity) || watermarkOpacity < 0 || watermarkOpacity > 0.3) {
+    return error("Watermark opacity must be between 0 and 0.3");
+  }
 
   const values = {
     instituteId: auth.user.instituteId,
-    nameEn: String(body.nameEn),
+    nameEn: String(body.nameEn).trim(),
     nameUr: String(body.nameUr ?? ""),
     nameAr: String(body.nameAr ?? ""),
     tagline: body.tagline ?? null,
@@ -27,7 +31,7 @@ export async function PUT(request: Request) {
     contactWhatsapp: body.contactWhatsapp ?? null,
     logoData: body.logoData ?? null,
     watermarkText: body.watermarkText ?? null,
-    watermarkOpacity: Number(body.watermarkOpacity ?? 0.07),
+    watermarkOpacity,
     headerStyle: body.headerStyle ?? "classic",
     updatedAt: new Date(),
   };

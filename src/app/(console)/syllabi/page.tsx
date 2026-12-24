@@ -330,7 +330,8 @@ export default function SyllabiPage() {
           <span className="smart-badge-included rounded-full px-2 py-0.5 text-xs">Smart Syllabus 2027</span>
         </div>
         <h3 className="mb-2 text-sm font-semibold text-slate-200">Smart Syllabus rows</h3>
-        <table className="mb-4 w-full min-w-[640px] text-left text-sm">
+        <div className="mb-4 overflow-x-auto">
+        <table className="w-full min-w-[640px] text-left text-sm">
           <thead>
             <tr className="text-slate-300">
               <th className="p-2">Chapter #</th>
@@ -358,11 +359,13 @@ export default function SyllabiPage() {
             ))}
           </tbody>
         </table>
+        </div>
         <button type="button" className="btn-ghost mb-4 px-3 py-1 text-xs" onClick={() => setSmartRows((prev) => [...prev, { chapterNo: prev.length + 1, chapterTitle: "", status: "included", includedTopics: "", excludedTopics: "" }])}>
           Add smart syllabus row
         </button>
 
         <h3 className="mb-2 text-sm font-semibold text-slate-200">Pairing Scheme rows</h3>
+        <div className="overflow-x-auto">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead>
             <tr className="text-slate-300">
@@ -387,6 +390,7 @@ export default function SyllabiPage() {
             ))}
           </tbody>
         </table>
+        </div>
         <p className="mt-2 text-sm text-slate-200">
           Live total: {totals.mcq} MCQ · {totals.short} Short · {totals.long} Long · {totals.marks} marks
         </p>

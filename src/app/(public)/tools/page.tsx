@@ -63,7 +63,7 @@ export default function ToolsPage() {
         if (d.branding?.nameEn) setSchool(d.branding.nameEn);
       });
     fetch("/api/auth/me")
-      .then((r) => r.json())
+      .then((r) => (r.ok ? r.json() : { user: null }))
       .then((d) => {
         if (d.user) {
           setSignedIn(true);
@@ -241,8 +241,19 @@ export default function ToolsPage() {
             {marks.map((row, i) => (
               <div key={i} className="grid gap-2 md:grid-cols-3">
                 <input className="rounded-xl px-3 py-2" value={row.subject} onChange={(e) => setMarks((prev) => prev.map((r, idx) => (idx === i ? { ...r, subject: e.target.value } : r)))} />
-                <input type="number" className="rounded-xl px-3 py-2" value={row.obtained} onChange={(e) => setMarks((prev) => prev.map((r, idx) => (idx === i ? { ...r, obtained: Number(e.target.value) } : r)))} />
-                <input type="number" className="rounded-xl px-3 py-2" value={row.total} onChange={(e) => setMarks((prev) => prev.map((r, idx) => (idx === i ? { ...r, total: Number(e.target.value) } : r)))} />
+                <input type="number" min={0} max={row.total} className="rounded-xl px-3 py-2" value={row.obtained} onChange={(e) => setMarks((prev) => prev.map((r, idx) => {
+                  if (idx !== i) return r;
+                  const total = Math.max(0, Number(r.total) || 0);
+                  const raw = Number(e.target.value);
+                  const obtained = Number.isFinite(raw) ? Math.min(total, Math.max(0, raw)) : 0;
+                  return { ...r, obtained, total };
+                }))} />
+                <input type="number" min={0} className="rounded-xl px-3 py-2" value={row.total} onChange={(e) => setMarks((prev) => prev.map((r, idx) => {
+                  if (idx !== i) return r;
+                  const raw = Number(e.target.value);
+                  const total = Number.isFinite(raw) ? Math.max(0, raw) : 0;
+                  return { ...r, total, obtained: Math.min(Math.max(0, Number(r.obtained) || 0), total) };
+                }))} />
               </div>
             ))}
             <button type="button" className="btn-primary px-3 py-2 text-sm" onClick={() => window.print()}>

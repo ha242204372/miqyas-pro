@@ -95,40 +95,7 @@ export async function getSessionUser(): Promise<SessionUser | null> {
     if (rows[0]) return rows[0];
   }
 
-  if (allowDevExploration()) {
-    return getDemoAdmin();
-  }
   return null;
-}
-
-export function allowDevExploration() {
-  return (
-    process.env.ALLOW_DEV_EXPLORATION === "true" ||
-    process.env.NODE_ENV !== "production"
-  );
-}
-
-export async function getDemoAdmin(): Promise<SessionUser | null> {
-  const email = process.env.DEMO_ADMIN_EMAIL ?? "admin@miqyas.local";
-  const rows = await db
-    .select({
-      id: users.id,
-      instituteId: users.instituteId,
-      fullName: users.fullName,
-      email: users.email,
-      role: users.role,
-      instituteName: institutes.name,
-      instituteCity: institutes.city,
-      instituteCountry: institutes.country,
-      subscriptionPlan: institutes.subscriptionPlan,
-      subscriptionExpiresAt: institutes.subscriptionExpiresAt,
-      maxPapersQuota: institutes.maxPapersQuota,
-    })
-    .from(users)
-    .innerJoin(institutes, eq(users.instituteId, institutes.id))
-    .where(eq(users.email, email))
-    .limit(1);
-  return rows[0] ?? null;
 }
 
 export async function requireUser() {

@@ -16,6 +16,7 @@ import { error, withUser } from "@/lib/http";
 import { getPaperById } from "@/lib/papers";
 import { buildPaperSet, SET_LABELS } from "@/lib/paper-sets";
 import { getBranding } from "@/lib/branding";
+import { formatPaperDuration, paperDurationMinutes } from "@/lib/paper-duration";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -75,7 +76,7 @@ export async function GET(request: Request, ctx: Ctx) {
             children: [
               cell(""),
               cell(branding.address || paper.subjectName || paper.title, { align: AlignmentType.CENTER }),
-              cell("TIME  45 Min", { bold: true, fill: "F1F5F9", align: AlignmentType.RIGHT }),
+              cell(`TIME  ${formatPaperDuration(paperDurationMinutes(paper.studioJson))}`, { bold: true, fill: "F1F5F9", align: AlignmentType.RIGHT }),
             ],
           }),
         ],

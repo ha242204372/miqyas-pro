@@ -30,10 +30,8 @@ export function middleware(request: NextRequest) {
   }
 
   const hasSession = Boolean(request.cookies.get("miqyas_session")?.value);
-  const allowDev =
-    process.env.ALLOW_DEV_EXPLORATION === "true" || process.env.NODE_ENV !== "production";
 
-  if (!hasSession && !allowDev && pathname !== "/login") {
+  if (!hasSession && pathname !== "/login") {
     if (pathname.startsWith("/api/")) {
       return NextResponse.json({ error: "Please sign in" }, { status: 401 });
     }

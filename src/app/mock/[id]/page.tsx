@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 import { BidiMath, dirFor, fontFor, optionLabels } from "@/components/BidiMath";
+import { isValidEmail } from "@/lib/email";
 import { GlassCard3D } from "@/components/GlassCard3D";
 import type { QuestionDTO } from "@/lib/types";
 
@@ -110,6 +111,14 @@ export default function MockRunnerPage() {
 
   async function start(e: FormEvent) {
     e.preventDefault();
+    if (!name.trim() || !email.trim()) {
+      setError("Name and email are required");
+      return;
+    }
+    if (!isValidEmail(email)) {
+      setError("Enter a valid email address");
+      return;
+    }
     const res = await fetch(`/api/mock/${params.id}/start`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },

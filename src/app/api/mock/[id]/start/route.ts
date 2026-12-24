@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { mockAttempts, mockExams } from "@/db/schema";
+import { isValidEmail } from "@/lib/email";
 import { error, json } from "@/lib/http";
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -14,7 +15,8 @@ export async function POST(request: Request, ctx: Ctx) {
     studentEmail?: string;
     accessCode?: string;
   };
-  if (!body.studentName || !body.studentEmail) return error("Name and email are required");
+  if (!body.studentName?.trim() || !body.studentEmail?.trim()) return error("Name and email are required");
+  if (!isValidEmail(body.studentEmail)) return error("Enter a valid email address");
   if ((body.accessCode ?? "").trim().toUpperCase() !== exam.accessCode.toUpperCase()) {
     return error("Invalid access code", 403);
   }

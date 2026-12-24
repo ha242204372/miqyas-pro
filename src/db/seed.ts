@@ -594,6 +594,8 @@ async function main() {
   await upsertCatalog(db);
   const { seedOfficialSchemes } = await import("./seed-official-schemes");
   await seedOfficialSchemes(db, institute.id);
+  const { applyQaDataFixes } = await import("./qa-data-fixes");
+  await applyQaDataFixes(db);
 
   for (const q of seedQuestions) {
     const node = await resolveChapter(db, q.curriculum, q.grade, q.subject, q.chapter);
@@ -837,6 +839,7 @@ async function main() {
   await seedPtbNineToTwelve(db);
   const { backfillMissingQuestionAnswers } = await import("../lib/question-answers");
   await backfillMissingQuestionAnswers();
+  await applyQaDataFixes(db);
 
   const qCount = await db.select().from(questions);
   const tagged = qCount.filter((q) => (q.syllabusTags ?? []).length > 0).length;

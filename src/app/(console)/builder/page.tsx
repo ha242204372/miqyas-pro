@@ -307,8 +307,11 @@ function BuilderInner() {
   }
 
   async function downloadPdf(mode: "paper" | "key") {
-    const saved = savedId && !dirty ? { id: savedId, title } : await savePaper();
-    if (!saved) return;
+    if (!savedId || dirty) {
+      setMessage("Save the paper before downloading a PDF.");
+      return;
+    }
+    const saved = { id: savedId, title };
     setMessage(mode === "key" ? "Preparing answer key PDF…" : "Preparing paper PDF…");
     const res = await fetch(`/api/papers/${saved.id}/export/pdf?mode=${mode}&set=${activeSet}`);
     if (!res.ok) {
