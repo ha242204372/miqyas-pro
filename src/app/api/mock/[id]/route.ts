@@ -30,17 +30,20 @@ export async function GET(_request: Request, ctx: Ctx) {
 
   let items = qRows
     .sort((a, b) => a.sortOrder - b.sortOrder)
-    .map((r) => ({
-      ...mapQuestion({ question: r.question, chapterName: r.chapterName }),
-      marks: r.marks,
-      correctOptionIndex: null,
-      answerKeyEn: null,
-      answerKeyUr: null,
-      answerKeyAr: null,
-      explanationEn: null,
-      explanationUr: null,
-      explanationAr: null,
-    }));
+    .map((r) => {
+      const safe: Record<string, unknown> = {
+        ...mapQuestion({ question: r.question, chapterName: r.chapterName }),
+        marks: r.marks,
+      };
+      delete safe.correctOptionIndex;
+      delete safe.answerKeyEn;
+      delete safe.answerKeyUr;
+      delete safe.answerKeyAr;
+      delete safe.explanationEn;
+      delete safe.explanationUr;
+      delete safe.explanationAr;
+      return safe;
+    });
 
   if (rows[0].exam.shuffleQuestions) {
     items = [...items].sort(() => Math.random() - 0.5);

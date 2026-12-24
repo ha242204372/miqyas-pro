@@ -125,44 +125,148 @@ export function parseJson(text: string): ParsedScheme {
   };
 }
 
+const CHAPTER_MARK = /(?:Chapter|Unit|Ch\.?)\s*\d+/i;
+
+function expandChapterLines(text: string) {
+  return text
+    .replace(/\r/g, "")
+    .replace(new RegExp(`([^\\n])\\s+(?=${CHAPTER_MARK.source}\\b)`, "gi"), "$1\n")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
+
+function cleanTopic(value: string) {
+  return value.replace(/[.;,\s]+$/g, "").trim();
+}
+
+function fieldValue(text: string, label: string) {
+  const match = text.match(
+    new RegExp(`${label}\\s*[:\\-]\\s*([^|]+?)(?=\\s*\\||\\s*(?:Topics|Included|Excluded)\\s*[:\\-]|$)`, "i"),
+  );
+  return cleanTopic(match?.[1] ?? "");
+}
+
+function chapterTitleFrom(chapterNo: number, rest: string) {
+  const withoutLead = rest.replace(/^[\s:.\-|]+/, "");
+  const rawTitle =
+    withoutLead
+      .split(/\s+-\s+(?:Topics|Included|Excluded|\d+\s*MCQ)\b|\s+(?:Topics|Included|Excluded)\s*[:\-]|\|/i)[0]
+      ?.replace(/\s+\d+\s*MCQ.*$/i, "")
+      .replace(/\d+\s*MCQ.*/i, "")
+      .replace(/[\s.;:\-]+$/g, "")
+      .trim() || "";
+  if (
+    !rawTitle ||
+    /^(included|excluded|partial|topics)\b/i.test(rawTitle) ||
+    /^\d+\s*(MCQ|Short|Long)\b/i.test(rawTitle)
+  ) {
+    return `Chapter ${chapterNo}`;
+  }
+  return rawTitle;
+}
+
+function pairingFrom(chapterNo: number, title: string, rest: string): PairingRow | null {
+  const mcq = Number(rest.match(/(\d+)\s*MCQ/i)?.[1] ?? 0);
+  const short = Number(rest.match(/(\d+)\s*Short/i)?.[1] ?? 0);
+  const longCount = Number(rest.match(/(\d+)\s*Long/i)?.[1] ?? 0);
+  const longSlot = rest.match(/Q\s*\d+\s*\([ab]\)/i)?.[0]?.replace(/\s+/g, "") ?? (longCount ? `Long ${longCount}` : "");
+  if (!mcq && !short && !longSlot) return null;
+  return {
+    chapterNo,
+    chapterTitle: title,
+    mcq,
+    short,
+    longSlot,
+    marks: mcq + short * 2 + (longSlot ? 8 : 0),
+  };
+}
+
+function smartFrom(chapterNo: number, title: string, rest: string): SmartRow | null {
+  const included = fieldValue(rest, "Included") || fieldValue(rest, "Topics");
+  const excluded = fieldValue(rest, "Excluded");
+  if (!included && !excluded && !/included|excluded|partial/i.test(rest)) return null;
+  return {
+    chapterNo,
+    chapterTitle: title,
+    status: excluded && included ? "partial" : excluded && !included ? "excluded" : "included",
+    includedTopics: included,
+    excludedTopics: excluded,
+  };
+}
+
+function pipeSmartRow(line: string): SmartRow | null {
+  if (!line.includes("|") || /(?:included|excluded|topics)\s*[:\-]/i.test(line)) return null;
+  const cells = line.split("|").map((cell) => cell.trim()).filter(Boolean);
+  if (cells.length < 2) return null;
+  const chapterNo = Number(cells[0].match(/\d+/)?.[0] ?? 0);
+  if (!chapterNo) return null;
+  const statusCell = cells.find((cell) => /^(included|excluded|partial)$/i.test(cell));
+  const title = /^(included|excluded|partial)$/i.test(cells[1]) ? `Chapter ${chapterNo}` : cells[1];
+  const topicCells = cells.slice(2).filter((cell) => !/^(included|excluded|partial)$/i.test(cell));
+  return {
+    chapterNo,
+    chapterTitle: title || `Chapter ${chapterNo}`,
+    status: statusOf(statusCell || "included"),
+    includedTopics: topicCells[0] ?? "",
+    excludedTopics: topicCells[1] ?? "",
+  };
+}
+
 export function parseNoticeText(text: string): ParsedScheme {
   const smartRows: SmartRow[] = [];
   const pairingRows: PairingRow[] = [];
-  const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  const lines = expandChapterLines(text);
+  let lastChapterNo = 0;
+  let lastTitle = "";
 
   for (const line of lines) {
-    const chapterMatch = line.match(/(?:ch(?:apter)?\s*)?(\d+)[:.\-\s]+(.+)/i);
-    if (!chapterMatch) continue;
-    const chapterNo = Number(chapterMatch[1]);
-    const rest = chapterMatch[2];
-    const rawTitle = rest.split(/[:|\-]/)[0]?.replace(/\d+\s*MCQ.*/i, "").trim() || "";
-    const title = !rawTitle || /^(included|excluded|partial)$/i.test(rawTitle) ? `Chapter ${chapterNo}` : rawTitle;
-
-    const included = rest.match(/included[:\s]+([^|]+)/i)?.[1]?.trim() ?? "";
-    const excluded = rest.match(/excluded[:\s]+([^|]+)/i)?.[1]?.trim() ?? "";
-    if (included || excluded || /included|excluded|partial/i.test(rest)) {
-      smartRows.push({
-        chapterNo,
-        chapterTitle: title.replace(/included.*/i, "").trim() || title,
-        status: excluded && included ? "partial" : excluded && !included ? "excluded" : "included",
-        includedTopics: included,
-        excludedTopics: excluded,
-      });
+    const pipeRow = pipeSmartRow(line);
+    if (pipeRow) {
+      smartRows.push(pipeRow);
+      lastChapterNo = pipeRow.chapterNo;
+      lastTitle = pipeRow.chapterTitle;
+      const pairing = pairingFrom(pipeRow.chapterNo, pipeRow.chapterTitle, line);
+      if (pairing) pairingRows.push(pairing);
+      continue;
     }
 
-    const mcq = Number(rest.match(/(\d+)\s*MCQ/i)?.[1] ?? 0);
-    const short = Number(rest.match(/(\d+)\s*Short/i)?.[1] ?? 0);
-    const longSlot = rest.match(/Q\s*\d+\s*\([ab]\)/i)?.[0]?.replace(/\s+/g, "") ?? "";
-    if (mcq || short || longSlot) {
-      pairingRows.push({
-        chapterNo,
-        chapterTitle: title,
-        mcq,
-        short,
-        longSlot,
-        marks: mcq + short * 2 + (longSlot ? 8 : 0),
-      });
+    const chapterMatch = line.match(/^(?:(?:Chapter|Unit|Ch\.?)\s*)?(\d+)\b(?:[:.\-\s]+(.*))?$/i);
+    let chapterNo = lastChapterNo;
+    let title = lastTitle;
+    let rest = line;
+
+    if (chapterMatch) {
+      chapterNo = Number(chapterMatch[1]);
+      rest = chapterMatch[2] ?? "";
+      title = chapterTitleFrom(chapterNo, rest);
+      lastChapterNo = chapterNo;
+      lastTitle = title;
+    } else if (!lastChapterNo) {
+      continue;
     }
+
+    if (!chapterNo) continue;
+
+    const smart = smartFrom(chapterNo, title || `Chapter ${chapterNo}`, rest);
+    if (smart) {
+      const existing = smartRows.find((row) => row.chapterNo === smart.chapterNo);
+      if (!existing) smartRows.push(smart);
+      else {
+        existing.includedTopics = smart.includedTopics || existing.includedTopics;
+        existing.excludedTopics = smart.excludedTopics || existing.excludedTopics;
+        if (smart.chapterTitle !== `Chapter ${smart.chapterNo}`) existing.chapterTitle = smart.chapterTitle;
+        existing.status =
+          existing.excludedTopics && existing.includedTopics
+            ? "partial"
+            : existing.excludedTopics
+              ? "excluded"
+              : "included";
+      }
+    }
+
+    const pairing = pairingFrom(chapterNo, title || `Chapter ${chapterNo}`, rest);
+    if (pairing) pairingRows.push(pairing);
   }
 
   return {
