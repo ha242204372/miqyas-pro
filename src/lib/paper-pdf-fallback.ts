@@ -1,4 +1,5 @@
 import { readFile } from "node:fs/promises";
+import path from "node:path";
 import fontkit from "@pdf-lib/fontkit";
 import { PDFDocument, rgb, type PDFFont } from "pdf-lib";
 import { formatPaperDuration, paperDurationMinutes } from "./paper-duration";
@@ -44,12 +45,33 @@ function answerLetter(q: PreviewQuestion) {
   return String.fromCharCode(65 + q.correctOptionIndex);
 }
 
+async function readFirstFont(candidates: string[]) {
+  for (const candidate of candidates) {
+    const bytes = await readFile(candidate).catch(() => null);
+    if (bytes) return bytes;
+  }
+  return null;
+}
+
 async function loadFonts(pdf: PDFDocument) {
   pdf.registerFontkit(fontkit);
-  const latinBytes = await readFile("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf").catch(() => null);
-  const urduBytes = await readFile("/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf").catch(() => null);
+  const windowsFonts = process.env.WINDIR ? path.join(process.env.WINDIR, "Fonts") : "C:\\Windows\\Fonts";
+  const latinBytes = await readFirstFont([
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    path.join(windowsFonts, "arial.ttf"),
+    path.join(windowsFonts, "tahoma.ttf"),
+  ]);
+  const urduBytes = await readFirstFont([
+    path.join(process.cwd(), "src", "fonts", "NotoNaskhArabic-Regular.ttf"),
+    "/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf",
+    "/usr/share/fonts/truetype/noto/NotoNastaliqUrdu-Regular.ttf",
+    path.join(windowsFonts, "NotoNaskhArabic-Regular.ttf"),
+    path.join(windowsFonts, "NotoNastaliqUrdu-Regular.ttf"),
+    path.join(windowsFonts, "tahoma.ttf"),
+    path.join(windowsFonts, "arial.ttf"),
+  ]);
   const latin = latinBytes ? await pdf.embedFont(latinBytes, { subset: true }) : await pdf.embedFont("Helvetica");
-  const urdu = urduBytes ? await pdf.embedFont(urduBytes, { subset: true }) : latin;
+  const urdu = urduBytes ? await pdf.embedFont(urduBytes, { subset: true }) : null;
   return { latin, urdu };
 }
 
@@ -82,9 +104,20 @@ export async function renderPaperPdfFallback(input: {
   };
 
   const drawUrdu = (text: string, right: number, size: number) => {
+    if (!fonts.urdu) return;
     const shaped = shapeUrdu(plain(text));
-    const width = fonts.urdu.widthOfTextAtSize(shaped, size);
-    page.drawText(shaped, { x: right - width, y: y - size, size, font: fonts.urdu, color: rgb(0.06, 0.09, 0.16) });
+    try {
+      const width = fonts.urdu.widthOfTextAtSize(shaped, size);
+      page.drawText(shaped, { x: right - width, y: y - size, size, font: fonts.urdu, color: rgb(0.06, 0.09, 0.16) });
+    } catch {
+      try {
+        const fallback = plain(text);
+        const width = fonts.urdu.widthOfTextAtSize(fallback, size);
+        page.drawText(fallback, { x: right - width, y: y - size, size, font: fonts.urdu, color: rgb(0.06, 0.09, 0.16) });
+      } catch {
+        return;
+      }
+    }
   };
 
   // Header
