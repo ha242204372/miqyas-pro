@@ -402,7 +402,12 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
                 </button>
               </div>
             </div>
-            <iframe title="Uploaded PDF preview" src={`${pdfUrl}#page=${page}`} className="h-[720px] w-full rounded-xl border border-white/10 bg-white" />
+            <iframe
+              key={`${pdfUrl}-${page}`}
+              title="Uploaded PDF preview"
+              src={`${pdfUrl}#page=${page}&view=FitH`}
+              className="h-[720px] w-full rounded-xl border border-white/10 bg-white"
+            />
           </div>
 
           <div className="space-y-3">
