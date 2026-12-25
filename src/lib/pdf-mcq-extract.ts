@@ -3,15 +3,91 @@ import { mkdtempSync, rmSync, writeFileSync } from "fs";
 import { tmpdir } from "os";
 import { join } from "path";
 import { inflateSync } from "zlib";
-import { cleanPdfText } from "@/lib/pdf-mcq";
+import { cleanPdfText, emptyOptions, type PdfExtractLine, type PdfMcqRow } from "@/lib/pdf-mcq";
 
 export type ExtractedPdfText = {
   pageCount: number;
   text: string;
-  engine: "pymupdf" | "pdfjs";
+  lines: PdfExtractLine[];
+  questions?: PdfMcqRow[];
+  engine: "pymupdf" | "pdfjs" | "biology-table";
 };
 
-type TextItem = { str: string; y: number };
+const PYTHON_COMMANDS: { bin: string; prefix: string[] }[] = [
+  { bin: "python3", prefix: [] },
+  { bin: "python", prefix: [] },
+  { bin: "py", prefix: ["-3"] },
+];
+
+function runPython(script: string, pdfPath: string, extraArgs: string[] = []) {
+  for (const command of PYTHON_COMMANDS) {
+    const result = spawnSync(command.bin, [...command.prefix, script, ...extraArgs, pdfPath], {
+      encoding: "utf8",
+      timeout: 60000,
+      maxBuffer: 20 * 1024 * 1024,
+    });
+    if (result.status === 0 && result.stdout.trim()) return result.stdout;
+  }
+  return null;
+}
+
+function letterIndex(letter: string) {
+  const upper = letter.toUpperCase();
+  if (upper === "A") return 0;
+  if (upper === "B") return 1;
+  if (upper === "C") return 2;
+  if (upper === "D") return 3;
+  return null;
+}
+
+function rowsFromTableQuestions(
+  questions: {
+    number: number;
+    stemEn: string;
+    stemUr: string;
+    optionsEn: string[];
+    optionsUr: string[];
+    answer: string;
+  }[],
+  smartSyllabus: string,
+): PdfMcqRow[] {
+  return questions.map((question, index) => {
+    const optionsEn = emptyOptions();
+    const optionsUr = emptyOptions();
+    question.optionsEn.slice(0, 4).forEach((value, optionIndex) => {
+      optionsEn[optionIndex] = cleanPdfText(value);
+    });
+    question.optionsUr.slice(0, 4).forEach((value, optionIndex) => {
+      optionsUr[optionIndex] = cleanPdfText(value);
+    });
+    const correct = letterIndex(question.answer);
+    const reasons: string[] = [];
+    if (!question.stemEn && !question.stemUr) reasons.push(`Question ${question.number}: no stem matched a clean pattern.`);
+    if (optionsEn.some((item) => !item) && optionsUr.some((item) => !item)) {
+      reasons.push(`Question ${question.number}: options A–D were incomplete.`);
+    }
+    if (correct === null) reasons.push(`Question ${question.number}: answer key was missing or ambiguous.`);
+    return {
+      localId: `pdf-${question.number}-${index + 1}`,
+      stemEn: cleanPdfText(question.stemEn),
+      stemUr: cleanPdfText(question.stemUr),
+      optionsEn,
+      optionsUr,
+      correctOptionIndex: correct,
+      difficulty: "medium",
+      marks: 1,
+      smartSyllabus,
+      needsReview: reasons.length > 0,
+      reviewReasons: [...new Set(reasons)],
+      duplicateMatch: null,
+      duplicateAction: "skip",
+    };
+  });
+}
+
+type TextItem = { str: string; x: number; y: number };
+
+const OMR_MARKERS = ["omr", "bubble sheet", "shade the correct circle", "answer sheet"];
 
 function decodeActualHex(hex: string) {
   const raw = hex.replace(/\s+/g, "");
@@ -27,23 +103,41 @@ function decodeActualHex(hex: string) {
 
 function usableActual(text: string) {
   const letters = text.match(/[\u0600-\u06FF]/g) ?? [];
-  return letters.length >= 1 && text.length >= 3;
+  return letters.length >= 2 && text.length >= 3;
 }
 
-function mergeActualText(lines: string[], actuals: string[]) {
+function isArabic(text: string) {
+  return /[\u0600-\u06FF]/.test(text);
+}
+
+function isLatin(text: string) {
+  return /[A-Za-z]/.test(text);
+}
+
+function pageLooksLikeOmr(lines: PdfExtractLine[]) {
+  const text = lines.map((line) => line.text).join("\n").toLowerCase();
+  if (OMR_MARKERS.some((marker) => text.includes(marker))) return true;
+  const bubbles = lines.filter((line) => /\d+\s*[.)]?\s*a\s*b\s*c\s*d/i.test(line.text)).length;
+  return bubbles >= 4;
+}
+
+function mergeActualText(lines: PdfExtractLine[], actuals: string[]) {
   if (!actuals.length) return lines;
-  const merged: string[] = [];
+  const merged: PdfExtractLine[] = [];
   let cursor = 0;
   for (const line of lines) {
-    if (/[\u0600-\u06FF]/.test(line) && cursor < actuals.length) {
-      merged.push(actuals[cursor] ?? line);
+    if (isArabic(line.text) && cursor < actuals.length && (actuals[cursor]?.length ?? 0) >= Math.max(3, Math.floor(line.text.length / 2))) {
+      const text = actuals[cursor] ?? line.text;
       cursor += 1;
+      merged.push({ text, y: line.y, spans: [{ text, x: line.spans[0]?.x ?? 0, y: line.y }] });
       continue;
     }
     merged.push(line);
   }
-  merged.push(...actuals.slice(cursor));
-  return merged.filter((line, index) => index === 0 || line !== merged[index - 1]);
+  for (const text of actuals.slice(cursor)) {
+    merged.push({ text, y: 0, spans: [{ text, x: 0, y: 0 }] });
+  }
+  return merged.filter((line, index) => index === 0 || line.text !== merged[index - 1]?.text);
 }
 
 function pdfStreams(buffer: Buffer) {
@@ -92,8 +186,8 @@ function actualTextLines(buffer: Buffer) {
   return lines;
 }
 
-function groupLines(items: TextItem[]) {
-  const lines: { y: number; parts: string[] }[] = [];
+function groupLines(items: TextItem[]): PdfExtractLine[] {
+  const lines: { y: number; spans: { text: string; x: number; y: number }[] }[] = [];
   for (const item of items) {
     const text = cleanPdfText(item.str);
     if (!text) continue;
@@ -101,16 +195,25 @@ function groupLines(items: TextItem[]) {
     // Same-line Nastaleeq spans can sit on different raw y values.
     // Compare against the first item on the line and never re-sort that line by y.
     if (current && Math.abs(item.y - current.y) <= 7) {
-      current.parts.push(text);
+      current.spans.push({ text, x: item.x, y: item.y });
       continue;
     }
-    lines.push({ y: item.y, parts: [text] });
+    lines.push({ y: item.y, spans: [{ text, x: item.x, y: item.y }] });
   }
   return lines
     .slice()
     .sort((a, b) => b.y - a.y)
-    .map((line) => cleanPdfText(line.parts.join(" ")))
-    .filter(Boolean);
+    .map((line) => {
+      const joined = line.spans.map((span) => span.text).join(" ");
+      const spans =
+        isArabic(joined) && !isLatin(joined) ? line.spans.slice().sort((a, b) => b.x - a.x) : line.spans;
+      return {
+        text: cleanPdfText(spans.map((span) => span.text).join(" ")),
+        y: line.y,
+        spans,
+      };
+    })
+    .filter((line) => line.text);
 }
 
 async function extractWithPdfJs(buffer: Buffer): Promise<ExtractedPdfText> {
@@ -123,7 +226,7 @@ async function extractWithPdfJs(buffer: Buffer): Promise<ExtractedPdfText> {
   });
   const doc = await loading.promise;
   if (doc.numPages < 1) throw new Error("PDF has no pages");
-  const lines: string[] = [];
+  const lines: PdfExtractLine[] = [];
   for (let pageNumber = 1; pageNumber <= doc.numPages; pageNumber += 1) {
     const page = await doc.getPage(pageNumber);
     const content = await page.getTextContent();
@@ -133,32 +236,76 @@ async function extractWithPdfJs(buffer: Buffer): Promise<ExtractedPdfText> {
       const transform = "transform" in item ? item.transform : [1, 0, 0, 1, 0, 0];
       items.push({
         str: item.str,
+        x: Number(transform[4] ?? 0),
         y: Number(transform[5] ?? 0),
       });
     }
-    lines.push(...groupLines(items));
+    const pageLines = groupLines(items);
+    if (pageLooksLikeOmr(pageLines)) continue;
+    lines.push(...pageLines);
   }
   await doc.destroy();
-  const text = mergeActualText(lines, actualTextLines(buffer)).join("\n");
-  return { pageCount: doc.numPages, text, engine: "pdfjs" };
+  const merged = mergeActualText(lines, actualTextLines(buffer));
+  return { pageCount: doc.numPages, text: merged.map((line) => line.text).join("\n"), lines: merged, engine: "pdfjs" };
 }
 
-function extractWithPython(buffer: Buffer): ExtractedPdfText | null {
+function extractTablePdf(pdfPath: string, smartSyllabus: string): ExtractedPdfText | null {
+  const script = join(process.cwd(), "scripts", "extract-biology-mcqs.py");
+  for (const command of PYTHON_COMMANDS) {
+    const result = spawnSync(command.bin, [...command.prefix, script, "--pdf", pdfPath], {
+      encoding: "utf8",
+      timeout: 60000,
+      maxBuffer: 20 * 1024 * 1024,
+    });
+    if (result.status === 3) return null;
+    if (result.status === 0 && result.stdout.trim()) {
+      const parsed = JSON.parse(result.stdout) as {
+        pageCount: number;
+        questions: {
+          number: number;
+          stemEn: string;
+          stemUr: string;
+          optionsEn: string[];
+          optionsUr: string[];
+          answer: string;
+        }[];
+      };
+      if (!parsed.questions?.length) return null;
+      const questions = rowsFromTableQuestions(parsed.questions, smartSyllabus);
+      return {
+        pageCount: parsed.pageCount,
+        text: questions.map((row) => row.stemEn).join("\n"),
+        lines: [],
+        questions,
+        engine: "biology-table",
+      };
+    }
+  }
+  return null;
+}
+
+function extractWithPython(buffer: Buffer, smartSyllabus: string, allowTable: boolean): ExtractedPdfText | null {
   const dir = mkdtempSync(join(tmpdir(), "miqyas-pdf-mcq-"));
   const pdfPath = join(dir, "upload.pdf");
   try {
     writeFileSync(pdfPath, buffer);
+    const table = allowTable ? extractTablePdf(pdfPath, smartSyllabus) : null;
+    if (table) return table;
     const script = join(process.cwd(), "scripts", "extract-pdf-mcq-text.py");
-    for (const bin of ["python3", "python"]) {
-      const result = spawnSync(bin, [script, pdfPath], {
-        encoding: "utf8",
-        timeout: 30000,
-        maxBuffer: 20 * 1024 * 1024,
-      });
-      if (result.status === 0 && result.stdout.trim()) {
-        const parsed = JSON.parse(result.stdout) as { pageCount: number; text: string };
-        return { pageCount: parsed.pageCount, text: cleanPdfText(parsed.text), engine: "pymupdf" };
-      }
+    const stdout = runPython(script, pdfPath);
+    if (stdout) {
+      const parsed = JSON.parse(stdout) as {
+        pageCount: number;
+        text: string;
+        pages?: { lines: PdfExtractLine[] }[];
+      };
+      const lines = (parsed.pages ?? []).flatMap((page) => page.lines ?? []);
+      return {
+        pageCount: parsed.pageCount,
+        text: cleanPdfText(parsed.text),
+        lines: lines.length ? lines : parsed.text.split("\n").map((text) => ({ text, y: 0, spans: [] })),
+        engine: "pymupdf",
+      };
     }
     return null;
   } catch {
@@ -168,8 +315,12 @@ function extractWithPython(buffer: Buffer): ExtractedPdfText | null {
   }
 }
 
-export async function extractPdfMcqText(buffer: Buffer): Promise<ExtractedPdfText> {
-  const python = extractWithPython(buffer);
+export async function extractPdfMcqText(
+  buffer: Buffer,
+  smartSyllabus = "ptb-alp-2026",
+  allowTable = true,
+): Promise<ExtractedPdfText> {
+  const python = extractWithPython(buffer, smartSyllabus, allowTable);
   if (python && python.pageCount > 0) return python;
   return extractWithPdfJs(buffer);
 }

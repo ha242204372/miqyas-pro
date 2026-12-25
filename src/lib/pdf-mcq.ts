@@ -10,6 +10,9 @@ export type DuplicateMatch = {
   chapterId: string;
 };
 
+export type PdfSpan = { text: string; x: number; y: number };
+export type PdfExtractLine = { text: string; y: number; spans: PdfSpan[] };
+
 export type PdfMcqRow = {
   localId: string;
   stemEn: string;
@@ -41,10 +44,10 @@ export type PdfMcqFieldErrors = Partial<
   >
 >;
 
-const INVISIBLE = /[\u200B\uFEFF]/;
+const INVISIBLE = /[\u0000\u200B\uFEFF]/;
 
 export function stripInvisible(value: string) {
-  return value.replace(/[\u200B\uFEFF]/g, "");
+  return value.replace(/[\u0000\u200B\uFEFF]/g, "");
 }
 
 export function hasInvisible(value: string) {
@@ -89,6 +92,16 @@ function optionKeyUr(value: string) {
   return cleanPdfText(value).trim();
 }
 
+function filledCount(options: string[]) {
+  return options.filter((item) => item.trim()).length;
+}
+
+function completeUniqueOptions(options: string[], urdu: boolean) {
+  if (options.length !== 4 || options.some((item) => !item.trim())) return false;
+  const keys = options.map((item) => (urdu ? optionKeyUr(item) : optionKeyEn(item)));
+  return new Set(keys).size === 4;
+}
+
 export function validatePdfMcqRow(row: {
   stemEn?: unknown;
   stemUr?: unknown;
@@ -105,17 +118,26 @@ export function validatePdfMcqRow(row: {
   const optionsEn = Array.isArray(row.optionsEn) ? row.optionsEn.map((item) => String(item ?? "")) : [];
   const optionsUr = Array.isArray(row.optionsUr) ? row.optionsUr.map((item) => String(item ?? "")) : [];
 
-  if (!stemEn.trim()) errors.stemEn = "English stem is required.";
-  if (!stemUr.trim()) errors.stemUr = "Urdu stem is required.";
+  if (!stemEn.trim() && !stemUr.trim()) {
+    errors.stemEn = "Enter an English stem, an Urdu stem, or both.";
+  }
   if (hasInvisible(stemEn) || hasInvisible(stemUr)) {
     errors.row = "Remove zero-width characters from the stems.";
   }
 
-  if (optionsEn.length !== 4 || optionsEn.some((item) => !item.trim())) {
-    errors.optionsEn = "Enter exactly four non-empty English options (A–D).";
-  }
-  if (optionsUr.length !== 4 || optionsUr.some((item) => !item.trim())) {
-    errors.optionsUr = "Enter exactly four non-empty Urdu options (A–D).";
+  const enFilled = filledCount(optionsEn);
+  const urFilled = filledCount(optionsUr);
+  const enComplete = completeUniqueOptions(optionsEn, false);
+  const urComplete = completeUniqueOptions(optionsUr, true);
+  if (!enComplete && !urComplete) {
+    if (enFilled > 0 && enFilled < 4) errors.optionsEn = "Complete all four English options (A–D), or leave them blank.";
+    if (urFilled > 0 && urFilled < 4) errors.optionsUr = "Complete all four Urdu options (A–D), or leave them blank.";
+    if (!errors.optionsEn && !errors.optionsUr) {
+      errors.optionsEn = "Enter four unique options (A–D) in English, Urdu, or both.";
+    }
+  } else {
+    if (enFilled > 0 && !enComplete) errors.optionsEn = "English options are only partly filled. Complete A–D or clear them.";
+    if (urFilled > 0 && !urComplete) errors.optionsUr = "Urdu options are only partly filled. Complete A–D or clear them.";
   }
   if ([...optionsEn, ...optionsUr].some((item) => hasInvisible(item))) {
     errors.row = "Remove zero-width characters from the options.";
@@ -172,183 +194,309 @@ function letterIndex(letter: string) {
   return null;
 }
 
-type OptionHit = { index: number; text: string; arabic: boolean };
+function isOmrLine(line: string) {
+  const compact = line.replace(/\s+/g, " ").trim();
+  if (/\b(omr|bubble sheet|shade the correct circle|answer sheet)\b/i.test(compact)) return true;
+  if (/^\d+\s*[.)]?\s*A\s*B\s*C\s*D\b/i.test(compact)) return true;
+  if (/(?:^|\s)A\s+B\s+C\s+D(?:\s|$)/i.test(compact) && /\d/.test(compact)) return true;
+  if (/^(?:A\s*B\s*C\s*D\s*){2,}$/i.test(compact)) return true;
+  return false;
+}
 
-function parseOptionLine(line: string): OptionHit | null {
-  const match = line.match(/^\s*\(?([A-Da-d])\)?\s*[).:\-]\s*(.+?)\s*$/);
+function isHeaderOrFooter(line: string) {
+  const compact = line.replace(/\s+/g, " ").trim();
+  if (!compact) return true;
+  if (/^(miqyas demo academy|lahore, pakistan)$/i.test(compact)) return true;
+  if (/^m\s*a\s*r\s*k\s*s\b/i.test(compact) || /^marks\b/i.test(compact)) return true;
+  if (/^t\s*i\s*m\s*e\b/i.test(compact) || /^time\b/i.test(compact)) return true;
+  if (/^name\b/i.test(compact) && /roll\s*no/i.test(compact)) return true;
+  if (/^(name|roll no|section|student name)\b/i.test(compact)) return true;
+  if (/^question no\.?\s*\d+/i.test(compact)) return true;
+  if (/choose the correct answer/i.test(compact)) return true;
+  if (/^\d+\s*x\s*\d+\s*=\s*\d+$/i.test(compact)) return true;
+  if (/^\d+\s*\(biology\)/i.test(compact)) return true;
+  if (/^ch\.\s*\d+/i.test(compact)) return true;
+  if (/^page\s+\d+/i.test(compact)) return true;
+  if (/^\d{1,2}-\d{1,2}-\d{4}/.test(compact)) return true;
+  return false;
+}
+
+function isSectionBreak(line: string) {
+  return /write short answers|attempt detailed|long questions?|question no\.?\s*[2-9]/i.test(line);
+}
+
+function optionMarkers(line: string) {
+  const hits: { index: number; start: number; end: number }[] = [];
+  const pattern = /\(?\s*([A-Da-d])\s*\)/g;
+  let match: RegExpExecArray | null;
+  while ((match = pattern.exec(line))) {
+    const index = letterIndex(match[1] ?? "");
+    if (index === null) continue;
+    hits.push({ index, start: match.index, end: match.index + match[0].length });
+  }
+  return hits;
+}
+
+function splitInlineOptions(line: string) {
+  const hits = optionMarkers(line);
+  if (hits.length < 2) return null;
+  return hits.map((hit, i) => {
+    const next = hits[i + 1];
+    const text = line.slice(hit.end, next ? next.start : line.length).replace(/^[\s.:\-]+/, "").trim();
+    return { index: hit.index, text };
+  });
+}
+
+function parseSingleOption(line: string) {
+  const match = line.match(/^\s*\(?\s*([A-Da-d])\s*\)\s*(.+?)\s*$/) || line.match(/^\s*([A-Da-d])\s*[).:\-]\s*(.+?)\s*$/);
   if (!match) return null;
-  const index = letterIndex(match[1]);
+  const index = letterIndex(match[1] ?? "");
   if (index === null) return null;
-  return { index, text: match[2].trim(), arabic: isArabic(match[2]) };
+  return { index, text: (match[2] ?? "").trim() };
 }
 
 function parseBareLetter(line: string) {
-  const match = line.match(/^\s*([A-Da-d])\s*$/);
-  return match ? letterIndex(match[1]) : null;
+  const match = line.match(/^\s*\(?\s*([A-Da-d])\s*\)?\s*$/);
+  return match ? letterIndex(match[1] ?? "") : null;
 }
 
-function questionStart(line: string): { number: number; rest: string } | null {
+function questionStart(line: string, expected: number): { number: number; rest: string } | null {
   const numbered = line.match(/^\s*(?:Q(?:uestion)?\s*)?(\d{1,3})\s*[).:\-]\s+(.+)$/i);
-  if (numbered) return { number: Number(numbered[1]), rest: numbered[2].trim() };
-  const labeled = line.match(/^\s*Question\s*No\.?\s*(\d{1,3})\s*$/i);
-  if (labeled) return { number: Number(labeled[1]), rest: "" };
+  if (numbered) {
+    const rest = numbered[2].trim();
+    if (isOmrLine(line) || /^[A-D](?:\s*[A-D]){3}$/i.test(rest)) return null;
+    return { number: Number(numbered[1]), rest };
+  }
+  const bareOnly = line.match(/^\s*(\d{1,3})\s*$/);
+  if (bareOnly) {
+    const number = Number(bareOnly[1]);
+    if (number >= 1 && number <= 200 && (number === expected || expected === 1)) return { number, rest: "" };
+    return null;
+  }
+  const bareStem = line.match(/^\s*(\d{1,3})\s+(.+)$/);
+  if (bareStem) {
+    const number = Number(bareStem[1]);
+    const rest = bareStem[2].trim();
+    if (number < 1 || number > 200) return null;
+    if (isOmrLine(line) || /^[A-D](?:\s+[A-D]){3}\b/i.test(rest)) return null;
+    if (/^(marks?|min|biology)\b/i.test(rest)) return null;
+    if (number === expected || (expected === 1 && number === 1)) return { number, rest };
+  }
   return null;
 }
 
 function answerLetter(line: string) {
   const match = line.match(/^\s*(?:Answer|Correct(?:\s*option)?|Key)\s*[:\-]?\s*([A-Da-d])\s*$/i);
-  return match ? letterIndex(match[1]) : null;
+  return match ? letterIndex(match[1] ?? "") : null;
 }
 
-export function parseMcqText(rawText: string, smartSyllabus = "ptb-alp-2026"): PdfMcqRow[] {
-  const text = cleanPdfText(rawText).replace(/\r/g, "");
-  const lines = text
-    .split("\n")
-    .map((line) => line.replace(/[ \t]+/g, " ").trim())
-    .filter(Boolean);
+export function parseAnswerKeyText(rawText: string) {
+  const key = new Map<number, number>();
+  const text = cleanPdfText(rawText);
+  const chunks = text.split(/[\n,;]+/);
+  for (const chunk of chunks) {
+    const match = chunk.trim().match(/^(\d{1,3})\s*[-.):]?\s*([A-Da-d])$/);
+    if (!match) continue;
+    const index = letterIndex(match[2] ?? "");
+    if (index !== null) key.set(Number(match[1]), index);
+  }
+  return key;
+}
 
-  const answerKey = new Map<number, number>();
-  let inKey = false;
-  for (const line of lines) {
-    if (/^answer\s*key\b/i.test(line)) {
-      inKey = true;
-      continue;
+function linesFromText(rawText: string): PdfExtractLine[] {
+  return cleanPdfText(rawText)
+    .replace(/\r/g, "")
+    .split("\n")
+    .map((text) => ({ text: text.replace(/[ \t]+/g, " ").trim(), y: 0, spans: [] }))
+    .filter((line) => line.text);
+}
+
+type ColumnBand = { anchors: number[]; arabic: boolean };
+
+function columnIndex(x: number, anchors: number[]) {
+  let best = 0;
+  let distance = Number.POSITIVE_INFINITY;
+  anchors.forEach((anchor, index) => {
+    const delta = Math.abs(x - anchor);
+    if (delta < distance) {
+      distance = delta;
+      best = index;
     }
-    const pair = line.match(/^(\d{1,3})\s+([A-Da-d])$/);
-    if (pair && (inKey || Number(pair[1]) <= 200)) {
-      const index = letterIndex(pair[2]);
-      if (index !== null) answerKey.set(Number(pair[1]), index);
+  });
+  return best;
+}
+
+export function parseMcqLines(source: PdfExtractLine[], smartSyllabus = "ptb-alp-2026"): PdfMcqRow[] {
+  const rawLines = source
+    .map((line) => ({
+      ...line,
+      text: cleanPdfText(line.text).replace(/[ \t]+/g, " ").trim(),
+    }))
+    .filter((line) => line.text && !isOmrLine(line.text));
+  const lines: PdfExtractLine[] = [];
+  for (const line of rawLines) {
+    if (isSectionBreak(line.text)) {
+      lines.push(line);
+      break;
     }
+    if (!isHeaderOrFooter(line.text)) lines.push(line);
   }
 
-  const blocks: { number: number; lines: string[] }[] = [];
-  let current: { number: number; lines: string[] } | null = null;
+  const answerKey = parseAnswerKeyText(lines.map((line) => line.text).join("\n"));
+  const blocks: { number: number; lines: PdfExtractLine[] }[] = [];
+  let current: { number: number; lines: PdfExtractLine[] } | null = null;
+  let expected = 1;
+  let stopped = false;
+
   for (const line of lines) {
-    if (/^answer\s*key\b/i.test(line)) break;
-    if (/^\d{1,3}\s+[A-Da-d]$/.test(line) && answerKey.size > 0) continue;
-    const start = questionStart(line);
+    if (stopped) break;
+    if (/^answer\s*key\b/i.test(line.text)) break;
+    if (isSectionBreak(line.text) && current) {
+      blocks.push(current);
+      current = null;
+      stopped = true;
+      break;
+    }
+    if (/^\d{1,3}\s*[-.):]?\s*[A-Da-d]$/.test(line.text) && answerKey.size > 0) continue;
+    const start = questionStart(line.text, expected);
     if (start) {
       if (current) blocks.push(current);
-      current = { number: start.number, lines: start.rest ? [start.rest] : [] };
+      current = { number: start.number, lines: start.rest ? [{ ...line, text: start.rest }] : [] };
+      expected = start.number + 1;
       continue;
     }
     if (current) current.lines.push(line);
   }
   if (current) blocks.push(current);
 
-  const parsed = blocks.map((block, blockIndex) => {
-    const reasons: string[] = [];
-    const optionsEn = emptyOptions();
-    const optionsUr = emptyOptions();
-    const stemEnParts: string[] = [];
-    const stemUrParts: string[] = [];
-    let correct: number | null = answerKey.get(block.number) ?? null;
-    let pendingLetter: number | null = null;
-    let sawEnglishOption = false;
+  return blocks
+    .filter((block) => block.lines.length > 0)
+    .map((block, blockIndex) => {
+      const reasons: string[] = [];
+      const optionsEn = emptyOptions();
+      const optionsUr = emptyOptions();
+      const stemEnParts: string[] = [];
+      const stemUrParts: string[] = [];
+      let correct: number | null = answerKey.get(block.number) ?? null;
+      let pendingLetter: number | null = null;
+      let sawOption = false;
+      let columns: ColumnBand | null = null;
 
-    const assignOption = (index: number, value: string, arabic: boolean) => {
-      const target = arabic ? optionsUr : optionsEn;
-      if (target[index]) {
-        reasons.push(`Question ${block.number}: option ${OPTION_LETTERS[index]} appeared more than once.`);
-        return;
-      }
-      target[index] = value;
-      if (!arabic) sawEnglishOption = true;
-    };
-
-    for (const line of block.lines) {
-      const answered = answerLetter(line);
-      if (answered !== null) {
-        if (correct !== null && correct !== answered) {
-          reasons.push(`Question ${block.number}: answer key lines disagree.`);
-          correct = null;
-        } else {
-          correct = answered;
+      const assignOption = (index: number, value: string, arabic: boolean, append = false) => {
+        const cleaned = value.replace(/\s+/g, " ").trim();
+        if (!cleaned) return;
+        const target = arabic ? optionsUr : optionsEn;
+        if (target[index] && !append) {
+          const reason = `Question ${block.number}: option ${OPTION_LETTERS[index]} appeared more than once.`;
+        if (!reasons.includes(reason)) reasons.push(reason);
+          return;
         }
-        pendingLetter = null;
-        continue;
+        target[index] = append && target[index] ? `${target[index]} ${cleaned}` : cleaned;
+        sawOption = true;
+      };
+
+      for (const line of block.lines) {
+        const answered = answerLetter(line.text);
+        if (answered !== null) {
+          correct = answered;
+          pendingLetter = null;
+          columns = null;
+          continue;
+        }
+
+        const inline = splitInlineOptions(line.text);
+        if (inline) {
+          const arabic = isArabic(line.text) && !isLatin(line.text.replace(/\(?[A-D]\)?/gi, ""));
+          const anchors = inline.map((hit) => {
+            const marker = line.spans.find((span) => new RegExp(`\\(?\\s*${OPTION_LETTERS[hit.index]}\\s*\\)`, "i").test(span.text));
+            return marker?.x ?? hit.index;
+          });
+          columns = { anchors, arabic };
+          for (const hit of inline) assignOption(hit.index, hit.text, arabic || isArabic(hit.text));
+          pendingLetter = null;
+          continue;
+        }
+
+        const single = parseSingleOption(line.text);
+        if (single) {
+          assignOption(single.index, single.text, isArabic(single.text) && !isLatin(single.text));
+          columns = null;
+          pendingLetter = null;
+          continue;
+        }
+
+        if (columns && line.spans.length > 0 && !questionStart(line.text, block.number + 1)) {
+          const buckets = ["", "", "", ""];
+          for (const span of line.spans) {
+            const index = columnIndex(span.x, columns.anchors);
+            buckets[index] = `${buckets[index]} ${span.text}`.trim();
+          }
+          buckets.forEach((text, index) => {
+            if (text) assignOption(index, text, columns?.arabic || (isArabic(text) && !isLatin(text)), true);
+          });
+          continue;
+        }
+
+        const bare = parseBareLetter(line.text);
+        if (bare !== null) {
+          pendingLetter = bare;
+          continue;
+        }
+        if (pendingLetter !== null) {
+          assignOption(pendingLetter, line.text, isArabic(line.text) && !isLatin(line.text));
+          pendingLetter = null;
+          continue;
+        }
+
+        if (sawOption) continue;
+        if (isArabic(line.text) && !isLatin(line.text)) stemUrParts.push(line.text);
+        else stemEnParts.push(line.text);
       }
 
-      const option = parseOptionLine(line);
-      if (option) {
-        assignOption(option.index, option.text, option.arabic || (sawEnglishOption && isArabic(line)));
-        pendingLetter = null;
-        continue;
-      }
+      const stemEn = stemEnParts.join(" ").replace(/\s+/g, " ").trim();
+      const stemUr = stemUrParts.join(" ").replace(/\s+/g, " ").trim();
+      const enComplete = completeUniqueOptions(optionsEn, false);
+      const urComplete = completeUniqueOptions(optionsUr, true);
+      if (!stemEn && !stemUr) reasons.push(`Question ${block.number}: no stem matched a clean pattern.`);
+      if (!enComplete && !urComplete) reasons.push(`Question ${block.number}: options A–D were incomplete.`);
+      if (correct === null) reasons.push(`Question ${block.number}: answer key was missing or ambiguous.`);
 
-      const bare = parseBareLetter(line);
-      if (bare !== null) {
-        pendingLetter = bare;
-        continue;
-      }
-      if (pendingLetter !== null) {
-        assignOption(pendingLetter, line, isArabic(line));
-        pendingLetter = null;
-        continue;
-      }
+      return {
+        localId: `pdf-${block.number}-${blockIndex + 1}`,
+        stemEn,
+        stemUr,
+        optionsEn,
+        optionsUr,
+        correctOptionIndex: correct,
+        difficulty: "medium" as const,
+        marks: 1,
+        smartSyllabus,
+        needsReview: reasons.length > 0,
+        reviewReasons: [...new Set(reasons)],
+        duplicateMatch: null,
+        duplicateAction: "skip" as const,
+      };
+    })
+    .filter((row) => !isOmrLine(row.stemEn) && !/A B C D/.test(row.stemEn));
+}
 
-      if (isArabic(line) && !isLatin(line)) stemUrParts.push(line);
-      else if (!sawEnglishOption) stemEnParts.push(line);
-      else if (isArabic(line)) stemUrParts.push(line);
-      else stemEnParts.push(line);
-    }
+export function parseMcqText(rawText: string, smartSyllabus = "ptb-alp-2026"): PdfMcqRow[] {
+  return parseMcqLines(linesFromText(rawText), smartSyllabus);
+}
 
-    const stemEn = stemEnParts.join(" ").replace(/\s+/g, " ").trim();
-    const stemUr = stemUrParts.join(" ").replace(/\s+/g, " ").trim();
-    if (!stemEn) reasons.push(`Question ${block.number}: English stem did not match a clean pattern.`);
-    if (!stemUr) reasons.push(`Question ${block.number}: Urdu stem did not match a clean pattern.`);
-    if (optionsEn.some((item) => !item)) {
-      reasons.push(`Question ${block.number}: English options A–D were incomplete.`);
-    }
-    if (optionsUr.some((item) => !item)) {
-      reasons.push(`Question ${block.number}: Urdu options A–D were incomplete.`);
-    }
-    if (correct === null) {
-      reasons.push(`Question ${block.number}: answer key was missing or ambiguous.`);
-    }
-
+export function applyAnswerKey(rows: PdfMcqRow[], key: Map<number, number>) {
+  return rows.map((row) => {
+    const number = Number(row.localId.match(/^pdf-(\d+)/)?.[1] ?? "");
+    const index = key.get(number);
+    if (index === undefined) return row;
+    const reasons = row.reviewReasons.filter((reason) => !/answer key was missing/i.test(reason));
     return {
-      localId: `pdf-${block.number}-${blockIndex + 1}`,
-      stemEn,
-      stemUr,
-      optionsEn,
-      optionsUr,
-      correctOptionIndex: correct,
-      difficulty: "medium" as const,
-      marks: 1,
-      smartSyllabus,
-      needsReview: reasons.length > 0,
+      ...row,
+      correctOptionIndex: index,
       reviewReasons: reasons,
-      duplicateMatch: null,
-      duplicateAction: "skip" as const,
+      needsReview: reasons.length > 0,
     };
   });
-
-  const keyNumbers = [...answerKey.keys()].sort((a, b) => a - b);
-  const unclean =
-    keyNumbers.length >= 2 &&
-    (parsed.length !== keyNumbers.length || parsed.some((row) => row.stemEn.length > 400));
-  if (!unclean) return parsed;
-
-  // The page did not split into one clean MCQ per answer-key number.
-  // Leave stems and options blank instead of joining unrelated lines into a guessed question.
-  return keyNumbers.map((number, index) => ({
-    localId: `pdf-${number}-${index + 1}`,
-    stemEn: "",
-    stemUr: "",
-    optionsEn: emptyOptions(),
-    optionsUr: emptyOptions(),
-    correctOptionIndex: answerKey.get(number) ?? null,
-    difficulty: "medium" as const,
-    marks: 1,
-    smartSyllabus,
-    needsReview: true,
-    reviewReasons: [
-      `Question ${number}: the PDF layout did not match a clean MCQ pattern, so the stem and options were left blank.`,
-    ],
-    duplicateMatch: null,
-    duplicateAction: "skip" as const,
-  }));
 }
 
 export function validatePdfUpload(file: { name: string; type: string; size: number }, bytes: Uint8Array) {
@@ -359,7 +507,7 @@ export function validatePdfUpload(file: { name: string; type: string; size: numb
   }
   if (file.size <= 0 || bytes.byteLength <= 0) return "The PDF file is empty.";
   if (file.size > PDF_MCQ_MAX_BYTES || bytes.byteLength > PDF_MCQ_MAX_BYTES) {
-    return "The PDF file exceeds the 20 MB limit.";
+    return "PDF exceeds the 20 MB size limit.";
   }
   const header = String.fromCharCode(...bytes.subarray(0, 5));
   if (header !== "%PDF-") return "The file is not a valid PDF. The %PDF- header is missing.";

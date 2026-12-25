@@ -51,6 +51,7 @@ export async function GET() {
                   nameEn: ch.nameEn,
                   nameAr: ch.nameAr,
                   nameUr: ch.nameUr,
+                  sortOrder: ch.sortOrder,
                   smartSyllabusStatus: ch.smartSyllabusStatus,
                 })),
             })),

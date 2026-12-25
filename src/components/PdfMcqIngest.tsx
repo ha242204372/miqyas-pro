@@ -3,7 +3,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { GlassCard3D } from "@/components/GlassCard3D";
 import {
+  applyAnswerKey,
   blankPdfMcqRow,
+  parseAnswerKeyText,
   rowIsInvalid,
   validatePdfMcqRow,
   type DuplicateAction,
@@ -14,6 +16,15 @@ import type { CatalogCurriculum } from "@/lib/types";
 type FilterTab = "all" | "review" | "invalid" | "duplicates";
 
 const LETTERS = ["A", "B", "C", "D"] as const;
+
+function sortedChapters<T extends { nameEn: string; sortOrder?: number }>(chapters: T[]) {
+  return [...chapters].sort((a, b) => {
+    const aOrder = a.sortOrder && a.sortOrder > 0 ? a.sortOrder : Number.POSITIVE_INFINITY;
+    const bOrder = b.sortOrder && b.sortOrder > 0 ? b.sortOrder : Number.POSITIVE_INFINITY;
+    if (aOrder !== bOrder) return aOrder - bOrder;
+    return a.nameEn.localeCompare(b.nameEn);
+  });
+}
 
 export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
   const [curriculumId, setCurriculumId] = useState("");
@@ -32,6 +43,8 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
   const [busy, setBusy] = useState(false);
   const [summary, setSummary] = useState<{ inserted: number; updated: number; skipped: number } | null>(null);
   const [parsedOk, setParsedOk] = useState(false);
+  const [answerKeyFile, setAnswerKeyFile] = useState<File | null>(null);
+  const [bulkKey, setBulkKey] = useState("");
 
   useEffect(() => {
     const ptb = catalog.find((item) => item.slug === "ptb") ?? catalog[0];
@@ -41,7 +54,7 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
       setCurriculumId(ptb.id);
       setGradeId(grade.id);
       setSubjectId(subject.id);
-      setChapterId(subject.chapters[0]?.id ?? "");
+      setChapterId(sortedChapters(subject.chapters)[0]?.id ?? "");
     }
   }, [catalog]);
 
@@ -51,10 +64,45 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
     };
   }, [pdfUrl]);
 
+  useEffect(() => {
+    if (!subjectId || rows.length === 0) return;
+    const handle = window.setTimeout(() => {
+      fetch("/api/ingest/pdf-mcq/check-duplicates", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          subjectId,
+          chapterId,
+          rows: rows.map((row) => ({ localId: row.localId, stemEn: row.stemEn, stemUr: row.stemUr })),
+        }),
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          const matches = new Map<string, PdfMcqRow["duplicateMatch"]>(
+            (data.matches ?? []).map((item: { localId: string; duplicateMatch: PdfMcqRow["duplicateMatch"] }) => [
+              item.localId,
+              item.duplicateMatch,
+            ]),
+          );
+          setRows((prev) =>
+            prev.map((row) => {
+              const duplicateMatch = matches.has(row.localId) ? matches.get(row.localId) ?? null : row.duplicateMatch;
+              if (duplicateMatch?.id === row.duplicateMatch?.id) return row;
+              return { ...row, duplicateMatch, duplicateAction: duplicateMatch ? row.duplicateAction : "skip" };
+            }),
+          );
+        })
+        .catch(() => undefined);
+    }, 400);
+    return () => window.clearTimeout(handle);
+    // Recheck when stems change. duplicateMatch updates must not retrigger this effect.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [subjectId, chapterId, rows.map((row) => `${row.localId}\n${row.stemEn}\n${row.stemUr}`).join("\n")]);
+
   const curriculum = catalog.find((item) => item.id === curriculumId);
   const grades = curriculum?.grades ?? [];
   const subjects = grades.find((item) => item.id === gradeId)?.subjects ?? [];
-  const chapters = subjects.find((item) => item.id === subjectId)?.chapters ?? [];
+  const chapters = sortedChapters(subjects.find((item) => item.id === subjectId)?.chapters ?? []);
 
   const evaluated = useMemo(
     () =>
@@ -122,7 +170,7 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
       setFile(null);
       setPdfUrl(null);
       setMessageTone("error");
-      setMessage("The PDF file exceeds the 20 MB limit.");
+      setMessage("PDF exceeds the 20 MB size limit.");
       return;
     }
     setFile(next);
@@ -150,6 +198,7 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
     form.set("subjectId", subjectId);
     form.set("chapterId", chapterId);
     form.set("smartSyllabus", smartSyllabus);
+    if (answerKeyFile) form.set("answerKey", answerKeyFile);
     const res = await fetch("/api/ingest/pdf-mcq/parse", { method: "POST", body: form });
     const data = await res.json().catch(() => ({}));
     setBusy(false);
@@ -233,7 +282,7 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
               setCurriculumId(e.target.value);
               setGradeId(grade?.id ?? "");
               setSubjectId(subject?.id ?? "");
-              setChapterId(subject?.chapters[0]?.id ?? "");
+              setChapterId(sortedChapters(subject?.chapters ?? [])[0]?.id ?? "");
             }}
           >
             {catalog.map((item) => (
@@ -253,7 +302,7 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
               const subject = grade?.subjects[0];
               setGradeId(e.target.value);
               setSubjectId(subject?.id ?? "");
-              setChapterId(subject?.chapters[0]?.id ?? "");
+              setChapterId(sortedChapters(subject?.chapters ?? [])[0]?.id ?? "");
             }}
           >
             {grades.map((item) => (
@@ -271,7 +320,7 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
             onChange={(e) => {
               const subject = subjects.find((item) => item.id === e.target.value);
               setSubjectId(e.target.value);
-              setChapterId(subject?.chapters[0]?.id ?? "");
+              setChapterId(sortedChapters(subject?.chapters ?? [])[0]?.id ?? "");
             }}
           >
             {subjects.map((item) => (
@@ -309,6 +358,15 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
           accept="application/pdf,.pdf"
           onChange={(e) => onPdf(e.target.files?.[0] ?? null)}
         />
+        <label className="mt-3 block text-xs text-slate-300">
+          Optional companion answer key PDF
+          <input
+            className="mt-1 block w-full text-sm"
+            type="file"
+            accept="application/pdf,.pdf"
+            onChange={(e) => setAnswerKeyFile(e.target.files?.[0] ?? null)}
+          />
+        </label>
         <button type="button" onClick={parsePdf} disabled={busy} className="btn-primary mt-3 px-4 py-2 text-sm">
           Parse PDF locally
         </button>
@@ -374,6 +432,24 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
                 Add New MCQ Row
               </button>
             </div>
+            <div className="flex flex-wrap items-end gap-2">
+              <label className="min-w-[240px] flex-1 text-xs text-slate-300">
+                Bulk paste answer key: 1-B, 2-A, ...
+                <input
+                  className="mt-1 w-full rounded-xl px-2 py-1.5 text-sm"
+                  value={bulkKey}
+                  onChange={(e) => setBulkKey(e.target.value)}
+                  placeholder="1-B, 2-A, 3-C"
+                />
+              </label>
+              <button
+                type="button"
+                className="btn-ghost px-3 py-1.5 text-xs"
+                onClick={() => setRows((prev) => applyAnswerKey(prev, parseAnswerKeyText(bulkKey)))}
+              >
+                Apply answer key
+              </button>
+            </div>
 
             {visible.map(({ row, errors, invalid }) => (
               <div
@@ -396,8 +472,8 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
                 </div>
                 {row.reviewReasons.length ? (
                   <ul className="mb-2 list-disc pl-5 text-xs text-amber-100">
-                    {row.reviewReasons.map((reason) => (
-                      <li key={reason}>{reason}</li>
+                    {row.reviewReasons.map((reason, reasonIndex) => (
+                      <li key={`${row.localId}-${reasonIndex}-${reason}`}>{reason}</li>
                     ))}
                   </ul>
                 ) : null}
@@ -498,6 +574,18 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
                       ))}
                     </select>
                     {errors.correctOptionIndex ? <span className="text-amber-200">{errors.correctOptionIndex}</span> : null}
+                    <div className="mt-1 flex gap-1">
+                      {LETTERS.map((letter, index) => (
+                        <button
+                          key={letter}
+                          type="button"
+                          className={`rounded-full px-2 py-0.5 text-xs ${row.correctOptionIndex === index ? "bg-emerald-500 text-white" : "bg-white/10"}`}
+                          onClick={() => updateRow(row.localId, { correctOptionIndex: index })}
+                        >
+                          {letter}
+                        </button>
+                      ))}
+                    </div>
                   </label>
                   <label className="text-xs text-slate-300">
                     Difficulty

@@ -509,7 +509,7 @@ def join_urdu_lines(runs: list[dict]) -> str:
     return re.sub(r"\s+", " ", " ".join(part for part in parts if part)).strip()
 
 
-INVISIBLE = dict.fromkeys(map(ord, "\u200b\ufeff\u200c\u200e\u200f"), None)
+INVISIBLE = dict.fromkeys(map(ord, "\u0000\u200b\ufeff\u200c\u200e\u200f"), None)
 
 
 def strip_invisible(text: str) -> str:
@@ -688,9 +688,11 @@ def offset_for(anchors: list[tuple[float, float]], mu_y: float) -> float:
     return nearest[1]
 
 
-def extract_chapter(number: int) -> dict:
-    pdf = PDF_DIR / f"ch{number}.pdf"
-    expected = EXPECTED[number]
+def extract_chapter(number: int, pdf: Path | None = None, expected: int | None = None) -> dict:
+    pdf = pdf or (PDF_DIR / f"ch{number}.pdf")
+    expected = expected or EXPECTED.get(number) or 0
+    if expected < 1:
+        raise SystemExit(3)
     key = answer_key(pdf, expected)
     doc = pymupdf.open(pdf)
     maps = font_maps(doc)
@@ -912,8 +914,8 @@ def extract_chapter(number: int) -> dict:
         ordered.append(item)
     return {
         "chapter": number,
-        "slug": CHAPTERS[number],
-        "pdf": f"Biology/ch{number}.pdf",
+        "slug": CHAPTERS.get(number, "upload"),
+        "pdf": str(pdf),
         "expected": expected,
         "count": len(ordered),
         "questions": ordered,
@@ -921,7 +923,50 @@ def extract_chapter(number: int) -> dict:
     }
 
 
+def looks_like_table_pdf(pdf: Path) -> bool:
+    doc = pymupdf.open(pdf)
+    text = "\n".join(page.get_text() for page in doc)
+    letters = len(re.findall(r"(?m)^\s*[A-D]\s*$", text))
+    if "ADNAN SHEERAZ" in text.upper() and letters >= 16:
+        return True
+    return "Answer Key" in text and letters >= 16
+
+
+def expected_from_key(pdf: Path) -> int:
+    doc = pymupdf.open(pdf)
+    text = "\n".join(page.get_text() for page in doc)
+    tail = text.rsplit("Answer Key", 1)[-1] if "Answer Key" in text else text[-2500:]
+    numbers = [int(num) for num, _letter in re.findall(r"(?<!\d)(\d{1,3})\s*([A-D])\b", tail)]
+    if len(numbers) < 4:
+        numbers = [int(num) for num, _letter in re.findall(r"(?<!\d)(\d{1,3})\s*([A-D])\b", text)]
+    return max(numbers) if numbers else 0
+
+
+def emit_uploaded_pdf(pdf: Path) -> None:
+    if not looks_like_table_pdf(pdf):
+        raise SystemExit(3)
+    expected = expected_from_key(pdf)
+    if expected < 4:
+        raise SystemExit(3)
+    chapter = extract_chapter(0, pdf=pdf, expected=expected)
+    if chapter["count"] < 4:
+        raise SystemExit(3)
+    json.dump(
+        {
+            "engine": "biology-table",
+            "pageCount": pymupdf.open(pdf).page_count,
+            "questions": chapter["questions"],
+            "problems": chapter["problems"],
+        },
+        sys.stdout,
+        ensure_ascii=False,
+    )
+
+
 def main() -> None:
+    if len(sys.argv) >= 3 and sys.argv[1] == "--pdf":
+        emit_uploaded_pdf(Path(sys.argv[2]))
+        return
     if not PDF_DIR.is_dir():
         raise SystemExit(f"Missing {PDF_DIR}")
     chapters = [extract_chapter(n) for n in range(1, 11)]

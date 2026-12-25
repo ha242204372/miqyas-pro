@@ -11,6 +11,7 @@ export type CatalogChapter = {
   nameEn: string;
   nameAr: string;
   nameUr: string;
+  sortOrder?: number;
   smartSyllabusStatus?: "included" | "partial" | "excluded";
 };
 

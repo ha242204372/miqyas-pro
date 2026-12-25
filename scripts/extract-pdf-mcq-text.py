@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Extract PDF text for the AI-less MCQ ingest form.
+"""Extract PDF lines for the AI-less MCQ ingest form.
 
 Nastaleeq-safe rules:
 - never sort same-line spans by raw y
 - keep wrapped lines in top-to-bottom order
 - strip U+200B and U+FEFF
 - prefer whole-line ActualText when the PDF stores logical Urdu there
+- rebuild Arabic lines right-to-left by x, without reordering by y
 """
 
 from __future__ import annotations
@@ -17,7 +18,8 @@ from pathlib import Path
 
 import pymupdf
 
-INVISIBLE = dict.fromkeys(map(ord, "\u200b\ufeff"), None)
+INVISIBLE = dict.fromkeys(map(ord, "\u0000\u200b\ufeff"), None)
+OMR_MARKERS = ("omr", "bubble sheet", "shade the correct circle", "answer sheet")
 
 
 def clean(text: str) -> str:
@@ -37,7 +39,7 @@ def decode_actual(hex_text: str) -> str:
 
 def usable_actual(text: str) -> bool:
     letters = re.findall(r"[\u0600-\u06FF]", text)
-    return len(letters) >= 1 and len(text) >= 3
+    return len(letters) >= 2 and len(text) >= 3
 
 
 def actual_lines(page: pymupdf.Page) -> list[str]:
@@ -53,47 +55,88 @@ def actual_lines(page: pymupdf.Page) -> list[str]:
     return found
 
 
+def is_arabic(text: str) -> bool:
+    return bool(re.search(r"[\u0600-\u06FF]", text))
+
+
+def is_latin(text: str) -> bool:
+    return bool(re.search(r"[A-Za-z]", text))
+
+
+def span_record(span: dict) -> dict | None:
+    text = clean(span.get("text", ""))
+    if not text:
+        return None
+    bbox = span.get("bbox", [0, 0, 0, 0])
+    return {"text": text, "x": float(bbox[0]), "y": float(bbox[1])}
+
+
+def logical_spans(spans: list[dict]) -> list[dict]:
+    # Keep the original span sequence unless the line is Arabic-only.
+    # Chrome PDFs emit those spans in visual left-to-right order.
+    joined = " ".join(span["text"] for span in spans)
+    if is_arabic(joined) and not is_latin(joined):
+        return sorted(spans, key=lambda span: -span["x"])
+    return spans
+
+
 def line_text(spans: list[dict]) -> str:
-    # Keep the original span order. Sorting Nastaleeq spans by y shatters a line.
-    parts = [clean(span.get("text", "")) for span in spans]
-    return clean(" ".join(part for part in parts if part))
+    return clean(" ".join(span["text"] for span in spans if span["text"]))
 
 
-def page_lines(page: pymupdf.Page) -> list[str]:
+def page_is_omr(page: pymupdf.Page) -> bool:
+    text = page.get_text("text").lower()
+    if any(marker in text for marker in OMR_MARKERS):
+        return True
+    bubble_lines = 0
+    for line in text.splitlines():
+        if re.search(r"\d+\s*[.)]?\s*a\s*b\s*c\s*d", line, flags=re.I):
+            bubble_lines += 1
+    return bubble_lines >= 4
+
+
+def page_lines(page: pymupdf.Page) -> list[dict]:
     data = page.get_text("dict")
-    lines: list[tuple[float, int, str]] = []
+    lines: list[tuple[float, int, dict]] = []
     order = 0
     for block in data.get("blocks", []):
         for line in block.get("lines", []):
-            spans = line.get("spans", [])
+            spans = [record for span in line.get("spans", []) if (record := span_record(span))]
             if not spans:
                 continue
-            text = line_text(spans)
+            ordered = logical_spans(spans)
+            text = line_text(ordered)
             if not text:
                 continue
-            # Use the first span's baseline only as the line anchor.
-            y = float(spans[0].get("bbox", [0, 0, 0, 0])[1])
-            lines.append((y, order, text))
+            # Anchor the line with the first original span. Do not sort the line by y.
+            y = float(spans[0]["y"])
+            lines.append((y, order, {"text": text, "y": y, "spans": ordered}))
             order += 1
     lines.sort(key=lambda item: (item[0], item[1]))
-    extracted = [text for _, _, text in lines]
+    extracted = [item[2] for item in lines]
     actuals = actual_lines(page)
     if not actuals:
         return extracted
-    merged: list[str] = []
+    merged: list[dict] = []
     cursor = 0
-    for text in extracted:
-        if re.search(r"[\u0600-\u06FF]", text) and cursor < len(actuals):
-            merged.append(actuals[cursor])
+    for line in extracted:
+        if (
+            is_arabic(line["text"])
+            and cursor < len(actuals)
+            and len(actuals[cursor]) >= max(3, len(line["text"]) // 2)
+        ):
+            text = actuals[cursor]
             cursor += 1
+            merged.append({"text": text, "y": line["y"], "spans": [{"text": text, "x": line["spans"][0]["x"], "y": line["y"]}]})
             continue
-        merged.append(text)
-    merged.extend(actuals[cursor:])
-    deduped: list[str] = []
-    for text in merged:
-        if deduped and deduped[-1] == text:
+        merged.append(line)
+    for text in actuals[cursor:]:
+        merged.append({"text": text, "y": 0, "spans": [{"text": text, "x": 0, "y": 0}]})
+    deduped: list[dict] = []
+    for line in merged:
+        if deduped and deduped[-1]["text"] == line["text"]:
             continue
-        deduped.append(text)
+        deduped.append(line)
     return deduped
 
 
@@ -107,8 +150,11 @@ def main() -> int:
         raise RuntimeError("PDF has no pages")
     pages = []
     for index, page in enumerate(doc, start=1):
+        if page_is_omr(page):
+            pages.append({"page": index, "lines": [], "skipped": "omr"})
+            continue
         pages.append({"page": index, "lines": page_lines(page)})
-    text = "\n".join(line for page in pages for line in page["lines"])
+    text = "\n".join(line["text"] for page in pages for line in page["lines"])
     json.dump({"pageCount": doc.page_count, "pages": pages, "text": text, "engine": "pymupdf"}, sys.stdout)
     return 0
 

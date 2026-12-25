@@ -78,11 +78,13 @@ export async function POST(request: Request) {
   const rowErrors: { index: number; localId: string; errors: Record<string, string> }[] = [];
   const prepared = rows.map((row, index) => {
     const localId = String(row.localId ?? `row-${index + 1}`);
-    const optionsEn = (row.optionsEn ?? []).map((item) => cleaned(String(item ?? "")));
-    const optionsUr = (row.optionsUr ?? []).map((item) => cleaned(String(item ?? "")));
+    const optionsEn = [0, 1, 2, 3].map((index) => cleaned(String(row.optionsEn?.[index] ?? "")));
+    const optionsUr = [0, 1, 2, 3].map((index) => cleaned(String(row.optionsUr?.[index] ?? "")));
+    const stemUr = cleaned(String(row.stemUr ?? ""));
+    const stemEn = cleaned(String(row.stemEn ?? "")) || stemUr;
     const draft = {
-      stemEn: cleaned(String(row.stemEn ?? "")),
-      stemUr: cleaned(String(row.stemUr ?? "")),
+      stemEn,
+      stemUr,
       optionsEn,
       optionsUr,
       correctOptionIndex: row.correctOptionIndex ?? null,
@@ -126,11 +128,15 @@ export async function POST(request: Request) {
           continue;
         }
         const index = row.draft.correctOptionIndex as 0 | 1 | 2 | 3;
-        const answerKeyEn = row.draft.optionsEn[index];
-        const answerKeyUr = row.draft.optionsUr[index];
-        if (answerKeyEn !== row.draft.optionsEn[index] || answerKeyUr !== row.draft.optionsUr[index]) {
-          throw new Error("Answer key does not match the selected option.");
+        const answerKeyEn = row.draft.optionsEn[index] || row.draft.optionsUr[index] || "";
+        const answerKeyUr = row.draft.optionsUr[index] || null;
+        if (row.draft.optionsEn[index] && answerKeyEn !== row.draft.optionsEn[index]) {
+          throw new Error("Answer key does not match the selected English option.");
         }
+        if (row.draft.optionsUr[index] && answerKeyUr !== row.draft.optionsUr[index]) {
+          throw new Error("Answer key does not match the selected Urdu option.");
+        }
+        const urduOptions = row.draft.optionsUr.some((item) => item) ? row.draft.optionsUr : null;
         const values = {
           chapterId,
           curriculumId,
@@ -138,9 +144,9 @@ export async function POST(request: Request) {
           difficulty: row.draft.difficulty,
           marks: row.draft.marks,
           stemEn: row.draft.stemEn,
-          stemUr: row.draft.stemUr,
-          optionsEn: row.draft.optionsEn,
-          optionsUr: row.draft.optionsUr,
+          stemUr: row.draft.stemUr || null,
+          optionsEn: row.draft.optionsEn.some((item) => item) ? row.draft.optionsEn : row.draft.optionsUr,
+          optionsUr: urduOptions,
           correctOptionIndex: index,
           answerKeyEn,
           answerKeyUr,
@@ -159,7 +165,20 @@ export async function POST(request: Request) {
               .limit(1)
           )[0];
           if (!current) throw new Error("The duplicate question is no longer in the bank.");
-          await tx.update(questions).set(values).where(eq(questions.id, current.id));
+          await tx
+            .update(questions)
+            .set({
+              difficulty: values.difficulty,
+              marks: values.marks,
+              stemEn: values.stemEn,
+              stemUr: values.stemUr,
+              optionsEn: values.optionsEn,
+              optionsUr: values.optionsUr,
+              correctOptionIndex: values.correctOptionIndex,
+              answerKeyEn: values.answerKeyEn,
+              answerKeyUr: values.answerKeyUr,
+            })
+            .where(eq(questions.id, current.id));
           const answer = (
             await tx
               .select({ id: questionAnswers.id })
