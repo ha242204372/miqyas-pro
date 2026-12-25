@@ -51,9 +51,9 @@ export default function PreviewPrintPage() {
   return (
     <div className="print-root py-6" data-paper-ready="true">
       <PaperPreview
-        instituteName={branding.nameEn || paper.headerJson?.institute || "Miqyas Demo Academy"}
-        instituteAddress={branding.address}
-        logoData={branding.logoData}
+        instituteName={paper.headerJson?.institute || branding.nameEn || "Miqyas Demo Academy"}
+        instituteAddress={paper.headerJson?.address || branding.address}
+        logoData={paper.headerJson?.logoData || branding.logoData}
         classLabel={paper.headerJson?.classLabel || (paper.title.match(/Class\s+(\d+)/i)?.[1] ?? "")}
         subjectLabel={paper.headerJson?.subjectLabel || paper.subjectName}
         title={paper.title}

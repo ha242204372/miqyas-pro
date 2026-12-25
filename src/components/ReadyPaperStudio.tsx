@@ -1,0 +1,222 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import { PaperPreview } from "@/components/PaperPreview";
+import { ScaledPreview } from "@/components/ScaledPreview";
+import type { Medium, PaperDTO } from "@/lib/types";
+import type { ReadyPaperSummary, ReadySubjectRef } from "@/lib/ready-papers";
+import { buildPaperSet, SET_LABELS, type PaperSetLabel } from "@/lib/paper-sets";
+
+const BRAND_KEY = "miqyas-ready-brand";
+
+type Brand = { institute: string; address: string; logoData: string | null };
+
+function readBrand(): Brand {
+  try {
+    const raw = localStorage.getItem(BRAND_KEY);
+    if (!raw) return { institute: "Miqyas Demo Academy", address: "Lahore, Pakistan", logoData: null };
+    const parsed = JSON.parse(raw) as Brand;
+    return {
+      institute: parsed.institute || "Miqyas Demo Academy",
+      address: parsed.address || "Lahore, Pakistan",
+      logoData: parsed.logoData || null,
+    };
+  } catch {
+    return { institute: "Miqyas Demo Academy", address: "Lahore, Pakistan", logoData: null };
+  }
+}
+
+export function ReadyPaperStudio({
+  paper,
+  summary,
+  subject,
+  related,
+}: {
+  paper: PaperDTO;
+  summary: ReadyPaperSummary;
+  subject: ReadySubjectRef;
+  related: ReadyPaperSummary[];
+}) {
+  const [medium, setMedium] = useState<Medium>("dual_en_ur");
+  const [setLabel, setSetLabel] = useState<PaperSetLabel>("A");
+  const [view, setView] = useState<"paper" | "key">("paper");
+  const [omr, setOmr] = useState(paper.questions?.some((question) => question.questionType === "mcq") ?? false);
+  const [brandOpen, setBrandOpen] = useState(false);
+  const [brand, setBrand] = useState<Brand>({ institute: "Miqyas Demo Academy", address: "Lahore, Pakistan", logoData: null });
+  const [message, setMessage] = useState("");
+  const mcqCount = paper.questions?.filter((question) => question.questionType === "mcq").length ?? 0;
+
+  useEffect(() => {
+    setBrand(readBrand());
+  }, []);
+
+  function saveBrand(next: Brand) {
+    setBrand(next);
+    localStorage.setItem(BRAND_KEY, JSON.stringify(next));
+  }
+
+  const chapterLine = useMemo(
+    () => summary.chapters.map((chapter) => `Ch. ${chapter.number} ${chapter.name}`).join(" · "),
+    [summary.chapters],
+  );
+  const setQuestions = useMemo(
+    () => buildPaperSet(paper.questions ?? [], setLabel, paper.id),
+    [paper.questions, paper.id, setLabel],
+  );
+
+  async function download(mode: "paper" | "key") {
+    setMessage(mode === "key" ? "Preparing answer key PDF…" : "Preparing paper PDF…");
+    const res = await fetch("/api/public/ready-papers/pdf", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        board: subject.curriculumSlug,
+        classSlug: subject.classSlug,
+        subjectSlug: subject.subjectSlug,
+        paperSlug: summary.slug,
+        mode,
+        medium,
+        set: setLabel,
+        omr: omr && mode === "paper",
+        institute: brand.institute,
+        address: brand.address,
+      }),
+    });
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({ error: "PDF export failed" }));
+      setMessage(data.error ?? "PDF export failed");
+      return;
+    }
+    const blob = await res.blob();
+    const href = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = href;
+    link.download = `${summary.slug}${mode === "key" ? "-answer-key" : ""}.pdf`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(href);
+    setMessage(mode === "key" ? "Answer key PDF downloaded." : "Paper PDF downloaded.");
+  }
+
+  function printPaper() {
+    const params = new URLSearchParams({
+      mode: view,
+      medium,
+      set: setLabel,
+      omr: omr && view === "paper" ? "1" : "0",
+    });
+    window.open(`${summary.href}/print?${params}`, "_blank");
+  }
+
+  const studioHref = `/builder?readyBoard=${subject.curriculumSlug}&readyClass=${subject.classSlug}&readySubject=${subject.subjectSlug}&readyPaper=${summary.slug}`;
+  const mockHref = `/practice?ready=${subject.curriculumSlug}/${subject.classSlug}/${subject.subjectSlug}/${summary.slug}`;
+
+  return (
+    <div className="space-y-4">
+      <div className="glass-panel space-y-3 p-3">
+        <div className="flex flex-wrap items-center gap-2">
+          {SET_LABELS.map((label) => (
+            <button key={label} type="button" className={setLabel === label ? "btn-primary px-3 py-1.5 text-sm" : "btn-ghost px-3 py-1.5 text-sm"} onClick={() => setSetLabel(label)}>
+              Set {label}
+            </button>
+          ))}
+          {(["en", "ur", "dual_en_ur"] as Medium[]).map((value) => (
+            <button key={value} type="button" className={medium === value ? "btn-primary px-3 py-1.5 text-sm" : "btn-ghost px-3 py-1.5 text-sm"} onClick={() => setMedium(value)}>
+              {value === "en" ? "English" : value === "ur" ? "Urdu" : "Dual EN + UR"}
+            </button>
+          ))}
+          <button type="button" className={view === "paper" ? "btn-primary px-3 py-1.5 text-sm" : "btn-ghost px-3 py-1.5 text-sm"} onClick={() => setView("paper")}>
+            Question Paper
+          </button>
+          <button type="button" className={view === "key" ? "btn-primary px-3 py-1.5 text-sm" : "btn-ghost px-3 py-1.5 text-sm"} onClick={() => setView("key")}>
+            Answer Key
+          </button>
+          <label className={`flex items-center gap-2 rounded-full border border-white/15 px-3 py-1.5 text-sm ${mcqCount ? "" : "opacity-50"}`}>
+            <input type="checkbox" checked={omr && mcqCount > 0 && view === "paper"} disabled={!mcqCount || view === "key"} onChange={(e) => setOmr(e.target.checked)} />
+            Include OMR Sheet
+          </label>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className="btn-ghost px-3 py-1.5 text-sm" onClick={() => download("paper")}>Download Paper PDF</button>
+          <button type="button" className="btn-ghost px-3 py-1.5 text-sm" onClick={() => download("key")}>Download Answer Key PDF</button>
+          <button type="button" className="btn-ghost px-3 py-1.5 text-sm" onClick={printPaper}>Print A4</button>
+          <button type="button" className="btn-ghost px-3 py-1.5 text-sm" onClick={() => setBrandOpen((open) => !open)}>School name & logo</button>
+          <Link href={studioHref} className="btn-ghost px-3 py-1.5 text-sm">Open in Paper Studio</Link>
+          <Link href="/e-sheet" className="btn-ghost px-3 py-1.5 text-sm">E-Sheet for this paper</Link>
+          <Link href={mockHref} className="btn-emerald px-3 py-1.5 text-sm">Take Timed Mock</Link>
+        </div>
+        {brandOpen ? (
+          <div className="grid gap-2 md:grid-cols-3">
+            <label className="text-sm">School name
+              <input className="mt-1 w-full rounded-xl px-3 py-2" value={brand.institute} onChange={(e) => saveBrand({ ...brand, institute: e.target.value })} />
+            </label>
+            <label className="text-sm">City / subtitle
+              <input className="mt-1 w-full rounded-xl px-3 py-2" value={brand.address} onChange={(e) => saveBrand({ ...brand, address: e.target.value })} />
+            </label>
+            <label className="text-sm">Logo
+              <input
+                className="mt-1 w-full text-sm"
+                type="file"
+                accept="image/*"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  const reader = new FileReader();
+                  reader.onload = () => saveBrand({ ...brand, logoData: String(reader.result) });
+                  reader.readAsDataURL(file);
+                }}
+              />
+            </label>
+          </div>
+        ) : null}
+        {message ? <p className="text-sm text-emerald-200">{message}</p> : null}
+      </div>
+
+      <div className="grid gap-3 md:grid-cols-4">
+        <div className="glass-panel p-3 text-sm"><p className="text-xs uppercase text-indigo-200">Marks</p><p className="text-xl font-semibold">{summary.marks}</p></div>
+        <div className="glass-panel p-3 text-sm"><p className="text-xs uppercase text-indigo-200">Time</p><p className="text-xl font-semibold">{summary.durationMinutes} min</p></div>
+        <div className="glass-panel p-3 text-sm"><p className="text-xs uppercase text-indigo-200">Questions</p><p className="text-xl font-semibold">{summary.questionCount}</p></div>
+        <div className="glass-panel p-3 text-sm"><p className="text-xs uppercase text-indigo-200">Chapters</p><p className="text-sm leading-snug">{chapterLine}</p></div>
+      </div>
+
+      <div className="rounded-[1.5rem] border border-white/10 bg-slate-950/40 p-3 shadow-[0_24px_80px_rgba(2,6,23,0.45)] sm:p-6">
+        <ScaledPreview>
+          <PaperPreview
+            instituteName={brand.institute}
+            instituteAddress={brand.address}
+            logoData={brand.logoData}
+            classLabel={subject.gradeName.replace(/^Class\s+/i, "")}
+            subjectLabel={subject.subjectName}
+            title={summary.title}
+            subtitle={`${subject.boardLabel} ${subject.subjectName}`}
+            medium={medium}
+            watermarkText="MIQYAS PRO"
+            showAnswerKey={false}
+            showOmrSheet={omr && view === "paper" && mcqCount > 0}
+            totalMarks={summary.marks}
+            questions={setQuestions}
+            setLabel={setLabel}
+            showAnswerKeySheet={view === "key"}
+            answerKeyOnly={view === "key"}
+            durationLabel={`${summary.durationMinutes} min`}
+          />
+        </ScaledPreview>
+      </div>
+
+      <section className="space-y-3">
+        <h2 className="text-lg font-semibold text-white">More {subject.subjectName} papers</h2>
+        <div className="grid gap-3 md:grid-cols-2">
+          {related.map((item) => (
+            <Link key={item.slug} href={item.href} className="glass-panel block p-4 hover:border-indigo-300/40">
+              <p className="text-xs uppercase tracking-wide text-emerald-200">{item.category}</p>
+              <p className="font-semibold text-white">{item.title}</p>
+              <p className="text-sm text-slate-300">{item.marks} marks · {item.questionCount} questions</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

@@ -1,105 +1,71 @@
-"use client";
-
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
-import { GlassCard3D } from "@/components/GlassCard3D";
+import { ReadyJsonLd, siteUrl } from "@/components/ReadyJsonLd";
+import { listReadyCatalog } from "@/lib/ready-papers";
 
-type Ready = {
-  id: string;
-  slug: string;
-  title: string;
-  curriculumSlug: string;
-  classLabel: string;
-  subjectLabel: string;
-  medium: string;
-  paperId: string | null;
-  descriptionEn: string | null;
+export const metadata = {
+  title: "Ready Papers · Miqyas Pro",
+  description: "Browse board, class, and subject ready papers built from the verified Miqyas Pro question bank.",
+  alternates: { canonical: "/ready-papers" },
 };
 
-export default function ReadyPapersPage() {
-  const [papers, setPapers] = useState<Ready[]>([]);
-  const [curriculum, setCurriculum] = useState("");
-  const [klass, setKlass] = useState("");
-  const [subject, setSubject] = useState("");
-  const [medium, setMedium] = useState("");
-
-  useEffect(() => {
-    fetch("/api/public/ready-papers")
-      .then((r) => r.json())
-      .then((d) => setPapers(d.papers ?? []));
-  }, []);
-
-  const filtered = useMemo(
-    () =>
-      papers.filter((p) => {
-        if (curriculum && p.curriculumSlug !== curriculum) return false;
-        if (klass && p.classLabel !== klass) return false;
-        if (subject && p.subjectLabel !== subject) return false;
-        if (medium && p.medium !== medium) return false;
-        return true;
-      }),
-    [papers, curriculum, klass, subject, medium],
-  );
-
+export default async function ReadyPapersPage() {
+  const catalog = await listReadyCatalog();
+  const base = siteUrl();
   return (
-    <div className="space-y-5">
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-200">Free library</p>
-        <h1 className="text-2xl font-bold text-white">Ready papers hub</h1>
-      </div>
-      <div className="glass-panel grid gap-3 p-3 md:grid-cols-4">
-        <select className="rounded-xl px-3 py-2" value={curriculum} onChange={(e) => setCurriculum(e.target.value)}>
-          <option value="">All curricula</option>
-          {[...new Set(papers.map((p) => p.curriculumSlug))].map((c) => (
-            <option key={c}>{c}</option>
-          ))}
-        </select>
-        <select className="rounded-xl px-3 py-2" value={klass} onChange={(e) => setKlass(e.target.value)}>
-          <option value="">All classes</option>
-          {[...new Set(papers.map((p) => p.classLabel))].map((c) => (
-            <option key={c}>{c}</option>
-          ))}
-        </select>
-        <select className="rounded-xl px-3 py-2" value={subject} onChange={(e) => setSubject(e.target.value)}>
-          <option value="">All subjects</option>
-          {[...new Set(papers.map((p) => p.subjectLabel))].map((c) => (
-            <option key={c}>{c}</option>
-          ))}
-        </select>
-        <select className="rounded-xl px-3 py-2" value={medium} onChange={(e) => setMedium(e.target.value)}>
-          <option value="">All media</option>
-          <option value="en">English</option>
-          <option value="ur">Urdu</option>
-          <option value="ar">Arabic</option>
-          <option value="dual_en_ur">Dual EN+UR</option>
-        </select>
-      </div>
-      <div className="grid gap-4 md:grid-cols-2">
-        {filtered.map((p) => (
-          <GlassCard3D key={p.id} className="p-5">
-            <p className="text-xs uppercase text-emerald-200">
-              {p.curriculumSlug} · {p.classLabel} · {p.medium}
-            </p>
-            <h2 className="mt-1 text-lg font-semibold text-white">{p.title}</h2>
-            <p className="text-sm text-slate-300">{p.descriptionEn}</p>
-            <div className="mt-3 flex flex-wrap gap-2 text-sm">
-              {p.paperId ? (
-                <>
-                  <a href={`/papers/${p.paperId}/print`} className="btn-ghost px-3 py-1.5">
-                    Preview / Print
-                  </a>
-                  <a href={`/api/public/papers/${p.paperId}/docx`} className="btn-ghost px-3 py-1.5">
-                    DOCX
-                  </a>
-                  <Link href={`/builder?paperId=${p.paperId}`} className="btn-primary px-3 py-1.5">
-                    Open in Paper Studio
-                  </Link>
-                </>
-              ) : (
-                <span className="text-sm text-slate-300">Studio paper is not linked yet.</span>
-              )}
+    <div className="space-y-6">
+      <ReadyJsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: `${base}/` },
+              { "@type": "ListItem", position: 2, name: "Ready Papers", item: `${base}/ready-papers` },
+            ],
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: [
+              {
+                "@type": "Question",
+                name: "Do I need an account to preview a ready paper?",
+                acceptedAnswer: { "@type": "Answer", text: "No. Ready paper preview, print, and PDF download are public." },
+              },
+              {
+                "@type": "Question",
+                name: "Where do the questions come from?",
+                acceptedAnswer: { "@type": "Answer", text: "Each ready paper is assembled from the verified Miqyas Pro question bank." },
+              },
+            ],
+          },
+        ]}
+      />
+      <section className="glass-panel p-6">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-indigo-200">Public library</p>
+        <h1 className="mt-1 text-3xl font-bold text-white">Ready papers</h1>
+        <p className="mt-2 max-w-2xl text-sm text-slate-300">Choose a board, then a class and subject. Every paper is assembled from real bank questions and can be previewed without an account.</p>
+        <Link href="/ready-papers/ptb/9th-class/biology" className="btn-emerald mt-4 inline-flex px-4 py-2 text-sm">Open PTB 9th Class Biology</Link>
+      </section>
+      <div className="space-y-4">
+        {catalog.map((board) => (
+          <section key={board.curriculumSlug} className="glass-panel p-5">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p className="text-xs uppercase tracking-wide text-emerald-200">{board.curriculumSlug}</p>
+                <h2 className="text-2xl font-semibold text-white">{board.boardLabel}</h2>
+              </div>
+              <Link href={board.href} className="btn-ghost px-3 py-1.5 text-sm">{board.paperCount} papers</Link>
             </div>
-          </GlassCard3D>
+            <div className="mt-4 grid gap-3 md:grid-cols-2">
+              {board.grades.map((grade) => (
+                <Link key={grade.classSlug} href={grade.href} className="rounded-2xl border border-white/10 bg-white/5 p-4 hover:border-indigo-300/40">
+                  <p className="text-lg font-semibold text-white">{grade.gradeName}</p>
+                  <p className="text-sm text-slate-300">{grade.subjectCount} subjects · {grade.paperCount} papers · {grade.questionCount} questions</p>
+                </Link>
+              ))}
+            </div>
+          </section>
         ))}
       </div>
     </div>

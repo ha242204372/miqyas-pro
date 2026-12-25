@@ -8,6 +8,7 @@ export default function PakistanLandingPage() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
           <Link href="/pakistan" className="font-bold text-white">Miqyas Pro Pakistan</Link>
           <nav className="flex flex-wrap gap-2 text-sm">
+            <Link href="/ready-papers" className="btn-ghost px-3 py-1.5">Ready Papers</Link>
             <Link href="/demo" className="btn-ghost px-3 py-1.5">Public demo</Link>
             <Link href="/guides/cambridge-o-a-level-paper-generator" className="btn-ghost px-3 py-1.5">Guides</Link>
             <Link href="/gcc" className="btn-ghost px-3 py-1.5">GCC</Link>
@@ -25,7 +26,9 @@ export default function PakistanLandingPage() {
             No account is needed for the public demo, the sample paper PDFs, or the E-Sheet PDF.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
-            <Link href="/demo" className="btn-primary px-4 py-2 text-sm">Open the combined demo</Link>
+            <Link href="/ready-papers" className="btn-primary px-4 py-2 text-sm">Browse ready papers</Link>
+            <Link href="/ready-papers/ptb/9th-class/biology" className="btn-emerald px-4 py-2 text-sm">PTB 9th Biology papers</Link>
+            <Link href="/demo" className="btn-ghost px-4 py-2 text-sm">Open the combined demo</Link>
             <Link href="/login" className="btn-ghost px-4 py-2 text-sm">Start self-serve</Link>
           </div>
         </section>

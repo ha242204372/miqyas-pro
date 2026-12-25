@@ -95,6 +95,35 @@ function BuilderInner() {
         const items = (d.catalog ?? []) as CatalogCurriculum[];
         setCatalog(items);
         if (paperId) return;
+        const readyBoard = params.get("readyBoard");
+        const readyClass = params.get("readyClass");
+        const readySubject = params.get("readySubject");
+        const readyPaper = params.get("readyPaper");
+        if (readyBoard && readyClass && readySubject && readyPaper) {
+          const curriculum = items.find((item) => item.slug === readyBoard);
+          const grade = curriculum?.grades.find((item) => item.slug === readyClass.replace(/-(st|nd|rd|th)-class$/, "") || item.slug === readyClass);
+          const subject = grade?.subjects.find((item) => item.slug === readySubject);
+          if (curriculum && grade && subject) {
+            setRegion(curriculum.region);
+            setCurriculumId(curriculum.id);
+            setGradeId(grade.id);
+            setSubjectId(subject.id);
+            fetch(`/api/public/ready-papers/paper?board=${readyBoard}&class=${readyClass}&subject=${readySubject}&paper=${readyPaper}`)
+              .then((r) => r.json())
+              .then((data) => {
+                const questions = (data.paper?.questions ?? []) as QuestionDTO[];
+                if (!questions.length) return;
+                setBank(questions);
+                const ids = questions.map((question) => question.id);
+                setSelected(ids);
+                setIncluded(ids);
+                setChapterIds([...new Set(questions.map((question) => question.chapterId))]);
+                setTitle(data.paper.title ?? `${subject.nameEn} ready paper`);
+                setStep(2);
+              });
+            return;
+          }
+        }
         const ptb = items.find((c) => c.slug === "ptb");
         const grade = ptb?.grades.find((g) => g.slug === "9") ?? ptb?.grades[0];
         const biology = grade?.subjects.find((s) => s.slug === "biology") ?? grade?.subjects[0];
@@ -119,7 +148,7 @@ function BuilderInner() {
         if (d.branding?.watermarkText) setWatermark(d.branding.watermarkText);
       })
       .catch(() => undefined);
-  }, [paperId]);
+  }, [paperId, params]);
 
   useEffect(() => {
     if (!paperId) return;

@@ -31,6 +31,7 @@ const nastaliq = Noto_Nastaliq_Urdu({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"),
   title: "Miqyas Pro — Exam Paper Generator & Mock Exams",
   description:
     "Pakistan and GCC exam paper builder with dual-medium KaTeX rendering and timed online mock exams.",
