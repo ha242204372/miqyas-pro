@@ -387,6 +387,83 @@ def urdu_visual_lines(runs: list[dict]) -> list[list[dict]]:
     return [lines[key] for key in [baseline, *wrap_ys] if lines[key]]
 
 
+# Exact Urdu option repairs for rows whose PDF line order or split glyphs
+# were not recovered by stream joining. Keyed by English stem, then option index.
+URDU_OPTION_FIXES = {
+    "Which of the following is an example of a competitive inhibitor?": {
+        2: "کینسر کے علاج میں استعمال ہونے والی کچھ دوائیں",
+    },
+    "Which of the following statement describes the aim of classification:": {
+        1: "جانداروں کی اصلیت کی وجہ تلاش کرنے کے لیے",
+        2: "جانداروں کے درمیان ارتقائی تعلقات تلاش کرنا",
+    },
+    "What is cell specialization?": {
+        2: "ملٹی سیلولر جانداروں میں نئے سیلز بنانے کا عمل",
+    },
+    "Cellular respiration involves:": {
+        0: "انرجی پیدا کرنے کے لیے خوراک گلوکوز کو کاربن ڈائی آکسائیڈ اور پانی میں آکسائیڈائز کرنا",
+        2: "سورج کی روشنی کو گلوکوز اور آکسیجن میں بدلنا",
+    },
+    "What do scientists do to test a theory?": {
+        1: "تجربات کے ذریعے اسے غلط ثابت کرنے کی کوشش کریں",
+    },
+    "Dinosaur fossils provide evidence of:": {
+        0: "زمین پر گھومنے والے دیوقامت رینگنے والے جانوروں کا",
+    },
+    "What happens when the pH changes for an enzyme?": {
+        1: "یہ ایکٹو سائٹ پر امائنو ایسڈز کی آئیونائزیشن کو تبدیل کرتا ہے، اینزائم کی سرگرمی کو سست یا روک دیتا ہے۔",
+    },
+    "Photosynthesis is the process of:": {
+        1: "سورج کی روشنی کا استعمال کرتے ہوئے کاربن ڈائی آکسائیڈ اور پانی کو گلوکوز اور آکسیجن میں تبدیل کرنا",
+        3: "خوراک کو کاربن ڈائی آکسائیڈ اور پانی میں آکسائیڈائز کرنا",
+    },
+    "What happens to the substrate after the enzyme catalyzes the reaction?": {
+        0: "یہ تبدیل نہیں ہوتی اور اسے ایکٹو سائٹ میں محفوظ کیا جانا چاہیے",
+    },
+    "Which of these is a function of the human skeletal system?": {
+        0: "معدنیات ذخیرہ کرنا اور خون کے سیلز پیدا کرنا",
+        2: "بے کار مادے نکالنے کے لیے خون کو فلٹر کرنا",
+    },
+    "Which of the following events occurs during prophase:": {
+        1: "سپنڈل فائبر کا سنٹرو میئر کے ساتھ منسلک ہونا",
+    },
+    "The verse of Sura Al-Ambia hints at:": {
+        3: "تمام جانداروں کی پانی میں مشترکہ ابتدا کی طرف",
+    },
+    "In complex metabolic reactions, how do enzymes function?": {
+        1: "ایک سے زیادہ اینزائم ترتیب سے کام کرتے ہیں، مخصوص مراحل کو تیز کرتے ہیں",
+        3: "اینزائم ری ایکشنز کو تیز کرتے ہیں لیکن ایک دوسرے کے ساتھ تعامل نہیں کرتے",
+    },
+    "In a plant, which of the following is the primary function of the flower?": {
+        2: "پولی نیشن کے ذریعے ریپروڈکشن میں مدد کرنا",
+    },
+    "What is the primary function of plants roots?": {
+        2: "پودے کو اینکر کرنا اور پانی اور معدنیات کو جذب کرنا",
+    },
+    "What is TRUE about the optimum pH values of the following enzymes of digestive system?": {
+        3: "پیپسین زیادہ pH پر کام کرتا ہے جبکہ ٹرپسن کم pH پر کام کرتا ہے۔",
+    },
+    "What is TRUE according to the induced fit model of enzyme action?": {
+        0: "اینزائم کی ایکٹو سائٹ میں تبدیلی آتی ہے تاکہ سبسٹریٹ سے جڑ سکے۔",
+    },
+    "An enzyme works best at a pH of 7.4. It is placed in an acidic solution with a pH of 4.0. How will this affect the enzyme?": {
+        0: "ایکٹو سائٹ میں تبدیلی آ جائے گی جس سے سبسٹریٹ کے ساتھ جڑنا کم ہو جائے گا۔",
+    },
+    "What happens when a non-competitive inhibitor binds to an enzyme?": {
+        0: "یہ اینزائم کی شکل کو تبدیل کرتا ہے اور سبسٹریٹ کو روکتا ہے۔",
+    },
+    "Protein synthesis involves:": {
+        1: "ایمائنو ایسڈز سے پروٹینز بنانا، جو سیل کی ساخت اور فعل کے لیے ضروری ہے۔",
+    },
+    "Which of the following is NOT a characteristic of the scientific method?": {
+        3: "اس میں سختی سے ٹیسٹ کرنے کی ضرورت ہوتی ہے۔",
+    },
+    "In the fluid-mosaic model, the lipids and proteins can move:": {
+        0: "پہلوؤں کی جانب (ایک طرف سے دوسری طرف)",
+    },
+}
+
+
 def repair_wrapped_urdu(text: str) -> str:
     """Move a wrapped Urdu continuation from the front of the option to the end.
 
@@ -804,6 +881,9 @@ def extract_chapter(number: int) -> dict:
                 for opt in options_en
             ]
             options_ur = [strip_invisible(opt) for opt in options_ur]
+            for index_opt, fixed in URDU_OPTION_FIXES.get(stem_en, {}).items():
+                if index_opt < len(options_ur):
+                    options_ur[index_opt] = fixed
             questions[n] = {
                 "number": n,
                 "stemEn": strip_invisible(stem_en),
