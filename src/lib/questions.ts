@@ -1,4 +1,4 @@
-import { and, eq, ilike, inArray, or, sql } from "drizzle-orm";
+import { and, asc, eq, ilike, inArray, or, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { chapters, countries, curricula, grades, questionAnswers, questions, questionTypes, subjects } from "@/db/schema";
 import { marketRegionSql, questionTypeId } from "./catalog-refs";
@@ -61,7 +61,56 @@ export async function queryQuestions(filters: {
   search?: string | null;
   syllabusTag?: string | null;
   limit?: number;
+  offset?: number;
 }) {
+  const conditions = questionConditions(filters);
+
+  const rows = await db
+    .select({
+      question: questions,
+      questionType: questionTypes.code,
+      answer: questionAnswers,
+      chapterName: chapters.nameEn,
+      smartSyllabusStatus: chapters.smartSyllabusStatus,
+      subjectName: subjects.nameEn,
+      curriculumName: curricula.nameEn,
+      region: marketRegionSql,
+    })
+    .from(questions)
+    .innerJoin(questionTypes, eq(questions.questionTypeId, questionTypes.id))
+    .leftJoin(questionAnswers, eq(questionAnswers.questionId, questions.id))
+    .innerJoin(chapters, eq(questions.chapterId, chapters.id))
+    .innerJoin(subjects, eq(chapters.subjectId, subjects.id))
+    .innerJoin(grades, eq(subjects.gradeId, grades.id))
+    .innerJoin(curricula, eq(questions.curriculumId, curricula.id))
+    .innerJoin(countries, eq(curricula.countryId, countries.id))
+    .where(conditions.length ? and(...conditions) : sql`true`)
+    .orderBy(asc(chapters.sortOrder), asc(questions.stemEn), asc(questions.id))
+    .limit(filters.limit ?? 200)
+    .offset(Math.max(0, filters.offset ?? 0));
+
+  return rows.map((row) =>
+    mapQuestion({
+      ...row,
+      questionType: row.questionType as QuestionType,
+      region: row.region,
+    }),
+  );
+}
+
+type QuestionFilters = {
+  region?: string | null;
+  curriculumId?: string | null;
+  subjectId?: string | null;
+  chapterId?: string | null;
+  chapterIds?: string[];
+  type?: string | null;
+  difficulty?: string | null;
+  search?: string | null;
+  syllabusTag?: string | null;
+};
+
+function questionConditions(filters: QuestionFilters) {
   const conditions = [];
   if (filters.curriculumId) conditions.push(eq(questions.curriculumId, filters.curriculumId));
   if (filters.chapterId) conditions.push(eq(questions.chapterId, filters.chapterId));
@@ -99,36 +148,27 @@ export async function queryQuestions(filters: {
       )!,
     );
   }
+  return conditions;
+}
 
+export async function countQuestions(filters: QuestionFilters) {
+  const conditions = questionConditions(filters);
   const rows = await db
     .select({
-      question: questions,
-      questionType: questionTypes.code,
-      answer: questionAnswers,
-      chapterName: chapters.nameEn,
-      smartSyllabusStatus: chapters.smartSyllabusStatus,
-      subjectName: subjects.nameEn,
-      curriculumName: curricula.nameEn,
-      region: marketRegionSql,
+      total: sql<number>`count(*)::int`,
+      mcq: sql<number>`count(*) filter (where ${questionTypes.code} = 'mcq')::int`,
+      short: sql<number>`count(*) filter (where ${questionTypes.code} = 'short')::int`,
+      long: sql<number>`count(*) filter (where ${questionTypes.code} = 'long')::int`,
     })
     .from(questions)
     .innerJoin(questionTypes, eq(questions.questionTypeId, questionTypes.id))
-    .leftJoin(questionAnswers, eq(questionAnswers.questionId, questions.id))
     .innerJoin(chapters, eq(questions.chapterId, chapters.id))
     .innerJoin(subjects, eq(chapters.subjectId, subjects.id))
     .innerJoin(grades, eq(subjects.gradeId, grades.id))
     .innerJoin(curricula, eq(questions.curriculumId, curricula.id))
     .innerJoin(countries, eq(curricula.countryId, countries.id))
-    .where(conditions.length ? and(...conditions) : sql`true`)
-    .limit(filters.limit ?? 200);
-
-  return rows.map((row) =>
-    mapQuestion({
-      ...row,
-      questionType: row.questionType as QuestionType,
-      region: row.region,
-    }),
-  );
+    .where(conditions.length ? and(...conditions) : sql`true`);
+  return rows[0] ?? { total: 0, mcq: 0, short: 0, long: 0 };
 }
 
 export { questionTypeId };

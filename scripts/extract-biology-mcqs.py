@@ -385,10 +385,9 @@ def in_column(run: dict, bounds: tuple[float, float]) -> bool:
 
 
 def clean_english(text: str) -> str:
-    text = re.sub(r"\s+", " ", text).strip()
-    text = re.sub(r"^\d{1,3}\s+", "", text)
-    text = re.sub(r"\s+\d{1,3}$", "", text)
-    return text.strip()
+    # Keep leading numbers. Options such as "1 million" and "2 chromosomes"
+    # are answer text, not question numbers.
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def pymupdf_latin_runs(page: pymupdf.Page) -> list[dict]:

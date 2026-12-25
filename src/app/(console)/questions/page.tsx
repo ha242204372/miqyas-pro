@@ -21,6 +21,9 @@ export default function QuestionsPage() {
   const [stemAr, setStemAr] = useState("حل $x^2 + 2xy + y^2 = 0$.");
   const [message, setMessage] = useState("");
   const [loaded, setLoaded] = useState(false);
+  const [total, setTotal] = useState(0);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const pageSize = 200;
 
   useEffect(() => {
     fetch("/api/catalog")
@@ -28,7 +31,7 @@ export default function QuestionsPage() {
       .then((d) => setCatalog(d.catalog ?? []));
   }, []);
 
-  async function load() {
+  function questionParams(offset: number) {
     const qs = new URLSearchParams();
     if (region) qs.set("region", region);
     if (curriculumId) qs.set("curriculumId", curriculumId);
@@ -37,10 +40,30 @@ export default function QuestionsPage() {
     if (type) qs.set("type", type);
     if (difficulty) qs.set("difficulty", difficulty);
     if (search) qs.set("search", search);
-    const res = await fetch(`/api/questions?${qs}`);
+    qs.set("limit", String(pageSize));
+    qs.set("offset", String(offset));
+    return qs;
+  }
+
+  async function load() {
+    const res = await fetch(`/api/questions?${questionParams(0)}`);
     const data = await res.json();
     setQuestions(data.questions ?? []);
+    setTotal(Number(data.total ?? data.questions?.length ?? 0));
     setLoaded(true);
+  }
+
+  async function loadMore() {
+    setLoadingMore(true);
+    const res = await fetch(`/api/questions?${questionParams(questions.length)}`);
+    const data = await res.json();
+    const next = (data.questions ?? []) as QuestionDTO[];
+    setQuestions((prev) => {
+      const seen = new Set(prev.map((q) => q.id));
+      return [...prev, ...next.filter((q) => !seen.has(q.id))];
+    });
+    setTotal(Number(data.total ?? total));
+    setLoadingMore(false);
   }
 
   useEffect(() => {
@@ -198,6 +221,18 @@ export default function QuestionsPage() {
         ))}
         {loaded && questions.length === 0 ? (
           <p className="text-sm text-slate-300">No questions match your current filters.</p>
+        ) : null}
+        {loaded && questions.length > 0 ? (
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="text-sm text-slate-300">
+              Showing {questions.length.toLocaleString()} of {total.toLocaleString()} questions
+            </p>
+            {questions.length < total ? (
+              <button type="button" className="btn-ghost px-4 py-2 text-sm" disabled={loadingMore} onClick={loadMore}>
+                {loadingMore ? "Loading…" : "Load more"}
+              </button>
+            ) : null}
+          </div>
         ) : null}
       </div>
     </div>

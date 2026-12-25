@@ -2,7 +2,7 @@ import { db } from "@/db";
 import { chapters, questions } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { error, json, readJson, withUser } from "@/lib/http";
-import { queryQuestions } from "@/lib/questions";
+import { countQuestions, queryQuestions } from "@/lib/questions";
 import { upsertQuestionAnswer } from "@/lib/question-answers";
 import { questionTypeId } from "@/lib/catalog-refs";
 
@@ -11,7 +11,7 @@ export async function GET(request: Request) {
   if (auth.response) return auth.response;
   const url = new URL(request.url);
   const chapterIds = url.searchParams.get("chapterIds")?.split(",").filter(Boolean);
-  const items = await queryQuestions({
+  const filters = {
     region: url.searchParams.get("region"),
     curriculumId: url.searchParams.get("curriculumId"),
     subjectId: url.searchParams.get("subjectId"),
@@ -21,9 +21,20 @@ export async function GET(request: Request) {
     difficulty: url.searchParams.get("difficulty"),
     search: url.searchParams.get("search"),
     syllabusTag: url.searchParams.get("syllabusTag"),
-    limit: Number(url.searchParams.get("limit") ?? 200),
+  };
+  const limit = Math.min(2000, Math.max(1, Number(url.searchParams.get("limit") ?? 200) || 200));
+  const offset = Math.max(0, Number(url.searchParams.get("offset") ?? 0) || 0);
+  const [items, counts] = await Promise.all([
+    queryQuestions({ ...filters, limit, offset }),
+    countQuestions(filters),
+  ]);
+  return json({
+    questions: items,
+    total: counts.total,
+    limit,
+    offset,
+    counts: { mcq: counts.mcq, short: counts.short, long: counts.long },
   });
-  return json({ questions: items });
 }
 
 export async function POST(request: Request) {

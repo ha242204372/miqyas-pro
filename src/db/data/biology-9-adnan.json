@@ -2725,9 +2725,9 @@
           "stemUr": "جانداروں کی کل اقسام میں سے پودوں کی کتنی اقسام ہیں؟",
           "optionsEn": [
             "0.5 million",
-            "million",
+            "1 million",
             "1.5 million",
-            "million"
+            "2 million"
           ],
           "optionsUr": [
             "0.5 ملین",
@@ -3390,9 +3390,9 @@
           "stemUr": "جانداروں کی کل اقسام میں سے جانوروں کی کتنی اقسام ہیں:",
           "optionsEn": [
             "0.5 million",
-            "million",
+            "1 million",
             "1.5 million",
-            "million"
+            "2 million"
           ],
           "optionsUr": [
             "0.5 ملین",
@@ -7245,10 +7245,10 @@
           "stemEn": "Chromosomal number of fruit fly is 8. The gametes of fruit fly contain:",
           "stemUr": "پھل کی مکھی کی کروموسومل تعداد 8 ہے۔ فروٹ فلائی کے گیمیٹس ہوتے ہیں:",
           "optionsEn": [
-            "chromosomes",
-            "chromosomes",
+            "2 chromosomes",
+            "4 chromosomes",
             "8 chromosomes",
-            "chromosomes"
+            "16 chromosomes"
           ],
           "optionsUr": [
             "2 کروموسومز",
@@ -7470,19 +7470,19 @@
         },
         {
           "number": 92,
-          "stemEn": "What causes the number of chromosomes to reduce to half when a cell divides by meiosis? Separation of sister Separation of homologous chromatids of all the",
+          "stemEn": "What causes the number of chromosomes to reduce to half when a cell divides by meiosis?",
           "stemUr": "جب ایک سیل می اوسس کے دوران تقسیم ہوتا ہے تو کروموسومز کی تعداد نصف تک کم ہونے کا کیا سبب بنتا ہے؟",
           "optionsEn": [
             "Replication of DNA during interphase I",
-            "chromosomes during meiosis I",
-            "chromosomes during meiosis I",
+            "Separation of homologous chromosomes during meiosis I",
+            "Separation of sister chromatids of all the chromosomes during meiosis I",
             "Crossing over during meiosis I"
           ],
           "optionsUr": [
-            "انٹر فیز 1 کے دوران ڈی این اے کی نقل",
-            "کروموسوم کی علیحدگی می اوسس 1 کے دورون ہومولوگس",
-            "می اوسس 1 کے دوران تمام کروموسوم",
-            "می اوسس کے دوران کراسنگ اوور"
+            "انٹر فیز I کے دوران ڈی این اے کی نقل",
+            "می اوسس I کے دوران ہومولوگس کروموسومز کی علیحدگی",
+            "می اوسس I کے دوران تمام کروموسومز کی سسٹر کرومیٹڈز کی علیحدگی",
+            "می اوسس I کے دوران کراسنگ اوور"
           ],
           "answer": "B",
           "page": 6
@@ -7546,7 +7546,7 @@
         },
         {
           "number": 96,
-          "stemEn": "Meiosis was discov1876ered in 1876 by a German biologist: 1876",
+          "stemEn": "Meiosis was discovered in 1876 by a German biologist:",
           "stemUr": "می اوسس کو 1876 میں ایک جرمن بائیولوجسٹ نے دریافت کیا تھا:",
           "optionsEn": [
             "Walther Flemming",
@@ -7688,19 +7688,19 @@
         },
         {
           "number": 3,
-          "stemEn": "Which of the following demonstrates the levels of organization of the body, from simplest to most complex? Cell → Organ → Tissue →Organelle → Cell → TissueTissue → Cell → OrganelleOrgan system → Tissue →",
-          "stemUr": "مندرجہ ذیل میں سے کون سا تنظیم کے لیولز کو ظاہر کرتا ہے، سب سے سادہ سے سب سےن زیادہ پیچیدہ تک؟",
+          "stemEn": "Which of the following demonstrates the levels of organization of the body, from simplest to most complex?",
+          "stemUr": "مندرجہ ذیل میں سے کون سا جسم کی تنظیم کے درجوں کو سب سے سادہ سے سب سے پیچیدہ تک ظاہر کرتا ہے؟",
           "optionsEn": [
-            "Organelle → Organ system ←←←←",
-            "→ Organ → Organ system ←←←←",
-            "→ Organ → Organ system ←←←←",
-            "Cell → Organelle → Organ ←←←"
+            "Cell → Organ → Tissue → Organelle → Organ system",
+            "Organelle → Cell → Tissue → Organ → Organ system",
+            "Tissue → Cell → Organelle → Organ → Organ system",
+            "Organ system → Tissue → Organelle → Organ → Cell"
           ],
           "optionsUr": [
-            "آرگن سسٹمسیل آرگن ٹشو آرگنیلی",
-            "آرگن سسٹمآرگنیلی سیل ٹشو آرگن",
-            "آرگن سسٹمٹشو سیل آرگنیلی آرگن",
-            "آرگنآرگن سسٹم ٹشو سیل آرگنیلی"
+            "سیل ← آرگن ← ٹشو ← آرگنیلی ← آرگن سسٹم",
+            "آرگنیلی ← سیل ← ٹشو ← آرگن ← آرگن سسٹم",
+            "ٹشو ← سیل ← آرگنیلی ← آرگن ← آرگن سسٹم",
+            "آرگن سسٹم ← ٹشو ← آرگنیلی ← آرگن ← سیل"
           ],
           "answer": "B",
           "page": 1
@@ -10968,10 +10968,10 @@
           "stemEn": "Glycerol is an alcohol having:",
           "stemUr": "گلیسرول ایک الکحل ہے جس میں ہوتے ہیں:",
           "optionsEn": [
-            "carbon atoms",
-            "carbon atoms",
-            "carbon atoms",
-            "carbon atoms"
+            "2 carbon atoms",
+            "4 carbon atoms",
+            "5 carbon atoms",
+            "3 carbon atoms"
           ],
           "optionsUr": [
             "2 کاربن ایٹمز",
@@ -13795,19 +13795,19 @@
         },
         {
           "number": 25,
-          "stemEn": "ATP is made during: Energy-consumingEnergy-releasing",
+          "stemEn": "ATP is made during:",
           "stemUr": "ATP بنتا ہے:",
           "optionsEn": [
-            "processes",
-            "processes",
+            "Energy-consuming processes",
+            "Energy-releasing processes",
             "Only active transport",
             "Only cell division"
           ],
           "optionsUr": [
-            "دورانانرجی استعمال کرنے والے پراسیسز کے",
-            "دورانانرجی خارج کرنے والے پراسیسز کے",
-            "صرف ایکٹو ٹرانسپورٹ کے دوران",
-            "صرف سیل ڈویژن کے دوران"
+            "انرجی استعمال کرنے والے عمل",
+            "انرجی خارج کرنے والے عمل",
+            "صرف فعال نقل و حمل",
+            "صرف خلوی تقسیم"
           ],
           "answer": "B",
           "page": 2
@@ -14045,16 +14045,16 @@
           "stemEn": "Oxidation of one NADH in the electron transport chain produces:",
           "stemUr": "الیکٹران ٹرانسپورٹ چین میں ایک NADH کی آکسیڈیشن سے بنتے ہیں:",
           "optionsEn": [
-            "ATP",
-            "ATP",
-            "ATP",
-            "ATP"
+            "3 ATP",
+            "2 ATP",
+            "1 ATP",
+            "4 ATP"
           ],
           "optionsUr": [
-            "ATP",
-            "ATP",
-            "ATP",
-            "ATP"
+            "3 ATP",
+            "2 ATP",
+            "1 ATP",
+            "4 ATP"
           ],
           "answer": "A",
           "page": 3
@@ -16806,19 +16806,19 @@
         },
         {
           "number": 83,
-          "stemEn": "Active transport is the movement of ions or molecules: From higher to lowerFrom lower to higher From higher to lower",
+          "stemEn": "Active transport is the movement of ions or molecules:",
           "stemUr": "ایکٹو ٹرانسپورٹ آئنز یا مالیکیولز کی حرکت ہے:",
           "optionsEn": [
-            "concentration without energy",
+            "From higher to lower concentration without energy",
             "Only of water through a membrane",
-            "concentration using energy",
-            "concentration using energy"
+            "From higher to lower concentration using energy",
+            "From lower to higher concentration using energy"
           ],
           "optionsUr": [
-            "انرجی کے بغیر زیادہ سے کم ارتکاز کی جانب",
-            "صرف پانی کی ممبرین کے پار",
-            "جانبانرجی استعمال کر کے زیادہ سے کم ارتکاز کی",
-            "جانبانرجی استعمال کر کے کم سے زیادہ ارتکاز کی"
+            "توانائی کے بغیر زیادہ سے کم ارتکاز کی طرف",
+            "صرف جھلی کے ذریعے پانی کا",
+            "توانائی استعمال کر کے زیادہ سے کم ارتکاز کی طرف",
+            "توانائی استعمال کر کے کم سے زیادہ ارتکاز کی طرف"
           ],
           "answer": "D",
           "page": 6

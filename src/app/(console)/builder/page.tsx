@@ -38,6 +38,10 @@ function profileMatches(profile: Profile, curriculumId: string, gradeSlug?: stri
   return Boolean(gradeSlug);
 }
 
+const MCQ_MIN = 20;
+const MCQ_MAX = 100;
+const PAPER_MAX = { short: 20, long: 10 };
+
 function BuilderInner() {
   const router = useRouter();
   const params = useSearchParams();
@@ -53,7 +57,9 @@ function BuilderInner() {
   const [bank, setBank] = useState<QuestionDTO[]>([]);
   const [selected, setSelected] = useState<string[]>([]);
   const [pinned, setPinned] = useState<string[]>([]);
-  const [counts, setCounts] = useState({ mcq: 12, short: 0, long: 0 });
+  const [counts, setCounts] = useState({ mcq: 20, short: 0, long: 0 });
+  const [poolCounts, setPoolCounts] = useState({ mcq: 0, short: 0, long: 0 });
+  const mcqOutOfRange = counts.mcq < MCQ_MIN || counts.mcq > MCQ_MAX;
   const [title, setTitle] = useState("Untitled paper");
   const [medium, setMedium] = useState<Medium>("dual_en_ur");
   const [layoutMode, setLayoutMode] = useState<"1-P" | "2-P">("1-P");
@@ -154,12 +160,13 @@ function BuilderInner() {
       if (!paperId) setBank([]);
       return;
     }
-    const qs = new URLSearchParams({ chapterIds: chapterIds.join(","), limit: "400" });
+    const qs = new URLSearchParams({ chapterIds: chapterIds.join(","), limit: "2000" });
     if (subjectId) qs.set("subjectId", subjectId);
     fetch(`/api/questions?${qs}`)
       .then((r) => r.json())
       .then((d) => {
         const fetched = (d.questions ?? []) as QuestionDTO[];
+        if (d.counts) setPoolCounts(d.counts);
         setBank((prev) => {
           if (!paperId) return fetched;
           const map = new Map(fetched.map((q) => [q.id, q]));
@@ -170,6 +177,15 @@ function BuilderInner() {
         });
       });
   }, [chapterIds, subjectId, paperId]);
+
+  useEffect(() => {
+    if (!chapterIds.length) return;
+    setCounts((prev) => ({
+      mcq: Math.min(MCQ_MAX, Math.max(MCQ_MIN, prev.mcq || MCQ_MIN)),
+      short: Math.min(prev.short, Math.min(PAPER_MAX.short, poolCounts.short || PAPER_MAX.short)),
+      long: Math.min(prev.long, Math.min(PAPER_MAX.long, poolCounts.long || PAPER_MAX.long)),
+    }));
+  }, [chapterIds.length, poolCounts]);
 
   const selectedQuestions = useMemo(() => {
     const map = new Map(bank.map((q) => [q.id, q]));
@@ -201,9 +217,11 @@ function BuilderInner() {
       return ch.smartSyllabusStatus !== "excluded";
     });
     const nextCounts = pairingProfile?.rulesJson?.counts;
+    const presetMcq = nextCounts?.mcq || MCQ_MIN;
+    const mcq = Math.min(MCQ_MAX, Math.max(MCQ_MIN, presetMcq));
     setChapterIds(included.map((ch) => ch.id));
     setCounts({
-      mcq: nextCounts?.mcq || 12,
+      mcq,
       short: nextCounts?.short || 0,
       long: nextCounts?.long || 0,
     });
@@ -213,10 +231,15 @@ function BuilderInner() {
     setSelected([]);
     setPinned([]);
     markDirty();
-    setMessage(`Applied ${pairingProfile?.nameEn || alpProfile?.nameEn || "official preset"}: ${included.length} chapters, ${nextCounts?.mcq ?? 12} MCQ / ${nextCounts?.short ?? 0} short / ${nextCounts?.long ?? 0} long.`);
+    const presetNote = presetMcq < MCQ_MIN ? ` MCQs raised to ${MCQ_MIN} to meet the 20–100 MCQ rule.` : presetMcq > MCQ_MAX ? ` MCQs limited to ${MCQ_MAX}.` : "";
+    setMessage(`Applied ${pairingProfile?.nameEn || alpProfile?.nameEn || "official preset"}: ${included.length} chapters, ${mcq} MCQ / ${nextCounts?.short ?? 0} short / ${nextCounts?.long ?? 0} long.${presetNote}`);
   }
 
   async function assemble(keepPinned = true) {
+    if (counts.mcq < MCQ_MIN || counts.mcq > MCQ_MAX) {
+      setMessage("MCQs must be between 20 and 100");
+      return;
+    }
     setBusy(true);
     const res = await fetch("/api/builder/assemble", {
       method: "POST",
@@ -244,8 +267,12 @@ function BuilderInner() {
     setSelected(questions.map((q) => q.id));
     setFilled(data.filled ?? { mcq: 0, short: 0, long: 0 });
     markDirty();
-    const shortfall = (data.filled?.mcq ?? 0) < counts.mcq || (data.filled?.short ?? 0) < counts.short || (data.filled?.long ?? 0) < counts.long;
-    setMessage(`Assembled ${questions.length} questions. Filled ${data.filled?.mcq ?? 0}/${counts.mcq} MCQ, ${data.filled?.short ?? 0}/${counts.short} short, ${data.filled?.long ?? 0}/${counts.long} long.${shortfall ? " Some requested types are not in the selected chapters yet." : ""}`);
+    const applied = data.counts ?? counts;
+    if (data.counts) setCounts(data.counts);
+    const shortfall = (data.filled?.mcq ?? 0) < applied.mcq || (data.filled?.short ?? 0) < applied.short || (data.filled?.long ?? 0) < applied.long;
+    const clampNote = data.clamped ? " Short and long counts were limited to the paper maximum and the questions available in the selected chapters." : "";
+    const poolNote = (data.filled?.mcq ?? 0) < applied.mcq ? ` The selected chapters have only ${data.filled?.mcq ?? 0} MCQs available.` : "";
+    setMessage(`Assembled ${questions.length} questions. Filled ${data.filled?.mcq ?? 0}/${applied.mcq} MCQ, ${data.filled?.short ?? 0}/${applied.short} short, ${data.filled?.long ?? 0}/${applied.long} long.${shortfall ? " Some requested types are not in the selected chapters yet." : ""}${poolNote}${clampNote}`);
   }
 
   async function swapQuestion(question: QuestionDTO) {
@@ -495,13 +522,46 @@ function BuilderInner() {
             </div>
           </div>
           <div className="grid gap-3 md:grid-cols-3">
-            {(["mcq", "short", "long"] as const).map((key) => (
-              <label key={key} className="text-sm uppercase">{key} count
-                <input type="number" min={0} className="mt-1 w-full rounded-xl px-3 py-2" value={counts[key]} onChange={(e) => setCounts((prev) => ({ ...prev, [key]: Number(e.target.value) }))} />
-              </label>
-            ))}
+            {(["mcq", "short", "long"] as const).map((key) => {
+              const max = key === "mcq" ? MCQ_MAX : Math.min(PAPER_MAX[key], poolCounts[key] || PAPER_MAX[key]);
+              const min = key === "mcq" ? MCQ_MIN : 0;
+              return (
+                <label key={key} className="text-sm uppercase">{key} count
+                  <input
+                    type="number"
+                    min={min}
+                    max={max}
+                    className="mt-1 w-full rounded-xl px-3 py-2"
+                    value={counts[key]}
+                    onChange={(e) => {
+                      const raw = Number(e.target.value);
+                      const next = Number.isFinite(raw) ? Math.floor(raw) : 0;
+                      setCounts((prev) => ({ ...prev, [key]: key === "mcq" ? next : Math.min(max, Math.max(0, next)) }));
+                    }}
+                  />
+                  <span className="mt-1 block text-[11px] normal-case text-slate-300">
+                    {key === "mcq"
+                      ? `Available ${poolCounts.mcq} · MCQs must be between 20 and 100`
+                      : `Available ${poolCounts[key]} · paper max ${PAPER_MAX[key]} · use 0–${max}`}
+                  </span>
+                </label>
+              );
+            })}
           </div>
-          <button type="button" className="btn-primary px-4 py-2 text-sm" onClick={() => { setStep(2); assemble(false); }}>
+          {mcqOutOfRange ? <p className="text-sm text-amber-200">MCQs must be between 20 and 100</p> : null}
+          <button
+            type="button"
+            className="btn-primary px-4 py-2 text-sm"
+            disabled={mcqOutOfRange}
+            onClick={() => {
+              if (mcqOutOfRange) {
+                setMessage("MCQs must be between 20 and 100");
+                return;
+              }
+              setStep(2);
+              assemble(false);
+            }}
+          >
             Continue to Smart Assemble
           </button>
         </div>
