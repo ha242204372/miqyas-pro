@@ -266,6 +266,9 @@ def formula_already_extracted(span: dict, latin_runs: list[dict]) -> bool:
     if not needle:
         return True
     if span["x"] > 520:
+        # Right-side question numbers such as 98 are not option text.
+        if re.fullmatch(r"\d{1,3}", needle):
+            return True
         nearby = [run for run in latin_runs if abs(run["y"] - span["y"]) <= 16 and run["x"] < 520]
         joined = re.sub(r"\s+", "", "".join(run["text"] for run in nearby))
         return needle in joined
@@ -274,7 +277,8 @@ def formula_already_extracted(span: dict, latin_runs: list[dict]) -> bool:
     if needle == "100":
         return True
     if re.fullmatch(r"[\d.,]+", needle):
-        nearby = [run for run in latin_runs if abs(run["y"] - span["y"]) <= 8]
+        # Verse numbers and option values sit a few points below the formula word.
+        nearby = [run for run in latin_runs if abs(run["y"] - span["y"]) <= 16]
         joined = re.sub(r"\s+", "", "".join(run["text"] for run in nearby))
         return needle in joined
     nearby = [
@@ -328,6 +332,9 @@ def clean_urdu_stem(text: str) -> str:
     text = re.sub(r"([؟:۔])\s*[\u0600-\u06FF]$", r"\1", text)
     text = re.sub(r"ہیںنت$", "ہیں", text)
     text = text.replace("کواس", "کو اس").replace("ہےاور", "ہے اور")
+    text = re.sub(r"سورۃض$", "سورۃ", text)
+    if text.endswith("؟") or text.endswith("?") or text.endswith(":") or text.endswith("۔"):
+        return text.strip()
     return text.strip()
 
 
@@ -355,8 +362,17 @@ def join_urdu_lines(runs: list[dict]) -> str:
     Each visual line is already in logical order. Reading the lower continuation
     line first prepends the end of the sentence, which is the wrap bug.
     """
-    parts = [join_urdu(line) for line in cluster_lines(runs, 4.2)]
+    lines = cluster_lines(runs, 4.2)
+    lines.sort(key=lambda line: sum(run["y"] for run in line) / len(line))
+    parts = [join_urdu(line) for line in lines]
     return re.sub(r"\s+", " ", " ".join(part for part in parts if part)).strip()
+
+
+INVISIBLE = dict.fromkeys(map(ord, "\u200b\ufeff\u200c\u200e\u200f"), None)
+
+
+def strip_invisible(text: str) -> str:
+    return re.sub(r"\s+", " ", text.translate(INVISIBLE)).strip()
 
 
 def join_urdu(runs: list[dict]) -> str:
@@ -375,7 +391,22 @@ def join_urdu(runs: list[dict]) -> str:
         else:
             fixed.append(ordered[index])
             index += 1
-    text = "".join(run["text"] for run in fixed)
+    pieces: list[str] = []
+    prev = None
+    for run in fixed:
+        piece = run["text"]
+        if (
+            prev
+            and piece.strip()
+            and prev["text"].strip()
+            and not prev["text"].endswith(" ")
+            and not piece.startswith(" ")
+            and prev["x"] - run["x"] > 18
+        ):
+            pieces.append(" ")
+        pieces.append(piece)
+        prev = run
+    text = "".join(pieces)
     text = text.replace("(", "\u0001").replace(")", "(").replace("\u0001", ")")
     text = re.sub(r"\s+", " ", text).strip()
     return text
@@ -591,6 +622,7 @@ def extract_chapter(number: int) -> dict:
                 run
                 for run in band_latin
                 if start["y"] - 2 <= run["y"] <= letter_y + 10
+                and run["font"] != "F17"
                 and not (run["text"] in LETTERS and ("Bold" in str(run["font"]) or run["font"] == "F16"))
                 and not (
                     ("Bold" in str(run["font"]) or run["font"] == "F16")
@@ -605,7 +637,7 @@ def extract_chapter(number: int) -> dict:
             for line in clustered:
                 line_y = sum(run["y"] for run in line) / len(line)
                 if line_y <= start["y"] + 6:
-                    stem_latin.extend(run for run in line if run["x"] < 540)
+                    stem_latin.extend(run for run in line if run["x"] < 500)
                     stem_text = re.sub(rf"(?:^{n}|\s+{n}$)", "", clean_english(join_latin(line))).strip()
                     stem_text = re.sub(r"\s+100$", "", stem_text).strip()
                     stem_text = re.sub(r"\s+C°37$", "", stem_text).strip()
@@ -615,8 +647,8 @@ def extract_chapter(number: int) -> dict:
                 if line_y > letter_y + 10:
                     continue
                 if not stem_closed:
-                    stem_latin.extend(run for run in line if run["x"] < 540)
-                    stem_text = re.sub(rf"(?:^{n}|\s+{n}$)", "", clean_english(join_latin([run for run in line if run["x"] < 540]))).strip()
+                    stem_latin.extend(run for run in line if run["x"] < 500)
+                    stem_text = re.sub(rf"(?:^{n}|\s+{n}$)", "", clean_english(join_latin([run for run in line if run["x"] < 500]))).strip()
                     stem_text = re.sub(r"\s+100$", "", stem_text).strip()
                     stem_text = re.sub(r"\s+C°37$", "", stem_text).strip()
                     if re.search(r"[?:.]\s*$", stem_text):
@@ -660,7 +692,7 @@ def extract_chapter(number: int) -> dict:
                     and in_column(run, col)
                     and not (run["x"] > 390 and run["y"] >= next_y - 2)
                 ]
-                urdu_option = join_urdu(option_urdu)
+                urdu_option = join_urdu_lines(option_urdu)
                 options_ur.append(urdu_option)
             for index_opt, urdu_option in enumerate(options_ur):
                 english_option = options_en[index_opt]
@@ -677,8 +709,17 @@ def extract_chapter(number: int) -> dict:
             stem_urdu_runs = [
                 run
                 for run in urdu_runs
-                if start["y"] - 8 <= run["y"] < option_top - 1 and run["x"] > 280
+                if start["y"] - 8 <= run["y"] < option_top - 1
+                and run["x"] > 280
+                and run["text"].strip() != "ض"
             ]
+            stem_urdu_runs.extend(
+                run
+                for run in latin_runs
+                if run["text"].strip() == "?"
+                and start["y"] - 8 <= run["y"] < option_top - 1
+                and 180 < run["x"] < 320
+            )
             stem_en = clean_english(" ".join(stem_lines))
             stem_en = re.sub(rf"^{n}", "", stem_en).strip()
             stem_en = re.sub(rf"\s+{n}$", "", stem_en).strip()
@@ -696,10 +737,20 @@ def extract_chapter(number: int) -> dict:
             if stem_en.startswith("lf "):
                 stem_en = "If " + stem_en[3:]
             stem_en = stem_en.replace("Th3-carbone 3-carbon", "The 3-carbon")
+            stem_en = stem_en.replace("The are supported", "They are supported")
+            options_en = [opt.replace("The are supported", "They are supported") for opt in options_en]
+            stem_ur = clean_urdu_stem(join_urdu_lines(stem_urdu_runs)).replace("?", "؟")
+            if stem_ur.endswith("ہیں") and "کتنی اقسام" in stem_ur:
+                stem_ur += "؟"
+            options_en = [
+                strip_invisible(re.sub(r"^1 (?=Active transport$)", "", opt))
+                for opt in options_en
+            ]
+            options_ur = [strip_invisible(opt) for opt in options_ur]
             questions[n] = {
                 "number": n,
-                "stemEn": stem_en,
-                "stemUr": clean_urdu_stem(join_urdu_lines(stem_urdu_runs)),
+                "stemEn": strip_invisible(stem_en),
+                "stemUr": strip_invisible(stem_ur),
                 "optionsEn": options_en,
                 "optionsUr": options_ur,
                 "answer": key[n],
