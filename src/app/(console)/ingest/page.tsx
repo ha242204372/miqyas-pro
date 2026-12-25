@@ -49,7 +49,7 @@ export default function IngestPage() {
   const [text, setText] = useState(SAMPLE);
   const [preview, setPreview] = useState<string | null>(null);
   const [fileMeta, setFileMeta] = useState<{ name: string; type: string } | null>(null);
-  const [badge, setBadge] = useState("Local Structured Parser (Offline Mode — set AI_API_KEY in .env for Vision OCR)");
+  const [badge, setBadge] = useState("Local question parser");
   const [sources, setSources] = useState<Source[]>([]);
   const [drafts, setDrafts] = useState<Draft[]>([]);
   const [message, setMessage] = useState("");

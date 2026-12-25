@@ -47,6 +47,11 @@ body {
   line-height: 2.1;
 }
 
+textarea[dir="rtl"] {
+  text-align: right;
+  unicode-bidi: isolate;
+}
+
 .font-arabic {
   font-family: var(--font-ibm-arabic), var(--font-naskh), "IBM Plex Sans Arabic", sans-serif;
   line-height: 1.9;

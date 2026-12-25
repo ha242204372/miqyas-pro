@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { BidiMath } from "@/components/BidiMath";
 import { GlassCard3D } from "@/components/GlassCard3D";
+import { isolateMathForRtl, stripBidiMarks } from "@/lib/rtl-text";
 import type { CatalogCurriculum, QuestionDTO } from "@/lib/types";
 
 export default function QuestionsPage() {
@@ -19,6 +20,7 @@ export default function QuestionsPage() {
   const [stemUr, setStemUr] = useState("$x^2 + 2xy + y^2 = 0$ حل کریں۔");
   const [stemAr, setStemAr] = useState("حل $x^2 + 2xy + y^2 = 0$.");
   const [message, setMessage] = useState("");
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     fetch("/api/catalog")
@@ -38,6 +40,7 @@ export default function QuestionsPage() {
     const res = await fetch(`/api/questions?${qs}`);
     const data = await res.json();
     setQuestions(data.questions ?? []);
+    setLoaded(true);
   }
 
   useEffect(() => {
@@ -140,8 +143,20 @@ export default function QuestionsPage() {
         <div className="space-y-2">
           <h2 className="font-semibold">Add custom question</h2>
           <textarea className="w-full rounded-xl p-2 text-sm" rows={2} value={stemEn} onChange={(e) => setStemEn(e.target.value)} />
-          <textarea className="font-urdu w-full rounded-xl p-2 text-sm" dir="rtl" rows={2} value={stemUr} onChange={(e) => setStemUr(e.target.value)} />
-          <textarea className="font-arabic w-full rounded-xl p-2 text-sm" dir="rtl" rows={2} value={stemAr} onChange={(e) => setStemAr(e.target.value)} />
+          <textarea
+            className="font-urdu w-full rounded-xl p-2 text-right text-sm"
+            dir="rtl"
+            rows={2}
+            value={isolateMathForRtl(stemUr)}
+            onChange={(e) => setStemUr(stripBidiMarks(e.target.value))}
+          />
+          <textarea
+            className="font-arabic w-full rounded-xl p-2 text-right text-sm"
+            dir="rtl"
+            rows={2}
+            value={isolateMathForRtl(stemAr)}
+            onChange={(e) => setStemAr(stripBidiMarks(e.target.value))}
+          />
           <button className="btn-primary px-4 py-2 text-sm">Save custom question</button>
           {message ? <p className="text-sm text-emerald-200">{message}</p> : null}
         </div>
@@ -170,12 +185,20 @@ export default function QuestionsPage() {
               <BidiMath text={q.stemEn} />
             </p>
             {q.stemUr ? (
-              <p className="font-urdu mt-1 text-slate-100" dir="rtl">
+              <p className="font-urdu mt-1 text-right text-slate-100" dir="rtl">
                 <BidiMath text={q.stemUr} dir="rtl" />
+              </p>
+            ) : null}
+            {q.stemAr ? (
+              <p className="font-arabic mt-1 text-right text-slate-100" dir="rtl">
+                <BidiMath text={q.stemAr} dir="rtl" />
               </p>
             ) : null}
           </GlassCard3D>
         ))}
+        {loaded && questions.length === 0 ? (
+          <p className="text-sm text-slate-300">No questions match your current filters.</p>
+        ) : null}
       </div>
     </div>
   );

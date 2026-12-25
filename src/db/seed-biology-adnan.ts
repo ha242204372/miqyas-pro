@@ -91,8 +91,17 @@ export async function seedBiologyAdnan(db: Db) {
           const tags = new Set([...(prior.syllabusTags ?? []), "adnan-bio9", `adnan-bio9-ch${chapterBank.chapter}`]);
           await db
             .update(questions)
-            .set({ syllabusTags: [...tags] })
+            .set({
+              syllabusTags: [...tags],
+              stemUr: item.stemUr,
+              optionsUr: item.optionsUr,
+              answerKeyUr: item.optionsUr[letterIndex] ?? prior.answerKeyUr,
+            })
             .where(eq(questions.id, prior.id));
+          await db
+            .update(questionAnswers)
+            .set({ answerKeyUr: item.optionsUr[letterIndex] ?? null })
+            .where(eq(questionAnswers.questionId, prior.id));
         } else {
           duplicates.push(
             `ch${chapterBank.chapter} #${item.number} matches existing stem but options differ: ${item.stemEn}`,

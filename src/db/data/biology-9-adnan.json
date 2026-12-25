@@ -34,7 +34,7 @@
         {
           "number": 2,
           "stemEn": "Heart pumps blood, stomach digests food, and kidneys excrete wastes. The statement comes from:",
-          "stemUr": "سے آیا ہے؟دل خون پمپ کرتا ہے، معدہ کھانا ہضم کرتا ہے، اور گردے فضلہ نکالتے ہیں۔ یہ بیان کہاں",
+          "stemUr": "دل خون پمپ کرتا ہے، معدہ کھانا ہضم کرتا ہے، اور گردے فضلہ نکالتے ہیں۔ یہ بیان کہاں سے آیا ہے؟",
           "optionsEn": [
             "Physiology",
             "Anatomy",
@@ -756,7 +756,7 @@
         {
           "number": 40,
           "stemEn": "Development of new antibiotics to kill bacteria and treat bacterial infections is an example of:",
-          "stemUr": "مثال ہے:بیکٹیریا کو مارنے اور بیکٹیریائی انفیکشن کے علاج کے لیے نئی اینٹی بائیوٹکس کی تیاری اس کیٹنٹن",
+          "stemUr": "بیکٹیریا کو مارنے اور بیکٹیریائی انفیکشن کے علاج کے لیے نئی اینٹی بائیوٹکس کی تیاری اس کیٹنٹن مثال ہے:",
           "optionsEn": [
             "Ecology",
             "Pharmacology",
@@ -908,7 +908,7 @@
         {
           "number": 48,
           "stemEn": "Identifying birth defects and studying tissue and organ formation in the developing organism is done in:",
-          "stemUr": "ہے:نشوونما پاتے جاندار میں ٹشوز اور اعضا کی تشکیل کا مطالعہ اور پیدائشی نقائص کی شناخت کی جاتی",
+          "stemUr": "نشوونما پاتے جاندار میں ٹشوز اور اعضا کی تشکیل کا مطالعہ اور پیدائشی نقائص کی شناخت کی جاتی ہے:",
           "optionsEn": [
             "Pathology",
             "Physiology",
@@ -927,7 +927,7 @@
         {
           "number": 49,
           "stemEn": "The food chain illustrates the interconnectedness of organisms for energy and nutrients. It is an example from:",
-          "stemUr": "شاخ سے ہے:فوڈ چین توانائی اور غذائی اجزا کے لیے جانداروں کے باہمی ربط کو ظاہر کرتی ہے۔ یہ مثال اس",
+          "stemUr": "فوڈ چین توانائی اور غذائی اجزا کے لیے جانداروں کے باہمی ربط کو ظاہر کرتی ہے۔ یہ مثال اس شاخ سے ہے:",
           "optionsEn": [
             "Genetics",
             "Histology",
@@ -1003,7 +1003,7 @@
         {
           "number": 53,
           "stemEn": "Being a biology research worker, you are studying \"Markhor\" which branch of biology it will be:",
-          "stemUr": "سی شاخ ہے:بائیولوجی کے تحقیقی کارکن ہونے کے ناطے، آپ \"مارخور\" پڑھ رہے ہیں یہ بائیو لوجی کی کون",
+          "stemUr": "بائیولوجی کے تحقیقی کارکن ہونے کے ناطے، آپ \"مارخور\" پڑھ رہے ہیں یہ بائیو لوجی کی کون سی شاخ ہے:",
           "optionsEn": [
             "Botany",
             "Zoology",
@@ -1041,7 +1041,7 @@
         {
           "number": 55,
           "stemEn": "The verse describing the stages 'drop, clot, little lump, bones, flesh' is from:",
-          "stemUr": "سے ہے:وہ آیت جس میں 'نطفہ، لوتھڑا، بوٹی، ہڈیاں، گوشت' کے مراحل بیان ہوئے ہیں، اس سورۃض",
+          "stemUr": "وہ آیت جس میں 'نطفہ، لوتھڑا، بوٹی، ہڈیاں، گوشت' کے مراحل بیان ہوئے ہیں، اس سورۃض سے ہے:",
           "optionsEn": [
             "Sura Al-Mominoon",
             "Sura Al-Rehman",
@@ -1611,7 +1611,7 @@
         {
           "number": 85,
           "stemEn": "Which branch of biology helps to conserve biodiversity and address environmental problems:",
-          "stemUr": "مدد ملتی ہے:بائیو لوجی کی کونسی شاخ سے جانداروں کے تنوع کو بچانے اور ماحولیاتی مسائل کو حل کرنے میں",
+          "stemUr": "بائیو لوجی کی کونسی شاخ سے جانداروں کے تنوع کو بچانے اور ماحولیاتی مسائل کو حل کرنے میں مدد ملتی ہے:",
           "optionsEn": [
             "Histology",
             "Palaeontology",
@@ -1630,7 +1630,7 @@
         {
           "number": 86,
           "stemEn": "In an experiment to test the necessity of carbon dioxide for photosynthesis, the plant NOT given carbon dioxide is the:",
-          "stemUr": "کاربن ڈائی آکسائیڈ نہیں دی جاتی:فوٹو سنتھی سیز کے لیے کاربن ڈائی آکسائیڈ کی ضرورت جانچنے کے تجربے میں وہ پودا جسے",
+          "stemUr": "فوٹو سنتھی سیز کے لیے کاربن ڈائی آکسائیڈ کی ضرورت جانچنے کے تجربے میں وہ پودا جسے کاربن ڈائی آکسائیڈ نہیں دی جاتی:",
           "optionsEn": [
             "Control group",
             "Hypothesis group",
@@ -1839,7 +1839,7 @@
         {
           "number": 97,
           "stemEn": "Identifying and defining a problem that scientists want to investigate through scientific inquiry:",
-          "stemUr": "کرنا چاہتے ہیں:کسی مسئلے کی پہچان اور وضاحت کرنا جس کی سائنس دان سائنسی تحقیقات کے ذریعے تحقیق",
+          "stemUr": "کسی مسئلے کی پہچان اور وضاحت کرنا جس کی سائنس دان سائنسی تحقیقات کے ذریعے تحقیق کرنا چاہتے ہیں:",
           "optionsEn": [
             "Recognition of a problem",
             "Observation",
@@ -1943,7 +1943,7 @@
         {
           "number": 2,
           "stemEn": "Which kingdom includes organisms that are primarily unicellular, eukaryotic, and often heterotrophic?",
-          "stemUr": "ہیٹروٹروفک ہوتے ہیں؟کون سا کنگڈم ایسے جانداروں پر مشتمل ہے جو بنیادی طور پر یونی سیلولر، یوکیریوٹک، اور اکثر",
+          "stemUr": "کون سا کنگڈم ایسے جانداروں پر مشتمل ہے جو بنیادی طور پر یونی سیلولر، یوکیریوٹک، اور اکثر ہیٹروٹروفک ہوتے ہیں؟",
           "optionsEn": [
             "Archaea",
             "Protista",
@@ -2228,7 +2228,7 @@
         {
           "number": 17,
           "stemEn": "Methanogens belongs to which domain:",
-          "stemUr": "میھینو جنز کا تعلق کس ڈومین سے ہے:ٹسٹسٹسٹس",
+          "stemUr": "میھینو جنز کا تعلق کس ڈومین سے ہے:",
           "optionsEn": [
             "Archaea",
             "Bacteria",
@@ -2513,7 +2513,7 @@
         {
           "number": 32,
           "stemEn": "Some people respect biodiversity not because it is useful for humans but on:",
-          "stemUr": "کرتے ہیں:کچھ لوگ بائیوڈائیورسٹی کا احترام انسانوں کے لیے مفید ہونے کی وجہ سے نہیں بلکہ اس بنیاد پر",
+          "stemUr": "کچھ لوگ بائیوڈائیورسٹی کا احترام انسانوں کے لیے مفید ہونے کی وجہ سے نہیں بلکہ اس بنیاد پر کرتے ہیں:",
           "optionsEn": [
             "Aesthetic and moral grounds",
             "Economic grounds",
@@ -2988,7 +2988,7 @@
         {
           "number": 57,
           "stemEn": "Biologists classify organisms on the basis of similar physical characteristics and, in recent times, also take help from:",
-          "stemUr": "کل اس سے بھی مدد لیتے ہیں:ماہرین بائیولوجی جانداروں کی درجہ بندی مشابہ جسمانی خصوصیات کی بنیاد پر کرتے ہیں اور آج",
+          "stemUr": "ماہرین بائیولوجی جانداروں کی درجہ بندی مشابہ جسمانی خصوصیات کی بنیاد پر کرتے ہیں اور آج کل اس سے بھی مدد لیتے ہیں:",
           "optionsEn": [
             "Astronomy",
             "Geology",
@@ -3159,7 +3159,7 @@
         {
           "number": 66,
           "stemEn": "Which of the following is acellular, cannot run any metabolism depends upon host cell:",
-          "stemUr": "ہے:درج ذیل میں سے کوئی اے سیلولر ہے، کوئی میٹا بولزم نہیں کرسکتا میزبان سیل پر انحصار کرتا",
+          "stemUr": "درج ذیل میں سے کوئی اے سیلولر ہے، کوئی میٹا بولزم نہیں کرسکتا میزبان سیل پر انحصار کرتا ہے:",
           "optionsEn": [
             "Bacteria",
             "Fungi",
@@ -3520,7 +3520,7 @@
         {
           "number": 85,
           "stemEn": "A method by which biologists divide organisms into groups and subgroups on the basis of similarities found in them:",
-          "stemUr": "مشابہتوں کی بنیاد پر گروپس اور سب گروپس میں تقسیم کرتے ہیں؟ایک ایسا طریقہ کار جس کے ذریعے بائیولوجسٹس جانداروں کو ان میں پائے جانے والی",
+          "stemUr": "ایک ایسا طریقہ کار جس کے ذریعے بائیولوجسٹس جانداروں کو ان میں پائے جانے والی مشابہتوں کی بنیاد پر گروپس اور سب گروپس میں تقسیم کرتے ہیں؟",
           "optionsEn": [
             "Biodiversity",
             "Classification",
@@ -4023,7 +4023,7 @@
         {
           "number": 11,
           "stemEn": "Which of the following cellular structures is found in animal cells and helps in cell division?",
-          "stemUr": "فراہم کرتی ہے؟درج ذیل میں سے کون سی ساخت جانور کے سیلز میں پائی جاتی ہے اور سیل ڈویژن میں مدد",
+          "stemUr": "درج ذیل میں سے کون سی ساخت جانور کے سیلز میں پائی جاتی ہے اور سیل ڈویژن میں مدد فراہم کرتی ہے؟",
           "optionsEn": [
             "Cell membrane",
             "Centriole",
@@ -4403,7 +4403,7 @@
         {
           "number": 31,
           "stemEn": "In sexually reproducing organisms, all types of cells arise from a single:",
-          "stemUr": "ہیں:سیکسوئل ریپروڈکشن کرنے والے جانداروں میں تمام اقسام کے سیل ایک واحد اس سے بنتے",
+          "stemUr": "سیکسوئل ریپروڈکشن کرنے والے جانداروں میں تمام اقسام کے سیل ایک واحد اس سے بنتے ہیں:",
           "optionsEn": [
             "Gamete",
             "Neuron",
@@ -4555,7 +4555,7 @@
         {
           "number": 39,
           "stemEn": "The process by which unspecialized cells turn into specific types of cells is called:",
-          "stemUr": "غیر مخصوص سیلز کا مخصوص اقسام کے سیلز میں تبدیل ہونے کا عمل کیا کہلاتا ہے؟نتٹسٹس",
+          "stemUr": "غیر مخصوص سیلز کا مخصوص اقسام کے سیلز میں تبدیل ہونے کا عمل کیا کہلاتا ہے؟",
           "optionsEn": [
             "Replication",
             "Differentiation",
@@ -4992,7 +4992,7 @@
         {
           "number": 62,
           "stemEn": "The flat and tightly packed cells that make the outer layer of plant organ:",
-          "stemUr": "بیرونی تہہ بناتے ہیں:چپٹے اور مضبوطی سے ایک دوسرے کے ساتھ جڑے ہوئے سیلز ہیں جو پودے کی آرگن کی",
+          "stemUr": "چپٹے اور مضبوطی سے ایک دوسرے کے ساتھ جڑے ہوئے سیلز ہیں جو پودے کی آرگن کی بیرونی تہہ بناتے ہیں:",
           "optionsEn": [
             "Collenchyma cells",
             "Parenchyma cells",
@@ -5182,7 +5182,7 @@
         {
           "number": 72,
           "stemEn": "Small ducts are present between liver cells which collect and transport their secretion to the:",
-          "stemUr": "ہیں:جگر کے سیلز کے درمیان چھوٹی نالیاں موجود ہوتی ہیں جو ان کی رطوبت کوجمع کر کے پہنچاتےئ",
+          "stemUr": "جگر کے سیلز کے درمیان چھوٹی نالیاں موجود ہوتی ہیں جو ان کی رطوبت کوجمع کر کے پہنچاتےئ ہیں:",
           "optionsEn": [
             "Duodenal gland",
             "Pancreatic duct",
@@ -5239,7 +5239,7 @@
         {
           "number": 75,
           "stemEn": "A student in a laboratory isolate some animal cells and view them under the microscope. He observes excess of ATP in the cell. Which organelle is abundant in the cell?",
-          "stemUr": "ہے:نیچے دیکھتا ہے وہ سیل میںATP کی زیادتی کا مشاہدہ کرتا ہے۔سیل مین کون سا آرگینلی زیادہلیبارٹری میں ایک طالب علم جانوروں کے کچھ سیلز کو الگ کرتا ہے اور انہیں مائیکروسکوپ کے",
+          "stemUr": "لیبارٹری میں ایک طالب علم جانوروں کے کچھ سیلز کو الگ کرتا ہے اور انہیں مائیکروسکوپ کے نیچے دیکھتا ہے وہ سیل میںATP کی زیادتی کا مشاہدہ کرتا ہے۔ سیل مین کون سا آری زیادہ گیل ہے:",
           "optionsEn": [
             "Nucleus",
             "Mitochondrion",
@@ -5410,7 +5410,7 @@
         {
           "number": 84,
           "stemEn": "Liver cells have large number of the organelles containing enzymes to neutralize toxic substances, called:",
-          "stemUr": "ہوتے ہیں جنہیں کہتے ہیں:جگر کے سیلز میں زہریلے مادوں کو بے اثر کرنے والے انزائمز کے حامل بہت سے آرگنیلز",
+          "stemUr": "جگر کے سیلز میں زہریلے مادوں کو بے اثر کرنے والے انزائمز کے حامل بہت سے آرگنیلز ہوتے ہیں جنہیں کہتے ہیں:",
           "optionsEn": [
             "Lysosomes",
             "Peroxisomes",
@@ -5429,7 +5429,7 @@
         {
           "number": 85,
           "stemEn": "According to fluid mosaic model lipids make a fluid like bilayer in which molecules are submerged:",
-          "stemUr": "مالیکیولز ڈوبے ہوتے ہیں:فلوئڈموزیک ماڈل کے مطابق لپڈز ایک مائع کی طرح کی دوہری تہہ بناتے ہیں جس میں",
+          "stemUr": "فلوئڈموزیک ماڈل کے مطابق لپڈز ایک مائع کی طرح کی دوہری تہہ بناتے ہیں جس میں مالیکیولز ڈوبے ہوتے ہیں:",
           "optionsEn": [
             "Carbohydrates",
             "Nucleic acid",
@@ -5875,7 +5875,7 @@
         {
           "number": 8,
           "stemEn": "If you observe a cell in which nuclear membrane is reforming around two sets of chromosomes, what stage of cell cycle is this?",
-          "stemUr": "دوبارہ بن رہی ہو تو یہ سیل سائیکل کا کون سا مرحلہ ہے؟اگر آپ کسی سیل کا مشاہدہ کریں جس میں نیوکلیئر ممبرین دو کروموسومز کے سیٹ کے ارد گرد",
+          "stemUr": "اگر آپ کسی سیل کا مشاہدہ کریں جس میں نیوکلیئر ممبرین دو کروموسومز کے سیٹ کے ارد گرد دوبارہ بن رہی ہو تو یہ سیل سائیکل کا کون سا مرحلہ ہے؟",
           "optionsEn": [
             "Anaphase",
             "Telophase",
@@ -5932,7 +5932,7 @@
         {
           "number": 11,
           "stemEn": "The cell checks for any DNA damage that may have occurred during replication and make necessary repairs in which phase:",
-          "stemUr": "چیک کرتا ہے:کونسا مرحلہ اس بات کو یقینی بناتا ہے کہ ڈی این اے کی نقل مکمل ہو چکی ہے اور کسی خرابی کویگنٹش",
+          "stemUr": "کونسا مرحلہ اس بات کو یقینی بناتا ہے کہ ڈی این اے کی نقل مکمل ہو چکی ہے اور کسی خرابی کویگنٹش چیک کرتا ہے:",
           "optionsEn": [
             "G1 phase G1",
             "S phase",
@@ -6122,7 +6122,7 @@
         {
           "number": 21,
           "stemEn": "Sea star can regrow its lost arm through:",
-          "stemUr": "سٹار فش اپنا کھویا ہوا بازو اس کے ذریعے دوبارہ اگا سکتی ہے:یگنٹش",
+          "stemUr": "سٹار فش اپنا کھویا ہوا بازو اس کے ذریعے دوبارہ اگا سکتی ہے:",
           "optionsEn": [
             "Meiosis",
             "Binary fission",
@@ -6274,7 +6274,7 @@
         {
           "number": 29,
           "stemEn": "All cells of the human body were formed from a single cell called:",
-          "stemUr": "انسانی جسم کے تمام سیل ایک واحد سیل سے بنے جسے کہتے ہیں:سنشسنشئن",
+          "stemUr": "انسانی جسم کے تمام سیل ایک واحد سیل سے بنے جسے کہتے ہیں:",
           "optionsEn": [
             "Zygote",
             "Gamete",
@@ -6350,7 +6350,7 @@
         {
           "number": 33,
           "stemEn": "The type of cell division in which a cell divides into two daughter cells, each with the same no of chromosomes as were present in the parent cell:",
-          "stemUr": "کی تعداد یکساں ہوتی ہے جو کہ پیرنٹ سیل میں موجود ہوتی ہے:سیل ڈویژن کی تقسیم جس میں ایک سیل دو ڈاٹر سیلز میں تقسیم ہوتا ہے، ہر ایک میں کروموسومز",
+          "stemUr": "سیل ڈویژن کی تقسیم جس میں ایک سیل دو ڈاٹر سیلز میں تقسیم ہوتا ہے، ہر ایک میں کروموسومز کی تعداد یکساں ہوتی ہے جو کہ پیرنٹ سیل میں موجود ہوتی ہے:",
           "optionsEn": [
             "Mitosis",
             "Meiosis",
@@ -6369,7 +6369,7 @@
         {
           "number": 34,
           "stemEn": "Prokaryotes divide to make identical cells. This division is called:",
-          "stemUr": "پروکیروٹس ایک جیسے سیلز بنانے کے لیے تقسیم ہوتے ہیں، یہ تقسیم کہلاتی ہے:یگنٹشش",
+          "stemUr": "پروکیروٹس ایک جیسے سیلز بنانے کے لیے تقسیم ہوتے ہیں، یہ تقسیم کہلاتی ہے:",
           "optionsEn": [
             "Mitosis",
             "Meiosis",
@@ -6578,7 +6578,7 @@
         {
           "number": 45,
           "stemEn": "Spindle fibres attach to chromosomes at the centromere where special proteins called ___ are present.",
-          "stemUr": "جنہیں کہتے ہیں:سپنڈل فائبرز کروموسومز سے سینٹرومیئر پر جڑتے ہیں جہاں مخصوص پروٹینز موجود ہوتی ہیں",
+          "stemUr": "سپنڈل فائبرز کروموسومز سے سینٹرومیئر پر جڑتے ہیں جہاں مخصوص پروٹینز موجود ہوتی ہیں جنہیں کہتے ہیں:",
           "optionsEn": [
             "Kinetochore",
             "Chiasmata",
@@ -6768,7 +6768,7 @@
         {
           "number": 55,
           "stemEn": "In which phase of meiosis- l paired chromosomes are separated and pulls towards opposite poles:",
-          "stemUr": "طرف چلے جاتے ہیں:می اوسس 1- کی کونسی فیز میں جوڑنے والے کروموسومز ٰعلیحٰدہ ہوجاتے ہیں اور مخالف پولز کیٹئنئن",
+          "stemUr": "می اوسس 1- کی کونسی فیز میں جوڑنے والے کروموسومز ٰعلیحٰدہ ہوجاتے ہیں اور مخالف پولز کیٹئنئن طرف چلے جاتے ہیں:",
           "optionsEn": [
             "Prophase-l",
             "Metaphase-l",
@@ -6787,7 +6787,7 @@
         {
           "number": 56,
           "stemEn": "The series of events that take place in a eukaryotic cell from its formation to it's division into two daughter cells:",
-          "stemUr": "تک ہوتا ہے:واقعات کا سلسلہ جو ایک یوکیریوٹک سیل کے بننے سے لے کر تقسیم ہونے یعنی دو ڈاٹر سیلز بنانے",
+          "stemUr": "واقعات کا سلسلہ جو ایک یوکیریوٹک سیل کے بننے سے لے کر تقسیم ہونے یعنی دو ڈاٹر سیلز بنانے تک ہوتا ہے:",
           "optionsEn": [
             "Nitrogen cycle",
             "Biochemical cycle",
@@ -7300,7 +7300,7 @@
         {
           "number": 83,
           "stemEn": "The spindle fibers attached with chromosomes pull towards the poles. Which event occurs as a result of this pulling:",
-          "stemUr": "کونسا واقع رونما ہوتا ہے:کروموسومز کے ساتھ جڑے سپنڈل فائبرز مخالف پولز کی طرف کھینچتے ہیں،کھینچنے کے نتیجہ میںیگٹش",
+          "stemUr": "کروموسومز کے ساتھ جڑے سپنڈل فائبرز مخالف پولز کی طرف کھینچتے ہیں،کھینچنے کے نتیجہ میںیگٹش کونسا واقع رونما ہوتا ہے:",
           "optionsEn": [
             "Duplication of chromosomes",
             "Separation of sister chromatids",
@@ -7357,7 +7357,7 @@
         {
           "number": 86,
           "stemEn": "Non sister chromatids of homologous chromosomes become zipped together forming X- shaped structure called:",
-          "stemUr": "ساخت بناتےہیں جنہیں کہتے ہیں:ہومولوگس کروموسومز کے دو نان سسٹر کرومائڈز آپس میں \"زپ\" ہوکر -X شکل کی",
+          "stemUr": "ہومولوگس کروموسومز کے دو نان سسٹر کرومائڈز آپس میں \"زپ\" ہوکر -X شکل کی ساخت بناتےہیں جنہیں کہتے ہیں:",
           "optionsEn": [
             "Synapsis",
             "Tetrad",
@@ -7395,7 +7395,7 @@
         {
           "number": 88,
           "stemEn": "In metaphase-II, spindle fibres attach to the:",
-          "stemUr": "میٹافیزII- میں سپنڈل فائبرز جڑتے ہیں:یگنٹش",
+          "stemUr": "میٹافیزII- میں سپنڈل فائبرز جڑتے ہیں:",
           "optionsEn": [
             "Nucleolus",
             "Kinetochores of chromosomes",
@@ -7471,7 +7471,7 @@
         {
           "number": 92,
           "stemEn": "What causes the number of chromosomes to reduce to half when a cell divides by meiosis? Separation of sister Separation of homologous chromatids of all the",
-          "stemUr": "کا کیا سبب بنتا ہے؟جب ایک سیل می اوسس کے دوران تقسیم ہوتا ہے تو کروموسومز کی تعداد نصف تک کم ہونے",
+          "stemUr": "جب ایک سیل می اوسس کے دوران تقسیم ہوتا ہے تو کروموسومز کی تعداد نصف تک کم ہونے کا کیا سبب بنتا ہے؟",
           "optionsEn": [
             "Replication of DNA during interphase I",
             "chromosomes during meiosis I",
@@ -7689,7 +7689,7 @@
         {
           "number": 3,
           "stemEn": "Which of the following demonstrates the levels of organization of the body, from simplest to most complex? Cell → Organ → Tissue →Organelle → Cell → TissueTissue → Cell → OrganelleOrgan system → Tissue →",
-          "stemUr": "زیادہ پیچیدہ تک؟مندرجہ ذیل میں سے کون سا تنظیم کے لیولز کو ظاہر کرتا ہے، سب سے سادہ سے سب سےن",
+          "stemUr": "مندرجہ ذیل میں سے کون سا تنظیم کے لیولز کو ظاہر کرتا ہے، سب سے سادہ سے سب سےن زیادہ پیچیدہ تک؟",
           "optionsEn": [
             "Organelle → Organ system ←←←←",
             "→ Organ → Organ system ←←←←",
@@ -7974,7 +7974,7 @@
         {
           "number": 18,
           "stemEn": "A living entity that can function independently on behalf of proper functioning of its organ system:",
-          "stemUr": "دے سکتا ہے:ایک زندہ وجود ہے جو اپنے آرگن سسٹم کے کام کرنے کی بنیاد پر آزادانہ اپنے افعال سر انجام",
+          "stemUr": "ایک زندہ وجود ہے جو اپنے آرگن سسٹم کے کام کرنے کی بنیاد پر آزادانہ اپنے افعال سر انجام دے سکتا ہے:",
           "optionsEn": [
             "Organ",
             "Organ system",
@@ -8031,7 +8031,7 @@
         {
           "number": 21,
           "stemEn": "What happens to the heart rate when the body needs more oxygen during exercise?",
-          "stemUr": "ہے؟جب ورزش کے دوران جسم کو زیادہ آکسیجن کی ضرورت ہوتی ہے تو دل کی دھڑکن کا کیا ہوتا",
+          "stemUr": "جب ورزش کے دوران جسم کو زیادہ آکسیجن کی ضرورت ہوتی ہے تو دل کی دھڑکن کا کیا ہوتا ہے؟",
           "optionsEn": [
             "It decreases",
             "It remain the same",
@@ -8867,7 +8867,7 @@
         {
           "number": 65,
           "stemEn": "While doing hard exercise, our muscles need more oxygen. For this, the rate of respiration:",
-          "stemUr": "ریٹ ہوتا ہے:سخت ورزش کرتے وقت ہمارے مسلز کو زیادہ آکسیجن کی ضرورت ہوتی ہے، تو ریسپریشن کا",
+          "stemUr": "سخت ورزش کرتے وقت ہمارے مسلز کو زیادہ آکسیجن کی ضرورت ہوتی ہے، تو ریسپریشن کا ریٹ ہوتا ہے:",
           "optionsEn": [
             "Increase",
             "Decrease",
@@ -9057,7 +9057,7 @@
         {
           "number": 75,
           "stemEn": "Which organ system in animal is responsible for breaking down food and absorbing nutrients?",
-          "stemUr": "ہے؟جانوروں میں کون سا آرگن سسٹم خوراک کو توڑنے اور غذائی اجزاء کو جذب کرنے کا ذمہ دار",
+          "stemUr": "جانوروں میں کون سا آرگن سسٹم خوراک کو توڑنے اور غذائی اجزاء کو جذب کرنے کا ذمہ دار ہے؟",
           "optionsEn": [
             "Circulatory system",
             "Digestive system",
@@ -9285,7 +9285,7 @@
         {
           "number": 87,
           "stemEn": "The smallest unit having characteristics of life that can carry out life activities and reproduce is:",
-          "stemUr": "اور تولید کر سکتی ہے:زندگی کی خصوصیات رکھنے والی سب سے چھوٹی اکائی جو زندگی کی سرگرمیاں سرانجام دے سکتی",
+          "stemUr": "زندگی کی خصوصیات رکھنے والی سب سے چھوٹی اکائی جو زندگی کی سرگرمیاں سرانجام دے سکتی اور تولید کر سکتی ہے:",
           "optionsEn": [
             "Atom",
             "Molecule",
@@ -10719,7 +10719,7 @@
         {
           "number": 62,
           "stemEn": "What is the process of forming proteins from mRNA sequence?",
-          "stemUr": "mRNA سے پروٹینز بنانے کا عمل کیا ہے۔سنتسنت",
+          "stemUr": "mRNA سے پروٹینز بنانے کا عمل کیا ہے۔",
           "optionsEn": [
             "Transcription",
             "Translation",
@@ -11118,7 +11118,7 @@
         {
           "number": 83,
           "stemEn": "In an amino acid, the amino group, carboxyl group, hydrogen and R group are attached to a central:",
-          "stemUr": "سے جڑے ہوتے ہیں:امائنو ایسڈ میں امائنو گروپ، کاربوکسل گروپ، ہائیڈروجن اور R گروپ ایک مرکزی ایٹم",
+          "stemUr": "امائنو ایسڈ میں امائنو گروپ، کاربوکسل گروپ، ہائیڈروجن اور R گروپ ایک مرکزی ایٹم سے جڑے ہوتے ہیں:",
           "optionsEn": [
             "Carbon atom",
             "Nitrogen atom",
@@ -11488,7 +11488,7 @@
         {
           "number": 2,
           "stemEn": "What can happen if an enzyme is exposed to a temperature that is higher than its optimal temperature? Enzyme's shape willEnzyme will speed up the",
-          "stemUr": "زیادہ ہو؟کیا ہو سکتا ہے اگر ایک اینزائم کا ایسے ٹمپریچر کا سامنا کرنا پڑے جو اس کے آپٹیمم ٹمپریچر سے",
+          "stemUr": "کیا ہو سکتا ہے اگر ایک اینزائم کا ایسے ٹمپریچر کا سامنا کرنا پڑے جو اس کے آپٹیمم ٹمپریچر سے زیادہ ہو؟",
           "optionsEn": [
             "Enzyme activity rate will increase.",
             "change, potentially reducing its activity.",
@@ -11564,7 +11564,7 @@
         {
           "number": 6,
           "stemEn": "An enzyme works best at a pH of 7.4. It is placed in an acidic solution with a pH of 4.0. How will this affect the enzyme? The active site will beThe enzyme will catalyseThe substrate will become",
-          "stemUr": "میں رکھا جاتا ہے۔ یہ قدم اینزائم کو کس طرح متاثر کرے گا؟ایک اینزائم 7.4 کے pH پر بہترین کام کرتا ہے۔ اسے 4.0 کے pH والے تیزابی محلول",
+          "stemUr": "ایک اینزائم 7.4 کے pH پر بہترین کام کرتا ہے۔ اسے 4.0 کے pH والے تیزابی محلول میں رکھا جاتا ہے۔ یہ قدم اینزائم کو کس طرح متاثر کرے گا؟",
           "optionsEn": [
             "modified, reducing substrate binding.",
             "reactions faster due to increased H ions.",
@@ -11640,7 +11640,7 @@
         {
           "number": 10,
           "stemEn": "How does an increase in substrate concentration affect the rate of an enzyme-catalyzed reaction?",
-          "stemUr": "ہے؟سبسٹریٹ کی کنسنٹریشن میں اضافہ اینزائمز-کیٹالالزڈ ری ایکشن کی رفتار کی کیسے متاثر کرتا",
+          "stemUr": "سبسٹریٹ کی کنسنٹریشن میں اضافہ اینزائمز-کیٹالالزڈ ری ایکشن کی رفتار کی کیسے متاثر کرتا ہے؟",
           "optionsEn": [
             "It slows down the reaction",
             "It accelerates the rate of reaction",
@@ -12172,7 +12172,7 @@
         {
           "number": 38,
           "stemEn": "What is the phenomenon called when certain substances bind to enzymes and decrease their activity?",
-          "stemUr": "کو روک دیتے ہیں:اس منظر کو کیا کہاجاتا ہےجب مخصوص مادے اینزائمز کے ساتھ جڑے ہیں اور اس کی سرگرمی",
+          "stemUr": "اس منظر کو کیا کہاجاتا ہےجب مخصوص مادے اینزائمز کے ساتھ جڑے ہیں اور اس کی سرگرمی کو روک دیتے ہیں:",
           "optionsEn": [
             "Enzyme activation",
             "Enzyme inhibition",
@@ -12533,7 +12533,7 @@
         {
           "number": 57,
           "stemEn": "Organic cofactors that loosely bind to the enzyme and may be released during the reaction are:",
-          "stemUr": "ہیں:وہ نامیاتی کوفیکٹرز جو انزائم کے ساتھ ڈھیلے جڑتے ہیں اور ری ایکشن کے دوران الگ ہو سکتے",
+          "stemUr": "وہ نامیاتی کوفیکٹرز جو انزائم کے ساتھ ڈھیلے جڑتے ہیں اور ری ایکشن کے دوران الگ ہو سکتے ہیں:",
           "optionsEn": [
             "Coenzymes",
             "Prosthetic groups",
@@ -12571,7 +12571,7 @@
         {
           "number": 59,
           "stemEn": "The catalytic region on enzyme recognize and binds the substrate and carries the reaction. This region is called as:",
-          "stemUr": "ہے:اینزائم کے مالیکیول کا وہ حصہ جو سبسٹریٹ کی پہچان کرتا ہےاور اس کے ساتھ جڑ جاتا ہے کہلاتا",
+          "stemUr": "اینزائم کے مالیکیول کا وہ حصہ جو سبسٹریٹ کی پہچان کرتا ہےاور اس کے ساتھ جڑ جاتا ہے کہلاتا ہے:",
           "optionsEn": [
             "Cofactor",
             "Activator",
@@ -12666,7 +12666,7 @@
         {
           "number": 64,
           "stemEn": "Emil Fischer, who proposed the Lock and Key model, was a chemist from which country?",
-          "stemUr": "لاک اینڈ کی ماڈل تجویز کرنے والے ایمل فشر کا تعلق کس ملک سے تھا؟ٹٹٹنٹ",
+          "stemUr": "لاک اینڈ کی ماڈل تجویز کرنے والے ایمل فشر کا تعلق کس ملک سے تھا؟",
           "optionsEn": [
             "Germany",
             "America",
@@ -12685,7 +12685,7 @@
         {
           "number": 65,
           "stemEn": "What is the term used to describe the loss of an enzymes globular structure due to high temperature?",
-          "stemUr": "لیے استعمال ہونے والی اصطلاح کیا ہے؟اعلی درجہ حرارت کی وجہ سے انزائمز کے گلوب جیسی ساخت کے نقصان کو بیان کرنے کے",
+          "stemUr": "اعلی درجہ حرارت کی وجہ سے انزائمز کے گلوب جیسی ساخت کے نقصان کو بیان کرنے کے لیے استعمال ہونے والی اصطلاح کیا ہے؟",
           "optionsEn": [
             "Ionization",
             "Denaturation",
@@ -12723,7 +12723,7 @@
         {
           "number": 67,
           "stemEn": "What type of structure do enzymes have?",
-          "stemUr": "اینزائم کی ساخت کس قسم کی ہوتی ہے؟سنتسنت",
+          "stemUr": "اینزائم کی ساخت کس قسم کی ہوتی ہے؟",
           "optionsEn": [
             "Linear structure",
             "Three-dimensional globular structure",
@@ -12780,7 +12780,7 @@
         {
           "number": 70,
           "stemEn": "What is the term used when all active sites of an enzyme are occupied by substrate molecules?",
-          "stemUr": "قبضہ ہوتا ہے؟کیا اصطلاح استعمال کی جاتی ہے جب ایک انزائم کی تمام فعال جگہوں پر سبسٹریٹ مالیکیولز کا",
+          "stemUr": "کیا اصطلاح استعمال کی جاتی ہے جب ایک انزائم کی تمام فعال جگہوں پر سبسٹریٹ مالیکیولز کا قبضہ ہوتا ہے؟",
           "optionsEn": [
             "Denaturation",
             "Saturation",
@@ -13606,7 +13606,7 @@
         {
           "number": 15,
           "stemEn": "Which of the following processes is used by plants to release oxygen during photosynthesis?",
-          "stemUr": "دوران آکسیجن بنانے کےلیے استعمال ہوتے ہیں؟مندرجہ ذیل میں سے کونسا عمل پودے میں فوٹو سینتھی سیز کرنے کے عمل کے",
+          "stemUr": "مندرجہ ذیل میں سے کونسا عمل پودے میں فوٹو سینتھی سیز کرنے کے عمل کے دوران آکسیجن بنانے کےلیے استعمال ہوتے ہیں؟",
           "optionsEn": [
             "Intake of water",
             "CO2 Intake of",
@@ -13834,7 +13834,7 @@
         {
           "number": 27,
           "stemEn": "The 3-carbon compounds in dark reactions are reduced using ATP and hydrogen from:",
-          "stemUr": "ہائیڈروجن کے ذریعے ریڈیوس ہوتے ہیں:ڈارک ری ایکشنز میں -3کاربن مرکبات ATP اور ______ سے حاصل ہونے والی",
+          "stemUr": "ڈارک ری ایکشنز میں -3کاربن مرکبات ATP اور ______ سے حاصل ہونے والی ہائیڈروجن کے ذریعے ریڈیوس ہوتے ہیں:",
           "optionsEn": [
             "FADH2",
             "Water",
@@ -13967,7 +13967,7 @@
         {
           "number": 34,
           "stemEn": "When ATP loses one phosphate group, it becomes:",
-          "stemUr": "جب ATP ایک فاسفیٹ گروپ کھو دیتا ہے تو بن جاتا ہے:سنتنٹش",
+          "stemUr": "جب ATP ایک فاسفیٹ گروپ کھو دیتا ہے تو بن جاتا ہے:",
           "optionsEn": [
             "ADP",
             "AMP",
@@ -14119,7 +14119,7 @@
         {
           "number": 42,
           "stemEn": "The energy of high-energy electrons released from pigments is used for the formation of ATP and for:",
-          "stemUr": "کے لیے استعمال ہوتی ہے:پگمنٹس سے خارج ہونے والے ہائی انرجی الیکٹرانز کی انرجی ATP بنانے اور ______",
+          "stemUr": "پگمنٹس سے خارج ہونے والے ہائی انرجی الیکٹرانز کی انرجی ATP بنانے اور ______ کے لیے استعمال ہوتی ہے:",
           "optionsEn": [
             "Splitting glucose",
             "Forming lactic acid",
@@ -14461,7 +14461,7 @@
         {
           "number": 60,
           "stemEn": "Energy released when electrons pass from higher to lower energy level in the electron transport chain is used to produce:",
-          "stemUr": "انرجی سے بنتا ہے:الیکٹران ٹرانسپورٹ چین میں الیکٹرانز کے بلند سے کم انرجی لیول پر جانے سے خارج ہونے والی",
+          "stemUr": "الیکٹران ٹرانسپورٹ چین میں الیکٹرانز کے بلند سے کم انرجی لیول پر جانے سے خارج ہونے والی انرجی سے بنتا ہے:",
           "optionsEn": [
             "Glucose",
             "Oxygen",
@@ -14765,7 +14765,7 @@
         {
           "number": 76,
           "stemEn": "Organisms convert the energy they obtain into usable chemical energy stored in molecules like:",
-          "stemUr": "کرتے ہیں، ان کی مثال ہے:جاندار حاصل کردہ انرجی کو قابلِ استعمال کیمیائی انرجی میں تبدیل کر کے جن مالیکیولز میں ذخیرہ",
+          "stemUr": "جاندار حاصل کردہ انرجی کو قابلِ استعمال کیمیائی انرجی میں تبدیل کر کے جن مالیکیولز میں ذخیرہ کرتے ہیں، ان کی مثال ہے:",
           "optionsEn": [
             "ATP",
             "DNA",
@@ -15686,7 +15686,7 @@
         {
           "number": 24,
           "stemEn": "Storage tissues such as roots can act as:",
-          "stemUr": "ذخیرہ کرنے والے ٹشوز جیسے جڑیں کام کر سکتے ہیں:ٹشسنت",
+          "stemUr": "ذخیرہ کرنے والے ٹشوز جیسے جڑیں کام کر سکتے ہیں:",
           "optionsEn": [
             "Source only",
             "Sink only",
@@ -15743,7 +15743,7 @@
         {
           "number": 27,
           "stemEn": "The movement of molecules across cell membrane from higher to lower concentration without using energy is called:",
-          "stemUr": "حرکت کہلاتی ہے:زیادہ ارتکاز سے کم ارتکاز کی جانب انرجی استعمال کیے بغیر سیل ممبرین کے پار مالیکیولز کی",
+          "stemUr": "زیادہ ارتکاز سے کم ارتکاز کی جانب انرجی استعمال کیے بغیر سیل ممبرین کے پار مالیکیولز کی حرکت کہلاتی ہے:",
           "optionsEn": [
             "Active transport",
             "Passive transport",
@@ -15914,7 +15914,7 @@
         {
           "number": 36,
           "stemEn": "Which of the following are ways hydrophytes adapt to osmotic conditions?",
-          "stemUr": "مطابق ڈھلتےہیں:مندرجہ ذیل میں سے کونسے طریقے ہیں جن سے ہائیڈروفائٹس اوسموٹک حالات کے",
+          "stemUr": "مندرجہ ذیل میں سے کونسے طریقے ہیں جن سے ہائیڈروفائٹس اوسموٹک حالات کے مطابق ڈھلتےہیں:",
           "optionsEn": [
             "Developing deep roots",
             "Having thick cuticle",
@@ -16636,7 +16636,7 @@
         {
           "number": 74,
           "stemEn": "Which micronutrient is necessary for photosynthesis and activates many enzymes?",
-          "stemUr": "ہے؟کون سا مائیکرو نیوٹرینٹ فوٹو سنتھیسز کے لیے ضروری ہے اور بہت سے انزائمز کو متحرک کرتانٹ",
+          "stemUr": "کون سا مائیکرو نیوٹرینٹ فوٹو سنتھیسز کے لیے ضروری ہے اور بہت سے انزائمز کو متحرک کرتانٹ ہے؟",
           "optionsEn": [
             "Iron",
             "Nickel",
@@ -16959,7 +16959,7 @@
         {
           "number": 91,
           "stemEn": "The broad zone of cells just inside the epidermis of root is:",
-          "stemUr": "جڑ کی ایپی ڈرمس کے فورااً اندر سیلز کا چوڑا حصہ ہے:نٹشسنت",
+          "stemUr": "جڑ کی ایپی ڈرمس کے فورااً اندر سیلز کا چوڑا حصہ ہے:",
           "optionsEn": [
             "Cortex",
             "Pericycle",
@@ -17215,7 +17215,7 @@
         {
           "number": 4,
           "stemEn": "Which part of the flower is responsible for producing pollen?",
-          "stemUr": "پھول کا کون سا حصہ پولن پیدا کرنے کا ذمہ دار ہے؟یگنٹش",
+          "stemUr": "پھول کا کون سا حصہ پولن پیدا کرنے کا ذمہ دار ہے؟",
           "optionsEn": [
             "Stigma",
             "Anther",
@@ -17234,7 +17234,7 @@
         {
           "number": 5,
           "stemEn": "Which plant propagates through tubers?",
-          "stemUr": "کون سا پودا ٹیوبرز کے ذریعے نسل بڑھاتا ہے؟پیٹلنت",
+          "stemUr": "کون سا پودا ٹیوبرز کے ذریعے نسل بڑھاتا ہے؟",
           "optionsEn": [
             "Onion",
             "Potato",
@@ -17348,7 +17348,7 @@
         {
           "number": 11,
           "stemEn": "Which of the following organisms commonly reproduce by binary fission?",
-          "stemUr": "ہیں؟مندرجہ ذیل میں سے کون سا جاندار عام طور پر بائنری فسشںن کے ذریعہ ری پروڈکشن کرتے",
+          "stemUr": "مندرجہ ذیل میں سے کون سا جاندار عام طور پر بائنری فسشںن کے ذریعہ ری پروڈکشن کرتے ہیں؟",
           "optionsEn": [
             "Yeast",
             "Bacteria",
@@ -17576,7 +17576,7 @@
         {
           "number": 23,
           "stemEn": "The transfer of pollen from the anther to the stigma of the same flower or another flower on the same plant is called:",
-          "stemUr": "ہے:پولن کا اینتھر سے اسی پھول یا اسی پودے کے دوسرے پھول کے سٹگما تک منتقل ہونا کہلاتا",
+          "stemUr": "پولن کا اینتھر سے اسی پھول یا اسی پودے کے دوسرے پھول کے سٹگما تک منتقل ہونا کہلاتا ہے:",
           "optionsEn": [
             "Cross-pollination",
             "Self-pollination",
@@ -18108,7 +18108,7 @@
         {
           "number": 51,
           "stemEn": "A very short underground stem having buds and fleshy leaves is called:",
-          "stemUr": "بڈز اور گودے دار پتوں والا زیرِ زمین بہت چھوٹا تنا کہلاتا ہے:ٹسٹسن",
+          "stemUr": "بڈز اور گودے دار پتوں والا زیرِ زمین بہت چھوٹا تنا کہلاتا ہے:",
           "optionsEn": [
             "Corm",
             "Tuber",
@@ -18355,7 +18355,7 @@
         {
           "number": 64,
           "stemEn": "Plants produced by vegetative propagation are equally prone to the same diseases because they:",
-          "stemUr": "کیونکہ وہ:ویجیٹیٹو پروپیگیسشںن سے پیدا ہونے والے پودے ایک جیسی بیماریوں کا یکساں شکار ہوتے ہیں",
+          "stemUr": "ویجیٹیٹو پروپیگیسشںن سے پیدا ہونے والے پودے ایک جیسی بیماریوں کا یکساں شکار ہوتے ہیں کیونکہ وہ:",
           "optionsEn": [
             "Grow very fast",
             "Have no roots",
@@ -18412,7 +18412,7 @@
         {
           "number": 67,
           "stemEn": "In which one of the following method of artificial vegetative propagation, a new plant can be grown on another plant?",
-          "stemUr": "دوسرے پودے پر اگایا جاتا ہے:مصنوعی ویجی ٹیٹو پروپیگیسشںن کے مندرجہ ذیل طریقوں میں سے کس میں ایک نئے پودے کون",
+          "stemUr": "مصنوعی ویجی ٹیٹو پروپیگیسشںن کے مندرجہ ذیل طریقوں میں سے کس میں ایک نئے پودے کون دوسرے پودے پر اگایا جاتا ہے:",
           "optionsEn": [
             "Cutting",
             "Tissue culturing",
@@ -18583,7 +18583,7 @@
         {
           "number": 76,
           "stemEn": "Zygote in flowering plants develops into:",
-          "stemUr": "پھولدار پودوں میں زائیگوٹ بنتا ہے:شیگنٹش",
+          "stemUr": "پھولدار پودوں میں زائیگوٹ بنتا ہے:",
           "optionsEn": [
             "Endosperm",
             "Embryo",
@@ -18678,7 +18678,7 @@
         {
           "number": 81,
           "stemEn": "What is the function of sporangia in fungi?",
-          "stemUr": "فنجائی میں سپورینجیا کا کام کیا ہے؟ٹپسٹل",
+          "stemUr": "فنجائی میں سپورینجیا کا کام کیا ہے؟",
           "optionsEn": [
             "Producing spores",
             "Absorbing nutrients",

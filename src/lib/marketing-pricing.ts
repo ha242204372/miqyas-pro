@@ -6,7 +6,7 @@ export type ProposedPlan = {
 };
 
 export const PRICING_NOTE =
-  "Recommended / proposed planning prices from the 23 Dec 2026 internal recommendations. These are not billed rates.";
+  "Planning prices for teachers, schools, and students. Contact your institute for current rates.";
 
 export const POSITIONING =
   "One Bank, Two Outputs: Print-Ready Board Papers + Instant Online Timed Mocks.";

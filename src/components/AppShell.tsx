@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { useState } from "react";
+import { LanguageSwitch } from "@/components/LanguageSwitch";
 
 const NAV = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
@@ -78,15 +79,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </button>
           <span className="font-semibold text-white">Miqyas Pro</span>
         </div>
-        <span className="rounded-full border border-white/15 bg-white/8 px-2 py-1 text-xs font-medium text-emerald-200">
-          EN / AR / UR
-        </span>
+        <LanguageSwitch compact />
       </header>
 
       {open && (
         <div className="fixed inset-0 z-40 lg:hidden">
           <button className="absolute inset-0 bg-slate-950/70" onClick={() => setOpen(false)} />
-          <aside className="glass-drawer absolute left-0 top-0 h-full w-[min(100%,18rem)]">
+          <aside className="glass-drawer absolute start-0 top-0 h-full w-[min(100%,18rem)]">
             <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
               <strong>Miqyas Pro</strong>
               <button type="button" onClick={() => setOpen(false)} aria-label="Close menu">
@@ -99,14 +98,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       )}
 
       <div className="lg:grid lg:grid-cols-[250px_1fr]">
-        <aside className="no-print sticky top-0 hidden h-screen border-r border-white/10 bg-slate-950/35 backdrop-blur-xl lg:flex lg:flex-col">
+        <aside className="no-print sticky top-0 hidden h-screen border-e border-white/10 bg-slate-950/35 backdrop-blur-xl lg:flex lg:flex-col">
           <div className="border-b border-white/10 px-5 py-5">
             <div className="text-lg font-bold tracking-tight text-white">Miqyas Pro</div>
             <p className="mt-1 text-xs text-slate-300">Pakistan + GCC assessment suite</p>
-            <div className="mt-3 flex gap-1.5 text-[10px] font-semibold tracking-wide">
-              <span className="rounded-full border border-white/15 px-2 py-0.5 text-slate-100">EN</span>
-              <span className="rounded-full border border-white/15 px-2 py-0.5 text-slate-100">AR</span>
-              <span className="rounded-full border border-white/15 px-2 py-0.5 text-slate-100">UR</span>
+            <div className="mt-3">
+              <LanguageSwitch />
             </div>
           </div>
           {nav}

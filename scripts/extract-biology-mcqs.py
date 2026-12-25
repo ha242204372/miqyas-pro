@@ -266,6 +266,16 @@ def latinish(text: str) -> bool:
     return bool(stripped) and all(ord(char) < 128 for char in stripped)
 
 
+def join_urdu_lines(runs: list[dict]) -> str:
+    """Join wrapped Urdu lines from top to bottom.
+
+    Each visual line is already in logical order. Reading the lower continuation
+    line first prepends the end of the sentence, which is the wrap bug.
+    """
+    parts = [join_urdu(line) for line in cluster_lines(runs, 4.2)]
+    return re.sub(r"\s+", " ", " ".join(part for part in parts if part)).strip()
+
+
 def join_urdu(runs: list[dict]) -> str:
     ordered = sorted(runs, key=lambda run: run["order"], reverse=True)
     # Latin acronyms inside the Urdu font are painted left to right. Stream reversal
@@ -602,7 +612,7 @@ def extract_chapter(number: int) -> dict:
             questions[n] = {
                 "number": n,
                 "stemEn": stem_en,
-                "stemUr": re.sub(r"([؟:۔])[\u0600-\u06FF]{1,4}$", r"\1", join_urdu(stem_urdu_runs)).strip(),
+                "stemUr": re.sub(r"([؟:۔])[\u0600-\u06FF]{1,4}$", r"\1", join_urdu_lines(stem_urdu_runs)).strip(),
                 "optionsEn": options_en,
                 "optionsUr": options_ur,
                 "answer": key[n],

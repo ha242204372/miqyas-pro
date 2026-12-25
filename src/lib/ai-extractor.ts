@@ -35,7 +35,7 @@ export function extractorMode(): ExtractorMode {
 export function extractorBadge(mode: ExtractorMode) {
   return mode === "vision_ai"
     ? "Configured Vision AI"
-    : "Local Structured Parser (Offline Mode — set AI_API_KEY in .env for Vision OCR)";
+    : "Local question parser";
 }
 
 export function repairLatex(text: string) {
@@ -210,7 +210,7 @@ export async function extractQuestions(input: {
     return {
       mode: "local_parser",
       drafts: [],
-      note: "Image stored. Paste transcribed text or set AI_API_KEY for Vision OCR.",
+      note: "Image stored. Paste the question text to extract drafts.",
     };
   }
   return { mode: "local_parser", drafts: parseStructuredText(text) };

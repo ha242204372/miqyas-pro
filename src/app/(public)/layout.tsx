@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PublicAuthLink } from "@/components/PublicAuthLink";
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -27,9 +28,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
             <Link href="/tools" className="btn-ghost px-3 py-1.5">
               Teacher Tools
             </Link>
-            <Link href="/login" className="btn-primary px-3 py-1.5">
-              Institute login
-            </Link>
+            <PublicAuthLink />
           </nav>
         </div>
       </header>
