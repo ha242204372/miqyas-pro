@@ -311,19 +311,47 @@ function linesFromText(rawText: string): PdfExtractLine[] {
     .filter((line) => line.text);
 }
 
-type ColumnBand = { anchors: number[]; arabic: boolean };
+type ColumnBand = { anchors: { index: number; x: number }[]; arabic: boolean };
 
-function columnIndex(x: number, anchors: number[]) {
-  let best = 0;
-  let distance = Number.POSITIVE_INFINITY;
-  anchors.forEach((anchor, index) => {
-    const delta = Math.abs(x - anchor);
-    if (delta < distance) {
-      distance = delta;
-      best = index;
+function columnIndex(x: number, anchors: { index: number; x: number }[]) {
+  const ordered = anchors.slice().sort((a, b) => a.x - b.x);
+  if (!ordered.length) return 0;
+  for (let i = 0; i < ordered.length; i += 1) {
+    const left = i === 0 ? Number.NEGATIVE_INFINITY : (ordered[i - 1].x + ordered[i].x) / 2;
+    const right = i === ordered.length - 1 ? Number.POSITIVE_INFINITY : (ordered[i].x + ordered[i + 1].x) / 2;
+    if (x >= left && x < right) return ordered[i].index;
+  }
+  return ordered[ordered.length - 1].index;
+}
+
+function markerX(line: PdfExtractLine, index: number) {
+  const letter = OPTION_LETTERS[index];
+  const marker = line.spans.find((span) => new RegExp(`\\(?\\s*${letter}\\s*\\)`, "i").test(span.text));
+  return marker?.x ?? line.spans[0]?.x ?? index;
+}
+
+function joinLineText(spans: PdfSpan[], fallback: string) {
+  if (!spans.length) return fallback;
+  const joined = spans.map((span) => span.text).join(" ");
+  return cleanPdfText(joined).replace(/[ \t]+/g, " ").trim();
+}
+
+function mergeOptionRows(lines: PdfExtractLine[]) {
+  const rows: PdfExtractLine[] = [];
+  for (const line of lines) {
+    const current = rows[rows.length - 1];
+    const sameRow = current && line.y && current.y && Math.abs(line.y - current.y) <= 3.6;
+    if (!sameRow || !current) {
+      rows.push({ ...line, spans: [...line.spans] });
+      continue;
     }
-  });
-  return best;
+    const arabicOnly = isArabic(`${current.text} ${line.text}`) && !isLatin(`${current.text} ${line.text}`);
+    // Keep Nastaleeq span order. Only left-to-right option rows are ordered by x.
+    const spans = arabicOnly ? [...current.spans, ...line.spans] : [...current.spans, ...line.spans].sort((a, b) => a.x - b.x);
+    current.spans = spans;
+    current.text = joinLineText(spans, `${current.text} ${line.text}`);
+  }
+  return rows;
 }
 
 export function parseMcqLines(source: PdfExtractLine[], smartSyllabus = "ptb-alp-2026"): PdfMcqRow[] {
@@ -341,6 +369,9 @@ export function parseMcqLines(source: PdfExtractLine[], smartSyllabus = "ptb-alp
     }
     if (!isHeaderOrFooter(line.text)) lines.push(line);
   }
+  const mergedLines = mergeOptionRows(lines);
+  lines.length = 0;
+  lines.push(...mergedLines);
 
   const answerKey = parseAnswerKeyText(lines.map((line) => line.text).join("\n"));
   const blocks: { number: number; lines: PdfExtractLine[] }[] = [];
@@ -350,6 +381,7 @@ export function parseMcqLines(source: PdfExtractLine[], smartSyllabus = "ptb-alp
 
   for (const line of lines) {
     if (stopped) break;
+    if (isOmrLine(line.text)) break;
     if (/^answer\s*key\b/i.test(line.text)) break;
     if (isSectionBreak(line.text) && current) {
       blocks.push(current);
@@ -388,7 +420,7 @@ export function parseMcqLines(source: PdfExtractLine[], smartSyllabus = "ptb-alp
         const target = arabic ? optionsUr : optionsEn;
         if (target[index] && !append) {
           const reason = `Question ${block.number}: option ${OPTION_LETTERS[index]} appeared more than once.`;
-        if (!reasons.includes(reason)) reasons.push(reason);
+          if (!reasons.includes(reason)) reasons.push(reason);
           return;
         }
         target[index] = append && target[index] ? `${target[index]} ${cleaned}` : cleaned;
@@ -407,10 +439,7 @@ export function parseMcqLines(source: PdfExtractLine[], smartSyllabus = "ptb-alp
         const inline = splitInlineOptions(line.text);
         if (inline) {
           const arabic = isArabic(line.text) && !isLatin(line.text.replace(/\(?[A-D]\)?/gi, ""));
-          const anchors = inline.map((hit) => {
-            const marker = line.spans.find((span) => new RegExp(`\\(?\\s*${OPTION_LETTERS[hit.index]}\\s*\\)`, "i").test(span.text));
-            return marker?.x ?? hit.index;
-          });
+          const anchors = inline.map((hit) => ({ index: hit.index, x: markerX(line, hit.index) }));
           columns = { anchors, arabic };
           for (const hit of inline) assignOption(hit.index, hit.text, arabic || isArabic(hit.text));
           pendingLetter = null;
@@ -419,15 +448,19 @@ export function parseMcqLines(source: PdfExtractLine[], smartSyllabus = "ptb-alp
 
         const single = parseSingleOption(line.text);
         if (single) {
-          assignOption(single.index, single.text, isArabic(single.text) && !isLatin(single.text));
-          columns = null;
+          const arabic = isArabic(single.text) && !isLatin(single.text);
+          assignOption(single.index, single.text, arabic);
+          const anchors: { index: number; x: number }[] = columns?.anchors.filter((anchor) => anchor.index !== single.index) ?? [];
+          anchors.push({ index: single.index, x: markerX(line, single.index) });
+          columns = { anchors, arabic: Boolean(columns?.arabic || arabic) };
           pendingLetter = null;
           continue;
         }
 
-        if (columns && line.spans.length > 0 && !questionStart(line.text, block.number + 1)) {
+        if (columns && !questionStart(line.text, block.number + 1) && !/^answer\s*key\b/i.test(line.text)) {
+          const spans = line.spans.length ? line.spans : [{ text: line.text, x: columns.anchors[0]?.x ?? 0, y: line.y }];
           const buckets = ["", "", "", ""];
-          for (const span of line.spans) {
+          for (const span of spans) {
             const index = columnIndex(span.x, columns.anchors);
             buckets[index] = `${buckets[index]} ${span.text}`.trim();
           }

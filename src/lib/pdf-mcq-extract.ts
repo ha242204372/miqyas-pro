@@ -114,11 +114,27 @@ function isLatin(text: string) {
   return /[A-Za-z]/.test(text);
 }
 
+function isOmrLine(text: string) {
+  const compact = text.replace(/\s+/g, " ").trim().toLowerCase();
+  if (OMR_MARKERS.some((marker) => compact.includes(marker))) return true;
+  return /\d+\s*[.)]?\s*a\s*b\s*c\s*d/i.test(compact);
+}
+
 function pageLooksLikeOmr(lines: PdfExtractLine[]) {
+  if (lines.some((line) => /\([A-D]\)/.test(line.text))) return false;
   const text = lines.map((line) => line.text).join("\n").toLowerCase();
   if (OMR_MARKERS.some((marker) => text.includes(marker))) return true;
   const bubbles = lines.filter((line) => /\d+\s*[.)]?\s*a\s*b\s*c\s*d/i.test(line.text)).length;
   return bubbles >= 4;
+}
+
+function dropOmrTail(lines: PdfExtractLine[]) {
+  const kept: PdfExtractLine[] = [];
+  for (const line of lines) {
+    if (isOmrLine(line.text)) break;
+    kept.push(line);
+  }
+  return kept;
 }
 
 function mergeActualText(lines: PdfExtractLine[], actuals: string[]) {
@@ -240,7 +256,7 @@ async function extractWithPdfJs(buffer: Buffer): Promise<ExtractedPdfText> {
         y: Number(transform[5] ?? 0),
       });
     }
-    const pageLines = groupLines(items);
+    const pageLines = dropOmrTail(groupLines(items));
     if (pageLooksLikeOmr(pageLines)) continue;
     lines.push(...pageLines);
   }
@@ -321,6 +337,6 @@ export async function extractPdfMcqText(
   allowTable = true,
 ): Promise<ExtractedPdfText> {
   const python = extractWithPython(buffer, smartSyllabus, allowTable);
-  if (python && python.pageCount > 0) return python;
+  if (process.env.MIQYAS_PDF_ENGINE !== "pdfjs" && python && python.pageCount > 0) return python;
   return extractWithPdfJs(buffer);
 }

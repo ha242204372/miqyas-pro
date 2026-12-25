@@ -84,15 +84,40 @@ def line_text(spans: list[dict]) -> str:
     return clean(" ".join(span["text"] for span in spans if span["text"]))
 
 
-def page_is_omr(page: pymupdf.Page) -> bool:
-    text = page.get_text("text").lower()
-    if any(marker in text for marker in OMR_MARKERS):
+def is_omr_line(text: str) -> bool:
+    compact = re.sub(r"\s+", " ", text).strip().lower()
+    if any(marker in compact for marker in OMR_MARKERS):
         return True
-    bubble_lines = 0
-    for line in text.splitlines():
-        if re.search(r"\d+\s*[.)]?\s*a\s*b\s*c\s*d", line, flags=re.I):
-            bubble_lines += 1
+    return bool(re.search(r"\d+\s*[.)]?\s*a\s*b\s*c\s*d", compact))
+
+
+def page_is_omr(page: pymupdf.Page) -> bool:
+    text = page.get_text("text")
+    has_questions = bool(re.search(r"\([A-D]\)", text))
+    if has_questions:
+        return False
+    lowered = text.lower()
+    if any(marker in lowered for marker in OMR_MARKERS):
+        return True
+    bubble_lines = sum(1 for line in text.splitlines() if re.search(r"\d+\s*[.)]?\s*a\s*b\s*c\s*d", line, flags=re.I))
     return bubble_lines >= 4
+
+
+def merge_rows(lines: list[dict]) -> list[dict]:
+    rows: list[dict] = []
+    for line in lines:
+        current = rows[-1] if rows else None
+        if current and abs(float(line["y"]) - float(current["y"])) <= 3.6:
+            arabic_only = is_arabic(f"{current['text']} {line['text']}") and not is_latin(f"{current['text']} {line['text']}")
+            spans = [*current["spans"], *line["spans"]]
+            # Keep Nastaleeq order. Order only left-to-right option rows by x.
+            if not arabic_only:
+                spans = sorted(spans, key=lambda span: span["x"])
+            current["spans"] = spans
+            current["text"] = line_text(spans)
+            continue
+        rows.append({"text": line["text"], "y": line["y"], "spans": list(line["spans"])})
+    return rows
 
 
 def page_lines(page: pymupdf.Page) -> list[dict]:
@@ -113,7 +138,13 @@ def page_lines(page: pymupdf.Page) -> list[dict]:
             lines.append((y, order, {"text": text, "y": y, "spans": ordered}))
             order += 1
     lines.sort(key=lambda item: (item[0], item[1]))
-    extracted = [item[2] for item in lines]
+    extracted = merge_rows([item[2] for item in lines])
+    kept: list[dict] = []
+    for line in extracted:
+        if is_omr_line(line["text"]):
+            break
+        kept.append(line)
+    extracted = kept
     actuals = actual_lines(page)
     if not actuals:
         return extracted

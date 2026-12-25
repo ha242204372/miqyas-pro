@@ -45,6 +45,7 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
   const [parsedOk, setParsedOk] = useState(false);
   const [answerKeyFile, setAnswerKeyFile] = useState<File | null>(null);
   const [bulkKey, setBulkKey] = useState("");
+  const [parseEngine, setParseEngine] = useState("");
 
   useEffect(() => {
     const ptb = catalog.find((item) => item.slug === "ptb") ?? catalog[0];
@@ -150,6 +151,7 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
     setSummary(null);
     setRows([]);
     setParsedOk(false);
+    setParseEngine("");
     setMessage("");
     if (pdfUrl) URL.revokeObjectURL(pdfUrl);
     if (!next) {
@@ -212,6 +214,7 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
     setParsedOk(true);
     setRows(data.rows ?? []);
     setPageCount(data.pageCount ?? 1);
+    setParseEngine(data.engine ?? "");
     setMessageTone("ok");
     setMessage(
       `Parsed ${(data.rows ?? []).length} MCQ rows locally with ${data.engine}. Nothing was saved to PostgreSQL.`,
@@ -382,7 +385,13 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
       ) : null}
 
       {pdfUrl && parsedOk ? (
-        <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(280px,0.9fr)_minmax(0,1.2fr)]">
+        <div className="mt-4 space-y-3">
+          {parseEngine === "pdfjs" ? (
+            <div className="rounded-xl border border-amber-400/60 bg-amber-500/15 px-3 py-2 text-sm text-amber-100">
+              Fallback pdfjs engine was used because Python PyMuPDF was unavailable. Table-layout PDFs and Urdu Nastaleeq text may lose formatting. Install PyMuPDF with `python -m pip install pymupdf`.
+            </div>
+          ) : null}
+        <div className="grid gap-4 xl:grid-cols-[minmax(280px,0.9fr)_minmax(0,1.2fr)]">
           <div className="xl:sticky xl:top-4 xl:self-start">
             <div className="mb-2 flex items-center justify-between gap-2">
               <h3 className="font-semibold text-white">Original PDF</h3>
@@ -639,6 +648,7 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
             {blocking ? <p className="text-sm text-amber-200">Save stays blocked until invalid rows are fixed or deleted.</p> : null}
           </div>
         </div>
+      </div>
       ) : null}
     </GlassCard3D>
   );

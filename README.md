@@ -38,9 +38,12 @@ DATABASE_URL=postgresql://postgres:postgres@localhost:5432/miqyas_pro
 
 ```bash
 npm install
+python -m pip install -r requirements.txt
 npm run db:setup
 npm run dev
 ```
+
+`requirements.txt` installs PyMuPDF, which the PDF MCQ ingest parser uses for table-layout papers and Nastaleeq text. If PyMuPDF is missing, ingest falls back to pdfjs and shows a warning.
 
 Open [http://localhost:3000](http://localhost:3000).
 
