@@ -356,15 +356,79 @@ def latinish(text: str) -> bool:
     return bool(stripped) and all(ord(char) < 128 for char in stripped)
 
 
+def urdu_visual_lines(runs: list[dict]) -> list[list[dict]]:
+    """Group Nastaleeq spans into visual lines without sorting spans by y.
+
+    Same-line ligatures can sit a few points off the baseline. A second baseline
+    with several glyphs is a wrapped line, even when it is only about 8 pt lower.
+    """
+    if not runs:
+        return []
+    counts: dict[int, int] = {}
+    for run in runs:
+        key = round(run["y"])
+        counts[key] = counts.get(key, 0) + 1
+    baseline = min(counts, key=lambda y: (-counts[y], y))
+    lower = [run for run in runs if run["y"] - baseline >= 8]
+    if not lower:
+        return [runs]
+    lower_text = join_urdu(lower).strip(" ۔:")
+    substantial = any(len(run["text"].strip()) >= 3 or " " in run["text"] for run in lower)
+    continuation = lower_text in {"ہے", "ہیں", "کا", "کی", "کے", "میں", "سے", "کو", "اور", "تھا", "تھی", "گا", "گی"}
+    if not substantial and not continuation:
+        return [runs]
+    wrap_ys = sorted({round(run["y"]) for run in lower})
+    lines: dict[int, list[dict]] = {baseline: [run for run in runs if run not in lower]}
+    for y in wrap_ys:
+        lines[y] = []
+    for run in lower:
+        owner = min(wrap_ys, key=lambda y: abs(y - run["y"]))
+        lines[owner].append(run)
+    return [lines[key] for key in [baseline, *wrap_ys] if lines[key]]
+
+
+def repair_wrapped_urdu(text: str) -> str:
+    """Move a wrapped Urdu continuation from the front of the option to the end.
+
+    Single-line Nastaleeq stays in native stream order. Only a leading or
+    sentence-final continuation that was stored first is moved.
+    """
+    text = text.strip()
+    if "۔" in text[:-1]:
+        head, tail = text.split("۔", 1)
+        tail = tail.strip()
+        if len(tail) >= 8 and head.endswith(("ہے", "ہیں", "گی", "گا", "سکے")):
+            return f"{tail} {head}۔"
+    for prefix in ("ہوتے ہیں", "کرتے ہیں", "ہوتی ہے", "ہوتا ہے", "کرتا ہے", "کرتی ہے", "ہیں", "ہے"):
+        if text.startswith(prefix) and len(text) > len(prefix) + 1 and text[len(prefix)] != " ":
+            rest = text[len(prefix):].strip()
+            if rest and rest != "ن":
+                return f"{rest} {prefix}"
+    for prefix in ("ہیں", "ہے"):
+        idx = text.find(prefix)
+        if idx > 0 and idx + len(prefix) < len(text) and text[idx + len(prefix)] not in " ۔،":
+            before = text[:idx].strip()
+            after = text[idx + len(prefix):].strip()
+            if before and after:
+                return f"{after} {before} {prefix}"
+    return text
+
+
+def join_urdu_option(runs: list[dict]) -> str:
+    lines = urdu_visual_lines(runs)
+    if len(lines) <= 1:
+        return join_urdu(runs)
+    parts = [join_urdu(line) for line in lines]
+    return re.sub(r"\s+", " ", " ".join(part for part in parts if part)).strip()
+
+
 def join_urdu_lines(runs: list[dict]) -> str:
     """Join wrapped Urdu lines from top to bottom.
 
     Each visual line is already in logical order. Reading the lower continuation
     line first prepends the end of the sentence, which is the wrap bug.
     """
-    lines = cluster_lines(runs, 4.2)
-    lines.sort(key=lambda line: sum(run["y"] for run in line) / len(line))
-    parts = [join_urdu(line) for line in lines]
+    parts = [join_urdu(line) for line in cluster_lines(runs, 4.2)]
     return re.sub(r"\s+", " ", " ".join(part for part in parts if part)).strip()
 
 
@@ -391,22 +455,7 @@ def join_urdu(runs: list[dict]) -> str:
         else:
             fixed.append(ordered[index])
             index += 1
-    pieces: list[str] = []
-    prev = None
-    for run in fixed:
-        piece = run["text"]
-        if (
-            prev
-            and piece.strip()
-            and prev["text"].strip()
-            and not prev["text"].endswith(" ")
-            and not piece.startswith(" ")
-            and prev["x"] - run["x"] > 18
-        ):
-            pieces.append(" ")
-        pieces.append(piece)
-        prev = run
-    text = "".join(pieces)
+    text = "".join(run["text"] for run in fixed)
     text = text.replace("(", "\u0001").replace(")", "(").replace("\u0001", ")")
     text = re.sub(r"\s+", " ", text).strip()
     return text
@@ -692,7 +741,15 @@ def extract_chapter(number: int) -> dict:
                     and in_column(run, col)
                     and not (run["x"] > 390 and run["y"] >= next_y - 2)
                 ]
-                urdu_option = join_urdu_lines(option_urdu)
+                option_urdu.extend(
+                    run
+                    for run in latin_runs
+                    if run["font"] == "F17"
+                    and run["text"] == "←"
+                    and letter_y + 1 <= run["y"] <= urdu_option_bottom
+                    and in_column(run, col)
+                )
+                urdu_option = repair_wrapped_urdu(join_urdu(option_urdu))
                 options_ur.append(urdu_option)
             for index_opt, urdu_option in enumerate(options_ur):
                 english_option = options_en[index_opt]
