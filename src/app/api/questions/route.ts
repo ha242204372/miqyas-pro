@@ -1,7 +1,7 @@
 import { db } from "@/db";
 import { chapters, questions } from "@/db/schema";
 import { eq } from "drizzle-orm";
-import { error, json, withUser } from "@/lib/http";
+import { error, json, readJson, withUser } from "@/lib/http";
 import { queryQuestions } from "@/lib/questions";
 import { upsertQuestionAnswer } from "@/lib/question-answers";
 import { questionTypeId } from "@/lib/catalog-refs";
@@ -29,7 +29,9 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   const auth = await withUser();
   if (auth.response) return auth.response;
-  const body = await request.json();
+  const parsed = await readJson(request);
+  if (parsed.response) return parsed.response;
+  const body = parsed.data;
   if (!body.chapterId || !body.stemEn) return error("chapterId and stemEn are required");
   const chapter = await db
     .select({

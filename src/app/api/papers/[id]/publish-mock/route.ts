@@ -2,7 +2,7 @@ import { randomBytes } from "crypto";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { mockExamQuestions, mockExams, papers } from "@/db/schema";
-import { error, json, withUser } from "@/lib/http";
+import { error, json, readJson, withUser } from "@/lib/http";
 import { getPaperById } from "@/lib/papers";
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -16,11 +16,13 @@ export async function POST(request: Request, ctx: Ctx) {
   const mcqs = (paper.questions ?? []).filter((q) => q.questionType === "mcq");
   if (!mcqs.length) return error("Online mocks require at least one MCQ");
 
-  const body = (await request.json().catch(() => ({}))) as {
+  const parsed = await readJson<{
     durationMinutes?: number;
     language?: "en" | "ar" | "ur";
     shuffleQuestions?: boolean;
-  };
+  }>(request, { allowEmpty: true });
+  if (parsed.response) return parsed.response;
+  const body = parsed.data;
 
   const language =
     body.language ??

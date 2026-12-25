@@ -2,10 +2,12 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { users } from "@/db/schema";
 import { createSession, verifyPassword } from "@/lib/auth";
-import { error, json } from "@/lib/http";
+import { error, json, readJson } from "@/lib/http";
 
 export async function POST(request: Request) {
-  const body = (await request.json()) as { email?: string; password?: string };
+  const parsed = await readJson<{ email?: string; password?: string }>(request);
+  if (parsed.response) return parsed.response;
+  const body = parsed.data;
   const email = body.email?.trim().toLowerCase();
   const password = body.password ?? "";
   if (!email || !password) return error("Email and password are required");

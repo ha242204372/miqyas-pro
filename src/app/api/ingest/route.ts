@@ -2,12 +2,15 @@ import { and, desc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { aiQuestionDrafts, knowledgeSources, questions, questionTypes } from "@/db/schema";
 import { questionTypeId } from "@/lib/catalog-refs";
+import { draftIdentity } from "@/lib/draft-identity";
+import { collapseDuplicatePendingDrafts } from "@/lib/ingest-queue";
 import { extractQuestions, extractorBadge, extractorMode, similarity } from "@/lib/ai-extractor";
-import { error, json, withUser } from "@/lib/http";
+import { error, json, readJson, withUser } from "@/lib/http";
 
 export async function GET() {
   const auth = await withUser();
   if (auth.response) return auth.response;
+  await collapseDuplicatePendingDrafts(auth.user.instituteId);
   const sources = await db
     .select()
     .from(knowledgeSources)
@@ -25,7 +28,7 @@ export async function GET() {
   for (const row of [...drafts].reverse()) {
     const draft = { ...row.draft, questionType: row.questionType };
     if (draft.status === "pending_review") {
-      const key = draft.stemEn.trim().toLowerCase();
+      const key = draftIdentity(draft.stemEn);
       if (seenPending.has(key)) continue;
       seenPending.add(key);
     }
@@ -43,7 +46,7 @@ export async function GET() {
 export async function POST(request: Request) {
   const auth = await withUser();
   if (auth.response) return auth.response;
-  const body = (await request.json()) as {
+  const parsed = await readJson<{
     title?: string;
     curriculumId?: string;
     subjectId?: string;
@@ -54,7 +57,9 @@ export async function POST(request: Request) {
     mimeType?: string;
     imageDataUrl?: string;
     text?: string;
-  };
+  }>(request);
+  if (parsed.response) return parsed.response;
+  const body = parsed.data;
   if (!body.curriculumId) return error("curriculumId is required");
   if (!body.text && !body.imageDataUrl) return error("Provide an image or pasted text");
 
@@ -81,6 +86,7 @@ export async function POST(request: Request) {
       .returning()
   )[0];
 
+  await collapseDuplicatePendingDrafts(auth.user.instituteId);
   const existing = await db.select({ id: questions.id, stemEn: questions.stemEn }).from(questions);
   const pending = await db
     .select({ draft: aiQuestionDrafts, questionType: questionTypes.code })
@@ -91,10 +97,10 @@ export async function POST(request: Request) {
   const created = [];
   const seen = new Set<string>();
   for (const draft of extracted.drafts) {
-    const stemKey = draft.stemEn.trim().toLowerCase();
+    const stemKey = draftIdentity(draft.stemEn);
     if (!stemKey || seen.has(stemKey)) continue;
     seen.add(stemKey);
-    const already = pending.find((row) => row.draft.stemEn.trim().toLowerCase() === stemKey);
+    const already = pending.find((row) => draftIdentity(row.draft.stemEn) === stemKey);
     if (already) {
       created.push({ ...already.draft, questionType: already.questionType });
       continue;

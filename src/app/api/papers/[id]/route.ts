@@ -1,7 +1,7 @@
 import { and, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import { paperQuestions, papers, questions } from "@/db/schema";
-import { error, json, withUser } from "@/lib/http";
+import { error, json, readJson, withUser } from "@/lib/http";
 import { getPaperById } from "@/lib/papers";
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -21,7 +21,9 @@ export async function PUT(request: Request, ctx: Ctx) {
   const { id } = await ctx.params;
   const existing = await getPaperById(id, auth.user.instituteId);
   if (!existing) return error("Paper not found", 404);
-  const body = await request.json();
+  const parsed = await readJson(request);
+  if (parsed.response) return parsed.response;
+  const body = parsed.data;
   const questionIds: string[] = Array.isArray(body.questionIds)
     ? body.questionIds
     : existing.questions?.map((q) => q.id) ?? [];

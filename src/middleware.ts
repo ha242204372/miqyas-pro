@@ -1,6 +1,19 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
+const PROTECTED_PAGES = [
+  "/builder",
+  "/bank",
+  "/ingest",
+  "/syllabi",
+  "/papers",
+  "/questions",
+  "/school",
+  "/settings",
+  "/mock",
+  "/dashboard",
+];
+
 const PUBLIC_PREFIXES = [
   "/login",
   "/pakistan",
@@ -41,10 +54,15 @@ export function middleware(request: NextRequest) {
     if (pathname.startsWith("/api/")) {
       return NextResponse.json({ error: "Please sign in" }, { status: 401 });
     }
-    const url = request.nextUrl.clone();
-    url.pathname = "/login";
-    url.searchParams.set("next", pathname);
-    return NextResponse.redirect(url);
+    const protectedPage =
+      pathname === "/" ||
+      PROTECTED_PAGES.some((page) => pathname === page || pathname.startsWith(`${page}/`));
+    if (protectedPage) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/login";
+      url.searchParams.set("next", pathname);
+      return NextResponse.redirect(url);
+    }
   }
 
   return NextResponse.next();

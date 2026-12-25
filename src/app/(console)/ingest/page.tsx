@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { BidiMath } from "@/components/BidiMath";
 import { GlassCard3D } from "@/components/GlassCard3D";
+import { draftIdentity } from "@/lib/draft-identity";
 import type { CatalogCurriculum } from "@/lib/types";
 
 type Draft = {
@@ -52,6 +53,7 @@ export default function IngestPage() {
   const [sources, setSources] = useState<Source[]>([]);
   const [drafts, setDrafts] = useState<Draft[]>([]);
   const [message, setMessage] = useState("");
+  const [messageTone, setMessageTone] = useState<"ok" | "error">("ok");
 
   async function load() {
     const res = await fetch("/api/ingest");
@@ -61,7 +63,7 @@ export default function IngestPage() {
     const pendingDrafts = (data.drafts ?? []).filter((d: Draft) => d.status === "pending_review");
     const unique = new Map<string, Draft>();
     for (const draft of pendingDrafts) {
-      const key = draft.stemEn.trim().toLowerCase();
+      const key = draftIdentity(draft.stemEn);
       if (!unique.has(key)) unique.set(key, draft);
     }
     setDrafts([...unique.values()]);
@@ -100,6 +102,16 @@ export default function IngestPage() {
   }
 
   async function extract() {
+    if (!text.trim() && !preview) {
+      setMessageTone("error");
+      setMessage("Paste question text or upload an image before extracting.");
+      return;
+    }
+    if (!curriculumId) {
+      setMessageTone("error");
+      setMessage("Choose a curriculum before extracting.");
+      return;
+    }
     const res = await fetch("/api/ingest", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -116,8 +128,9 @@ export default function IngestPage() {
         text,
       }),
     });
-    const data = await res.json();
-    setMessage(data.note || (res.ok ? `Extracted ${data.drafts?.length ?? 0} drafts` : data.error));
+    const data = await res.json().catch(() => ({}));
+    setMessageTone(res.ok ? "ok" : "error");
+    setMessage(data.note || (res.ok ? `Extracted ${data.drafts?.length ?? 0} drafts` : data.error || "Could not extract questions."));
     if (data.badge) setBadge(data.badge);
     await load();
   }
@@ -215,7 +228,9 @@ export default function IngestPage() {
         <button type="button" onClick={extract} className="btn-primary mt-3 px-4 py-2 text-sm">
           Extract questions
         </button>
-        {message ? <p className="mt-2 text-sm text-emerald-200">{message}</p> : null}
+        {message ? (
+          <p className={`mt-2 text-sm ${messageTone === "error" ? "text-amber-200" : "text-emerald-200"}`}>{message}</p>
+        ) : null}
       </GlassCard3D>
 
       <div className="grid gap-4 xl:grid-cols-2">

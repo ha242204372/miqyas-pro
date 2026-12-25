@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { brandingSettings, schools } from "@/db/schema";
 import { getBranding } from "@/lib/branding";
-import { error, json, withUser } from "@/lib/http";
+import { error, json, readJson, withUser } from "@/lib/http";
 
 export async function GET() {
   const auth = await withUser();
@@ -14,7 +14,9 @@ export async function PUT(request: Request) {
   const auth = await withUser();
   if (auth.response) return auth.response;
   if (auth.user.role === "student") return error("Only staff can update branding", 403);
-  const body = await request.json();
+  const parsed = await readJson(request);
+  if (parsed.response) return parsed.response;
+  const body = parsed.data;
   if (!String(body.nameEn ?? "").trim()) return error("Institute name is required");
   const watermarkOpacity = Number(body.watermarkOpacity ?? 0.07);
   if (!Number.isFinite(watermarkOpacity) || watermarkOpacity < 0 || watermarkOpacity > 0.3) {

@@ -69,6 +69,8 @@ function detectType(block: string): "mcq" | "short" | "long" {
   }
   const optionLines = block.split(/\n/).filter((line) => OPTION_RE.test(line.trim()));
   if (optionLines.length >= 2) return "mcq";
+  const inlineOptions = block.match(/(?:^|\s)[A-D][).]\s+\S/g) ?? [];
+  if (inlineOptions.length >= 2) return "mcq";
   if (/\b(short|مختصر)\b/i.test(lower)) return "short";
   return optionLines.length ? "mcq" : "short";
 }
@@ -79,7 +81,19 @@ function parseOptions(block: string) {
     const match = line.trim().match(OPTION_RE);
     if (match) options.push(repairLatex(match[1].trim()));
   }
+  if (options.length >= 2) return options;
+
+  const inline = [...block.matchAll(/(?:^|\s)([A-D])[).]\s+(.+?)(?=(?:\s+[A-D][).]\s+)|(?:\s+Answer\s*:)|$)/gi)];
+  if (inline.length >= 2) {
+    return inline.map((match) => repairLatex(match[2].trim()));
+  }
   return options;
+}
+
+function answerIndex(block: string) {
+  const match = block.match(/\bAnswer\s*:\s*([A-D])\b/i);
+  if (!match) return null;
+  return match[1].toUpperCase().charCodeAt(0) - 65;
 }
 
 function stripOptions(block: string) {
@@ -111,7 +125,9 @@ export function parseStructuredText(raw: string): ExtractedDraft[] {
     const repaired = repairLatex(block);
     const type = detectType(repaired);
     const options = type === "mcq" ? parseOptions(repaired) : [];
-    const stem = repairLatex(stripOptions(repaired) || repaired);
+    const withoutAnswer = repaired.replace(/\s+Answer\s*:\s*[A-D]\b.*$/i, "").trim();
+    const stemSource = type === "mcq" ? withoutAnswer.replace(/\s+[A-D][).]\s+.*$/i, "").trim() : withoutAnswer;
+    const stem = repairLatex(stripOptions(stemSource) || stemSource || repaired);
     const urdu = isUrdu(stem);
     const arabic = isArabic(stem);
     const marks = type === "long" ? 5 : type === "short" ? 2 : 1;
@@ -125,7 +141,7 @@ export function parseStructuredText(raw: string): ExtractedDraft[] {
       optionsEn: options.length ? options : null,
       optionsUr: urdu && options.length ? options : null,
       optionsAr: arabic && options.length ? options : null,
-      correctOptionIndex: type === "mcq" ? 0 : null,
+      correctOptionIndex: type === "mcq" ? (answerIndex(repaired) ?? 0) : null,
       latexValid: validateLatex(stem) && options.every((o) => validateLatex(o)),
     } satisfies ExtractedDraft;
   });

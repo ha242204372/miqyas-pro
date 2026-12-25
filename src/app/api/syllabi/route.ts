@@ -1,7 +1,7 @@
 import { desc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { curricula, learningOutcomes, questions, syllabusProfiles } from "@/db/schema";
-import { error, json, withUser } from "@/lib/http";
+import { error, json, readJson, withUser } from "@/lib/http";
 
 export async function GET() {
   const auth = await withUser();
@@ -28,7 +28,9 @@ export async function GET() {
 export async function POST(request: Request) {
   const auth = await withUser();
   if (auth.response) return auth.response;
-  const body = await request.json();
+  const parsed = await readJson(request);
+  if (parsed.response) return parsed.response;
+  const body = parsed.data;
   if (!body.curriculumId || !body.slug || !body.nameEn) {
     return error("curriculumId, slug and nameEn are required");
   }

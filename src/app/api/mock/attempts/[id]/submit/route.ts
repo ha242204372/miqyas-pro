@@ -10,7 +10,7 @@ import {
   questionAnswers,
   questions,
 } from "@/db/schema";
-import { error, json } from "@/lib/http";
+import { error, json, readJson } from "@/lib/http";
 import { resolveAnswer } from "@/lib/question-answers";
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -24,10 +24,12 @@ export async function POST(request: Request, ctx: Ctx) {
   const exam = (
     await db.select().from(mockExams).where(eq(mockExams.id, attempt.mockExamId)).limit(1)
   )[0];
-  const body = (await request.json()) as {
+  const parsed = await readJson<{
     answers?: { questionId: string; selectedOptionIndex: number | null; flagged?: boolean }[];
     timeSpentSeconds?: number;
-  };
+  }>(request);
+  if (parsed.response) return parsed.response;
+  const body = parsed.data;
 
   const qRows = await db
     .select({

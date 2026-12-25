@@ -9,7 +9,7 @@ import {
   syllabusProfiles,
   syllabusSchemes,
 } from "@/db/schema";
-import { error, json, withUser } from "@/lib/http";
+import { error, json, readJson, withUser } from "@/lib/http";
 import { pairingTotals, type PairingRow, type SmartRow } from "@/lib/syllabus-parser";
 
 function slugify(value: string) {
@@ -53,7 +53,9 @@ export async function GET() {
 export async function POST(request: Request) {
   const auth = await withUser();
   if (auth.response) return auth.response;
-  const body = await request.json();
+  const parsed = await readJson(request);
+  if (parsed.response) return parsed.response;
+  const body = parsed.data;
   if (!body.curriculumId || !body.nameEn) return error("curriculumId and nameEn are required");
 
   const smartRows = (body.smartRows ?? []) as SmartRow[];

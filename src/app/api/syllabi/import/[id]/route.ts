@@ -1,7 +1,7 @@
 import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { syllabusProfiles, syllabusSchemes } from "@/db/schema";
-import { error, json, withUser } from "@/lib/http";
+import { error, json, readJson, withUser } from "@/lib/http";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -17,7 +17,9 @@ export async function PUT(request: Request, ctx: Ctx) {
       .limit(1)
   )[0];
   if (!existing) return error("Scheme not found", 404);
-  const body = await request.json();
+  const parsed = await readJson(request);
+  if (parsed.response) return parsed.response;
+  const body = parsed.data;
   const updated = (
     await db
       .update(syllabusSchemes)

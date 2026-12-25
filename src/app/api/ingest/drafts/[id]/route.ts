@@ -3,7 +3,7 @@ import { db } from "@/db";
 import { aiQuestionDrafts } from "@/db/schema";
 import { validateLatex } from "@/lib/ai-extractor";
 import { questionTypeId } from "@/lib/catalog-refs";
-import { error, json, withUser } from "@/lib/http";
+import { error, json, readJson, withUser } from "@/lib/http";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -11,7 +11,9 @@ export async function PATCH(request: Request, ctx: Ctx) {
   const auth = await withUser();
   if (auth.response) return auth.response;
   const { id } = await ctx.params;
-  const body = await request.json();
+  const parsed = await readJson(request);
+  if (parsed.response) return parsed.response;
+  const body = parsed.data;
   const existing = (await db.select().from(aiQuestionDrafts).where(eq(aiQuestionDrafts.id, id)).limit(1))[0];
   if (!existing) return error("Draft not found", 404);
   const stemEn = body.stemEn ?? existing.stemEn;

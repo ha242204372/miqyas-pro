@@ -1,17 +1,19 @@
 import { db } from "@/db";
 import { syllabusProfiles } from "@/db/schema";
 import { eq } from "drizzle-orm";
-import { error, json, withUser } from "@/lib/http";
+import { error, json, readJson, withUser } from "@/lib/http";
 import { queryQuestions } from "@/lib/questions";
 
 export async function POST(request: Request) {
   const auth = await withUser();
   if (auth.response) return auth.response;
-  const body = (await request.json()) as {
+  const parsed = await readJson<{
     slug?: string;
     chapterIds?: string[];
     subjectId?: string;
-  };
+  }>(request);
+  if (parsed.response) return parsed.response;
+  const body = parsed.data;
   if (!body.slug) return error("slug is required");
   const profile = (
     await db.select().from(syllabusProfiles).where(eq(syllabusProfiles.slug, body.slug)).limit(1)

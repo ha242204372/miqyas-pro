@@ -1,18 +1,20 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { questions } from "@/db/schema";
-import { error, json, withUser } from "@/lib/http";
+import { error, json, readJson, withUser } from "@/lib/http";
 import { queryQuestions } from "@/lib/questions";
 import { questionTypeCode } from "@/lib/catalog-refs";
 
 export async function POST(request: Request) {
   const auth = await withUser();
   if (auth.response) return auth.response;
-  const body = (await request.json()) as {
+  const parsed = await readJson<{
     questionId?: string;
     selectedIds?: string[];
     syllabusTag?: string;
-  };
+  }>(request);
+  if (parsed.response) return parsed.response;
+  const body = parsed.data;
   if (!body.questionId) return error("questionId is required");
   const current = (await db.select().from(questions).where(eq(questions.id, body.questionId)).limit(1))[0];
   if (!current) return error("Question not found", 404);

@@ -3,7 +3,7 @@ import { desc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { countries, curricula, mockExamQuestions, mockExams, papers } from "@/db/schema";
 import { marketRegionSql } from "@/lib/catalog-refs";
-import { error, json, withUser } from "@/lib/http";
+import { error, json, readJson, withUser } from "@/lib/http";
 import { getPaperById } from "@/lib/papers";
 
 export async function GET() {
@@ -43,11 +43,13 @@ export async function GET() {
 export async function POST(request: Request) {
   const auth = await withUser();
   if (auth.response) return auth.response;
-  const body = (await request.json()) as {
+  const parsed = await readJson<{
     paperId?: string;
     durationMinutes?: number;
     language?: "en" | "ar" | "ur";
-  };
+  }>(request);
+  if (parsed.response) return parsed.response;
+  const body = parsed.data;
   if (!body.paperId) return error("paperId is required");
   const paper = await getPaperById(body.paperId, auth.user.instituteId);
   if (!paper) return error("Paper not found", 404);

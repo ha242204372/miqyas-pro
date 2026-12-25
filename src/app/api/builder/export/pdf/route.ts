@@ -4,7 +4,7 @@ import { chapters, countries, curricula, questionAnswers, questions, questionTyp
 import { marketRegion } from "@/lib/catalog-refs";
 import { eq } from "drizzle-orm";
 import { getBranding } from "@/lib/branding";
-import { error, withUser } from "@/lib/http";
+import { error, readJson, withUser } from "@/lib/http";
 import { findPdfBrowser, renderUrlToPdf } from "@/lib/paper-pdf";
 import { renderPaperPdfFallback } from "@/lib/paper-pdf-fallback";
 import { dropPaperPreview, storePaperPreview } from "@/lib/paper-preview-store";
@@ -18,7 +18,9 @@ export const maxDuration = 60;
 export async function POST(request: Request) {
   const auth = await withUser();
   if (auth.response) return auth.response;
-  const body = await request.json();
+  const parsed = await readJson(request);
+  if (parsed.response) return parsed.response;
+  const body = parsed.data;
   const questionIds: string[] = Array.isArray(body.questionIds) ? body.questionIds : [];
   if (!body.title || !body.curriculumId || !body.subjectId || !questionIds.length) {
     return error("Assemble a paper before downloading a PDF.");

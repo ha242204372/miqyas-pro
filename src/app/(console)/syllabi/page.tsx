@@ -252,7 +252,18 @@ export default function SyllabiPage() {
         {tab === "paste" ? (
           <div className="space-y-3">
             <textarea className="w-full rounded-xl p-3 text-sm" rows={6} value={paste} onChange={(e) => setPaste(e.target.value)} />
-            <button type="button" className="btn-primary px-4 py-2 text-sm" onClick={() => applyParsed(parseNoticeText(paste))}>
+            <button
+              type="button"
+              className="btn-primary px-4 py-2 text-sm"
+              onClick={() => {
+                const parsed = parseNoticeText(paste);
+                if (!parsed.smartRows.length && !parsed.pairingRows.length) {
+                  applyParsed(parsed, "No chapters or topics could be parsed. Paste chapter or topic text, then try Auto-Parse again.");
+                  return;
+                }
+                applyParsed(parsed);
+              }}
+            >
               Auto-Parse
             </button>
           </div>

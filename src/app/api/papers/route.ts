@@ -1,7 +1,7 @@
 import { and, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import { paperQuestions, papers, questions } from "@/db/schema";
-import { error, json, withUser } from "@/lib/http";
+import { error, json, readJson, withUser } from "@/lib/http";
 import { listPapers } from "@/lib/papers";
 
 async function uniqueTitle(instituteId: string, title: string) {
@@ -29,7 +29,9 @@ export async function GET() {
 export async function POST(request: Request) {
   const auth = await withUser();
   if (auth.response) return auth.response;
-  const body = await request.json();
+  const parsed = await readJson(request);
+  if (parsed.response) return parsed.response;
+  const body = parsed.data;
   if (!body.title || !body.curriculumId || !body.subjectId) {
     return error("title, curriculumId and subjectId are required");
   }

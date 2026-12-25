@@ -1,4 +1,4 @@
-import { error, json, withUser } from "@/lib/http";
+import { error, json, readJson, withUser } from "@/lib/http";
 import { queryQuestions } from "@/lib/questions";
 import type { QuestionDTO } from "@/lib/types";
 
@@ -29,13 +29,15 @@ function pickBalanced(pool: QuestionDTO[], type: QuestionDTO["questionType"], co
 export async function POST(request: Request) {
   const auth = await withUser();
   if (auth.response) return auth.response;
-  const body = (await request.json()) as {
+  const parsed = await readJson<{
     subjectId?: string;
     chapterIds?: string[];
     syllabusTag?: string;
     counts?: { mcq?: number; short?: number; long?: number };
     pinnedIds?: string[];
-  };
+  }>(request);
+  if (parsed.response) return parsed.response;
+  const body = parsed.data;
   if (!body.subjectId || !body.chapterIds?.length) return error("subjectId and chapterIds are required");
 
   let pool = await queryQuestions({

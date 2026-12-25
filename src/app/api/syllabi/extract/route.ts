@@ -1,4 +1,4 @@
-import { error, json, withUser } from "@/lib/http";
+import { error, json, readJson, withUser } from "@/lib/http";
 import { parseCsv, parseJson, parseNoticeText } from "@/lib/syllabus-parser";
 
 export async function POST(request: Request) {
@@ -7,8 +7,9 @@ export async function POST(request: Request) {
   const contentType = request.headers.get("content-type") || "";
 
   if (contentType.includes("application/json")) {
-    const body = await request.json();
-    const text = String(body.text ?? "");
+    const parsed = await readJson<{ text?: string }>(request);
+    if (parsed.response) return parsed.response;
+    const text = String(parsed.data.text ?? "");
     if (!text.trim()) return error("Paste syllabus text first");
     return json({ parsed: parseNoticeText(text), extractedText: text, ocr: "paste" });
   }

@@ -11,7 +11,7 @@ import {
 } from "@/db/schema";
 import { hashPassword } from "@/lib/auth";
 import { getBranding } from "@/lib/branding";
-import { error, json, withUser } from "@/lib/http";
+import { error, json, readJson, withUser } from "@/lib/http";
 
 export async function GET() {
   const auth = await withUser();
@@ -146,7 +146,9 @@ export async function POST(request: Request) {
   const auth = await withUser();
   if (auth.response) return auth.response;
   if (auth.user.role === "student") return error("Students cannot manage the school portal", 403);
-  const body = await request.json();
+  const parsed = await readJson(request);
+  if (parsed.response) return parsed.response;
+  const body = parsed.data;
 
   if (body.action === "create-user") {
     if (!body.email || !body.password || !body.fullName || !body.role) {
