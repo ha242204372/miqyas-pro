@@ -1,0 +1,3563 @@
+{
+  "generatedFrom": "official_10th_12th_schemes.json",
+  "generatedAt": "2026-12-23",
+  "source": "PECTAA official PDFs, session 2026-27 / BISE Exam 2027",
+  "notFound": {
+    "urdu_islamiat_pak_studies": "Urdu, Islamiat, Pak Studies have no text-extractable pairing scheme or ALP pages in these 4 PDFs (likely in the image-only pages).",
+    "image_only_pages": {
+      "Revised-ALP-Grade-10.pdf": "pages 7-13 and 21-26 (no text layer; content not parsed)",
+      "ALP-Grade-12.pdf": "pages 1 (CamScanner cover) and 8-18 (no text layer; content not parsed)",
+      "ALP-Pairing-Schemes-Grade-10.pdf": "none",
+      "ALP-Pairing-Schemes-Grade-12.pdf": "none"
+    }
+  },
+  "pdfLibrary": [
+    {
+      "filename": "ALP-Pairing-Schemes-Grade-9.pdf",
+      "grade": 9,
+      "category": "Pairing Scheme",
+      "pages": 17,
+      "size_mb": 2.13,
+      "sizeBytes": 2229930,
+      "href": "/official-pdfs/ALP-Pairing-Schemes-Grade-9.pdf"
+    },
+    {
+      "filename": "Revised-Smart-Syllabus-Grade-9-Nov-2026.pdf",
+      "grade": 9,
+      "category": "Smart Syllabus / ALP",
+      "pages": 32,
+      "size_mb": 4.44,
+      "sizeBytes": 4651350,
+      "href": "/official-pdfs/Revised-Smart-Syllabus-Grade-9-Nov-2026.pdf"
+    },
+    {
+      "filename": "ALP-Pairing-Schemes-Grade-10.pdf",
+      "grade": 10,
+      "category": "Pairing Scheme",
+      "pages": 40,
+      "size_mb": 2.1,
+      "sizeBytes": 2200329,
+      "href": "/official-pdfs/ALP-Pairing-Schemes-Grade-10.pdf"
+    },
+    {
+      "filename": "Revised-ALP-Grade-10-Tech.pdf",
+      "grade": 10,
+      "category": "Smart Syllabus / ALP",
+      "pages": 101,
+      "size_mb": 21.07,
+      "sizeBytes": 22094867,
+      "href": "/official-pdfs/Revised-ALP-Grade-10-Tech.pdf"
+    },
+    {
+      "filename": "Revised-ALP-Grade-10.pdf",
+      "grade": 10,
+      "category": "Smart Syllabus / ALP",
+      "pages": 79,
+      "size_mb": 23.42,
+      "sizeBytes": 24556830,
+      "href": "/official-pdfs/Revised-ALP-Grade-10.pdf"
+    },
+    {
+      "filename": "ALP-Pairing-Schemes-Grade-11.pdf",
+      "grade": 11,
+      "category": "Pairing Scheme",
+      "pages": 21,
+      "size_mb": 1.89,
+      "sizeBytes": 1978654,
+      "href": "/official-pdfs/ALP-Pairing-Schemes-Grade-11.pdf"
+    },
+    {
+      "filename": "ALP-Grade-11.pdf",
+      "grade": 11,
+      "category": "Smart Syllabus / ALP",
+      "pages": 71,
+      "size_mb": 8.45,
+      "sizeBytes": 8855415,
+      "href": "/official-pdfs/ALP-Grade-11.pdf"
+    },
+    {
+      "filename": "ALP-Pairing-Schemes-Grade-12.pdf",
+      "grade": 12,
+      "category": "Pairing Scheme",
+      "pages": 10,
+      "size_mb": 0.57,
+      "sizeBytes": 599402,
+      "href": "/official-pdfs/ALP-Pairing-Schemes-Grade-12.pdf"
+    },
+    {
+      "filename": "ALP-Grade-12.pdf",
+      "grade": 12,
+      "category": "Smart Syllabus / ALP",
+      "pages": 65,
+      "size_mb": 6.62,
+      "sizeBytes": 6940323,
+      "href": "/official-pdfs/ALP-Grade-12.pdf"
+    }
+  ],
+  "presets": [
+    {
+      "id": "pectaa-10-physics-pairing-2027",
+      "name": "PECTAA 10th Physics Pairing Scheme 2027",
+      "group": "10th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "10",
+      "subjectSlug": "physics",
+      "academicYear": "2027",
+      "sourceUrl": "/official-pdfs/ALP-Pairing-Schemes-Grade-10.pdf",
+      "notification": "PECTAA ALP pairing scheme Grade-10 session 2026-27 / BISE Exam 2027",
+      "notes": "Q1 12 MCQs; Q2-Q4 attempt 5/8 each (2 marks); attempt 2/3 long (9 marks) | Time: 2 hours | Source PDF: ALP-Pairing-Schemes-Grade-10.pdf pages [4] | Long pairings: Q5 10-13 (any) / 10-13 (different chapter from part a) (4+5); Q6 14-17 (any) / 14-17 (different chapter) (4+5); Q7 18-21 (any) / 18-21 (different chapter) (4+5)",
+      "totalMarks": 60,
+      "smartRows": [],
+      "pairingRows": [
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Thermal Physics",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q5",
+          "marks": 0
+        },
+        {
+          "chapterNo": 11,
+          "chapterTitle": "Transfer of Thermal Energy",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q5",
+          "marks": 0
+        },
+        {
+          "chapterNo": 12,
+          "chapterTitle": "Waves",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q5",
+          "marks": 0
+        },
+        {
+          "chapterNo": 13,
+          "chapterTitle": "Sound",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q5",
+          "marks": 0
+        },
+        {
+          "chapterNo": 14,
+          "chapterTitle": "Light",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q6",
+          "marks": 0
+        },
+        {
+          "chapterNo": 15,
+          "chapterTitle": "Electrostatics",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q6",
+          "marks": 0
+        },
+        {
+          "chapterNo": 16,
+          "chapterTitle": "Electricity",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q6",
+          "marks": 0
+        },
+        {
+          "chapterNo": 17,
+          "chapterTitle": "Electromagnetism",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q6",
+          "marks": 0
+        },
+        {
+          "chapterNo": 18,
+          "chapterTitle": "Electromagnetic Induction and Electromagnetic Waves",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q7",
+          "marks": 0
+        },
+        {
+          "chapterNo": 19,
+          "chapterTitle": "Electronics",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q7",
+          "marks": 0
+        },
+        {
+          "chapterNo": 20,
+          "chapterTitle": "Atomic and Nuclear Physics",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q7",
+          "marks": 0
+        },
+        {
+          "chapterNo": 21,
+          "chapterTitle": "Space and Environment",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q7",
+          "marks": 0
+        }
+      ],
+      "chapters": [
+        {
+          "chapterNo": 10,
+          "title": "Thermal Physics"
+        },
+        {
+          "chapterNo": 11,
+          "title": "Transfer of Thermal Energy"
+        },
+        {
+          "chapterNo": 12,
+          "title": "Waves"
+        },
+        {
+          "chapterNo": 13,
+          "title": "Sound"
+        },
+        {
+          "chapterNo": 14,
+          "title": "Light"
+        },
+        {
+          "chapterNo": 15,
+          "title": "Electrostatics"
+        },
+        {
+          "chapterNo": 16,
+          "title": "Electricity"
+        },
+        {
+          "chapterNo": 17,
+          "title": "Electromagnetism"
+        },
+        {
+          "chapterNo": 18,
+          "title": "Electromagnetic Induction and Electromagnetic Waves"
+        },
+        {
+          "chapterNo": 19,
+          "title": "Electronics"
+        },
+        {
+          "chapterNo": 20,
+          "title": "Atomic and Nuclear Physics"
+        },
+        {
+          "chapterNo": 21,
+          "title": "Space and Environment"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-10-biology-pairing-2027",
+      "name": "PECTAA 10th Biology Pairing Scheme 2027",
+      "group": "10th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "10",
+      "subjectSlug": "biology",
+      "academicYear": "2027",
+      "sourceUrl": "/official-pdfs/ALP-Pairing-Schemes-Grade-10.pdf",
+      "notification": "PECTAA ALP pairing scheme Grade-10 session 2026-27 / BISE Exam 2027",
+      "notes": "Q1 12 MCQs; Q2-Q4 attempt 5/8; attempt 2/3 long (9) | Time: 2 hours | Source PDF: ALP-Pairing-Schemes-Grade-10.pdf pages [6] | Long pairings: Q5 1 / 3 (5+4); Q6 6 / 5 (5+4); Q7 9 / 8 (5+4)",
+      "totalMarks": 60,
+      "smartRows": [],
+      "pairingRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Human Digestive System",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q5a",
+          "marks": 0
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Human Respiratory System",
+          "mcq": 1,
+          "short": 4,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Human Blood Circulatory System",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q5b",
+          "marks": 0
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Human Urinary System",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Coordination",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q6b",
+          "marks": 0
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Reproductive System",
+          "mcq": 1,
+          "short": 1,
+          "longSlot": "Q6a",
+          "marks": 0
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Inheritance",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Biotechnology",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q7b",
+          "marks": 0
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Diseases and Immunity",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q7a",
+          "marks": 0
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Evolution",
+          "mcq": 2,
+          "short": 4,
+          "longSlot": "",
+          "marks": 0
+        }
+      ],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Human Digestive System"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Human Respiratory System"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Human Blood Circulatory System"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Human Urinary System"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Coordination"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Reproductive System"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Inheritance"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Biotechnology"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Diseases and Immunity"
+        },
+        {
+          "chapterNo": 10,
+          "title": "Evolution"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-10-chemistry-pairing-2027",
+      "name": "PECTAA 10th Chemistry Pairing Scheme 2027",
+      "group": "10th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "10",
+      "subjectSlug": "chemistry",
+      "academicYear": "2027",
+      "sourceUrl": "/official-pdfs/ALP-Pairing-Schemes-Grade-10.pdf",
+      "notification": "PECTAA ALP pairing scheme Grade-10 session 2026-27 / BISE Exam 2027",
+      "notes": "Q1 12 MCQs (one each from ch 14-24 and 26); Q2-Q4 attempt 5/8; attempt 2/3 long (9) | Time: 2 hours | Source PDF: ALP-Pairing-Schemes-Grade-10.pdf pages [11] | Long pairings: Q5 14 / 15 (5+4); Q6 20 / 22 (5+4); Q7 23 / 25 (5+4)",
+      "totalMarks": 60,
+      "smartRows": [],
+      "pairingRows": [
+        {
+          "chapterNo": 14,
+          "chapterTitle": "States of Matter and Phase Changes",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q5a",
+          "marks": 0
+        },
+        {
+          "chapterNo": 15,
+          "chapterTitle": "Stoichiometry",
+          "mcq": 1,
+          "short": 1,
+          "longSlot": "Q5b",
+          "marks": 0
+        },
+        {
+          "chapterNo": 16,
+          "chapterTitle": "Electrochemistry",
+          "mcq": 1,
+          "short": 1,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 17,
+          "chapterTitle": "Reaction Kinetics",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 18,
+          "chapterTitle": "Salts",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 19,
+          "chapterTitle": "Nitrogen and Sulphur",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 20,
+          "chapterTitle": "Water",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q6a",
+          "marks": 0
+        },
+        {
+          "chapterNo": 21,
+          "chapterTitle": "Organic Chemistry",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 22,
+          "chapterTitle": "Hydrocarbons",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q6b",
+          "marks": 0
+        },
+        {
+          "chapterNo": 23,
+          "chapterTitle": "Monohydroxy alkane & alcohols",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q7a",
+          "marks": 0
+        },
+        {
+          "chapterNo": 24,
+          "chapterTitle": "Carboxylic Acid",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 25,
+          "chapterTitle": "Biochemistry",
+          "mcq": 0,
+          "short": 2,
+          "longSlot": "Q7b",
+          "marks": 0
+        },
+        {
+          "chapterNo": 26,
+          "chapterTitle": "Polymers",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        }
+      ],
+      "chapters": [
+        {
+          "chapterNo": 14,
+          "title": "States of Matter and Phase Changes"
+        },
+        {
+          "chapterNo": 15,
+          "title": "Stoichiometry"
+        },
+        {
+          "chapterNo": 16,
+          "title": "Electrochemistry"
+        },
+        {
+          "chapterNo": 17,
+          "title": "Reaction Kinetics"
+        },
+        {
+          "chapterNo": 18,
+          "title": "Salts"
+        },
+        {
+          "chapterNo": 19,
+          "title": "Nitrogen and Sulphur"
+        },
+        {
+          "chapterNo": 20,
+          "title": "Water"
+        },
+        {
+          "chapterNo": 21,
+          "title": "Organic Chemistry"
+        },
+        {
+          "chapterNo": 22,
+          "title": "Hydrocarbons"
+        },
+        {
+          "chapterNo": 23,
+          "title": "Monohydroxy alkane & alcohols"
+        },
+        {
+          "chapterNo": 24,
+          "title": "Carboxylic Acid"
+        },
+        {
+          "chapterNo": 25,
+          "title": "Biochemistry"
+        },
+        {
+          "chapterNo": 26,
+          "title": "Polymers"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-10-mathematics-pairing-2027",
+      "name": "PECTAA 10th Mathematics Pairing Scheme 2027",
+      "group": "10th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "10",
+      "subjectSlug": "mathematics",
+      "academicYear": "2027",
+      "sourceUrl": "/official-pdfs/ALP-Pairing-Schemes-Grade-10.pdf",
+      "notification": "PECTAA ALP pairing scheme Grade-10 session 2026-27 / BISE Exam 2027",
+      "notes": "Q1 15 MCQs; Q2-Q4 attempt 6/9; 3 long questions, attempt 2 (8 marks) | Time: 2:30 hours | Source PDF: ALP-Pairing-Schemes-Grade-10.pdf pages [3] | Long pairings: Q5 1 / 2 (4+4); Q6 3 / 4 (4+4); Q7 5 / 7 (4+4)",
+      "totalMarks": 75,
+      "smartRows": [],
+      "pairingRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Complex Numbers",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q5a",
+          "marks": 0
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Quadratic Equations and Inequalities",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q5b",
+          "marks": 0
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Matrices and Determinants",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q6a",
+          "marks": 0
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Functions and Graphs",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q6b",
+          "marks": 0
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Algebraic Fractions",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q7a",
+          "marks": 0
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Vectors in Plane",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Trigonometry",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q7b",
+          "marks": 0
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Chords and Arcs of a Circle",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Tangent and Angles of a Circle",
+          "mcq": 2,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Practical Geometry of Circles",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 11,
+          "chapterTitle": "Information Handling",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 12,
+          "chapterTitle": "Probability",
+          "mcq": 2,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        }
+      ],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Complex Numbers"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Quadratic Equations and Inequalities"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Matrices and Determinants"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Functions and Graphs"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Algebraic Fractions"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Vectors in Plane"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Trigonometry"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Chords and Arcs of a Circle"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Tangent and Angles of a Circle"
+        },
+        {
+          "chapterNo": 10,
+          "title": "Practical Geometry of Circles"
+        },
+        {
+          "chapterNo": 11,
+          "title": "Information Handling"
+        },
+        {
+          "chapterNo": 12,
+          "title": "Probability"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-10-computer-science-pairing-2027",
+      "name": "PECTAA 10th Computer Science & Entrepreneurship Pairing Scheme 2027",
+      "group": "10th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "10",
+      "subjectSlug": "computer-science",
+      "academicYear": "2027",
+      "sourceUrl": "/official-pdfs/ALP-Pairing-Schemes-Grade-10.pdf",
+      "notification": "PECTAA ALP pairing scheme Grade-10 session 2026-27 / BISE Exam 2027",
+      "notes": "Q1 10 MCQs; Q2-Q4 attempt 4/6; attempt 2/3 long (8). Chapter 2 not in MCQ/SAQ distribution. | Time: 2 hours | Source PDF: ALP-Pairing-Schemes-Grade-10.pdf pages [8] | Long pairings: Q5 1 / None (8); Q6 4 / None (8); Q7 6 or 8 / None (8)",
+      "totalMarks": 50,
+      "smartRows": [],
+      "pairingRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Operating Systems: Structure and Services",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q5",
+          "marks": 0
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "System Recovery and Advanced Maintenance",
+          "mcq": 0,
+          "short": 0,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Introduction to Python Programming",
+          "mcq": 2,
+          "short": 4,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Control Structures in Python",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q6",
+          "marks": 0
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Data Science",
+          "mcq": 2,
+          "short": 4,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Introduction to Artificial Intelligence (AI) and Machine Learning (ML)",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q7 (either)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Applications of AI",
+          "mcq": 2,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Digital Entrepreneurship",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q7 (or)",
+          "marks": 0
+        }
+      ],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Operating Systems: Structure and Services"
+        },
+        {
+          "chapterNo": 2,
+          "title": "System Recovery and Advanced Maintenance"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Introduction to Python Programming"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Control Structures in Python"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Data Science"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Introduction to Artificial Intelligence (AI) and Machine Learning (ML)"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Applications of AI"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Digital Entrepreneurship"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-10-english-pairing-2027",
+      "name": "PECTAA 10th English Pairing Scheme 2027",
+      "group": "10th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "10",
+      "subjectSlug": "english",
+      "academicYear": "2027",
+      "sourceUrl": "/official-pdfs/ALP-Pairing-Schemes-Grade-10.pdf",
+      "notification": "PECTAA ALP pairing scheme Grade-10 session 2026-27 / BISE Exam 2027",
+      "notes": "Objective 19: verb forms 5, spellings 4, meanings 5, grammar 5. Subjective 56: Q2 5/8 short (10), Q3 paragraph translation (8), Q4 poem summary/stanza (5), Q5 essay/paragraph (15), Q6 indirect narration 5/8 (5), Q7 pairs of words 5/8 (5), Q8 Urdu-English translation (8). Units 1,2,3,5+Review-I and 6,8,9+Review-II split. | Time: 2:30 hours | Source PDF: ALP-Pairing-Schemes-Grade-10.pdf pages [1, 2] | Excluded units: 4, 7, 10",
+      "totalMarks": 75,
+      "smartRows": [],
+      "pairingRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Unit 1",
+          "mcq": 0,
+          "short": 0,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Unit 2",
+          "mcq": 0,
+          "short": 0,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Unit 3",
+          "mcq": 0,
+          "short": 0,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Unit 5",
+          "mcq": 0,
+          "short": 0,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Unit 6",
+          "mcq": 0,
+          "short": 0,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Unit 8",
+          "mcq": 0,
+          "short": 0,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Unit 9",
+          "mcq": 0,
+          "short": 0,
+          "longSlot": "",
+          "marks": 0
+        }
+      ],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Unit 1"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Unit 2"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Unit 3"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Unit 5"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Unit 6"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Unit 8"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Unit 9"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-12-english-pairing-2027",
+      "name": "PECTAA 12th English Pairing Scheme 2027",
+      "group": "12th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "12",
+      "subjectSlug": "english",
+      "academicYear": "2027",
+      "sourceUrl": "/official-pdfs/ALP-Pairing-Schemes-Grade-12.pdf",
+      "notification": "PECTAA ALP pairing scheme Grade-12 session 2026-27 / BISE Exam 2027",
+      "notes": "Objective 20: 4 synonyms (U1,4,5), 3 synonyms (U7,9,10,11), 3 antonyms (U13 novel), 5 prepositions, 5 correct sentences. Subjective 80: Q2 U1,4,5 5/8 short (10), Q3 U7,9,10,11 5/8 (10), Q4 U13 5/8 (10), Q5 critical appreciation U7/10 (10), Q6 essay (15), Q7 idioms/phrasal verbs 5/8 (10), Q8 translation (15). short_qs = 8 per question group, not per unit. | Time: 3 hours (30 min obj + 2:30 subj) | Source PDF: ALP-Pairing-Schemes-Grade-12.pdf pages [1, 2] | Excluded units: 2, 3, 6, 8, 12",
+      "totalMarks": 100,
+      "smartRows": [],
+      "pairingRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Unit 1",
+          "mcq": 0,
+          "short": 0,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Unit 4",
+          "mcq": 0,
+          "short": 0,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Unit 5",
+          "mcq": 0,
+          "short": 0,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Unit 7",
+          "mcq": 0,
+          "short": 0,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Unit 9",
+          "mcq": 0,
+          "short": 0,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Unit 10",
+          "mcq": 0,
+          "short": 0,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 11,
+          "chapterTitle": "Unit 11",
+          "mcq": 0,
+          "short": 0,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 13,
+          "chapterTitle": "Unit 13",
+          "mcq": 0,
+          "short": 0,
+          "longSlot": "",
+          "marks": 0
+        }
+      ],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Unit 1"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Unit 4"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Unit 5"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Unit 7"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Unit 9"
+        },
+        {
+          "chapterNo": 10,
+          "title": "Unit 10"
+        },
+        {
+          "chapterNo": 11,
+          "title": "Unit 11"
+        },
+        {
+          "chapterNo": 13,
+          "title": "Unit 13"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-12-physics-pairing-2027",
+      "name": "PECTAA 12th Physics Pairing Scheme 2027",
+      "group": "12th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "12",
+      "subjectSlug": "physics",
+      "academicYear": "2027",
+      "sourceUrl": "/official-pdfs/ALP-Pairing-Schemes-Grade-12.pdf",
+      "notification": "PECTAA ALP pairing scheme Grade-12 session 2026-27 / BISE Exam 2027",
+      "notes": "Q1 17 MCQs; Q2 8/12, Q3 8/12, Q4 6/9; attempt 3/5 long (5 theory + 3 numerical). Where two chapters paired, either part may come from either chapter. | Time: 3 hours | Source PDF: ALP-Pairing-Schemes-Grade-12.pdf pages [3, 4] | Long pairings: Q5 13 / 14 (5+3); Q6 15 / 16 (5+3); Q7 17 / 17 (5+3); Q8 18 / 19 (5+3); Q9 20 / 21 (5+3)",
+      "totalMarks": 85,
+      "smartRows": [],
+      "pairingRows": [
+        {
+          "chapterNo": 13,
+          "chapterTitle": "Thermal Physics",
+          "mcq": 2,
+          "short": 4,
+          "longSlot": "Q5",
+          "marks": 0
+        },
+        {
+          "chapterNo": 14,
+          "chapterTitle": "Simple Harmonic Motion",
+          "mcq": 2,
+          "short": 4,
+          "longSlot": "Q5",
+          "marks": 0
+        },
+        {
+          "chapterNo": 15,
+          "chapterTitle": "Physical Optics",
+          "mcq": 2,
+          "short": 4,
+          "longSlot": "Q6",
+          "marks": 0
+        },
+        {
+          "chapterNo": 16,
+          "chapterTitle": "Electrostatics",
+          "mcq": 2,
+          "short": 4,
+          "longSlot": "Q6",
+          "marks": 0
+        },
+        {
+          "chapterNo": 17,
+          "chapterTitle": "Alternating Current",
+          "mcq": 2,
+          "short": 4,
+          "longSlot": "Q7",
+          "marks": 0
+        },
+        {
+          "chapterNo": 18,
+          "chapterTitle": "Quantum Physics",
+          "mcq": 2,
+          "short": 4,
+          "longSlot": "Q8",
+          "marks": 0
+        },
+        {
+          "chapterNo": 19,
+          "chapterTitle": "Nuclear and Particle Physics",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "Q8",
+          "marks": 0
+        },
+        {
+          "chapterNo": 20,
+          "chapterTitle": "Medical Physics",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "Q9",
+          "marks": 0
+        },
+        {
+          "chapterNo": 21,
+          "chapterTitle": "Space and Environment",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q9",
+          "marks": 0
+        }
+      ],
+      "chapters": [
+        {
+          "chapterNo": 13,
+          "title": "Thermal Physics"
+        },
+        {
+          "chapterNo": 14,
+          "title": "Simple Harmonic Motion"
+        },
+        {
+          "chapterNo": 15,
+          "title": "Physical Optics"
+        },
+        {
+          "chapterNo": 16,
+          "title": "Electrostatics"
+        },
+        {
+          "chapterNo": 17,
+          "title": "Alternating Current"
+        },
+        {
+          "chapterNo": 18,
+          "title": "Quantum Physics"
+        },
+        {
+          "chapterNo": 19,
+          "title": "Nuclear and Particle Physics"
+        },
+        {
+          "chapterNo": 20,
+          "title": "Medical Physics"
+        },
+        {
+          "chapterNo": 21,
+          "title": "Space and Environment"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-12-biology-pairing-2027",
+      "name": "PECTAA 12th Biology Pairing Scheme 2027",
+      "group": "12th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "12",
+      "subjectSlug": "biology",
+      "academicYear": "2027",
+      "sourceUrl": "/official-pdfs/ALP-Pairing-Schemes-Grade-12.pdf",
+      "notification": "PECTAA ALP pairing scheme Grade-12 session 2026-27 / BISE Exam 2027",
+      "notes": "Q1 17 MCQs; Q2 8/12, Q3 8/12, Q4 6/9; attempt 3/5 long (8). Chapter 22 not listed. | Time: 3 hours | Source PDF: ALP-Pairing-Schemes-Grade-12.pdf pages [5] | Long pairings: Q5 13 / 25 (4+4); Q6 14 / 24 (4+4); Q7 15 / 21 (4+4); Q8 16 / 20 (4+4); Q9 17 / 19 (4+4)",
+      "totalMarks": 85,
+      "smartRows": [],
+      "pairingRows": [
+        {
+          "chapterNo": 13,
+          "chapterTitle": "Thermoregulation and Osmoregulation",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q5a",
+          "marks": 0
+        },
+        {
+          "chapterNo": 14,
+          "chapterTitle": "Human Urinary System",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q6a",
+          "marks": 0
+        },
+        {
+          "chapterNo": 15,
+          "chapterTitle": "Human Nervous System",
+          "mcq": 2,
+          "short": 2,
+          "longSlot": "Q7a",
+          "marks": 0
+        },
+        {
+          "chapterNo": 16,
+          "chapterTitle": "Human Endocrine System",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q8a",
+          "marks": 0
+        },
+        {
+          "chapterNo": 17,
+          "chapterTitle": "Human Reproductive System",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q9a",
+          "marks": 0
+        },
+        {
+          "chapterNo": 18,
+          "chapterTitle": "Inheritance",
+          "mcq": 2,
+          "short": 4,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 19,
+          "chapterTitle": "Chromosomes and DNA",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "Q9b",
+          "marks": 0
+        },
+        {
+          "chapterNo": 20,
+          "chapterTitle": "Biotechnology",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "Q8b",
+          "marks": 0
+        },
+        {
+          "chapterNo": 21,
+          "chapterTitle": "Immunity",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q7b",
+          "marks": 0
+        },
+        {
+          "chapterNo": 23,
+          "chapterTitle": "Pharmacology",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 24,
+          "chapterTitle": "Evolution",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q6b",
+          "marks": 0
+        },
+        {
+          "chapterNo": 25,
+          "chapterTitle": "Ecology",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "Q5b",
+          "marks": 0
+        }
+      ],
+      "chapters": [
+        {
+          "chapterNo": 13,
+          "title": "Thermoregulation and Osmoregulation"
+        },
+        {
+          "chapterNo": 14,
+          "title": "Human Urinary System"
+        },
+        {
+          "chapterNo": 15,
+          "title": "Human Nervous System"
+        },
+        {
+          "chapterNo": 16,
+          "title": "Human Endocrine System"
+        },
+        {
+          "chapterNo": 17,
+          "title": "Human Reproductive System"
+        },
+        {
+          "chapterNo": 18,
+          "title": "Inheritance"
+        },
+        {
+          "chapterNo": 19,
+          "title": "Chromosomes and DNA"
+        },
+        {
+          "chapterNo": 20,
+          "title": "Biotechnology"
+        },
+        {
+          "chapterNo": 21,
+          "title": "Immunity"
+        },
+        {
+          "chapterNo": 23,
+          "title": "Pharmacology"
+        },
+        {
+          "chapterNo": 24,
+          "title": "Evolution"
+        },
+        {
+          "chapterNo": 25,
+          "title": "Ecology"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-12-mathematics-pairing-2027",
+      "name": "PECTAA 12th Mathematics Pairing Scheme 2027",
+      "group": "12th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "12",
+      "subjectSlug": "mathematics",
+      "academicYear": "2027",
+      "sourceUrl": "/official-pdfs/ALP-Pairing-Schemes-Grade-12.pdf",
+      "notification": "PECTAA ALP pairing scheme Grade-12 session 2026-27 / BISE Exam 2027",
+      "notes": "Q1 20 MCQs; Q2 8/12, Q3 8/12, Q4 9/13; attempt 3/5 long (10) | Time: 3 hours | Source PDF: ALP-Pairing-Schemes-Grade-12.pdf pages [6, 7] | Long pairings: Q5 1 / 9 or 10 (5+5); Q6 2 / 4 (5+5); Q7 2 / 5 (5+5); Q8 3 / 7 (5+5); Q9 6 / 8 (5+5)",
+      "totalMarks": 100,
+      "smartRows": [],
+      "pairingRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Graphical Representation of Functions",
+          "mcq": 2,
+          "short": 2,
+          "longSlot": "Q5a",
+          "marks": 0
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Further Differentiation",
+          "mcq": 3,
+          "short": 5,
+          "longSlot": "Q6a / Q7a",
+          "marks": 0
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Integration",
+          "mcq": 3,
+          "short": 5,
+          "longSlot": "Q8a",
+          "marks": 0
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Differential Equations",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q6b",
+          "marks": 0
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Analytical Geometry",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "Q7b",
+          "marks": 0
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Conics",
+          "mcq": 2,
+          "short": 4,
+          "longSlot": "Q9a",
+          "marks": 0
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Kinematics",
+          "mcq": 2,
+          "short": 2,
+          "longSlot": "Q8b",
+          "marks": 0
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Numerical Solutions of Nonlinear Equations",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q9b",
+          "marks": 0
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Inverse Trigonometric Functions and Their Graphs",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q5b (9 or 10)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Solution of Trigonometric Equations",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "Q5b (9 or 10)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 11,
+          "chapterTitle": "Vector Valued Functions and Their Derivatives",
+          "mcq": 1,
+          "short": 4,
+          "longSlot": "",
+          "marks": 0
+        }
+      ],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Graphical Representation of Functions"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Further Differentiation"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Integration"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Differential Equations"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Analytical Geometry"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Conics"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Kinematics"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Numerical Solutions of Nonlinear Equations"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Inverse Trigonometric Functions and Their Graphs"
+        },
+        {
+          "chapterNo": 10,
+          "title": "Solution of Trigonometric Equations"
+        },
+        {
+          "chapterNo": 11,
+          "title": "Vector Valued Functions and Their Derivatives"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-12-computer-science-pairing-2027",
+      "name": "PECTAA 12th Computer Science & Entrepreneurship Pairing Scheme 2027",
+      "group": "12th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "12",
+      "subjectSlug": "computer-science",
+      "academicYear": "2027",
+      "sourceUrl": "/official-pdfs/ALP-Pairing-Schemes-Grade-12.pdf",
+      "notification": "PECTAA ALP pairing scheme Grade-12 session 2026-27 / BISE Exam 2027",
+      "notes": "Q1 15 MCQs; Q2-Q4 attempt 6/9; attempt 3/5 long (8). Chapter 5 not listed. | Time: 2:30 hours | Source PDF: ALP-Pairing-Schemes-Grade-12.pdf pages [8, 9] | Long pairings: Q5 1 / None (8); Q6 3 / None (8); Q7 6 / None (8); Q8 8 / None (8); Q9 9 / None (8)",
+      "totalMarks": 75,
+      "smartRows": [],
+      "pairingRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Computer Networks",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "Q5",
+          "marks": 0
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Computational Thinking and Algorithms",
+          "mcq": 3,
+          "short": 4,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Object-Oriented Programming using Python",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "Q6",
+          "marks": 0
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Development of Graphical User Interface (GUI)",
+          "mcq": 2,
+          "short": 6,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Code Testing and Debugging",
+          "mcq": 0,
+          "short": 0,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Data and Analytics",
+          "mcq": 2,
+          "short": 2,
+          "longSlot": "Q7",
+          "marks": 0
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Hypothesis Testing",
+          "mcq": 2,
+          "short": 4,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Applications of Computer Science",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q8",
+          "marks": 0
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Cybersecurity and Safe Digital Collaboration",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q9",
+          "marks": 0
+        }
+      ],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Computer Networks"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Computational Thinking and Algorithms"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Object-Oriented Programming using Python"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Development of Graphical User Interface (GUI)"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Code Testing and Debugging"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Data and Analytics"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Hypothesis Testing"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Applications of Computer Science"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Cybersecurity and Safe Digital Collaboration"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-12-chemistry-pairing-2027",
+      "name": "PECTAA 12th Chemistry Pairing Scheme 2027",
+      "group": "12th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "12",
+      "subjectSlug": "chemistry",
+      "academicYear": "2027",
+      "sourceUrl": "/official-pdfs/ALP-Pairing-Schemes-Grade-12.pdf",
+      "notification": "PECTAA ALP pairing scheme Grade-12 session 2026-27 / BISE Exam 2027",
+      "notes": "Q1 17 MCQs (one per ch 17-33); Q2 8/12, Q3 8/12, Q4 6/9; attempt 3/5 long (8) | Time: 3 hours | Source PDF: ALP-Pairing-Schemes-Grade-12.pdf pages [10] | Long pairings: Q5 17 / 21 (4+4); Q6 18 / 26 (4+4); Q7 20 / 31 (4+4); Q8 22 / 32 (4+4); Q9 23 / 33 (4+4)",
+      "totalMarks": 85,
+      "smartRows": [],
+      "pairingRows": [
+        {
+          "chapterNo": 17,
+          "chapterTitle": "Group 2 Elements",
+          "mcq": 1,
+          "short": 1,
+          "longSlot": "Q5a",
+          "marks": 0
+        },
+        {
+          "chapterNo": 18,
+          "chapterTitle": "Transition Metals",
+          "mcq": 1,
+          "short": 1,
+          "longSlot": "Q6a",
+          "marks": 0
+        },
+        {
+          "chapterNo": 19,
+          "chapterTitle": "Basics of Organic Chemistry",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 20,
+          "chapterTitle": "Aromatic Hydrocarbons",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q7a",
+          "marks": 0
+        },
+        {
+          "chapterNo": 21,
+          "chapterTitle": "Halogenoalkanes",
+          "mcq": 1,
+          "short": 1,
+          "longSlot": "Q5b",
+          "marks": 0
+        },
+        {
+          "chapterNo": 22,
+          "chapterTitle": "Hydroxy Compounds",
+          "mcq": 1,
+          "short": 1,
+          "longSlot": "Q8a",
+          "marks": 0
+        },
+        {
+          "chapterNo": 23,
+          "chapterTitle": "Carbonyl Compounds and Carboxylic Acids",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q9a",
+          "marks": 0
+        },
+        {
+          "chapterNo": 24,
+          "chapterTitle": "Organic Nitrogen Compounds",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 25,
+          "chapterTitle": "Organic Synthesis",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 26,
+          "chapterTitle": "Polymers",
+          "mcq": 1,
+          "short": 1,
+          "longSlot": "Q6b",
+          "marks": 0
+        },
+        {
+          "chapterNo": 27,
+          "chapterTitle": "Biochemistry",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 28,
+          "chapterTitle": "Chromatography",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 29,
+          "chapterTitle": "Spectroscopy-1",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 30,
+          "chapterTitle": "Spectroscopy-2",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 31,
+          "chapterTitle": "Materials and Energy",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q7b",
+          "marks": 0
+        },
+        {
+          "chapterNo": 32,
+          "chapterTitle": "Medicine, Agriculture and Industry",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q8b",
+          "marks": 0
+        },
+        {
+          "chapterNo": 33,
+          "chapterTitle": "Water",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q9b",
+          "marks": 0
+        }
+      ],
+      "chapters": [
+        {
+          "chapterNo": 17,
+          "title": "Group 2 Elements"
+        },
+        {
+          "chapterNo": 18,
+          "title": "Transition Metals"
+        },
+        {
+          "chapterNo": 19,
+          "title": "Basics of Organic Chemistry"
+        },
+        {
+          "chapterNo": 20,
+          "title": "Aromatic Hydrocarbons"
+        },
+        {
+          "chapterNo": 21,
+          "title": "Halogenoalkanes"
+        },
+        {
+          "chapterNo": 22,
+          "title": "Hydroxy Compounds"
+        },
+        {
+          "chapterNo": 23,
+          "title": "Carbonyl Compounds and Carboxylic Acids"
+        },
+        {
+          "chapterNo": 24,
+          "title": "Organic Nitrogen Compounds"
+        },
+        {
+          "chapterNo": 25,
+          "title": "Organic Synthesis"
+        },
+        {
+          "chapterNo": 26,
+          "title": "Polymers"
+        },
+        {
+          "chapterNo": 27,
+          "title": "Biochemistry"
+        },
+        {
+          "chapterNo": 28,
+          "title": "Chromatography"
+        },
+        {
+          "chapterNo": 29,
+          "title": "Spectroscopy-1"
+        },
+        {
+          "chapterNo": 30,
+          "title": "Spectroscopy-2"
+        },
+        {
+          "chapterNo": 31,
+          "title": "Materials and Energy"
+        },
+        {
+          "chapterNo": 32,
+          "title": "Medicine, Agriculture and Industry"
+        },
+        {
+          "chapterNo": 33,
+          "title": "Water"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-10-english-alp-2026-27",
+      "name": "PECTAA 10th English ALP Smart Syllabus 2026-27",
+      "group": "10th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "10",
+      "subjectSlug": "english",
+      "academicYear": "2026-27",
+      "sourceUrl": "/official-pdfs/Revised-ALP-Grade-10.pdf",
+      "notification": "PECTAA Revised Smart Syllabus / ALP Grade-10 session 2026-27 / BISE Exam 2027",
+      "notes": "PDF lists only EXCLUDED content; included = rest of textbook. Chapter list taken from the pairing scheme; titles left null where not cleanly extracted.",
+      "totalMarks": null,
+      "smartRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Unit 1",
+          "status": "included",
+          "includedTopics": "Entire unit",
+          "excludedTopics": ""
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Unit 2",
+          "status": "included",
+          "includedTopics": "Entire unit",
+          "excludedTopics": ""
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Unit 3",
+          "status": "included",
+          "includedTopics": "Entire unit",
+          "excludedTopics": ""
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "The Earth: Act Now for Tomorrow",
+          "status": "excluded",
+          "includedTopics": "",
+          "excludedTopics": "Entire unit: The Earth: Act Now for Tomorrow (pp 38-47)"
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Unit 5",
+          "status": "included",
+          "includedTopics": "Entire unit",
+          "excludedTopics": ""
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Unit 6",
+          "status": "included",
+          "includedTopics": "Entire unit",
+          "excludedTopics": ""
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Time",
+          "status": "excluded",
+          "includedTopics": "",
+          "excludedTopics": "Entire unit: Time (Poem) (pp 72-79)"
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Unit 8",
+          "status": "included",
+          "includedTopics": "Entire unit",
+          "excludedTopics": ""
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Unit 9",
+          "status": "included",
+          "includedTopics": "Entire unit",
+          "excludedTopics": ""
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "The Three Questions",
+          "status": "excluded",
+          "includedTopics": "",
+          "excludedTopics": "Entire unit: The Three Questions (pp 103-113)"
+        }
+      ],
+      "pairingRows": [],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Unit 1"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Unit 2"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Unit 3"
+        },
+        {
+          "chapterNo": 4,
+          "title": "The Earth: Act Now for Tomorrow"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Unit 5"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Unit 6"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Time"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Unit 8"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Unit 9"
+        },
+        {
+          "chapterNo": 10,
+          "title": "The Three Questions"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-10-mathematics-alp-2026-27",
+      "name": "PECTAA 10th Mathematics ALP Smart Syllabus 2026-27",
+      "group": "10th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "10",
+      "subjectSlug": "mathematics",
+      "academicYear": "2026-27",
+      "sourceUrl": "/official-pdfs/Revised-ALP-Grade-10.pdf",
+      "notification": "PECTAA Revised Smart Syllabus / ALP Grade-10 session 2026-27 / BISE Exam 2027",
+      "notes": "PDF lists only EXCLUDED content; included = rest of textbook. Chapter list taken from the pairing scheme; titles left null where not cleanly extracted.",
+      "totalMarks": null,
+      "smartRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Complex Numbers",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [14, 15, 16]"
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Quadratic Equations and Inequalities",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [14, 15, 16]"
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Matrices and Determinants",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [14, 15, 16]"
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Functions and Graphs",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [14, 15, 16]"
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Algebraic Fractions",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [14, 15, 16]"
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Vectors in Plane",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [14, 15, 16]"
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Trigonometry",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [14, 15, 16]"
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Chords and Arcs of a Circle",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [14, 15, 16]"
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Tangent and Angles of a Circle",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [14, 15, 16]"
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Practical Geometry of Circles",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [14, 15, 16]"
+        },
+        {
+          "chapterNo": 11,
+          "chapterTitle": "Information Handling",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [14, 15, 16]"
+        },
+        {
+          "chapterNo": 12,
+          "chapterTitle": "Probability",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [14, 15, 16]"
+        }
+      ],
+      "pairingRows": [],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Complex Numbers"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Quadratic Equations and Inequalities"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Matrices and Determinants"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Functions and Graphs"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Algebraic Fractions"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Vectors in Plane"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Trigonometry"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Chords and Arcs of a Circle"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Tangent and Angles of a Circle"
+        },
+        {
+          "chapterNo": 10,
+          "title": "Practical Geometry of Circles"
+        },
+        {
+          "chapterNo": 11,
+          "title": "Information Handling"
+        },
+        {
+          "chapterNo": 12,
+          "title": "Probability"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-10-physics-alp-2026-27",
+      "name": "PECTAA 10th Physics ALP Smart Syllabus 2026-27",
+      "group": "10th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "10",
+      "subjectSlug": "physics",
+      "academicYear": "2026-27",
+      "sourceUrl": "/official-pdfs/Revised-ALP-Grade-10.pdf",
+      "notification": "PECTAA Revised Smart Syllabus / ALP Grade-10 session 2026-27 / BISE Exam 2027",
+      "notes": "PDF lists only EXCLUDED content; included = rest of textbook. Chapter list taken from the pairing scheme; titles left null where not cleanly extracted.",
+      "totalMarks": null,
+      "smartRows": [
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Thermal Physics",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [27, 28, 29]"
+        },
+        {
+          "chapterNo": 11,
+          "chapterTitle": "Transfer of Thermal Energy",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [27, 28, 29]"
+        },
+        {
+          "chapterNo": 12,
+          "chapterTitle": "Waves",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [27, 28, 29]"
+        },
+        {
+          "chapterNo": 13,
+          "chapterTitle": "Sound",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [27, 28, 29]"
+        },
+        {
+          "chapterNo": 14,
+          "chapterTitle": "Light",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [27, 28, 29]"
+        },
+        {
+          "chapterNo": 15,
+          "chapterTitle": "Electrostatics",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [27, 28, 29]"
+        },
+        {
+          "chapterNo": 16,
+          "chapterTitle": "Electricity",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [27, 28, 29]"
+        },
+        {
+          "chapterNo": 17,
+          "chapterTitle": "Electromagnetism",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [27, 28, 29]"
+        },
+        {
+          "chapterNo": 18,
+          "chapterTitle": "Electromagnetic Induction and Electromagnetic Waves",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [27, 28, 29]"
+        },
+        {
+          "chapterNo": 19,
+          "chapterTitle": "Electronics",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [27, 28, 29]"
+        },
+        {
+          "chapterNo": 20,
+          "chapterTitle": "Atomic and Nuclear Physics",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [27, 28, 29]"
+        },
+        {
+          "chapterNo": 21,
+          "chapterTitle": "Space and Environment",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [27, 28, 29]"
+        }
+      ],
+      "pairingRows": [],
+      "chapters": [
+        {
+          "chapterNo": 10,
+          "title": "Thermal Physics"
+        },
+        {
+          "chapterNo": 11,
+          "title": "Transfer of Thermal Energy"
+        },
+        {
+          "chapterNo": 12,
+          "title": "Waves"
+        },
+        {
+          "chapterNo": 13,
+          "title": "Sound"
+        },
+        {
+          "chapterNo": 14,
+          "title": "Light"
+        },
+        {
+          "chapterNo": 15,
+          "title": "Electrostatics"
+        },
+        {
+          "chapterNo": 16,
+          "title": "Electricity"
+        },
+        {
+          "chapterNo": 17,
+          "title": "Electromagnetism"
+        },
+        {
+          "chapterNo": 18,
+          "title": "Electromagnetic Induction and Electromagnetic Waves"
+        },
+        {
+          "chapterNo": 19,
+          "title": "Electronics"
+        },
+        {
+          "chapterNo": 20,
+          "title": "Atomic and Nuclear Physics"
+        },
+        {
+          "chapterNo": 21,
+          "title": "Space and Environment"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-10-biology-alp-2026-27",
+      "name": "PECTAA 10th Biology ALP Smart Syllabus 2026-27",
+      "group": "10th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "10",
+      "subjectSlug": "biology",
+      "academicYear": "2026-27",
+      "sourceUrl": "/official-pdfs/Revised-ALP-Grade-10.pdf",
+      "notification": "PECTAA Revised Smart Syllabus / ALP Grade-10 session 2026-27 / BISE Exam 2027",
+      "notes": "PDF lists only EXCLUDED content; included = rest of textbook. Chapter list taken from the pairing scheme; titles left null where not cleanly extracted.",
+      "totalMarks": null,
+      "smartRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Human Digestive System",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [38, 39]"
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Human Respiratory System",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [38, 39]"
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Human Blood Circulatory System",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [38, 39]"
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Human Urinary System",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [38, 39]"
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Coordination",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [38, 39]"
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Reproductive System",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [38, 39]"
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Inheritance",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [38, 39]"
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Biotechnology",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [38, 39]"
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Diseases and Immunity",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [38, 39]"
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Evolution",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [38, 39]"
+        }
+      ],
+      "pairingRows": [],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Human Digestive System"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Human Respiratory System"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Human Blood Circulatory System"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Human Urinary System"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Coordination"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Reproductive System"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Inheritance"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Biotechnology"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Diseases and Immunity"
+        },
+        {
+          "chapterNo": 10,
+          "title": "Evolution"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-10-computer-science-alp-2026-27",
+      "name": "PECTAA 10th Computer Science & Entrepreneurship ALP Smart Syllabus 2026-27",
+      "group": "10th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "10",
+      "subjectSlug": "computer-science",
+      "academicYear": "2026-27",
+      "sourceUrl": "/official-pdfs/Revised-ALP-Grade-10.pdf",
+      "notification": "PECTAA Revised Smart Syllabus / ALP Grade-10 session 2026-27 / BISE Exam 2027",
+      "notes": "PDF lists only EXCLUDED content; included = rest of textbook. Chapter list taken from the pairing scheme; titles left null where not cleanly extracted.",
+      "totalMarks": null,
+      "smartRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Operating Systems: Structure and Services",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [48]"
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "System Recovery and Advanced Maintenance",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [48]"
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Introduction to Python Programming",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [48]"
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Control Structures in Python",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [48]"
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Data Science",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [48]"
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Introduction to Artificial Intelligence (AI) and Machine Learning (ML)",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [48]"
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Applications of AI",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [48]"
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Digital Entrepreneurship",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [48]"
+        }
+      ],
+      "pairingRows": [],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Operating Systems: Structure and Services"
+        },
+        {
+          "chapterNo": 2,
+          "title": "System Recovery and Advanced Maintenance"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Introduction to Python Programming"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Control Structures in Python"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Data Science"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Introduction to Artificial Intelligence (AI) and Machine Learning (ML)"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Applications of AI"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Digital Entrepreneurship"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-10-chemistry-alp-2026-27",
+      "name": "PECTAA 10th Chemistry ALP Smart Syllabus 2026-27",
+      "group": "10th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "10",
+      "subjectSlug": "chemistry",
+      "academicYear": "2026-27",
+      "sourceUrl": "/official-pdfs/Revised-ALP-Grade-10.pdf",
+      "notification": "PECTAA Revised Smart Syllabus / ALP Grade-10 session 2026-27 / BISE Exam 2027",
+      "notes": "PDF lists only EXCLUDED content; included = rest of textbook. Chapter list taken from the pairing scheme; titles left null where not cleanly extracted.",
+      "totalMarks": null,
+      "smartRows": [
+        {
+          "chapterNo": 14,
+          "chapterTitle": "States of Matter and Phase Changes",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [56, 57, 58, 59, 60, 61]"
+        },
+        {
+          "chapterNo": 15,
+          "chapterTitle": "Stoichiometry",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [56, 57, 58, 59, 60, 61]"
+        },
+        {
+          "chapterNo": 16,
+          "chapterTitle": "Electrochemistry",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [56, 57, 58, 59, 60, 61]"
+        },
+        {
+          "chapterNo": 17,
+          "chapterTitle": "Reaction Kinetics",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [56, 57, 58, 59, 60, 61]"
+        },
+        {
+          "chapterNo": 18,
+          "chapterTitle": "Salts",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [56, 57, 58, 59, 60, 61]"
+        },
+        {
+          "chapterNo": 19,
+          "chapterTitle": "Nitrogen and Sulphur",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [56, 57, 58, 59, 60, 61]"
+        },
+        {
+          "chapterNo": 20,
+          "chapterTitle": "Water",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [56, 57, 58, 59, 60, 61]"
+        },
+        {
+          "chapterNo": 21,
+          "chapterTitle": "Organic Chemistry",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [56, 57, 58, 59, 60, 61]"
+        },
+        {
+          "chapterNo": 22,
+          "chapterTitle": "Hydrocarbons",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [56, 57, 58, 59, 60, 61]"
+        },
+        {
+          "chapterNo": 23,
+          "chapterTitle": "Monohydroxy alkane & alcohols",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [56, 57, 58, 59, 60, 61]"
+        },
+        {
+          "chapterNo": 24,
+          "chapterTitle": "Carboxylic Acid",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [56, 57, 58, 59, 60, 61]"
+        },
+        {
+          "chapterNo": 25,
+          "chapterTitle": "Biochemistry",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [56, 57, 58, 59, 60, 61]"
+        },
+        {
+          "chapterNo": 26,
+          "chapterTitle": "Polymers",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in Revised-ALP-Grade-10.pdf pages [56, 57, 58, 59, 60, 61]"
+        }
+      ],
+      "pairingRows": [],
+      "chapters": [
+        {
+          "chapterNo": 14,
+          "title": "States of Matter and Phase Changes"
+        },
+        {
+          "chapterNo": 15,
+          "title": "Stoichiometry"
+        },
+        {
+          "chapterNo": 16,
+          "title": "Electrochemistry"
+        },
+        {
+          "chapterNo": 17,
+          "title": "Reaction Kinetics"
+        },
+        {
+          "chapterNo": 18,
+          "title": "Salts"
+        },
+        {
+          "chapterNo": 19,
+          "title": "Nitrogen and Sulphur"
+        },
+        {
+          "chapterNo": 20,
+          "title": "Water"
+        },
+        {
+          "chapterNo": 21,
+          "title": "Organic Chemistry"
+        },
+        {
+          "chapterNo": 22,
+          "title": "Hydrocarbons"
+        },
+        {
+          "chapterNo": 23,
+          "title": "Monohydroxy alkane & alcohols"
+        },
+        {
+          "chapterNo": 24,
+          "title": "Carboxylic Acid"
+        },
+        {
+          "chapterNo": 25,
+          "title": "Biochemistry"
+        },
+        {
+          "chapterNo": 26,
+          "title": "Polymers"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-12-english-alp-2026-27",
+      "name": "PECTAA 12th English ALP Smart Syllabus 2026-27",
+      "group": "12th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "12",
+      "subjectSlug": "english",
+      "academicYear": "2026-27",
+      "sourceUrl": "/official-pdfs/ALP-Grade-12.pdf",
+      "notification": "PECTAA Revised Smart Syllabus / ALP Grade-12 session 2026-27 / BISE Exam 2027",
+      "notes": "PDF lists only EXCLUDED content; included = rest of textbook. Chapter list taken from the pairing scheme; titles left null where not cleanly extracted.",
+      "totalMarks": null,
+      "smartRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Unit 1",
+          "status": "included",
+          "includedTopics": "Entire unit",
+          "excludedTopics": ""
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "The Last Lesson",
+          "status": "excluded",
+          "includedTopics": "",
+          "excludedTopics": "Entire unit: The Last Lesson (pp 8-16)"
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "On His Blindness",
+          "status": "excluded",
+          "includedTopics": "",
+          "excludedTopics": "Entire unit: On His Blindness (Poem) (pp 17-22)"
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Unit 4",
+          "status": "included",
+          "includedTopics": "Entire unit",
+          "excludedTopics": ""
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Unit 5",
+          "status": "included",
+          "includedTopics": "Entire unit",
+          "excludedTopics": ""
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "The Fun They Had",
+          "status": "excluded",
+          "includedTopics": "",
+          "excludedTopics": "Entire unit: The Fun They Had (pp 39-44)"
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Unit 7",
+          "status": "included",
+          "includedTopics": "Entire unit",
+          "excludedTopics": ""
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "The Devoted Friend",
+          "status": "excluded",
+          "includedTopics": "",
+          "excludedTopics": "Entire unit: The Devoted Friend (pp 50-61)"
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Unit 9",
+          "status": "included",
+          "includedTopics": "Entire unit",
+          "excludedTopics": ""
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Unit 10",
+          "status": "included",
+          "includedTopics": "Entire unit",
+          "excludedTopics": ""
+        },
+        {
+          "chapterNo": 11,
+          "chapterTitle": "Unit 11",
+          "status": "included",
+          "includedTopics": "Entire unit",
+          "excludedTopics": ""
+        },
+        {
+          "chapterNo": 12,
+          "chapterTitle": "A Visit to the Swat Valley",
+          "status": "excluded",
+          "includedTopics": "",
+          "excludedTopics": "Entire unit: A Visit to the Swat Valley (pp 90-98)"
+        },
+        {
+          "chapterNo": 13,
+          "chapterTitle": "Unit 13",
+          "status": "included",
+          "includedTopics": "Entire unit",
+          "excludedTopics": ""
+        }
+      ],
+      "pairingRows": [],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Unit 1"
+        },
+        {
+          "chapterNo": 2,
+          "title": "The Last Lesson"
+        },
+        {
+          "chapterNo": 3,
+          "title": "On His Blindness"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Unit 4"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Unit 5"
+        },
+        {
+          "chapterNo": 6,
+          "title": "The Fun They Had"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Unit 7"
+        },
+        {
+          "chapterNo": 8,
+          "title": "The Devoted Friend"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Unit 9"
+        },
+        {
+          "chapterNo": 10,
+          "title": "Unit 10"
+        },
+        {
+          "chapterNo": 11,
+          "title": "Unit 11"
+        },
+        {
+          "chapterNo": 12,
+          "title": "A Visit to the Swat Valley"
+        },
+        {
+          "chapterNo": 13,
+          "title": "Unit 13"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-12-physics-alp-2026-27",
+      "name": "PECTAA 12th Physics ALP Smart Syllabus 2026-27",
+      "group": "12th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "12",
+      "subjectSlug": "physics",
+      "academicYear": "2026-27",
+      "sourceUrl": "/official-pdfs/ALP-Grade-12.pdf",
+      "notification": "PECTAA Revised Smart Syllabus / ALP Grade-12 session 2026-27 / BISE Exam 2027",
+      "notes": "PDF lists only EXCLUDED content; included = rest of textbook. Chapter list taken from the pairing scheme; titles left null where not cleanly extracted.",
+      "totalMarks": null,
+      "smartRows": [
+        {
+          "chapterNo": 13,
+          "chapterTitle": "Thermal Physics",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [19, 20]"
+        },
+        {
+          "chapterNo": 14,
+          "chapterTitle": "Simple Harmonic Motion",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [19, 20]"
+        },
+        {
+          "chapterNo": 15,
+          "chapterTitle": "Physical Optics",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [19, 20]"
+        },
+        {
+          "chapterNo": 16,
+          "chapterTitle": "Electrostatics",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [19, 20]"
+        },
+        {
+          "chapterNo": 17,
+          "chapterTitle": "Alternating Current",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [19, 20]"
+        },
+        {
+          "chapterNo": 18,
+          "chapterTitle": "Quantum Physics",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [19, 20]"
+        },
+        {
+          "chapterNo": 19,
+          "chapterTitle": "Nuclear and Particle Physics",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [19, 20]"
+        },
+        {
+          "chapterNo": 20,
+          "chapterTitle": "Medical Physics",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [19, 20]"
+        },
+        {
+          "chapterNo": 21,
+          "chapterTitle": "Space and Environment",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [19, 20]"
+        }
+      ],
+      "pairingRows": [],
+      "chapters": [
+        {
+          "chapterNo": 13,
+          "title": "Thermal Physics"
+        },
+        {
+          "chapterNo": 14,
+          "title": "Simple Harmonic Motion"
+        },
+        {
+          "chapterNo": 15,
+          "title": "Physical Optics"
+        },
+        {
+          "chapterNo": 16,
+          "title": "Electrostatics"
+        },
+        {
+          "chapterNo": 17,
+          "title": "Alternating Current"
+        },
+        {
+          "chapterNo": 18,
+          "title": "Quantum Physics"
+        },
+        {
+          "chapterNo": 19,
+          "title": "Nuclear and Particle Physics"
+        },
+        {
+          "chapterNo": 20,
+          "title": "Medical Physics"
+        },
+        {
+          "chapterNo": 21,
+          "title": "Space and Environment"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-12-biology-alp-2026-27",
+      "name": "PECTAA 12th Biology ALP Smart Syllabus 2026-27",
+      "group": "12th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "12",
+      "subjectSlug": "biology",
+      "academicYear": "2026-27",
+      "sourceUrl": "/official-pdfs/ALP-Grade-12.pdf",
+      "notification": "PECTAA Revised Smart Syllabus / ALP Grade-12 session 2026-27 / BISE Exam 2027",
+      "notes": "PDF lists only EXCLUDED content; included = rest of textbook. Chapter list taken from the pairing scheme; titles left null where not cleanly extracted.",
+      "totalMarks": null,
+      "smartRows": [
+        {
+          "chapterNo": 13,
+          "chapterTitle": "Thermoregulation and Osmoregulation",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [28, 29, 30]"
+        },
+        {
+          "chapterNo": 14,
+          "chapterTitle": "Human Urinary System",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [28, 29, 30]"
+        },
+        {
+          "chapterNo": 15,
+          "chapterTitle": "Human Nervous System",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [28, 29, 30]"
+        },
+        {
+          "chapterNo": 16,
+          "chapterTitle": "Human Endocrine System",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [28, 29, 30]"
+        },
+        {
+          "chapterNo": 17,
+          "chapterTitle": "Human Reproductive System",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [28, 29, 30]"
+        },
+        {
+          "chapterNo": 18,
+          "chapterTitle": "Inheritance",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [28, 29, 30]"
+        },
+        {
+          "chapterNo": 19,
+          "chapterTitle": "Chromosomes and DNA",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [28, 29, 30]"
+        },
+        {
+          "chapterNo": 20,
+          "chapterTitle": "Biotechnology",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [28, 29, 30]"
+        },
+        {
+          "chapterNo": 21,
+          "chapterTitle": "Immunity",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [28, 29, 30]"
+        },
+        {
+          "chapterNo": 23,
+          "chapterTitle": "Pharmacology",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [28, 29, 30]"
+        },
+        {
+          "chapterNo": 24,
+          "chapterTitle": "Evolution",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [28, 29, 30]"
+        },
+        {
+          "chapterNo": 25,
+          "chapterTitle": "Ecology",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [28, 29, 30]"
+        }
+      ],
+      "pairingRows": [],
+      "chapters": [
+        {
+          "chapterNo": 13,
+          "title": "Thermoregulation and Osmoregulation"
+        },
+        {
+          "chapterNo": 14,
+          "title": "Human Urinary System"
+        },
+        {
+          "chapterNo": 15,
+          "title": "Human Nervous System"
+        },
+        {
+          "chapterNo": 16,
+          "title": "Human Endocrine System"
+        },
+        {
+          "chapterNo": 17,
+          "title": "Human Reproductive System"
+        },
+        {
+          "chapterNo": 18,
+          "title": "Inheritance"
+        },
+        {
+          "chapterNo": 19,
+          "title": "Chromosomes and DNA"
+        },
+        {
+          "chapterNo": 20,
+          "title": "Biotechnology"
+        },
+        {
+          "chapterNo": 21,
+          "title": "Immunity"
+        },
+        {
+          "chapterNo": 23,
+          "title": "Pharmacology"
+        },
+        {
+          "chapterNo": 24,
+          "title": "Evolution"
+        },
+        {
+          "chapterNo": 25,
+          "title": "Ecology"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-12-mathematics-alp-2026-27",
+      "name": "PECTAA 12th Mathematics ALP Smart Syllabus 2026-27",
+      "group": "12th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "12",
+      "subjectSlug": "mathematics",
+      "academicYear": "2026-27",
+      "sourceUrl": "/official-pdfs/ALP-Grade-12.pdf",
+      "notification": "PECTAA Revised Smart Syllabus / ALP Grade-12 session 2026-27 / BISE Exam 2027",
+      "notes": "PDF lists only EXCLUDED content; included = rest of textbook. Chapter list taken from the pairing scheme; titles left null where not cleanly extracted.",
+      "totalMarks": null,
+      "smartRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Graphical Representation of Functions",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [36, 37]"
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Further Differentiation",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [36, 37]"
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Integration",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [36, 37]"
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Differential Equations",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [36, 37]"
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Analytical Geometry",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [36, 37]"
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Conics",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [36, 37]"
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Kinematics",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [36, 37]"
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Numerical Solutions of Nonlinear Equations",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [36, 37]"
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Inverse Trigonometric Functions and Their Graphs",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [36, 37]"
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Solution of Trigonometric Equations",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [36, 37]"
+        },
+        {
+          "chapterNo": 11,
+          "chapterTitle": "Vector Valued Functions and Their Derivatives",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [36, 37]"
+        }
+      ],
+      "pairingRows": [],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Graphical Representation of Functions"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Further Differentiation"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Integration"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Differential Equations"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Analytical Geometry"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Conics"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Kinematics"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Numerical Solutions of Nonlinear Equations"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Inverse Trigonometric Functions and Their Graphs"
+        },
+        {
+          "chapterNo": 10,
+          "title": "Solution of Trigonometric Equations"
+        },
+        {
+          "chapterNo": 11,
+          "title": "Vector Valued Functions and Their Derivatives"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-12-computer-science-alp-2026-27",
+      "name": "PECTAA 12th Computer Science & Entrepreneurship ALP Smart Syllabus 2026-27",
+      "group": "12th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "12",
+      "subjectSlug": "computer-science",
+      "academicYear": "2026-27",
+      "sourceUrl": "/official-pdfs/ALP-Grade-12.pdf",
+      "notification": "PECTAA Revised Smart Syllabus / ALP Grade-12 session 2026-27 / BISE Exam 2027",
+      "notes": "PDF lists only EXCLUDED content; included = rest of textbook. Chapter list taken from the pairing scheme; titles left null where not cleanly extracted.",
+      "totalMarks": null,
+      "smartRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Computer Networks",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [44, 45]"
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Computational Thinking and Algorithms",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [44, 45]"
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Object-Oriented Programming using Python",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [44, 45]"
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Development of Graphical User Interface (GUI)",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [44, 45]"
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Code Testing and Debugging",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [44, 45]"
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Data and Analytics",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [44, 45]"
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Hypothesis Testing",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [44, 45]"
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Applications of Computer Science",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [44, 45]"
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Cybersecurity and Safe Digital Collaboration",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [44, 45]"
+        }
+      ],
+      "pairingRows": [],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Computer Networks"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Computational Thinking and Algorithms"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Object-Oriented Programming using Python"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Development of Graphical User Interface (GUI)"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Code Testing and Debugging"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Data and Analytics"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Hypothesis Testing"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Applications of Computer Science"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Cybersecurity and Safe Digital Collaboration"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-12-chemistry-alp-2026-27",
+      "name": "PECTAA 12th Chemistry ALP Smart Syllabus 2026-27",
+      "group": "12th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "12",
+      "subjectSlug": "chemistry",
+      "academicYear": "2026-27",
+      "sourceUrl": "/official-pdfs/ALP-Grade-12.pdf",
+      "notification": "PECTAA Revised Smart Syllabus / ALP Grade-12 session 2026-27 / BISE Exam 2027",
+      "notes": "PDF lists only EXCLUDED content; included = rest of textbook. Chapter list taken from the pairing scheme; titles left null where not cleanly extracted.",
+      "totalMarks": null,
+      "smartRows": [
+        {
+          "chapterNo": 17,
+          "chapterTitle": "Group 2 Elements",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [54, 55, 56, 57, 58, 59]"
+        },
+        {
+          "chapterNo": 18,
+          "chapterTitle": "Transition Metals",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [54, 55, 56, 57, 58, 59]"
+        },
+        {
+          "chapterNo": 19,
+          "chapterTitle": "Basics of Organic Chemistry",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [54, 55, 56, 57, 58, 59]"
+        },
+        {
+          "chapterNo": 20,
+          "chapterTitle": "Aromatic Hydrocarbons",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [54, 55, 56, 57, 58, 59]"
+        },
+        {
+          "chapterNo": 21,
+          "chapterTitle": "Halogenoalkanes",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [54, 55, 56, 57, 58, 59]"
+        },
+        {
+          "chapterNo": 22,
+          "chapterTitle": "Hydroxy Compounds",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [54, 55, 56, 57, 58, 59]"
+        },
+        {
+          "chapterNo": 23,
+          "chapterTitle": "Carbonyl Compounds and Carboxylic Acids",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [54, 55, 56, 57, 58, 59]"
+        },
+        {
+          "chapterNo": 24,
+          "chapterTitle": "Organic Nitrogen Compounds",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [54, 55, 56, 57, 58, 59]"
+        },
+        {
+          "chapterNo": 25,
+          "chapterTitle": "Organic Synthesis",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [54, 55, 56, 57, 58, 59]"
+        },
+        {
+          "chapterNo": 26,
+          "chapterTitle": "Polymers",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [54, 55, 56, 57, 58, 59]"
+        },
+        {
+          "chapterNo": 27,
+          "chapterTitle": "Biochemistry",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [54, 55, 56, 57, 58, 59]"
+        },
+        {
+          "chapterNo": 28,
+          "chapterTitle": "Chromatography",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [54, 55, 56, 57, 58, 59]"
+        },
+        {
+          "chapterNo": 29,
+          "chapterTitle": "Spectroscopy-1",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [54, 55, 56, 57, 58, 59]"
+        },
+        {
+          "chapterNo": 30,
+          "chapterTitle": "Spectroscopy-2",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [54, 55, 56, 57, 58, 59]"
+        },
+        {
+          "chapterNo": 31,
+          "chapterTitle": "Materials and Energy",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [54, 55, 56, 57, 58, 59]"
+        },
+        {
+          "chapterNo": 32,
+          "chapterTitle": "Medicine, Agriculture and Industry",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [54, 55, 56, 57, 58, 59]"
+        },
+        {
+          "chapterNo": 33,
+          "chapterTitle": "Water",
+          "status": "partial",
+          "includedTopics": "Remaining textbook content after listed ALP exclusions",
+          "excludedTopics": "Partial ALP exclusions listed in ALP-Grade-12.pdf pages [54, 55, 56, 57, 58, 59]"
+        }
+      ],
+      "pairingRows": [],
+      "chapters": [
+        {
+          "chapterNo": 17,
+          "title": "Group 2 Elements"
+        },
+        {
+          "chapterNo": 18,
+          "title": "Transition Metals"
+        },
+        {
+          "chapterNo": 19,
+          "title": "Basics of Organic Chemistry"
+        },
+        {
+          "chapterNo": 20,
+          "title": "Aromatic Hydrocarbons"
+        },
+        {
+          "chapterNo": 21,
+          "title": "Halogenoalkanes"
+        },
+        {
+          "chapterNo": 22,
+          "title": "Hydroxy Compounds"
+        },
+        {
+          "chapterNo": 23,
+          "title": "Carbonyl Compounds and Carboxylic Acids"
+        },
+        {
+          "chapterNo": 24,
+          "title": "Organic Nitrogen Compounds"
+        },
+        {
+          "chapterNo": 25,
+          "title": "Organic Synthesis"
+        },
+        {
+          "chapterNo": 26,
+          "title": "Polymers"
+        },
+        {
+          "chapterNo": 27,
+          "title": "Biochemistry"
+        },
+        {
+          "chapterNo": 28,
+          "title": "Chromatography"
+        },
+        {
+          "chapterNo": 29,
+          "title": "Spectroscopy-1"
+        },
+        {
+          "chapterNo": 30,
+          "title": "Spectroscopy-2"
+        },
+        {
+          "chapterNo": 31,
+          "title": "Materials and Energy"
+        },
+        {
+          "chapterNo": 32,
+          "title": "Medicine, Agriculture and Industry"
+        },
+        {
+          "chapterNo": 33,
+          "title": "Water"
+        }
+      ]
+    }
+  ]
+}

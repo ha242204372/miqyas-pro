@@ -1,0 +1,119 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { BookOpen, FileStack, Timer } from "lucide-react";
+import { DashboardHero3D } from "@/components/DashboardHero3D";
+import { GlassCard3D } from "@/components/GlassCard3D";
+
+type Dashboard = {
+  institute: { name: string; city: string; country: string; plan: string; expiresAt: string };
+  metrics: {
+    questions: number;
+    papers: number;
+    mockExams: number;
+    completedAttempts: number;
+    quotaUsed: number;
+    quotaMax: number;
+    quotaPercent: number;
+    daysRemaining: number;
+  };
+};
+
+export default function DashboardPage() {
+  const [data, setData] = useState<Dashboard | null>(null);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    fetch("/api/dashboard")
+      .then(async (r) => {
+        const json = await r.json();
+        if (!r.ok) throw new Error(json.error ?? "Failed to load dashboard");
+        setData(json);
+      })
+      .catch((e) => setError(e.message));
+  }, []);
+
+  if (error) {
+    return <p className="glass-panel p-4 text-rose-200">{error}</p>;
+  }
+  if (!data) return <p className="text-slate-300">Loading live metrics…</p>;
+
+  const cards = [
+    { label: "Question bank", value: data.metrics.questions },
+    { label: "Saved papers", value: data.metrics.papers },
+    { label: "Published mocks", value: data.metrics.mockExams },
+    { label: "Completed attempts", value: data.metrics.completedAttempts },
+  ];
+
+  return (
+    <div className="space-y-6">
+      <GlassCard3D className="p-5 sm:p-6" tilt>
+        <div className="grid items-center gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-200">Dashboard</p>
+            <h1 className="mt-1 text-3xl font-bold text-white">{data.institute.name}</h1>
+            <p className="mt-1 text-sm text-slate-300">
+              {data.institute.city}, {data.institute.country} · {data.institute.plan.toUpperCase()} plan
+            </p>
+            <div className="mt-4 inline-flex rounded-2xl border border-white/15 bg-white/8 px-4 py-3 text-sm text-slate-100">
+              Subscription: <strong className="mx-1 text-white">{data.metrics.daysRemaining}</strong> days remaining
+            </div>
+          </div>
+          <DashboardHero3D />
+        </div>
+      </GlassCard3D>
+
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {cards.map((c) => (
+          <GlassCard3D key={c.label} className="p-5">
+            <p className="text-sm text-slate-300">{c.label}</p>
+            <p className="mt-2 text-3xl font-bold text-white">{c.value}</p>
+          </GlassCard3D>
+        ))}
+      </div>
+
+      <GlassCard3D className="p-5" tilt={false}>
+        <div className="mb-2 flex items-center justify-between text-sm text-slate-200">
+          <span className="font-medium">Paper quota usage</span>
+          <span>
+            {data.metrics.quotaUsed} / {data.metrics.quotaMax}
+          </span>
+        </div>
+        <div className="quota-track h-3 overflow-hidden rounded-full">
+          <div className="quota-fill h-full rounded-full" style={{ width: `${Math.max(data.metrics.quotaPercent, 4)}%` }} />
+        </div>
+      </GlassCard3D>
+
+      <div className="grid gap-4 md:grid-cols-3">
+        <Link href="/builder">
+          <GlassCard3D className="h-full p-5">
+            <span className="glass-icon-badge mb-3 text-indigo-100">
+              <FileStack size={18} />
+            </span>
+            <h2 className="text-lg font-semibold text-white">Create Exam Paper (PK & GCC)</h2>
+            <p className="mt-1 text-sm text-slate-300">Dual-medium A4 builder with KaTeX preview.</p>
+          </GlassCard3D>
+        </Link>
+        <Link href="/mock">
+          <GlassCard3D className="h-full p-5">
+            <span className="glass-icon-badge mb-3 text-emerald-100">
+              <Timer size={18} />
+            </span>
+            <h2 className="text-lg font-semibold text-white">Launch Online Mock Exam</h2>
+            <p className="mt-1 text-sm text-slate-300">Timed runner with instant auto-grading.</p>
+          </GlassCard3D>
+        </Link>
+        <Link href="/questions">
+          <GlassCard3D className="h-full p-5">
+            <span className="glass-icon-badge mb-3 text-slate-100">
+              <BookOpen size={18} />
+            </span>
+            <h2 className="text-lg font-semibold text-white">Browse Question Bank</h2>
+            <p className="mt-1 text-sm text-slate-300">Search Pakistan and GCC items in EN / UR / AR.</p>
+          </GlassCard3D>
+        </Link>
+      </div>
+    </div>
+  );
+}

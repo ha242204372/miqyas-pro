@@ -1,0 +1,92 @@
+import Link from "next/link";
+import { PAKISTAN_PLANS, POSITIONING, PRICING_NOTE } from "@/lib/marketing-pricing";
+
+export default function PakistanLandingPage() {
+  return (
+    <div className="app-canvas min-h-screen">
+      <header className="border-b border-white/10 px-4 py-4">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
+          <Link href="/pakistan" className="font-bold text-white">Miqyas Pro Pakistan</Link>
+          <nav className="flex flex-wrap gap-2 text-sm">
+            <Link href="/ready-papers" className="btn-ghost px-3 py-1.5">Ready Papers</Link>
+            <Link href="/demo" className="btn-ghost px-3 py-1.5">Public demo</Link>
+            <Link href="/guides/cambridge-o-a-level-paper-generator" className="btn-ghost px-3 py-1.5">Guides</Link>
+            <Link href="/gcc" className="btn-ghost px-3 py-1.5">GCC</Link>
+            <Link href="/login" className="btn-primary px-3 py-1.5">Enter the app</Link>
+          </nav>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-6xl space-y-8 px-4 py-8">
+        <section className="glass-panel p-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-200">Pakistan boards</p>
+          <h1 className="mt-2 text-3xl font-bold text-white">{POSITIONING}</h1>
+          <p className="mt-3 max-w-3xl text-sm text-slate-300">
+            Build PTB and FBISE papers with English and Urdu, then publish the same bank as a timed online mock.
+            No account is needed for the public demo, the sample paper PDFs, or the E-Sheet PDF.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Link href="/ready-papers" className="btn-primary px-4 py-2 text-sm">Browse ready papers</Link>
+            <Link href="/ready-papers/ptb/9th-class/biology" className="btn-emerald px-4 py-2 text-sm">PTB 9th Biology papers</Link>
+            <Link href="/demo" className="btn-ghost px-4 py-2 text-sm">Open the combined demo</Link>
+            <Link href="/login" className="btn-ghost px-4 py-2 text-sm">Start self-serve</Link>
+          </div>
+        </section>
+
+        <section className="grid gap-4 md:grid-cols-3">
+          <a className="glass-panel block p-5" href="/api/public/samples/paper?region=pk&set=A">
+            <p className="text-xs uppercase text-indigo-200">No login</p>
+            <h2 className="mt-1 text-lg font-semibold text-white">Download Set A paper PDF</h2>
+            <p className="mt-2 text-sm text-slate-300">PTB Class 9 Physics dual-medium sample.</p>
+          </a>
+          <a className="glass-panel block p-5" href="/api/public/samples/paper?region=pk&set=B">
+            <p className="text-xs uppercase text-indigo-200">No login</p>
+            <h2 className="mt-1 text-lg font-semibold text-white">Download Set B paper PDF</h2>
+            <p className="mt-2 text-sm text-slate-300">The same sample paper with Set B order.</p>
+          </a>
+          <a className="glass-panel block p-5" href="/api/public/samples/e-sheet">
+            <p className="text-xs uppercase text-indigo-200">No login</p>
+            <h2 className="mt-1 text-lg font-semibold text-white">Download E-Sheet PDF</h2>
+            <p className="mt-2 text-sm text-slate-300">Punjab Boards E-Sheet 2027 sample sheet.</p>
+          </a>
+        </section>
+
+        <section className="grid gap-4 md:grid-cols-3">
+          <Link href="/guides/cambridge-o-a-level-paper-generator" className="glass-panel block p-5">
+            <h2 className="text-lg font-semibold text-white">Cambridge O/A Level paper generator</h2>
+            <p className="mt-2 text-sm text-slate-300">Dated comparison notes from the 23–24 Dec 2026 research.</p>
+          </Link>
+          <Link href="/guides/qudurat-mock-exam-for-schools" className="glass-panel block p-5">
+            <h2 className="text-lg font-semibold text-white">Qudurat mock exam for schools</h2>
+            <p className="mt-2 text-sm text-slate-300">School and center positioning, with dated public claims.</p>
+          </Link>
+          <Link href="/guides/bise-e-sheet-2027" className="glass-panel block p-5">
+            <h2 className="text-lg font-semibold text-white">BISE E-Sheet 2027</h2>
+            <p className="mt-2 text-sm text-slate-300">Guide to the public E-Sheet sample and dated competitor notes.</p>
+          </Link>
+        </section>
+
+        <section>
+          <h2 className="text-2xl font-bold text-white">Pakistan pricing</h2>
+          <p className="mt-2 text-sm text-amber-200">{PRICING_NOTE}</p>
+          <div className="mt-4 grid gap-4 md:grid-cols-3">
+            {PAKISTAN_PLANS.map((plan) => (
+              <article key={plan.name} className="glass-panel p-5">
+                <p className="text-xs uppercase text-emerald-200">{plan.name}</p>
+                <ul className="mt-2 space-y-1">
+                  {plan.prices.map((price) => (
+                    <li key={price} className="text-xl font-bold text-white">{price}</li>
+                  ))}
+                </ul>
+                <p className="mt-2 text-sm text-slate-200">{plan.audience}</p>
+                <ul className="mt-3 space-y-1 text-sm text-slate-300">
+                  {plan.features.map((feature) => <li key={feature}>{feature}</li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}

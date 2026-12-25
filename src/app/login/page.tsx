@@ -1,0 +1,92 @@
+"use client";
+
+import { FormEvent, Suspense, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { GlassCard3D } from "@/components/GlassCard3D";
+
+function LoginForm() {
+  const router = useRouter();
+  const params = useSearchParams();
+  const [email, setEmail] = useState("admin@miqyas.local");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  async function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+    const res = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+    const data = await res.json();
+    setLoading(false);
+    if (!res.ok) {
+      setError(data.error ?? "Login failed");
+      return;
+    }
+    router.push(params.get("next") || "/");
+  }
+
+  async function demo() {
+    setLoading(true);
+    const res = await fetch("/api/auth/demo", { method: "POST" });
+    setLoading(false);
+    if (!res.ok) {
+      setError("Demo sign-in failed.");
+      return;
+    }
+    router.push("/");
+  }
+
+  return (
+    <div className="login-canvas flex min-h-screen items-center justify-center px-4">
+      <GlassCard3D className="w-full max-w-md p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-indigo-200">Miqyas Pro</p>
+        <h1 className="mt-2 text-2xl font-bold text-white">Sign in to the institute console</h1>
+        <p className="mt-2 text-sm text-slate-300">
+          Pakistan boards and GCC exam tracks, dual-medium papers, and timed mock exams.
+        </p>
+        <form onSubmit={onSubmit} className="mt-6 space-y-4">
+          <label className="block text-sm font-medium text-slate-100">
+            Email
+            <input
+              className="mt-1 w-full rounded-xl px-3 py-2"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              type="email"
+              required
+            />
+          </label>
+          <label className="block text-sm font-medium text-slate-100">
+            Password
+            <input
+              className="mt-1 w-full rounded-xl px-3 py-2"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              type="password"
+              required
+            />
+          </label>
+          {error ? <p className="text-sm text-rose-300">{error}</p> : null}
+          <button disabled={loading} className="btn-primary w-full py-2.5">
+            {loading ? "Signing in…" : "Sign in"}
+          </button>
+        </form>
+        <button type="button" onClick={demo} className="btn-ghost mt-3 w-full py-2.5 text-sm">
+          1-click demo admin sign-in
+        </button>
+      </GlassCard3D>
+    </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense>
+      <LoginForm />
+    </Suspense>
+  );
+}
