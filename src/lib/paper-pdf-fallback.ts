@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import fontkit from "@pdf-lib/fontkit";
 import { PDFDocument, rgb, type PDFFont } from "pdf-lib";
+import { chapterHeaderLabel, chaptersFromQuestions } from "./paper-chapters";
 import { formatPaperDuration, paperDurationMinutes } from "./paper-duration";
 import { buildPaperSet, type PaperSetLabel } from "./paper-sets";
 import type { PaperDTO, QuestionDTO } from "./types";
@@ -137,6 +138,14 @@ export async function renderPaperPdfFallback(input: {
   page.drawRectangle({ x: PAGE.width - MARGIN - 16 - dateWidth, y: y - 16, width: dateWidth + 12, height: 14, color: rgb(0.2, 0.25, 0.33) });
   page.drawText(dateLabel, { x: PAGE.width - MARGIN - 10 - dateWidth, y: y - 13, size: 9, font: fonts.latin, color: rgb(1, 1, 1) });
   y -= 28;
+  const chapterLabel = chapterHeaderLabel(chaptersFromQuestions(questions));
+  if (chapterLabel) {
+    const chapterLines = wrap(chapterLabel, fonts.latin, 8, PAGE.width - MARGIN * 2);
+    for (const line of chapterLines.slice(0, 4)) {
+      draw(line, MARGIN, 8, fonts.latin, rgb(0.2, 0.25, 0.33));
+      y -= 11;
+    }
+  }
   draw("Name ..........................    Roll No ..............    Section ..............", MARGIN, 9, fonts.latin);
   y -= 18;
 
@@ -197,10 +206,25 @@ export async function renderPaperPdfFallback(input: {
         }
       }
     }
-    if (input.paper.showOmrSheet && questions.some((q) => q.questionType === "mcq")) {
-      ensure(28);
-      draw("OMR: shade one bubble for each MCQ.", MARGIN, 9, fonts.latin);
-      y -= 16;
+    if (input.mode === "paper" && input.paper.showOmrSheet && questions.some((q) => q.questionType === "mcq")) {
+      const mcqs = questions.filter((q) => q.questionType === "mcq");
+      page = pdf.addPage([PAGE.width, PAGE.height]);
+      y = PAGE.height - MARGIN;
+      draw("OMR BUBBLE SHEET", MARGIN, 14, fonts.latin);
+      y -= 22;
+      draw("Shade one bubble for each MCQ.", MARGIN, 9, fonts.latin);
+      y -= 18;
+      mcqs.forEach((_, index) => {
+        ensure(16);
+        const label = `${index + 1}.`;
+        draw(label, MARGIN, 9, fonts.latin);
+        ["A", "B", "C", "D"].forEach((letter, bubble) => {
+          const x = MARGIN + 28 + bubble * 22;
+          page.drawCircle({ x: x + 6, y: y - 8, size: 6, borderColor: rgb(0.1, 0.12, 0.16), borderWidth: 0.8 });
+          page.drawText(letter, { x: x + 3.2, y: y - 11, size: 7, font: fonts.latin });
+        });
+        y -= 16;
+      });
     }
   }
 

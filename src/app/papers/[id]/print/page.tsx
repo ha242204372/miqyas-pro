@@ -7,8 +7,8 @@ import { formatPaperDuration, paperDurationMinutes } from "@/lib/paper-duration"
 import { buildPaperSet, SET_LABELS, type PaperSetLabel } from "@/lib/paper-sets";
 import type { PaperDTO } from "@/lib/types";
 
-async function downloadPdf(paperId: string, mode: "paper" | "key", setLabel: PaperSetLabel, onError: (message: string) => void) {
-  const res = await fetch(`/api/papers/${paperId}/export/pdf?mode=${mode}&set=${setLabel}`);
+async function downloadPdf(paperId: string, mode: "paper" | "key", setLabel: PaperSetLabel, includeOmr: boolean, onError: (message: string) => void) {
+  const res = await fetch(`/api/papers/${paperId}/export/pdf?mode=${mode}&set=${setLabel}&omr=${includeOmr ? "1" : "0"}`);
   if (!res.ok) {
     const data = await res.json().catch(() => ({ error: "PDF export failed" }));
     onError(data.error ?? "PDF export failed");
@@ -33,12 +33,15 @@ export default function PrintPaperPage() {
   const [error, setError] = useState("");
   const [activeSet, setActiveSet] = useState<PaperSetLabel>("A");
   const [mode, setMode] = useState<"paper" | "key" | null>(null);
+  const [includeOmr, setIncludeOmr] = useState(true);
   const [branding, setBranding] = useState<{ nameEn?: string; address?: string | null; logoData?: string | null; watermarkText?: string | null }>({});
 
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
     const requested = query.get("mode");
     if (requested === "paper" || requested === "key") setMode(requested);
+    const omr = query.get("omr");
+    if (omr === "0" || omr === "1") setIncludeOmr(omr === "1");
     const set = query.get("set");
     if (set === "A" || set === "B" || set === "C" || set === "D") setActiveSet(set);
     fetch(`/api/public/papers/${params.id}`)
@@ -46,6 +49,7 @@ export default function PrintPaperPage() {
         const data = await r.json();
         if (!r.ok) throw new Error(data.error ?? "Unable to load paper");
         setPaper(data.paper);
+        if (new URLSearchParams(window.location.search).get("omr") === null) setIncludeOmr(Boolean(data.paper.showOmrSheet));
       })
       .catch((e) => setError(e.message));
     fetch("/api/public/branding")
@@ -65,6 +69,8 @@ export default function PrintPaperPage() {
   const setCount = paper.setCount ?? 1;
   const keyOnly = mode === "key";
   const paperOnly = mode === "paper";
+  const mcqCount = questions.filter((q) => q.questionType === "mcq").length;
+  const omrOn = includeOmr && mcqCount > 0 && !keyOnly;
 
   return (
     <div className="print-root py-6" data-paper-ready="true">
@@ -79,17 +85,26 @@ export default function PrintPaperPage() {
             Set {label}
           </button>
         ))}
+        <label className={`flex items-center gap-2 rounded-full border border-slate-400 bg-white px-3 py-2 text-sm font-semibold text-slate-800 ${mcqCount ? "" : "opacity-50"}`}>
+          <input
+            type="checkbox"
+            checked={omrOn}
+            disabled={!mcqCount || keyOnly}
+            onChange={(e) => setIncludeOmr(e.target.checked)}
+          />
+          Include OMR Sheet
+        </label>
         <button
           type="button"
           className="rounded-full bg-indigo-700 px-4 py-2 text-sm font-semibold text-white"
-          onClick={() => downloadPdf(paper.id, "paper", activeSet, setError)}
+          onClick={() => downloadPdf(paper.id, "paper", activeSet, omrOn, setError)}
         >
           Download Paper PDF
         </button>
         <button
           type="button"
           className="rounded-full border border-slate-400 bg-white px-4 py-2 text-sm font-semibold text-slate-800"
-          onClick={() => downloadPdf(paper.id, "key", activeSet, setError)}
+          onClick={() => downloadPdf(paper.id, "key", activeSet, false, setError)}
         >
           Download Answer Key PDF
         </button>
@@ -109,7 +124,7 @@ export default function PrintPaperPage() {
         layoutMode={paper.layoutMode}
         watermarkText={branding.watermarkText || paper.watermarkText}
         showAnswerKey={paperOnly ? false : paper.showAnswerKey}
-        showOmrSheet={keyOnly ? false : paper.showOmrSheet}
+        showOmrSheet={omrOn}
         totalMarks={paper.totalMarks}
         questions={questions}
         setLabel={(paper.setCount ?? 1) > 1 ? activeSet : undefined}

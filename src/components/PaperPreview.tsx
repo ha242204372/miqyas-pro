@@ -2,6 +2,7 @@
 
 import { BidiMath, optionLabels } from "./BidiMath";
 import { OmrSheet } from "./OmrSheet";
+import { chaptersFromQuestions } from "@/lib/paper-chapters";
 import type { Medium, QuestionDTO } from "@/lib/types";
 
 type PreviewQuestion = QuestionDTO & {
@@ -261,6 +262,8 @@ export function PaperPreview({
   ].filter((section) => section.items.length);
 
   const classSubject = [classLabel, subjectLabel ? `(${subjectLabel})` : ""].filter(Boolean).join(" ") || subtitle || title;
+  const paperChapters = chaptersFromQuestions(questions);
+  const mcqCount = questions.filter((q) => (q.displayType ?? q.questionType) === "mcq").length;
   let runningIndex = 0;
 
   return (
@@ -307,6 +310,20 @@ export function PaperPreview({
             {setLabel ? ` · Set ${setLabel}` : ""}
           </span>
         </div>
+        {paperChapters.length === 1 ? (
+          <p className="mt-1 text-center text-[11px] font-semibold text-slate-800">
+            {paperChapters[0].number ? `Ch. ${paperChapters[0].number}: ${paperChapters[0].name}` : paperChapters[0].name}
+          </p>
+        ) : null}
+        {paperChapters.length > 1 ? (
+          <div className="mt-1 flex flex-wrap justify-center gap-1">
+            {paperChapters.map((chapter) => (
+              <span key={`${chapter.number}-${chapter.name}`} className="max-w-full rounded-full border border-slate-300 px-2 py-0.5 text-[10px] leading-snug text-slate-800">
+                {chapter.number ? `Ch. ${chapter.number}` : "Ch."} · {chapter.name}
+              </span>
+            ))}
+          </div>
+        ) : null}
 
         <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-[12px] text-slate-900">
           <span>Name ..........................</span>
@@ -340,8 +357,8 @@ export function PaperPreview({
         </div>
       )}
 
-      {showOmrSheet && questions.some((q) => (q.displayType ?? q.questionType) === "mcq") ? (
-        <OmrSheet title={`${title}${setLabel ? ` · Set ${setLabel}` : ""}`} count={questions.filter((q) => (q.displayType ?? q.questionType) === "mcq").length} />
+      {showOmrSheet && !answerKeyOnly && mcqCount > 0 ? (
+        <OmrSheet title={`${title}${setLabel ? ` · Set ${setLabel}` : ""}`} count={mcqCount} />
       ) : null}
 
       {showAnswerKeySheet && !answerKeyOnly ? <AnswerKeyGrid questions={questions} /> : null}

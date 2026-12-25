@@ -9,6 +9,7 @@ export function mapQuestion(row: {
   question: typeof questions.$inferSelect;
   questionType: QuestionType;
   chapterName?: string | null;
+  chapterNumber?: number | null;
   subjectName?: string | null;
   curriculumName?: string | null;
   region?: "PK" | "GCC" | null;
@@ -42,6 +43,7 @@ export function mapQuestion(row: {
     sloId: q.sloId,
     syllabusTags: q.syllabusTags ?? [],
     chapterName: row.chapterName ?? undefined,
+    chapterNumber: row.chapterNumber ?? undefined,
     smartSyllabusStatus: row.question.smartSyllabusStatus ?? row.smartSyllabusStatus ?? undefined,
     smartSyllabus2027: row.question.smartSyllabus2027,
     subjectName: row.subjectName ?? undefined,
@@ -71,6 +73,7 @@ export async function queryQuestions(filters: {
       questionType: questionTypes.code,
       answer: questionAnswers,
       chapterName: chapters.nameEn,
+      chapterNumber: chapters.sortOrder,
       smartSyllabusStatus: chapters.smartSyllabusStatus,
       subjectName: subjects.nameEn,
       curriculumName: curricula.nameEn,

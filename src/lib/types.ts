@@ -67,6 +67,7 @@ export type QuestionDTO = {
   sloId?: string | null;
   syllabusTags?: string[];
   chapterName?: string;
+  chapterNumber?: number;
   smartSyllabusStatus?: "included" | "partial" | "excluded";
   smartSyllabus2027?: boolean;
   subjectName?: string;

@@ -352,9 +352,10 @@ function BuilderInner() {
     }
     const saved = savedId && !dirty ? { id: savedId, title } : null;
     setMessage(mode === "key" ? "Preparing answer key PDF…" : "Preparing paper PDF…");
+    const omr = showOmr && previewQuestions.some((q) => q.questionType === "mcq") ? "1" : "0";
     const res = saved
-      ? await fetch(`/api/papers/${saved.id}/export/pdf?mode=${mode}&set=${activeSet}`)
-      : await fetch(`/api/builder/export/pdf?mode=${mode}&set=${activeSet}`, {
+      ? await fetch(`/api/papers/${saved.id}/export/pdf?mode=${mode}&set=${activeSet}&omr=${omr}`)
+      : await fetch(`/api/builder/export/pdf?mode=${mode}&set=${activeSet}&omr=${omr}`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -619,6 +620,15 @@ function BuilderInner() {
               Separate Answer Key
             </button>
             <a href="/e-sheet" target="_blank" rel="noreferrer" className="btn-ghost px-3 py-2 text-sm">Official PTB 2027 OSM E-Sheet</a>
+            <label className={`flex items-center gap-2 rounded-full border border-white/15 px-3 py-2 text-sm text-slate-100 ${previewQuestions.some((q) => q.questionType === "mcq") ? "" : "opacity-50"}`}>
+              <input
+                type="checkbox"
+                checked={showOmr && previewQuestions.some((q) => q.questionType === "mcq")}
+                disabled={!previewQuestions.some((q) => q.questionType === "mcq")}
+                onChange={(e) => { setShowOmr(e.target.checked); markDirty(); }}
+              />
+              Include OMR Sheet
+            </label>
             <button type="button" className="btn-ghost px-3 py-2 text-sm" onClick={() => downloadPdf("paper")}>Download Paper PDF</button>
             <button type="button" className="btn-ghost px-3 py-2 text-sm" onClick={() => downloadPdf("key")}>Download Answer Key PDF</button>
             <button type="button" className="btn-ghost px-3 py-2 text-sm" onClick={async () => {
@@ -655,9 +665,6 @@ function BuilderInner() {
             <label className="text-sm text-slate-100">Time (minutes)
               <input className="mt-1 w-full rounded-xl px-3 py-2" inputMode="numeric" placeholder="—" value={durationMinutes} onChange={(e) => { setDurationMinutes(e.target.value.replace(/[^\d]/g, "")); markDirty(); }} />
             </label>
-            <label className="flex items-end gap-2 text-sm text-slate-100">
-              <input type="checkbox" checked={showOmr} onChange={(e) => setShowOmr(e.target.checked)} /> Include OMR
-            </label>
           </div>
           <div className="flex flex-wrap gap-2">
             {SET_LABELS.slice(0, setCount).map((label) => (
@@ -678,7 +685,7 @@ function BuilderInner() {
                 layoutMode={layoutMode}
                 watermarkText={watermark}
                 showAnswerKey={showAnswerKey}
-                showOmrSheet={showOmr}
+                showOmrSheet={showOmr && !answerKeyOnly}
                 totalMarks={totalMarks}
                 questions={previewQuestions}
                 setLabel={setCount > 1 ? activeSet : undefined}

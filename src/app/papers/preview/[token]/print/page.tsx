@@ -13,12 +13,15 @@ export default function PreviewPrintPage() {
   const [error, setError] = useState("");
   const [activeSet, setActiveSet] = useState<PaperSetLabel>("A");
   const [mode, setMode] = useState<"paper" | "key" | null>(null);
+  const [includeOmr, setIncludeOmr] = useState(true);
   const [branding, setBranding] = useState<{ nameEn?: string; address?: string | null; logoData?: string | null; watermarkText?: string | null }>({});
 
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
     const requested = query.get("mode");
     if (requested === "paper" || requested === "key") setMode(requested);
+    const omr = query.get("omr");
+    if (omr === "0" || omr === "1") setIncludeOmr(omr === "1");
     const set = query.get("set");
     if (set === "A" || set === "B" || set === "C" || set === "D") setActiveSet(set);
     fetch(`/api/public/preview/${params.token}`)
@@ -59,7 +62,7 @@ export default function PreviewPrintPage() {
         layoutMode={paper.layoutMode}
         watermarkText={branding.watermarkText || paper.watermarkText}
         showAnswerKey={paperOnly ? false : paper.showAnswerKey}
-        showOmrSheet={keyOnly ? false : paper.showOmrSheet}
+        showOmrSheet={keyOnly ? false : includeOmr && paper.showOmrSheet}
         totalMarks={paper.totalMarks}
         questions={questions}
         setLabel={(paper.setCount ?? 1) > 1 ? activeSet : undefined}

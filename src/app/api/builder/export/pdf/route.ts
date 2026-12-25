@@ -30,6 +30,7 @@ export async function POST(request: Request) {
   const mode = url.searchParams.get("mode") === "key" ? "key" : "paper";
   const requestedSet = url.searchParams.get("set");
   const setLabel: PaperSetLabel = requestedSet === "B" || requestedSet === "C" || requestedSet === "D" ? requestedSet : "A";
+  const omrParam = url.searchParams.get("omr");
 
   const rows = await db
     .select({
@@ -37,6 +38,7 @@ export async function POST(request: Request) {
       questionType: questionTypes.code,
       answer: questionAnswers,
       chapterName: chapters.nameEn,
+      chapterNumber: chapters.sortOrder,
     })
     .from(questions)
     .innerJoin(questionTypes, eq(questions.questionTypeId, questionTypes.id))
@@ -61,7 +63,7 @@ export async function POST(request: Request) {
     layoutMode: body.layoutMode ?? "1-P",
     watermarkText: body.watermarkText ?? null,
     showAnswerKey: Boolean(body.showAnswerKey),
-    showOmrSheet: Boolean(body.showOmrSheet),
+    showOmrSheet: mode === "paper" && (omrParam === null ? Boolean(body.showOmrSheet) : omrParam === "1"),
     totalMarks: ordered.reduce((sum, row) => sum + row.question.marks, 0),
     status: "draft",
     headerJson: body.headerJson ?? null,
@@ -82,6 +84,7 @@ export async function POST(request: Request) {
         questionType: row.questionType as import("@/lib/types").QuestionType,
         answer: row.answer,
         chapterName: row.chapterName,
+        chapterNumber: row.chapterNumber,
       }),
       sortOrder: index,
       marksOverride: row.question.marks,
@@ -93,6 +96,7 @@ export async function POST(request: Request) {
   const printUrl = new URL(`/papers/preview/${token}/print`, url.origin);
   printUrl.searchParams.set("mode", mode);
   printUrl.searchParams.set("set", setLabel);
+  printUrl.searchParams.set("omr", paper.showOmrSheet ? "1" : "0");
 
   let bytes: Buffer | null = null;
   try {

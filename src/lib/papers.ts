@@ -41,6 +41,7 @@ export async function getPaperById(id: string, instituteId?: string): Promise<Pa
       sortOrder: paperQuestions.sortOrder,
       marksOverride: paperQuestions.marksOverride,
       chapterName: chapters.nameEn,
+      chapterNumber: chapters.sortOrder,
     })
     .from(paperQuestions)
     .innerJoin(questions, eq(paperQuestions.questionId, questions.id))
@@ -83,6 +84,7 @@ export async function getPaperById(id: string, instituteId?: string): Promise<Pa
           questionType: r.questionType as QuestionType,
           answer: r.answer,
           chapterName: r.chapterName,
+          chapterNumber: r.chapterNumber,
         }),
         sortOrder: r.sortOrder,
         marksOverride: r.marksOverride,

@@ -21,9 +21,13 @@ export async function GET(request: Request, ctx: Ctx) {
   const mode = url.searchParams.get("mode") === "key" ? "key" : "paper";
   const requestedSet = url.searchParams.get("set");
   const setLabel: PaperSetLabel = requestedSet === "B" || requestedSet === "C" || requestedSet === "D" ? requestedSet : "A";
+  const omrParam = url.searchParams.get("omr");
+  const includeOmr = mode === "paper" && (omrParam === null ? paper.showOmrSheet : omrParam === "1");
+  paper.showOmrSheet = includeOmr;
   const printUrl = new URL(`/papers/${id}/print`, url.origin);
   printUrl.searchParams.set("mode", mode);
   printUrl.searchParams.set("set", setLabel);
+  printUrl.searchParams.set("omr", includeOmr ? "1" : "0");
 
   try {
     const browser = await findPdfBrowser();
