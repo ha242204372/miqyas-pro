@@ -316,12 +316,11 @@ type ColumnBand = { anchors: { index: number; x: number }[]; arabic: boolean };
 function columnIndex(x: number, anchors: { index: number; x: number }[]) {
   const ordered = anchors.slice().sort((a, b) => a.x - b.x);
   if (!ordered.length) return 0;
-  for (let i = 0; i < ordered.length; i += 1) {
-    const left = i === 0 ? Number.NEGATIVE_INFINITY : (ordered[i - 1].x + ordered[i].x) / 2;
-    const right = i === ordered.length - 1 ? Number.POSITIVE_INFINITY : (ordered[i].x + ordered[i + 1].x) / 2;
-    if (x >= left && x < right) return ordered[i].index;
+  // Wrapped text starts at the column's left edge and stays left of the next marker.
+  for (let i = ordered.length - 1; i >= 0; i -= 1) {
+    if (x >= ordered[i].x - 4) return ordered[i].index;
   }
-  return ordered[ordered.length - 1].index;
+  return ordered[0].index;
 }
 
 function markerX(line: PdfExtractLine, index: number) {

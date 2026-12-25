@@ -332,7 +332,7 @@ def clean_urdu_stem(text: str) -> str:
     text = re.sub(r"([؟:۔])\s*[\u0600-\u06FF]$", r"\1", text)
     text = re.sub(r"ہیںنت$", "ہیں", text)
     text = text.replace("کواس", "کو اس").replace("ہےاور", "ہے اور")
-    text = re.sub(r"سورۃض$", "سورۃ", text)
+    text = text.replace("سورۃض", "سورۃ")
     if text.endswith("؟") or text.endswith("?") or text.endswith(":") or text.endswith("۔"):
         return text.strip()
     return text.strip()
@@ -499,13 +499,73 @@ def join_urdu_option(runs: list[dict]) -> str:
     return re.sub(r"\s+", " ", " ".join(part for part in parts if part)).strip()
 
 
+def cluster_urdu_stem(runs: list[dict]) -> list[list[dict]]:
+    """Keep Nastaleeq marks on their baseline, and keep real wraps top to bottom.
+
+    Marks such as ض, ش, and یت sit several points off the baseline. Sorting those
+    marks into their own line splices them onto the start or end of the stem.
+    """
+    if not runs:
+        return []
+    baseline_y = sorted(run["y"] for run in runs)[len(runs) // 2]
+    baseline = [run for run in runs if abs(run["y"] - baseline_y) <= 3.2 and run["text"].strip()]
+    if len(baseline) >= 6:
+        ordered_x = sorted(run["x"] for run in baseline)
+        gaps = [(ordered_x[i + 1] - ordered_x[i], i) for i in range(len(ordered_x) - 1)]
+        gap, index = max(gaps)
+        if gap > 36 and index <= 3:
+            cutoff = (ordered_x[index] + ordered_x[index + 1]) / 2
+            left_runs = [run for run in runs if run["x"] < cutoff]
+            # A lone noon can belong to the stem. Drop only a separated stray cluster.
+            if len(left_runs) > 1 or any(run["text"].strip() in {"ٹ", "ئ"} for run in left_runs):
+                runs = [run for run in runs if run["x"] >= cutoff]
+    lines = cluster_lines(runs, 2.0)
+    substantial: list[list[dict]] = []
+    marks: list[list[dict]] = []
+    for line in lines:
+        letters = sum(len(run["text"].strip()) for run in line)
+        text = "".join(run["text"] for run in line)
+        # A wrapped continuation can be short, but it carries sentence punctuation.
+        continuation = any(mark in text for mark in "؟۔:")
+        if (letters >= 12 and len(line) >= 8) or continuation:
+            substantial.append(line)
+        else:
+            marks.append(line)
+    if not substantial:
+        return [runs]
+    body = max(substantial, key=len)
+    baseline_y = sorted(run["y"] for run in body)[len(body) // 2]
+    core = [run for run in body if abs(run["y"] - baseline_y) <= 2.5] or body
+    left = min(run["x"] for run in core) - 8
+    right = max(run["x"] for run in core) + 8
+    for mark in marks:
+        kept = [run for run in mark if left <= run["x"] <= right or run["text"].strip() == "ن"]
+        if not kept:
+            continue
+        mark_y = sum(run["y"] for run in kept) / len(kept)
+        mark_x = sum(run["x"] for run in kept) / len(kept)
+        overlapping = [
+            line
+            for line in substantial
+            if min(run["x"] for run in line) - 6 <= mark_x <= max(run["x"] for run in line) + 6
+        ] or substantial
+        owner = min(overlapping, key=lambda line: sum(run["y"] for run in line) / len(line))
+        owner_y = sum(run["y"] for run in owner) / len(owner)
+        if abs(owner_y - mark_y) <= 26:
+            owner.extend(kept)
+        else:
+            substantial.append(kept)
+    substantial.sort(key=lambda line: sum(run["y"] for run in line) / len(line))
+    return substantial
+
+
 def join_urdu_lines(runs: list[dict]) -> str:
     """Join wrapped Urdu lines from top to bottom.
 
     Each visual line is already in logical order. Reading the lower continuation
     line first prepends the end of the sentence, which is the wrap bug.
     """
-    parts = [join_urdu(line) for line in cluster_lines(runs, 4.2)]
+    parts = [join_urdu(line) for line in cluster_urdu_stem(runs)]
     return re.sub(r"\s+", " ", " ".join(part for part in parts if part)).strip()
 
 
@@ -847,15 +907,12 @@ def extract_chapter(number: int, pdf: Path | None = None, expected: int | None =
                 for run in urdu_runs
                 if start["y"] - 8 <= run["y"] < option_top - 1
                 and run["x"] > 280
-                and run["text"].strip() != "ض"
+                and not (
+                    run["y"] < start["y"] - 4.5
+                    and run["text"].strip() in {"ن", "ٹ", "ئ"}
+                    and run["x"] > 480
+                )
             ]
-            stem_urdu_runs.extend(
-                run
-                for run in latin_runs
-                if run["text"].strip() == "?"
-                and start["y"] - 8 <= run["y"] < option_top - 1
-                and 180 < run["x"] < 320
-            )
             stem_en = clean_english(" ".join(stem_lines))
             stem_en = re.sub(rf"^{n}", "", stem_en).strip()
             stem_en = re.sub(rf"\s+{n}$", "", stem_en).strip()
@@ -876,6 +933,17 @@ def extract_chapter(number: int, pdf: Path | None = None, expected: int | None =
             stem_en = stem_en.replace("The are supported", "They are supported")
             options_en = [opt.replace("The are supported", "They are supported") for opt in options_en]
             stem_ur = clean_urdu_stem(join_urdu_lines(stem_urdu_runs)).replace("?", "؟")
+            stem_ur = re.sub(r"([:؟])(?:نٹ|ٹٹ|ئن)$", r"\1", stem_ur)
+            if "؟" not in stem_ur:
+                extra = [
+                    run
+                    for run in latin_runs
+                    if run["text"].strip() == "?"
+                    and start["y"] - 8 <= run["y"] < option_top - 1
+                    and 180 < run["x"] < 320
+                ]
+                if extra:
+                    stem_ur = clean_urdu_stem(join_urdu_lines([*stem_urdu_runs, *extra])).replace("?", "؟")
             if stem_ur.endswith("ہیں") and "کتنی اقسام" in stem_ur:
                 stem_ur += "؟"
             options_en = [
