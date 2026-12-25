@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ["pg", "bcryptjs", "docx"],
+  serverExternalPackages: ["pg", "bcryptjs", "docx", "pdf-parse", "pdfjs-dist"],
 };
 
 export default nextConfig;

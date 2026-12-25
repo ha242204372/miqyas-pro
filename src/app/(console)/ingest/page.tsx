@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { BidiMath } from "@/components/BidiMath";
 import { GlassCard3D } from "@/components/GlassCard3D";
+import { PdfMcqIngest } from "@/components/PdfMcqIngest";
 import { draftIdentity } from "@/lib/draft-identity";
 import type { CatalogCurriculum } from "@/lib/types";
 
@@ -165,6 +166,8 @@ export default function IngestPage() {
           {badge}
         </p>
       </div>
+
+      <PdfMcqIngest catalog={catalog} />
 
       <GlassCard3D className="p-4" tilt={false}>
         <div
