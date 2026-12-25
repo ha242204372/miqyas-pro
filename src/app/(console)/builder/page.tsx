@@ -56,6 +56,7 @@ function BuilderInner() {
   const [chapterIds, setChapterIds] = useState<string[]>([]);
   const [bank, setBank] = useState<QuestionDTO[]>([]);
   const [selected, setSelected] = useState<string[]>([]);
+  const [included, setIncluded] = useState<string[]>([]);
   const [pinned, setPinned] = useState<string[]>([]);
   const [counts, setCounts] = useState({ mcq: 20, short: 0, long: 0 });
   const [poolCounts, setPoolCounts] = useState({ mcq: 0, short: 0, long: 0 });
@@ -138,7 +139,9 @@ function BuilderInner() {
         setShowOmr(p.showOmrSheet);
         const savedDuration = paperDurationMinutes(p.studioJson);
         setDurationMinutes(savedDuration ? String(savedDuration) : "");
-        setSelected((p.questions ?? []).map((q: QuestionDTO) => q.id));
+        const loadedIds = (p.questions ?? []).map((q: QuestionDTO) => q.id);
+        setSelected(loadedIds);
+        setIncluded(loadedIds);
         setBank(p.questions ?? []);
         const loadedChapters = [...new Set(((p.questions ?? []) as QuestionDTO[]).map((q) => q.chapterId).filter((id): id is string => Boolean(id)))];
         if (loadedChapters.length) setChapterIds(loadedChapters);
@@ -191,18 +194,30 @@ function BuilderInner() {
     const map = new Map(bank.map((q) => [q.id, q]));
     return selected.map((id) => map.get(id)).filter(Boolean) as QuestionDTO[];
   }, [bank, selected]);
+  const includedSet = useMemo(() => new Set(included), [included]);
+  const printQuestions = useMemo(
+    () => selectedQuestions.filter((q) => includedSet.has(q.id)),
+    [selectedQuestions, includedSet],
+  );
+  const printIds = useMemo(() => printQuestions.map((q) => q.id), [printQuestions]);
+  const noneChecked = selectedQuestions.length > 0 && printQuestions.length === 0;
 
-  const previewQuestions = useMemo(() => buildPaperSet(selectedQuestions, activeSet, savedId ?? title), [selectedQuestions, activeSet, savedId, title]);
-  const totalMarks = selectedQuestions.reduce((s, q) => s + q.marks, 0);
+  const previewQuestions = useMemo(() => buildPaperSet(printQuestions, activeSet, savedId ?? title), [printQuestions, activeSet, savedId, title]);
+  const totalMarks = printQuestions.reduce((s, q) => s + q.marks, 0);
   const difficultyBalance = {
-    easy: selectedQuestions.filter((q) => q.difficulty === "easy").length,
-    medium: selectedQuestions.filter((q) => q.difficulty === "medium").length,
-    hard: selectedQuestions.filter((q) => q.difficulty === "hard").length,
+    easy: printQuestions.filter((q) => q.difficulty === "easy").length,
+    medium: printQuestions.filter((q) => q.difficulty === "medium").length,
+    hard: printQuestions.filter((q) => q.difficulty === "hard").length,
   };
   const duplicateGuard = new Set(selected).size === selected.length;
-  const smartCoverage = selectedQuestions.length
-    ? Math.round((selectedQuestions.filter((q) => q.smartSyllabus2027 || q.smartSyllabusStatus !== "excluded").length / selectedQuestions.length) * 100)
+  const smartCoverage = printQuestions.length
+    ? Math.round((printQuestions.filter((q) => q.smartSyllabus2027 || q.smartSyllabusStatus !== "excluded").length / printQuestions.length) * 100)
     : 0;
+
+  function toggleIncluded(id: string, checked: boolean) {
+    setIncluded((prev) => (checked ? (prev.includes(id) ? prev : [...prev, id]) : prev.filter((item) => item !== id)));
+    markDirty();
+  }
 
   function markDirty() {
     setDirty(true);
@@ -231,6 +246,7 @@ function BuilderInner() {
     setPresetName(pairingProfile?.nameEn || alpProfile?.nameEn || "Official ALP / Smart Syllabus 2027");
     setTitle(`${curriculum?.nameEn ?? "Board"} ${grade?.nameEn ?? ""} ${subject.nameEn}`.trim());
     setSelected([]);
+    setIncluded([]);
     setPinned([]);
     markDirty();
     const presetNote = presetMcq < MCQ_MIN ? ` MCQs raised to ${MCQ_MIN} to meet the 20–100 MCQ rule.` : presetMcq > MCQ_MAX ? ` MCQs limited to ${MCQ_MAX}.` : "";
@@ -266,7 +282,9 @@ function BuilderInner() {
       for (const q of questions) map.set(q.id, q);
       return Array.from(map.values());
     });
-    setSelected(questions.map((q) => q.id));
+    const assembledIds = questions.map((q) => q.id);
+    setSelected(assembledIds);
+    setIncluded(assembledIds);
     setFilled(data.filled ?? { mcq: 0, short: 0, long: 0 });
     markDirty();
     const applied = data.counts ?? counts;
@@ -291,14 +309,15 @@ function BuilderInner() {
     const next = data.question as QuestionDTO;
     setBank((prev) => (prev.some((q) => q.id === next.id) ? prev : [...prev, next]));
     setSelected((prev) => prev.map((id) => (id === question.id ? next.id : id)));
+    setIncluded((prev) => prev.map((id) => (id === question.id ? next.id : id)));
     setPinned((prev) => prev.filter((id) => id !== question.id));
     markDirty();
     setMessage("Swapped in an unused question from the same chapter and type.");
   }
 
   async function savePaper() {
-    if (!curriculumId || !subjectId || !selected.length) {
-      setMessage("Choose curriculum, subject and at least one question.");
+    if (!curriculumId || !subjectId || !printIds.length) {
+      setMessage(selected.length ? "Select at least one question for the final paper." : "Choose curriculum, subject and at least one question.");
       return null;
     }
     const payload = {
@@ -310,7 +329,7 @@ function BuilderInner() {
       watermarkText: watermark,
       showAnswerKey,
       showOmrSheet: showOmr,
-      questionIds: selected,
+      questionIds: printIds,
       headerJson: {
         institute: instituteName,
         classLabel: (grade?.nameEn ?? "").replace(/^Class\s+/i, ""),
@@ -346,8 +365,8 @@ function BuilderInner() {
   }
 
   async function downloadPdf(mode: "paper" | "key") {
-    if (!selected.length) {
-      setMessage("Assemble a paper before downloading a PDF.");
+    if (!printIds.length) {
+      setMessage(selected.length ? "Select at least one question for the final paper." : "Assemble a paper before downloading a PDF.");
       return;
     }
     const saved = savedId && !dirty ? { id: savedId, title } : null;
@@ -367,7 +386,7 @@ function BuilderInner() {
             watermarkText: watermark,
             showAnswerKey,
             showOmrSheet: showOmr,
-            questionIds: selected,
+            questionIds: printIds,
             headerJson: {
               institute: instituteName,
               classLabel: (grade?.nameEn ?? "").replace(/^Class\s+/i, ""),
@@ -402,7 +421,11 @@ function BuilderInner() {
   }
 
   async function publishMock() {
-    const saved = savedId ? { id: savedId } : await savePaper();
+    if (!printIds.length) {
+      setMessage("Select at least one question for the final paper.");
+      return;
+    }
+    const saved = savedId && !dirty ? { id: savedId } : await savePaper();
     const id = saved?.id;
     if (!id) return;
     const res = await fetch("/api/mock", {
@@ -429,13 +452,19 @@ function BuilderInner() {
         </div>
         <div className="flex flex-wrap gap-2">
           {dirty ? <span className="rounded-full border border-amber-300/40 bg-amber-400/15 px-3 py-1 text-xs font-semibold text-amber-100">Unsaved changes</span> : null}
-          <button type="button" onClick={() => savePaper()} className="btn-primary px-4 py-2 text-sm">Save Paper</button>
+          <button type="button" onClick={() => savePaper()} disabled={noneChecked} className="btn-primary px-4 py-2 text-sm disabled:opacity-50">Save Paper</button>
         </div>
       </div>
 
       <div className="grid gap-2 md:grid-cols-3">
         {STEPS.map(([id, label]) => (
-          <button key={id} type="button" onClick={() => setStep(id)} className={step === id ? "btn-primary px-3 py-3 text-left text-sm" : "btn-ghost px-3 py-3 text-left text-sm"}>
+          <button key={id} type="button" onClick={() => {
+            if (id === 3 && selectedQuestions.length > 0 && printQuestions.length === 0) {
+              setMessage("Select at least one question to open the studio.");
+              return;
+            }
+            setStep(id);
+          }} className={step === id ? "btn-primary px-3 py-3 text-left text-sm" : "btn-ghost px-3 py-3 text-left text-sm"}>
             {id}. {label}
           </button>
         ))}
@@ -572,26 +601,64 @@ function BuilderInner() {
 
       {step === 2 ? (
         <div className="space-y-3">
-          <div className="glass-panel flex flex-wrap gap-3 p-3 text-sm text-slate-100">
-            <span>Total marks: {totalMarks}</span>
+          <div className="glass-panel flex flex-wrap items-center gap-3 p-3 text-sm text-slate-100">
+            <span>Selected {printQuestions.length}/{selectedQuestions.length} · Total marks: {totalMarks}</span>
             <span>Easy {difficultyBalance.easy} · Medium {difficultyBalance.medium} · Hard {difficultyBalance.hard}</span>
             <span className="smart-badge-included rounded-full px-2 py-0.5 text-xs">Smart Syllabus 2027 · {smartCoverage}%</span>
             <span>{duplicateGuard ? "Duplicate Guard: clear" : "Duplicate Guard: duplicate found"}</span>
             <span>Filled {filled.mcq}/{counts.mcq} MCQ · {filled.short}/{counts.short} short · {filled.long}/{counts.long} long</span>
+            <button type="button" className="btn-ghost px-3 py-1 text-xs" disabled={!selectedQuestions.length} onClick={() => { setIncluded(selected); markDirty(); }}>Select all</button>
+            <button type="button" className="btn-ghost px-3 py-1 text-xs" disabled={!included.length} onClick={() => { setIncluded([]); markDirty(); }}>Clear</button>
           </div>
+          {noneChecked ? <p className="text-sm text-amber-200">Select at least one question to open the studio, save, or export the paper.</p> : null}
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn-primary px-4 py-2 text-sm" disabled={busy} onClick={() => assemble(true)}>{busy ? "Assembling…" : "Smart Auto-Assemble"}</button>
             <button type="button" className="btn-ghost px-4 py-2 text-sm" onClick={() => assemble(true)}>Reshuffle unpinned</button>
-            <button type="button" className="btn-emerald px-4 py-2 text-sm" onClick={() => setStep(3)}>Open Multi-Output Studio</button>
+            <button type="button" className="btn-emerald px-4 py-2 text-sm disabled:opacity-50" disabled={noneChecked || !printQuestions.length} onClick={() => {
+              if (!printQuestions.length) {
+                setMessage("Select at least one question to open the studio.");
+                return;
+              }
+              setStep(3);
+            }}>Open Multi-Output Studio</button>
           </div>
           <div className="space-y-2">
-            {selectedQuestions.map((q, index) => (
-              <div key={q.id} className="glass-panel flex flex-col gap-2 p-3 md:flex-row md:items-start md:justify-between">
-                <div className="text-sm text-slate-100">
-                  <p className="text-xs uppercase text-indigo-200">{index + 1}. {q.questionType} · {q.difficulty} · {q.marks} mark · {q.chapterName}</p>
-                  <BidiMath text={q.stemEn} />
-                  {q.stemUr ? <p className="font-urdu mt-1 text-slate-200" dir="rtl">{q.stemUr}</p> : null}
-                  {showAnswerKey ? <p className="mt-1 text-xs text-emerald-200">Key: {q.answerKeyEn || (q.correctOptionIndex !== null ? String.fromCharCode(65 + q.correctOptionIndex) : "—")}</p> : null}
+            {selectedQuestions.map((q, index) => {
+              const checked = includedSet.has(q.id);
+              const showEn = medium === "en" || medium === "dual_en_ur" || medium === "dual_en_ar";
+              const showUr = medium === "ur" || medium === "dual_en_ur";
+              const showAr = medium === "ar" || medium === "dual_en_ar";
+              const optionCount = Math.max(q.optionsEn?.length ?? 0, q.optionsUr?.length ?? 0, q.optionsAr?.length ?? 0);
+              return (
+              <div key={q.id} className={`glass-panel flex flex-col gap-2 p-3 md:flex-row md:items-start md:justify-between ${checked ? "" : "opacity-50"}`}>
+                <div className="min-w-0 flex-1 text-sm text-slate-100">
+                  <label className="flex items-start gap-2">
+                    <input
+                      type="checkbox"
+                      className="mt-1"
+                      checked={checked}
+                      aria-label={`Include question ${index + 1} in the final paper`}
+                      onChange={(e) => toggleIncluded(q.id, e.target.checked)}
+                    />
+                    <span className="text-xs uppercase text-indigo-200">{index + 1}. {q.questionType} · {q.difficulty} · {q.marks} mark · {q.chapterName}</span>
+                  </label>
+                  <div className="mt-1 pl-6">
+                    <BidiMath text={q.stemEn} />
+                    {q.stemUr ? <p className="font-urdu mt-1 text-slate-200" dir="rtl">{q.stemUr}</p> : null}
+                    {q.questionType === "mcq" && optionCount ? (
+                      <div className="mt-2 grid gap-1.5 sm:grid-cols-2">
+                        {Array.from({ length: optionCount }).map((_, optionIndex) => (
+                          <div key={optionIndex} className="rounded-lg border border-white/10 bg-white/5 px-2 py-1.5 text-xs text-slate-100">
+                            <span className="font-semibold text-indigo-200">({String.fromCharCode(65 + optionIndex)})</span>
+                            {showEn && q.optionsEn?.[optionIndex] ? <span className="ml-1"><BidiMath text={q.optionsEn[optionIndex]} /></span> : null}
+                            {showUr && q.optionsUr?.[optionIndex] ? <p className="font-urdu mt-0.5 text-right text-slate-200" dir="rtl">{q.optionsUr[optionIndex]}</p> : null}
+                            {showAr && q.optionsAr?.[optionIndex] ? <p className="mt-0.5 text-right text-slate-200" dir="rtl">{q.optionsAr[optionIndex]}</p> : null}
+                            {!showEn && !showUr && !showAr && q.optionsEn?.[optionIndex] ? <span className="ml-1">{q.optionsEn[optionIndex]}</span> : null}
+                          </div>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
                 </div>
                 <div className="flex gap-2">
                   <button type="button" className="btn-ghost px-3 py-1 text-xs" onClick={() => swapQuestion(q)}>Swap</button>
@@ -600,7 +667,8 @@ function BuilderInner() {
                   </button>
                 </div>
               </div>
-            ))}
+              );
+            })}
             {!selectedQuestions.length ? <p className="text-sm text-slate-300">Assemble a paper to review, swap, and pin questions.</p> : null}
           </div>
           <label className="flex items-center gap-2 text-sm text-slate-100">
@@ -629,13 +697,17 @@ function BuilderInner() {
               />
               Include OMR Sheet
             </label>
-            <button type="button" className="btn-ghost px-3 py-2 text-sm" onClick={() => downloadPdf("paper")}>Download Paper PDF</button>
-            <button type="button" className="btn-ghost px-3 py-2 text-sm" onClick={() => downloadPdf("key")}>Download Answer Key PDF</button>
-            <button type="button" className="btn-ghost px-3 py-2 text-sm" onClick={async () => {
-              const saved = savedId ? { id: savedId } : await savePaper();
+            <button type="button" className="btn-ghost px-3 py-2 text-sm disabled:opacity-50" disabled={!printQuestions.length} onClick={() => downloadPdf("paper")}>Download Paper PDF</button>
+            <button type="button" className="btn-ghost px-3 py-2 text-sm disabled:opacity-50" disabled={!printQuestions.length} onClick={() => downloadPdf("key")}>Download Answer Key PDF</button>
+            <button type="button" className="btn-ghost px-3 py-2 text-sm disabled:opacity-50" disabled={!printQuestions.length} onClick={async () => {
+              if (!printQuestions.length) {
+                setMessage("Select at least one question for the final paper.");
+                return;
+              }
+              const saved = savedId && !dirty ? { id: savedId } : await savePaper();
               if (saved?.id) window.open(`/papers/${saved.id}/print`, "_blank");
             }}>Print A4</button>
-            <button type="button" className="btn-emerald px-3 py-2 text-sm" onClick={publishMock}>Publish as Timed CBT Mock Exam</button>
+            <button type="button" className="btn-emerald px-3 py-2 text-sm disabled:opacity-50" disabled={!printQuestions.length} onClick={publishMock}>Publish as Timed CBT Mock Exam</button>
           </div>
           {mockLink ? (
             <div className="glass-panel flex flex-wrap items-center gap-2 p-3 text-sm text-slate-100">
