@@ -611,9 +611,24 @@ function BuilderInner() {
             <button type="button" className="btn-ghost px-3 py-1 text-xs" disabled={!included.length} onClick={() => { setIncluded([]); markDirty(); }}>Clear</button>
           </div>
           {noneChecked ? <p className="text-sm text-amber-200">Select at least one question to open the studio, save, or export the paper.</p> : null}
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button type="button" className="btn-primary px-4 py-2 text-sm" disabled={busy} onClick={() => assemble(true)}>{busy ? "Assembling…" : "Smart Auto-Assemble"}</button>
             <button type="button" className="btn-ghost px-4 py-2 text-sm" onClick={() => assemble(true)}>Reshuffle unpinned</button>
+            <label className="flex items-center gap-2 text-sm text-slate-100">
+              Medium
+              <select
+                className="rounded-xl px-3 py-2"
+                value={medium}
+                aria-label="Paper medium"
+                onChange={(e) => { setMedium(e.target.value as Medium); markDirty(); }}
+              >
+                <option value="en">English</option>
+                <option value="ur">Urdu</option>
+                <option value="ar">Arabic</option>
+                <option value="dual_en_ur">Dual EN + UR</option>
+                <option value="dual_en_ar">Dual EN + AR</option>
+              </select>
+            </label>
             <button type="button" className="btn-emerald px-4 py-2 text-sm disabled:opacity-50" disabled={noneChecked || !printQuestions.length} onClick={() => {
               if (!printQuestions.length) {
                 setMessage("Select at least one question to open the studio.");
@@ -628,6 +643,8 @@ function BuilderInner() {
               const showEn = medium === "en" || medium === "dual_en_ur" || medium === "dual_en_ar";
               const showUr = medium === "ur" || medium === "dual_en_ur";
               const showAr = medium === "ar" || medium === "dual_en_ar";
+              const urduStem = q.stemUr?.trim() || "";
+              const arabicStem = q.stemAr?.trim() || "";
               const optionCount = Math.max(q.optionsEn?.length ?? 0, q.optionsUr?.length ?? 0, q.optionsAr?.length ?? 0);
               return (
               <div key={q.id} className={`glass-panel flex flex-col gap-2 p-3 md:flex-row md:items-start md:justify-between ${checked ? "" : "opacity-50"}`}>
@@ -643,19 +660,26 @@ function BuilderInner() {
                     <span className="text-xs uppercase text-indigo-200">{index + 1}. {q.questionType} · {q.difficulty} · {q.marks} mark · {q.chapterName}</span>
                   </label>
                   <div className="mt-1 pl-6">
-                    <BidiMath text={q.stemEn} />
-                    {q.stemUr ? <p className="font-urdu mt-1 text-slate-200" dir="rtl">{q.stemUr}</p> : null}
+                    {showEn || (medium === "ur" && !urduStem) || (medium === "ar" && !arabicStem) ? <BidiMath text={q.stemEn} /> : null}
+                    {showUr && urduStem ? <p className="font-urdu mt-1 text-slate-200" dir="rtl">{urduStem}</p> : null}
+                    {showAr && arabicStem ? <p className="mt-1 text-right text-slate-200" dir="rtl">{arabicStem}</p> : null}
                     {q.questionType === "mcq" && optionCount ? (
                       <div className="mt-2 grid gap-1.5 sm:grid-cols-2">
-                        {Array.from({ length: optionCount }).map((_, optionIndex) => (
+                        {Array.from({ length: optionCount }).map((_, optionIndex) => {
+                          const englishOption = q.optionsEn?.[optionIndex]?.trim() || "";
+                          const urduOption = q.optionsUr?.[optionIndex]?.trim() || "";
+                          const arabicOption = q.optionsAr?.[optionIndex]?.trim() || "";
+                          const urduFallback = medium === "ur" && !urduOption;
+                          const arabicFallback = medium === "ar" && !arabicOption;
+                          return (
                           <div key={optionIndex} className="rounded-lg border border-white/10 bg-white/5 px-2 py-1.5 text-xs text-slate-100">
                             <span className="font-semibold text-indigo-200">({String.fromCharCode(65 + optionIndex)})</span>
-                            {showEn && q.optionsEn?.[optionIndex] ? <span className="ml-1"><BidiMath text={q.optionsEn[optionIndex]} /></span> : null}
-                            {showUr && q.optionsUr?.[optionIndex] ? <p className="font-urdu mt-0.5 text-right text-slate-200" dir="rtl">{q.optionsUr[optionIndex]}</p> : null}
-                            {showAr && q.optionsAr?.[optionIndex] ? <p className="mt-0.5 text-right text-slate-200" dir="rtl">{q.optionsAr[optionIndex]}</p> : null}
-                            {!showEn && !showUr && !showAr && q.optionsEn?.[optionIndex] ? <span className="ml-1">{q.optionsEn[optionIndex]}</span> : null}
+                            {(showEn || urduFallback || arabicFallback) && englishOption ? <span className="ml-1"><BidiMath text={englishOption} /></span> : null}
+                            {showUr && urduOption ? <p className="font-urdu mt-0.5 text-right text-slate-200" dir="rtl">{urduOption}</p> : null}
+                            {showAr && arabicOption ? <p className="mt-0.5 text-right text-slate-200" dir="rtl">{arabicOption}</p> : null}
                           </div>
-                        ))}
+                          );
+                        })}
                       </div>
                     ) : null}
                   </div>
@@ -720,7 +744,7 @@ function BuilderInner() {
               <input className="mt-1 w-full rounded-xl px-3 py-2" value={title} onChange={(e) => { setTitle(e.target.value); markDirty(); }} />
             </label>
             <label className="text-sm text-slate-100">Medium
-              <select className="mt-1 w-full rounded-xl px-3 py-2" value={medium} onChange={(e) => setMedium(e.target.value as Medium)}>
+              <select className="mt-1 w-full rounded-xl px-3 py-2" value={medium} onChange={(e) => { setMedium(e.target.value as Medium); markDirty(); }}>
                 <option value="en">English</option>
                 <option value="ur">Urdu</option>
                 <option value="ar">Arabic</option>
