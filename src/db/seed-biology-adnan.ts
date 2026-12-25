@@ -35,6 +35,14 @@ const PREVIOUS_OPTIONS: Record<string, string[]> = {
   "8:38": ["ATP", "ATP", "ATP", "ATP"],
 };
 
+const PREVIOUS_STEMS = JSON.parse(
+  readFileSync(path.join(process.cwd(), "src/db/data/biology-9-adnan-previous-stems.json"), "utf8"),
+) as { chapter: number; number: number; stemEn: string }[];
+
+const PREVIOUS_STEM_BY_QUESTION = new Map(
+  PREVIOUS_STEMS.map((row) => [`${row.chapter}:${row.number}`, row.stemEn]),
+);
+
 const LEGACY_STEMS: Record<string, string> = {
   "4:92":
     "What causes the number of chromosomes to reduce to half when a cell divides by meiosis? Separation of sister Separation of homologous chromatids of all the",
@@ -110,23 +118,34 @@ export async function seedBiologyAdnan(db: Db) {
       }
       const tag = questionTag(chapterBank.chapter, item.number);
       const legacyStem = LEGACY_STEMS[`${chapterBank.chapter}:${item.number}`];
+      const previousStem = PREVIOUS_STEM_BY_QUESTION.get(`${chapterBank.chapter}:${item.number}`);
       const prior =
         existingByTag.get(tag) ??
         existingByStem.get(normalizeStem(item.stemEn)) ??
+        (previousStem ? existingByStem.get(normalizeStem(previousStem)) : undefined) ??
         (legacyStem ? existingByStem.get(normalizeStem(legacyStem)) : undefined);
       if (prior) {
-        const adnanRow = (prior.syllabusTags ?? []).includes("adnan-bio9") || existingByTag.get(tag)?.id === prior.id;
+        const adnanRow =
+          (prior.syllabusTags ?? []).includes("adnan-bio9") ||
+          existingByTag.get(tag)?.id === prior.id ||
+          normalizeStem(prior.stemEn) === normalizeStem(item.stemEn) ||
+          Boolean(previousStem && normalizeStem(prior.stemEn) === normalizeStem(previousStem));
         const previousOptions = PREVIOUS_OPTIONS[`${chapterBank.chapter}:${item.number}`];
         const garbledOptions =
           Boolean(previousOptions) && JSON.stringify(prior.optionsEn ?? []) === JSON.stringify(previousOptions);
         const sameOptions =
           JSON.stringify(prior.optionsEn ?? []) === JSON.stringify(item.optionsEn) &&
           JSON.stringify(prior.optionsUr ?? []) === JSON.stringify(item.optionsUr);
+        const olderBiodiversity =
+          (prior.syllabusTags ?? []).includes("ptb-9-biology-biodiversity") &&
+          !(prior.syllabusTags ?? []).includes("adnan-bio9");
         if (
-          sameOptions ||
-          adnanRow ||
-          garbledOptions ||
-          Boolean(legacyStem && normalizeStem(prior.stemEn) === normalizeStem(legacyStem))
+          !olderBiodiversity &&
+          (sameOptions ||
+            adnanRow ||
+            garbledOptions ||
+            Boolean(legacyStem && normalizeStem(prior.stemEn) === normalizeStem(legacyStem)) ||
+            Boolean(previousStem && normalizeStem(prior.stemEn) === normalizeStem(previousStem)))
         ) {
           alreadyLoaded += 1;
           const tags = new Set([

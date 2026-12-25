@@ -4,7 +4,7 @@ import type { QuestionDTO } from "@/lib/types";
 
 const MCQ_MIN = 20;
 const MCQ_MAX = 100;
-const PAPER_MAX = { short: 20, long: 10 } as const;
+const PAPER_MAX = { short: 24, long: 10 } as const;
 
 function clampCount(value: unknown, max: number) {
   const numeric = Number(value ?? 0);

@@ -244,21 +244,104 @@ def cluster_lines(runs: list[dict], y_tol: float) -> list[list[dict]]:
 def join_latin(line: list[dict]) -> str:
     parts = sorted(line, key=lambda run: (run["x"], run["order"]))
     text = ""
-    prev_end = None
+    prev = None
     for run in parts:
         piece = run["text"]
         if (
-            text
-            and prev_end is not None
-            and len(piece) > 1
-            and run["x"] - prev_end > 1.2
+            prev
+            and piece.strip()
+            and prev["text"].strip()
             and not text.endswith(" ")
             and not piece.startswith(" ")
+            and run["x"] - (prev["x"] + max(len(prev["text"]), 1) * 4.2) > 14
         ):
             text += " "
         text += piece
-        prev_end = run["x"] + max(len(piece), 1) * 3.4
+        prev = run
     return re.sub(r"[ \t]+", " ", text).strip()
+
+
+def formula_already_extracted(span: dict, latin_runs: list[dict]) -> bool:
+    needle = re.sub(r"\s+", "", span["text"])
+    if not needle:
+        return True
+    if span["x"] > 520:
+        nearby = [run for run in latin_runs if abs(run["y"] - span["y"]) <= 16 and run["x"] < 520]
+        joined = re.sub(r"\s+", "", "".join(run["text"] for run in nearby))
+        return needle in joined
+    # Bare numbers are already in the content stream. Re-adding them
+    # duplicates option values and drops marks like 100 into the stem.
+    if needle == "100":
+        return True
+    if re.fullmatch(r"[\d.,]+", needle):
+        nearby = [run for run in latin_runs if abs(run["y"] - span["y"]) <= 8]
+        joined = re.sub(r"\s+", "", "".join(run["text"] for run in nearby))
+        return needle in joined
+    nearby = [
+        run
+        for run in latin_runs
+        if abs(run["y"] - span["y"]) <= 12 and abs(run["x"] - span["x"]) <= 180
+    ]
+    joined = re.sub(r"\s+", "", "".join(run["text"] for run in sorted(nearby, key=lambda run: run["x"])))
+    if needle in joined:
+        return True
+    line = [run for run in latin_runs if abs(run["y"] - span["y"]) <= 4 and run["text"].strip()]
+    left = [run for run in line if run["x"] < span["x"]]
+    right = [run for run in line if run["x"] > span["x"]]
+    if left and right:
+        prev = max(left, key=lambda run: run["x"])
+        nxt = min(right, key=lambda run: run["x"])
+        if nxt["x"] - prev["x"] < 12:
+            return True
+    # The Urdu column repeats labels such as 3N( beside the English (3n).
+    if needle.lower().startswith("3n"):
+        line = [run for run in latin_runs if abs(run["y"] - span["y"]) <= 16]
+        line_text = re.sub(r"\s+", "", "".join(run["text"] for run in line)).lower()
+        return "3n" in line_text.replace("(", "").replace(")", "")
+    return False
+
+
+def repair_formula_option(text: str) -> str:
+    text = re.sub(r"\s+", " ", text).strip()
+    formula = r"(CO2|O2|H2O|N2)"
+    match = re.fullmatch(rf"{formula} {formula} and", text)
+    if match:
+        return f"{match.group(1)} and {match.group(2)}"
+    match = re.fullmatch(rf"{formula} ([A-Za-z][A-Za-z0-9 ,'-]*) and", text)
+    if match:
+        return f"{match.group(2)} and {match.group(1)}"
+    match = re.fullmatch(rf"{formula} (Acetyl coenzyme-A), and NADH", text)
+    if match:
+        return f"{match.group(2)}, {match.group(1)} and NADH"
+    match = re.fullmatch(rf"{formula} ([A-Za-z][A-Za-z0-9 ,'-]*)", text)
+    if match and match.group(2) not in {"and", "Lactic acid"}:
+        return f"{match.group(2)} {match.group(1)}"
+    if text == "CO2 Lactic acid":
+        return "Lactic acid"
+    if text == "H2O and":
+        return "CO2 and H2O"
+    return text
+
+
+def clean_urdu_stem(text: str) -> str:
+    text = re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"([؟:۔])\s*[\u0600-\u06FF]$", r"\1", text)
+    text = re.sub(r"ہیںنت$", "ہیں", text)
+    text = text.replace("کواس", "کو اس").replace("ہےاور", "ہے اور")
+    return text.strip()
+
+
+def line_is_option(line: list[dict]) -> bool:
+    if not line:
+        return False
+    text = join_latin(line).replace(" ", "")
+    if text in {"A", "B", "C", "D", "ABCD"}:
+        return False
+    xs = [run["x"] for run in line]
+    min_x, max_x = min(xs), max(xs)
+    # Option rows start near the left margin too, but they span the four columns.
+    # A wrapped stem stays on the left and does not cross the option columns.
+    return min_x >= 48 or (max_x - min_x > 180 and min_x >= 30)
 
 
 def latinish(text: str) -> bool:
@@ -474,7 +557,8 @@ def extract_chapter(number: int) -> dict:
                     "order": 100000 + span["order"],
                 }
             )
-        latin_runs.extend(formula_runs)
+        content_latin = list(latin_runs)
+        latin_runs.extend(span for span in formula_runs if not formula_already_extracted(span, content_latin))
         lines = latin_lines([run for run in latin_runs if run["font"] != "TYPE3"])
         starts = question_starts(lines)
         urdu_runs = [run for run in runs if run["urdu"]]
@@ -501,11 +585,12 @@ def extract_chapter(number: int) -> dict:
             mid_edges.append(letters_sorted[-1]["x"] + 220)
             midpoint_bounds = list(zip(mid_edges, mid_edges[1:]))
             next_y = starts[index + 1]["y"] if index + 1 < len(starts) else letter_y + 42
-            # Option text sits just above the A–D line, or on the same line for compact numeric choices.
-            option_line_runs = [
+            # Option rows can wrap onto two lines. A fixed window above A–D
+            # drops the first option line into the stem. Classify by column span.
+            content_runs = [
                 run
                 for run in band_latin
-                if max(letter_y - 20, start["y"] + 10) <= run["y"] <= letter_y + 10
+                if start["y"] - 2 <= run["y"] <= letter_y + 10
                 and not (run["text"] in LETTERS and ("Bold" in str(run["font"]) or run["font"] == "F16"))
                 and not (
                     ("Bold" in str(run["font"]) or run["font"] == "F16")
@@ -513,39 +598,38 @@ def extract_chapter(number: int) -> dict:
                     and (run["x"] < 46 or run["x"] > 500)
                 )
             ]
-            # A wrapped stem line stays on the left. Option lines spread across the columns.
-            continued = []
-            kept_options = []
-            for line in cluster_lines(option_line_runs, 3.6):
-                text = join_latin(line)
-                max_x = max(run["x"] for run in line)
-                min_x = min(run["x"] for run in line)
+            clustered = cluster_lines(content_runs, 3.6)
+            stem_latin = []
+            option_line_runs = []
+            stem_closed = False
+            for line in clustered:
                 line_y = sum(run["y"] for run in line) / len(line)
-                if min_x < 50 and max_x < 220 and letter_y - line_y > 17 and text and text not in LETTERS:
-                    continued.append(text)
-                else:
-                    kept_options.extend(line)
-            option_line_runs = kept_options
+                if line_y <= start["y"] + 6:
+                    stem_latin.extend(run for run in line if run["x"] < 540)
+                    stem_text = re.sub(rf"(?:^{n}|\s+{n}$)", "", clean_english(join_latin(line))).strip()
+                    stem_text = re.sub(r"\s+100$", "", stem_text).strip()
+                    stem_text = re.sub(r"\s+C°37$", "", stem_text).strip()
+                    if re.search(r"[?:.]\s*$", stem_text):
+                        stem_closed = True
+                    continue
+                if line_y > letter_y + 10:
+                    continue
+                if not stem_closed:
+                    stem_latin.extend(run for run in line if run["x"] < 540)
+                    stem_text = re.sub(rf"(?:^{n}|\s+{n}$)", "", clean_english(join_latin([run for run in line if run["x"] < 540]))).strip()
+                    stem_text = re.sub(r"\s+100$", "", stem_text).strip()
+                    stem_text = re.sub(r"\s+C°37$", "", stem_text).strip()
+                    if re.search(r"[?:.]\s*$", stem_text):
+                        stem_closed = True
+                    continue
+                option_line_runs.extend(line)
             option_top = min((run["y"] for run in option_line_runs), default=letter_y)
-            stem_latin = [
-                run
-                for run in band_latin
-                if start["y"] - 2 <= run["y"] < option_top - 2
-                and not (
-                    ("Bold" in str(run["font"]) or run["font"] == "F16")
-                    and re.fullmatch(r"\d{1,3}", run["text"].strip())
-                    and (run["x"] < 46 or run["x"] > 500)
-                )
-            ]
             stem_lines = []
             for line in cluster_lines(stem_latin, 3.4):
                 text = clean_english(join_latin(line))
                 text = re.sub(rf"^{n}", "", text).strip()
                 if text:
                     stem_lines.append(text)
-            for extra in continued:
-                if extra not in stem_lines:
-                    stem_lines.append(extra)
             options_en = []
             options_ur = []
             urdu_option_bottom = min(next_y + 12, letter_y + 38)
@@ -560,7 +644,7 @@ def extract_chapter(number: int) -> dict:
                     text = join_latin(line)
                     if text:
                         option_lines.append(text)
-                option_text = clean_english(" ".join(option_lines))
+                option_text = repair_formula_option(clean_english(" ".join(option_lines)))
                 parts = option_text.split()
                 if len(parts) == 2 and parts[0] == parts[1]:
                     option_text = parts[0]
@@ -597,6 +681,10 @@ def extract_chapter(number: int) -> dict:
             ]
             stem_en = clean_english(" ".join(stem_lines))
             stem_en = re.sub(rf"^{n}", "", stem_en).strip()
+            stem_en = re.sub(rf"\s+{n}$", "", stem_en).strip()
+            stem_en = re.sub(r"\s+100$", "", stem_en).strip()
+            stem_en = re.sub(r"\s+C°37$", "", stem_en).strip()
+            stem_en = re.sub(r"\s+3N\(\s*$", "", stem_en).strip()
             stem_en = stem_en.replace("ABCD", " ")
             stem_en = re.sub(r"\s+", " ", stem_en).strip()
             words = stem_en.split()
@@ -611,7 +699,7 @@ def extract_chapter(number: int) -> dict:
             questions[n] = {
                 "number": n,
                 "stemEn": stem_en,
-                "stemUr": re.sub(r"([؟:۔])[\u0600-\u06FF]{1,4}$", r"\1", join_urdu_lines(stem_urdu_runs)).strip(),
+                "stemUr": clean_urdu_stem(join_urdu_lines(stem_urdu_runs)),
                 "optionsEn": options_en,
                 "optionsUr": options_ur,
                 "answer": key[n],

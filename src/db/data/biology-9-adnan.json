@@ -109,12 +109,12 @@
         },
         {
           "number": 6,
-          "stemEn": "Choose the correct sequence of steps of scientific method? Observations →Hypothesis → Observations →",
+          "stemEn": "Choose the correct sequence of steps of scientific method?",
           "stemUr": "سائنسی طریقہ کار کے اقدامات کی صحیح ترتیب منتخب کریں؟",
           "optionsEn": [
-            "hypothesis → deduction → experiments",
-            "hypothesis → law → theory",
-            "observations → deduction → experiments",
+            "Observations → hypothesis → deduction → experiments",
+            "Observations → hypothesis → law → theory",
+            "Hypothesis → observations → deduction → experiments",
             "Law → theory → deduction → observations"
           ],
           "optionsUr": [
@@ -299,13 +299,13 @@
         },
         {
           "number": 16,
-          "stemEn": "The verse of Sura Al-Ambia hints at: The common origin of all",
+          "stemEn": "The verse of Sura Al-Ambia hints at:",
           "stemUr": "سورۃ الانبیاء کی آیت اشارہ کرتی ہے:",
           "optionsEn": [
             "The creation of the sun",
             "The movement of planets",
             "The formation of mountains",
-            "living things in water"
+            "The common origin of all living things in water"
           ],
           "optionsUr": [
             "سورج کی تخلیق کی طرف",
@@ -375,10 +375,10 @@
         },
         {
           "number": 20,
-          "stemEn": "Dinosaur fossils provide evidence of: Giant reptiles that roamed",
+          "stemEn": "Dinosaur fossils provide evidence of:",
           "stemUr": "ڈائنوسار کے فوسلز اس بات کا ثبوت فراہم کرتے ہیں:",
           "optionsEn": [
-            "the Earth",
+            "Giant reptiles that roamed the Earth",
             "Early bacteria in oceans",
             "Modern flowering plants",
             "Extinct fungi"
@@ -665,7 +665,7 @@
           "optionsEn": [
             "40",
             "30",
-            "10",
+            "10 14",
             "20"
           ],
           "optionsUr": [
@@ -812,12 +812,12 @@
         },
         {
           "number": 43,
-          "stemEn": "A scientific theory is: A step in the scientific",
+          "stemEn": "A scientific theory is:",
           "stemUr": "ایک سائنسی نظریہ ہے:",
           "optionsEn": [
             "A guess",
             "A proven fact",
-            "method",
+            "A step in the scientific method",
             "An explanation supported by evidence"
           ],
           "optionsUr": [
@@ -872,9 +872,9 @@
           "stemEn": "The oldest known fossil is of a cyanobacterium, which is estimated to be about:",
           "stemUr": "سب سے پرانا معلوم فوسل ایک سائنوبیکٹیریم کا ہے جس کی عمر کا اندازہ ہے:",
           "optionsEn": [
-            "3.5 mil35lion years old",
-            "3535 thousand years old",
-            "35350 million years old",
+            "3.5 million years old",
+            "35 thousand years old",
+            "350 million years old",
             "3.5 billion years old"
           ],
           "optionsUr": [
@@ -1250,7 +1250,7 @@
         {
           "number": 66,
           "stemEn": "Following are the characteristics of a good hypothesis, EXCEPT:",
-          "stemUr": "درج ذیل اچھے ہائپوتھیس کی خصوصیات ہیں، سوائے: ت",
+          "stemUr": "درج ذیل اچھے ہائپوتھیس کی خصوصیات ہیں، سوائے:",
           "optionsEn": [
             "Should be a complex statement",
             "Should be a tentative data",
@@ -1648,7 +1648,7 @@
         },
         {
           "number": 87,
-          "stemEn": "In Surah Al-Rahman (Verse 14), Allah states that He made 14 man from clay like:",
+          "stemEn": "In Surah Al-Rahman (Verse 14), Allah states that He made man from clay like:",
           "stemUr": "سورہ الرحمن (آیت: )14 میں اللہ تعالیٰ نے فرمایا کہ اس نے انسان کو کیسی مٹی سے بنایا؟",
           "optionsEn": [
             "Mud",
@@ -1708,10 +1708,10 @@
           "stemEn": "'Allah hath created every animal from water. Then some of them creep upon their bellies...' is mentioned in:",
           "stemUr": "'اللہ نے ہر جاندار کو پانی سے پیدا کیا، پھر ان میں سے کچھ پیٹ کے بل چلتے ہیں'... کا ذکر ہے:",
           "optionsEn": [
-            "Sura Al-Ambia, Verse",
-            "45 Sura Al-Noor, Verse",
-            "Sura Al-Rehman, Verse",
-            "Sura Al-Mominoon, Verse"
+            "Sura Al-Ambia, Verse 30",
+            "30 45 Sura Al-Noor, Verse 45",
+            "14 Sura Al-Rehman, Verse 14",
+            "Sura Al-Mominoon, Verse 14"
           ],
           "optionsUr": [
             "سورۃ الانبیاء، آیت 30",
@@ -1743,11 +1743,11 @@
         },
         {
           "number": 92,
-          "stemEn": "What do scientists do to test a theory? Try to disprove it through",
+          "stemEn": "What do scientists do to test a theory?",
           "stemUr": "سائنسدان ایک نظریہ کو جانچنے کے لیے کیا کرتے ہیں؟",
           "optionsEn": [
             "Try to prove it correct",
-            "experiments",
+            "Try to disprove it through experiments",
             "Avoid testing",
             "Both A and B"
           ],
@@ -1781,12 +1781,12 @@
         },
         {
           "number": 94,
-          "stemEn": "Which is true about theories? They are static and neverThe are supported by",
+          "stemEn": "Which is true about theories?",
           "stemUr": "نظریات کے بارے میں کون سا درست ہے؟",
           "optionsEn": [
-            "change",
+            "They are static and never change",
             "They lack predictive power",
-            "repeated experiments",
+            "The are supported by repeated experiments",
             "They are less reliable than hypothesis"
           ],
           "optionsUr": [
@@ -2436,11 +2436,11 @@
         },
         {
           "number": 28,
-          "stemEn": "Scientific name has the advantage that it: Same organisms have",
+          "stemEn": "Scientific name has the advantage that it:",
           "stemUr": "سائنسی نام کے فوائد کے طور پر:",
           "optionsEn": [
             "Same name applied to different organisms",
-            "different name in different areas",
+            "Same organisms have different name in different areas",
             "Has no scientific basis",
             "Had scientific basis and is universally accepted"
           ],
@@ -2646,7 +2646,7 @@
         {
           "number": 39,
           "stemEn": "Almost how many kinds of organisms have been discovered and classified by biologists so far?",
-          "stemUr": "بائیولوجسٹس نے اب تک جانداروں کی کتنی اقسام دریافت اور کلاسیفائی کی ہیںنت",
+          "stemUr": "بائیولوجسٹس نے اب تک جانداروں کی کتنی اقسام دریافت اور کلاسیفائی کی ہیں",
           "optionsEn": [
             "Two thousand",
             "Two lakh",
@@ -2854,12 +2854,12 @@
         },
         {
           "number": 50,
-          "stemEn": "Which of the following statement describes the aim of classification: To find the evolutionary To find the cause of origin",
+          "stemEn": "Which of the following statement describes the aim of classification:",
           "stemUr": "مندرجہ ذیل میں سے کونسا بیان کلاسیفیکسشن کے مقصد کو بیان کرتا ہے؟",
           "optionsEn": [
             "To study the principle of genetics",
-            "of organisms",
-            "relationships among organisms",
+            "To find the cause of origin of organisms",
+            "To find the evolutionary relationships among organisms",
             "To determine the cause of deterioration of species"
           ],
           "optionsUr": [
@@ -3234,12 +3234,12 @@
         },
         {
           "number": 70,
-          "stemEn": "Advantage of using Binomial nomenclature is: It provides a unique andIt allows easyIt provides information",
+          "stemEn": "Advantage of using Binomial nomenclature is:",
           "stemUr": "بائی نومیئل نومن کلچر کو استعمال کرنے کا کیا فائدہ ہے؟",
           "optionsEn": [
-            "universal name",
-            "identification of organism",
-            "about organism",
+            "It provides a unique and universal name",
+            "It allows easy identification of organism",
+            "It provides information about organism",
             "All of the above"
           ],
           "optionsUr": [
@@ -3253,11 +3253,11 @@
         },
         {
           "number": 71,
-          "stemEn": "Which of following is not a aim of classification? To determine similarities",
+          "stemEn": "Which of following is not a aim of classification?",
           "stemUr": "درج ذیل میں سے کون سا کلاسیفیکیسشن کا مقصد نہیں ہے؟",
           "optionsEn": [
             "To find evolutionary relationships",
-            "and differences",
+            "To determine similarities and differences",
             "To increase biodiversity",
             "To study organisms easily"
           ],
@@ -3576,10 +3576,10 @@
         },
         {
           "number": 88,
-          "stemEn": "Importance of biodiversity is: It provides food and",
+          "stemEn": "Importance of biodiversity is:",
           "stemUr": "بائیوڈائیورسٹی کی اہمیت ہے:",
           "optionsEn": [
-            "shelter to humans",
+            "It provides food and shelter to humans",
             "Its maintains the ecosystem",
             "Its supports the tourism industry",
             "All of this"
@@ -4915,13 +4915,13 @@
         },
         {
           "number": 58,
-          "stemEn": "Epidermal cells make extensions called root hairs to: Absorb water andRegulate opening and",
+          "stemEn": "Epidermal cells make extensions called root hairs to:",
           "stemUr": "ایپی ڈرمل سیلز ساختیں یعنی روٹ ہیئرز بناتے ہیں:",
           "optionsEn": [
             "Capture light energy",
-            "minerals from soil",
+            "Absorb water and minerals from soil",
             "Utilize carbon dioxide",
-            "closing of stomata"
+            "Regulate opening and closing of stomata"
           ],
           "optionsUr": [
             "روشنی کو حاصل کرنے کے لیے",
@@ -5029,12 +5029,12 @@
         },
         {
           "number": 64,
-          "stemEn": "What is cell specialization? The process where a cellThe process of creating",
+          "stemEn": "What is cell specialization?",
           "stemUr": "سیل کی سپیشلائزیشن کیا ہے؟",
           "optionsEn": [
             "The process of cells dividing and multiplying",
-            "changes to perform a unique function",
-            "new cells in a multicellular organisms",
+            "The process where a cell changes to perform a unique function",
+            "The process of creating new cells in a multicellular organisms",
             "The process of cell fusion in the body"
           ],
           "optionsUr": [
@@ -5371,10 +5371,10 @@
         },
         {
           "number": 82,
-          "stemEn": "Mesophyll cells contain large amount of chloroplasts: To maximize water",
+          "stemEn": "Mesophyll cells contain large amount of chloroplasts:",
           "stemUr": "میزوفل سیلز بڑی تعداد میں کلوروپلاسٹس رکھتے ہیں:",
           "optionsEn": [
-            "absorption",
+            "To maximize water absorption",
             "To enhance photosynthesis",
             "For gaseous exchange",
             "For mineral absorption"
@@ -5600,7 +5600,7 @@
         {
           "number": 94,
           "stemEn": "The part of cytoskeleton that holds organelles in place and act as track for organelles:",
-          "stemUr": "طور پر کام کرتا ہے: سائٹوسکیلیٹس کا حصہ جو آرگنیلز کواس کی جگہ پر رکھتا ہےاور آرگینلز کے لیے ایک ٹریک کے",
+          "stemUr": "سائٹوسکیلیٹس کا حصہ جو آرگنیلز کو اس کی جگہ پر رکھتا ہے اور آرگینلز کے لیے ایک ٹریک کے طور پر کام کرتا ہے:",
           "optionsEn": [
             "Microtubules",
             "Microfilaments",
@@ -5765,8 +5765,8 @@
           "optionsEn": [
             "M phase",
             "S phase",
-            "G1G1 phase",
-            "G2G2 phase"
+            "G1 phase",
+            "G2 phase"
           ],
           "optionsUr": [
             "-Mفیز",
@@ -5821,8 +5821,8 @@
           "stemUr": "سیل سائیکل کے کس مرحلے میں کروموسومز ڈپلیکیٹ ہوتے ہیں؟",
           "optionsEn": [
             "Mitosis",
-            "G1G1 phase",
-            "G2G2 phase",
+            "G1 phase",
+            "G2 phase",
             "S phase"
           ],
           "optionsUr": [
@@ -5896,9 +5896,9 @@
           "stemEn": "Our body consist of about ....... cells:",
           "stemUr": "ہمارے جسم میں قریباً سیلز ہوتے ہیں:",
           "optionsEn": [
-            "billion cells",
-            "trillion",
-            "million",
+            "200 billion cells 200",
+            "200 trillion 200",
+            "200 million 200",
             "10000 billion"
           ],
           "optionsUr": [
@@ -5934,10 +5934,10 @@
           "stemEn": "The cell checks for any DNA damage that may have occurred during replication and make necessary repairs in which phase:",
           "stemUr": "کونسا مرحلہ اس بات کو یقینی بناتا ہے کہ ڈی این اے کی نقل مکمل ہو چکی ہے اور کسی خرابی کویگنٹش چیک کرتا ہے:",
           "optionsEn": [
-            "G1 phase G1",
+            "G1 phase",
             "S phase",
-            "G2 phase G2",
-            "G0 phase G0"
+            "G2 phase",
+            "G0 phase"
           ],
           "optionsUr": [
             "G1 مرحلہ`",
@@ -6447,10 +6447,10 @@
           "stemEn": "Enzymes required for the replication of DNA in S phase are made during:",
           "stemUr": "S فیز میں DNA کی ریپلیکیسشںن کے لیے درکار انزائمز بنتے ہیں:",
           "optionsEn": [
-            "G1 G1 phase",
-            "G2 G2 phase",
+            "G1 phase",
+            "G2 phase",
             "M phase",
-            "G0 G0 phase"
+            "G0 phase"
           ],
           "optionsUr": [
             "G1 فیز میں",
@@ -6504,9 +6504,9 @@
           "stemEn": "Which phase of cell cycle is also called growth phase:",
           "stemUr": "سیل سائیکل کے کس مرحلہ کو نشونماکا مرحلہ بھی کہا جاتا ہے:",
           "optionsEn": [
-            "G1 G1 phase",
+            "G1 phase",
             "S phase",
-            "G2 G2 phase",
+            "G2 phase",
             "M phase"
           ],
           "optionsUr": [
@@ -6563,7 +6563,7 @@
           "optionsEn": [
             "Prophase and telophase",
             "Interphase and mitosis phase",
-            "G1 G2 G1 and G2 phase",
+            "G1 and G2 phase",
             "Meiosis-I and meiosis-II"
           ],
           "optionsUr": [
@@ -6675,9 +6675,9 @@
           "stemEn": "The cell divides its genetic material equally into two new, identical cells during:",
           "stemUr": "سیل اپنے جینیاتی مواد کو دو نئے، ایک جیسے سیلز میں کس دوران تقسیم کرتا ہے:",
           "optionsEn": [
-            "G1 G1 phase",
+            "G1 phase",
             "S Phase",
-            "G2 G2 phase",
+            "G2 phase",
             "M phase"
           ],
           "optionsUr": [
@@ -6843,7 +6843,7 @@
         },
         {
           "number": 59,
-          "stemEn": "The main purp G2ose of G2 phase is to: G2",
+          "stemEn": "The main purpose of G2 phase is to:",
           "stemUr": "G2 مرحلے کا بنیادی مقصد یہ ہے:",
           "optionsEn": [
             "Replicate DNA",
@@ -6976,11 +6976,11 @@
         },
         {
           "number": 66,
-          "stemEn": "Which of the following events occurs during prophase: Attachment of spindle",
+          "stemEn": "Which of the following events occurs during prophase:",
           "stemUr": "مندرجہ ذیل میں سے کونسے واقعات پروفیز کے دوران ہوتے ہیں:",
           "optionsEn": [
             "Formation of spindle fibres",
-            "fibres with centromere",
+            "Attachment of spindle fibres with centromere",
             "Separation of sister chromatids",
             "Development of nuclear envelope"
           ],
@@ -7014,13 +7014,13 @@
         },
         {
           "number": 68,
-          "stemEn": "ThG1e G1 phase starts from the end of: G1",
+          "stemEn": "The G1 phase starts from the end of:",
           "stemUr": "G1 فیز شروع ہوتا ہے اس کے اختتام سے:",
           "optionsEn": [
             "S phase",
-            "G2G2 phase",
+            "G2 phase",
             "Mitosis phase",
-            "G0G0 phase"
+            "G0 phase"
           ],
           "optionsUr": [
             "S فیز",
@@ -7052,13 +7052,13 @@
         },
         {
           "number": 70,
-          "stemEn": "Crossing over a result in genetic recombination. It occurs between: Two chromatids of any Non-sister chromatids of",
+          "stemEn": "Crossing over a result in genetic recombination. It occurs between:",
           "stemUr": "جینیاتی بحالی کا نتیجہ کراسنگ اوور ہے۔ یہ اس درمیان ہوتا ہے:",
           "optionsEn": [
             "Two chromatids of the same chromosomes",
-            "two non-homologous chromosomes",
+            "Two chromatids of any two non-homologous chromosomes",
             "Two chromatids of opposite gametes",
-            "homologous chromosomes"
+            "Non-sister chromatids of homologous chromosomes"
           ],
           "optionsUr": [
             "ایک جیسے کروموسومز کے دو کرومائڈز",
@@ -7185,7 +7185,7 @@
         },
         {
           "number": 77,
-          "stemEn": "DuriG1ng G1 phase cell involves in: G1",
+          "stemEn": "During G1 phase cell involves in:",
           "stemUr": "G1 ​​​​​​​مرحلے کے دوران سیل شامل ہوتا ہے:",
           "optionsEn": [
             "Replication of DNA",
@@ -7508,11 +7508,11 @@
         },
         {
           "number": 94,
-          "stemEn": "Due to non-disjunction, gametes receive: More or less than the",
+          "stemEn": "Due to non-disjunction, gametes receive:",
           "stemUr": "نان ڈس جنکشن کی وجہ سے گیمیٹس کو ملتے ہیں:",
           "optionsEn": [
             "Exactly half the chromosomes",
-            "normal number of chromosomes",
+            "More or less than the normal number of chromosomes",
             "No DNA",
             "Identical chromosomes to parents"
           ],
@@ -7691,10 +7691,10 @@
           "stemEn": "Which of the following demonstrates the levels of organization of the body, from simplest to most complex?",
           "stemUr": "مندرجہ ذیل میں سے کون سا جسم کی تنظیم کے درجوں کو سب سے سادہ سے سب سے پیچیدہ تک ظاہر کرتا ہے؟",
           "optionsEn": [
-            "Cell → Organ → Tissue → Organelle → Organ system",
-            "Organelle → Cell → Tissue → Organ → Organ system",
-            "Tissue → Cell → Organelle → Organ → Organ system",
-            "Organ system → Tissue → Organelle → Organ → Cell"
+            "Cell → Organ → Tissue → Organelle → Organ system ← ← ← ←",
+            "Organelle → Cell → Tissue → Organ → Organ system ← ← ← ←",
+            "Tissue → Cell → Organelle → Organ → Organ system ← ← ← ←",
+            "Organ system → Tissue → Cell → Organelle → Organ ← ← ←"
           ],
           "optionsUr": [
             "سیل ← آرگن ← ٹشو ← آرگنیلی ← آرگن سسٹم",
@@ -7745,12 +7745,12 @@
         },
         {
           "number": 6,
-          "stemEn": "Which of these is a function of the human skeletal system? Storing minerals andFiltering blood to remove",
+          "stemEn": "Which of these is a function of the human skeletal system?",
           "stemUr": "انسان کا سکیلیٹل سسٹم کون سا فعل سرانجام دیتا ہے؟",
           "optionsEn": [
-            "producing blood cells",
+            "Storing minerals and producing blood cells",
             "Removing carbon dioxide from blood",
-            "waste products",
+            "Filtering blood to remove waste products",
             "Breaking down food for energy"
           ],
           "optionsUr": [
@@ -7764,12 +7764,12 @@
         },
         {
           "number": 7,
-          "stemEn": "In a plant, which of the following is the primary function of the flower? Facilitating reproduction",
+          "stemEn": "In a plant, which of the following is the primary function of the flower?",
           "stemUr": "پودے میں، پھول کا بنیادی کام کیا ہے؟",
           "optionsEn": [
             "Transporting water and minerals",
             "Supporting leaf growth",
-            "through pollination",
+            "Facilitating reproduction through pollination",
             "Regulating gas exchange"
           ],
           "optionsUr": [
@@ -7859,13 +7859,13 @@
         },
         {
           "number": 12,
-          "stemEn": "Which description of xylem is correct? An organ system used forAn organ used for",
+          "stemEn": "Which description of xylem is correct?",
           "stemUr": "زائیلم کا کونسا بیان درست ہے:",
           "optionsEn": [
             "A cell used fo absorption",
-            "conduction",
+            "An organ system used for conduction",
             "A tissue used for transport",
-            "transport"
+            "An organ used for transport"
           ],
           "optionsUr": [
             "ہےن",
@@ -7954,11 +7954,11 @@
         },
         {
           "number": 17,
-          "stemEn": "What is homeostasis? Ability of an organism to",
+          "stemEn": "What is homeostasis?",
           "stemUr": "ہومیوسٹیسس کیا ہے؟",
           "optionsEn": [
             "Ability to change external environmental",
-            "maintain a stable internal environment",
+            "Ability of an organism to maintain a stable internal environment",
             "The process of digestion and excretion",
             "The movement of muscles and bones"
           ],
@@ -8334,13 +8334,13 @@
         },
         {
           "number": 37,
-          "stemEn": "Which of the following statement best describes homeostasis? Altering the external Keeping the body in aMaintaining a near-environment to",
+          "stemEn": "Which of the following statement best describes homeostasis?",
           "stemUr": "مندرجہ ذیل میں سے کونسا بیا ن ہومیوسیٹس کو بہترین بیان کرتا ہے؟",
           "optionsEn": [
-            "fixed and unaltered state",
+            "Keeping the body in a fixed and unaltered state",
             "Dynamic equilibrium",
-            "constant internal environment",
-            "accommodate the body's needs"
+            "Maintaining a near- constant internal environment",
+            "Altering the external environment to accommodate the body's needs"
           ],
           "optionsUr": [
             "رکھتاجسم کو مستقل اور غیر تبدیل شدہ حالت میں",
@@ -8790,7 +8790,7 @@
         },
         {
           "number": 61,
-          "stemEn": "What happens when body temperatu 37°Cre rises above 37°C ? C°37",
+          "stemEn": "What happens when body temperature rises above 37°C ?",
           "stemUr": "جب جسم کا درجہ حرارت C37سے بڑھ جائے تو کیا ہوتا ہے:",
           "optionsEn": [
             "Shivering occurs",
@@ -8847,12 +8847,12 @@
         },
         {
           "number": 64,
-          "stemEn": "What is the primary function of plants roots? Anchoring the plant and",
+          "stemEn": "What is the primary function of plants roots?",
           "stemUr": "پودوں کی جڑوں کا بنیادی کام کیا ہے؟",
           "optionsEn": [
             "Photosynthesis",
             "Producing flowers",
-            "absorbing water minerals",
+            "Anchoring the plant and absorbing water minerals",
             "Storing oxygen"
           ],
           "optionsUr": [
@@ -8866,11 +8866,11 @@
         },
         {
           "number": 65,
-          "stemEn": "While doing hard exercise, our muscles need more oxygen. For this, the rate of respiration:",
+          "stemEn": "While doing hard exercise, our muscles need more oxygen.",
           "stemUr": "سخت ورزش کرتے وقت ہمارے مسلز کو زیادہ آکسیجن کی ضرورت ہوتی ہے، تو ریسپریشن کا ریٹ ہوتا ہے:",
           "optionsEn": [
-            "Increase",
-            "Decrease",
+            "For this, the rate of respirat Increase",
+            "ion: Decrease",
             "Remain normal",
             "Both A and C"
           ],
@@ -9597,11 +9597,11 @@
         },
         {
           "number": 3,
-          "stemEn": "What is true about cellulose? It is digestible by human",
+          "stemEn": "What is true about cellulose?",
           "stemUr": "سیلولوز کے بارے میں کیا سچ ہے؟",
           "optionsEn": [
             "It is sweet in taste.",
-            "digestive system.",
+            "It is digestible by human digestive system.",
             "It provides structural support in plants.",
             "It is soluble in water."
           ],
@@ -9635,12 +9635,12 @@
         },
         {
           "number": 5,
-          "stemEn": "How will you differentiate between monosaccharides and polysaccharides? Monosaccharides are",
+          "stemEn": "How will you differentiate between monosaccharides and polysaccharides?",
           "stemUr": "مونوسیکرائڈز اور پولی سیکرائڈز کے درمیان فرق کیا ہے؟",
           "optionsEn": [
             "Monosaccharides are single sugars.",
             "Polysaccharides are sweet in taste.",
-            "present in plant cell wall.",
+            "Monosaccharides are present in plant cell wall.",
             "Polysaccharides dissolve easily."
           ],
           "optionsUr": [
@@ -10091,13 +10091,13 @@
         },
         {
           "number": 29,
-          "stemEn": "Essential amino acids are those which: Cannot be synthesised by",
+          "stemEn": "Essential amino acids are those which:",
           "stemUr": "ضروری امائنو ایسڈز وہ ہیں جو:",
           "optionsEn": [
             "Are synthesised in our body",
             "Are not needed by the body",
             "Are found only in plants",
-            "our body and must be taken in diet"
+            "Cannot be synthesised by our body and must be taken in diet"
           ],
           "optionsUr": [
             "ہمارے جسم میں بنتے ہیں",
@@ -10338,11 +10338,11 @@
         },
         {
           "number": 42,
-          "stemEn": "Polysaccharides are composed of: Hundreds to thousands of",
+          "stemEn": "Polysaccharides are composed of:",
           "stemUr": "پولی سکرائیڈز بنے ہوتے ہیں:",
           "optionsEn": [
             "Two monosaccharide units",
-            "monosaccharide units",
+            "Hundreds to thousands of monosaccharide units",
             "Amino acids",
             "Fatty acids"
           ],
@@ -10604,12 +10604,12 @@
         },
         {
           "number": 56,
-          "stemEn": "What is the relationship between DNA and mRNA? mRNA and DNA are",
+          "stemEn": "What is the relationship between DNA and mRNA?",
           "stemUr": "ڈی این اے اور ایم آر این اے کے درمیان کیا تعلق ہے؟",
           "optionsEn": [
             "mRNA is a copy of DNA",
             "DNA is a copy of mRNA",
-            "unrelated",
+            "mRNA and DNA are unrelated",
             "mRNA is a type of protein"
           ],
           "optionsUr": [
@@ -11060,11 +11060,11 @@
         },
         {
           "number": 80,
-          "stemEn": "During translation, sequence of amino acids in the protein is",
+          "stemEn": "During translation, sequence of amino acids in the protein is decided on the basis of sequence of nucleotides in:",
           "stemUr": "ٹراسلیسن کے دوران، نیوکلیوٹائڈزکی ترتیب کے مطابق ایمائنو ایسڈ کی ترتیب کو پڑھتا ہے:",
           "optionsEn": [
-            "decided on the basis of sequ tRNA",
-            "ence of nucleotides in: rRNA",
+            "tRNA",
+            "rRNA",
             "mRNA",
             "DNA"
           ],
@@ -11307,11 +11307,11 @@
         },
         {
           "number": 93,
-          "stemEn": "A phospholipid molecule consists of: One glycerol, two fatty",
+          "stemEn": "A phospholipid molecule consists of:",
           "stemUr": "فاسفولپڈ مالیکیول پر مشتمل ہوتا ہے:",
           "optionsEn": [
             "One glycerol and three fatty acids",
-            "acids and a phosphate group",
+            "One glycerol, two fatty acids and a phosphate group",
             "Two glycerols and a phosphate group",
             "Sugar, phosphate and base"
           ],
@@ -11468,12 +11468,12 @@
       "questions": [
         {
           "number": 1,
-          "stemEn": "How does competitive inhibitor affect enzyme action? Attaches and blocks the",
+          "stemEn": "How does competitive inhibitor affect enzyme action?",
           "stemUr": "مسابقتی مزاحم اینزائم کے کام پر کس طرح اثر ڈالتا ہے؟",
           "optionsEn": [
             "Attaches with the substrate.",
             "Changes enzyme shape.",
-            "active site.",
+            "Attaches and blocks the active site.",
             "Blocks the cofactors."
           ],
           "optionsUr": [
@@ -11487,12 +11487,12 @@
         },
         {
           "number": 2,
-          "stemEn": "What can happen if an enzyme is exposed to a temperature that is higher than its optimal temperature? Enzyme's shape willEnzyme will speed up the",
+          "stemEn": "What can happen if an enzyme is exposed to a temperature that is higher than its optimal temperature?",
           "stemUr": "کیا ہو سکتا ہے اگر ایک اینزائم کا ایسے ٹمپریچر کا سامنا کرنا پڑے جو اس کے آپٹیمم ٹمپریچر سے زیادہ ہو؟",
           "optionsEn": [
             "Enzyme activity rate will increase.",
-            "change, potentially reducing its activity.",
-            "reaction and remain stable.",
+            "Enzyme's shape will change, potentially reducing its activity.",
+            "Enzyme will speed up the reaction and remain stable.",
             "Enzyme will become a substrate itself."
           ],
           "optionsUr": [
@@ -11525,13 +11525,13 @@
         },
         {
           "number": 4,
-          "stemEn": "What is TRUE according to the induced fit model of enzyme action? Enzyme's active siteSubstrate attaches the Substrate changes shapeNo shape changes occur in",
+          "stemEn": "What is TRUE according to the induced fit model of enzyme action?",
           "stemUr": "انڈیوسڈ فٹ ماڈل کے مطابق کیا درست ہے؟",
           "optionsEn": [
-            "changes shape to bind the substrate.",
-            "to bind to active site.",
-            "active site or substrate.",
-            "enzyme at a site other than active site."
+            "Enzyme's active site changes shape to bind the substrate.",
+            "Substrate changes shape to bind to active site.",
+            "No shape changes occur in active site or substrate.",
+            "Substrate attaches the enzyme at a site other than active site."
           ],
           "optionsUr": [
             "بسر سے جڑ سکے۔اینزائم کی ایکٹو سائٹ میں تبدیلی آتی ہے تاکہ",
@@ -11563,13 +11563,13 @@
         },
         {
           "number": 6,
-          "stemEn": "An enzyme works best at a pH of 7.4. It is placed in an acidic solution with a pH of 4.0. How will this affect the enzyme? The active site will beThe enzyme will catalyseThe substrate will become",
+          "stemEn": "An enzyme works best at a pH of 7.4. It is placed in an acidic solution with a pH of 4.0. How will this affect the enzyme?",
           "stemUr": "ایک اینزائم 7.4 کے pH پر بہترین کام کرتا ہے۔ اسے 4.0 کے pH والے تیزابی محلول میں رکھا جاتا ہے۔ یہ قدم اینزائم کو کس طرح متاثر کرے گا؟",
           "optionsEn": [
-            "modified, reducing substrate binding.",
-            "reactions faster due to increased H ions.",
+            "The active site will be modified, reducing substrate binding.",
+            "The enzyme will catalyse reactions faster due to increased H ions.",
             "The enzyme will gain additional active sites.",
-            "inactive in an acidic environment."
+            "The substrate will become inactive in an acidic environment."
           ],
           "optionsUr": [
             "بسر کے ساتھ جڑنا کم ہو جائے گا۔ایکٹو سائٹ میں تبدیلی آ جائے گی جس سے",
@@ -11582,10 +11582,10 @@
         },
         {
           "number": 7,
-          "stemEn": "How does increasing temperature affect enzyme activity? Increases activity to a",
+          "stemEn": "How does increasing temperature affect enzyme activity?",
           "stemUr": "ٹمپریچر میں اضافہ اینزائم کی سرگرمی کو کس طرح متاثر کرتا ہے؟",
           "optionsEn": [
-            "point",
+            "Increases activity to a point",
             "Always decreases activity",
             "Makes enzymes non- functional",
             "No effect on enzyme"
@@ -11601,13 +11601,13 @@
         },
         {
           "number": 8,
-          "stemEn": "What is TRUE about the optimum pH values of the following enzymes of digestive system? Pepsin works at low pHPepsin works at high pH",
+          "stemEn": "What is TRUE about the optimum pH values of the following enzymes of digestive system?",
           "stemUr": "ڈائی جسٹو سسٹم کے مندرجہ ذیل اینزائمز کی آپٹیمم pH کے بارے میں کیا درست ہے؟",
           "optionsEn": [
-            "while trypsin works at high pH.",
+            "Pepsin works at low pH while trypsin works at high pH.",
             "Both work at high pH",
             "Both work at low pH",
-            "while trypsin works at low 98pH."
+            "Pepsin works at high pH while trypsin works at low 98 pH."
           ],
           "optionsUr": [
             "زیادہ pH پر کام کرتا ہے۔پیپسین کم pH پر کام کرتا ہے جبکہ ٹرپسن",
@@ -11658,11 +11658,11 @@
         },
         {
           "number": 11,
-          "stemEn": "What is the primary purpose of lipolysis? To break down lipids into",
+          "stemEn": "What is the primary purpose of lipolysis?",
           "stemUr": "لیپو لائسسِس کا بنیادی مقصد کیا ہے؟",
           "optionsEn": [
             "To build complex molecules",
-            "fatty acids and glycerol",
+            "To break down lipids into fatty acids and glycerol",
             "To produce oxygen",
             "To synthesize proteins"
           ],
@@ -11829,12 +11829,12 @@
         },
         {
           "number": 20,
-          "stemEn": "What happens when the pH changes for an enzyme? It alters the ionization of amino acids at the activeIt strengthens the",
+          "stemEn": "What happens when the pH changes for an enzyme?",
           "stemUr": "اس کا کیا ہوتا ہے،جب ایک اینزائمز کے لیے ُpH تبدیل ہوتی ہے؟",
           "optionsEn": [
             "It increases the enzyme's activity",
-            "site, slowing or blocking enzyme activity",
-            "enzyme's bond with the substrate",
+            "It alters the ionization of amino acids at the active site, slowing or blocking enzyme activity",
+            "It strengthens the enzyme's bond with the substrate",
             "It increases the enzyme's temperature"
           ],
           "optionsUr": [
@@ -11886,10 +11886,10 @@
         },
         {
           "number": 23,
-          "stemEn": "What happens when a non-competitive inhibitor binds to an enzyme? It changes the enzyme's",
+          "stemEn": "What happens when a non-competitive inhibitor binds to an enzyme?",
           "stemUr": "کیا ہوتا ہے جب ایک غیر مسابقتی انہیٹر ایک اینزائم سے بڑا ہوتا ہے؟",
           "optionsEn": [
-            "shape and blocks the substrate",
+            "It changes the enzyme's shape and blocks the substrate",
             "It increases the enzyme's activity",
             "It decreases the enzyme's activity",
             "It has no effect on the enzyme"
@@ -11981,12 +11981,12 @@
         },
         {
           "number": 28,
-          "stemEn": "Which of the following is an example of a competitive inhibitor? Certain drugs used in",
+          "stemEn": "Which of the following is an example of a competitive inhibitor?",
           "stemUr": "مندرجہ ذیل میں سے کونسا مسابقتی انہیٹرکی مثال ہے؟",
           "optionsEn": [
             "Heavy metals like mercury",
             "Certain antibiotics",
-            "cancer therapy",
+            "Certain drugs used in cancer therapy",
             "Enzyme cofactors"
           ],
           "optionsUr": [
@@ -12057,11 +12057,11 @@
         },
         {
           "number": 32,
-          "stemEn": "What are cofactors in enzyme activity? Non-protein molecules",
+          "stemEn": "What are cofactors in enzyme activity?",
           "stemUr": "اینزائم کی سرگرمی میں کوفیکٹرزکیا ہیں؟",
           "optionsEn": [
             "Proteins that increase enzyme activity",
-            "required for full enzyme activity",
+            "Non-protein molecules required for full enzyme activity",
             "Compounds that prevent enzymes from working",
             "Substrates that enzymes break down"
           ],
@@ -12133,11 +12133,11 @@
         },
         {
           "number": 36,
-          "stemEn": "What is metabolism? The sum of all chemical reactions that occur",
+          "stemEn": "What is metabolism?",
           "stemUr": "میٹابولزم کیا ہے؟",
           "optionsEn": [
             "The breakdown of glucose into energy",
-            "within an organism to sustain life",
+            "The sum of all chemical reactions that occur within an organism to sustain life",
             "The conversion of carbon dioxide into glucose",
             "The process of forming proteins from amino acids"
           ],
@@ -12190,11 +12190,11 @@
         },
         {
           "number": 39,
-          "stemEn": "What happens to the substrate after the enzyme catalyzes the reaction? It transforms into It remains unchanged and",
+          "stemEn": "What happens to the substrate after the enzyme catalyzes the reaction?",
           "stemUr": "اینزائم کے ری ایکشن کو متحرک کرنے کے بعد سبسٹریٹ کا کیا کام کرتا ہے؟",
           "optionsEn": [
-            "is stored in the active site",
-            "products, which are released",
+            "It remains unchanged and is stored in the active site",
+            "It transforms into products, which are released",
             "It breaks the enzyme apart",
             "It permanently binds to the enzyme"
           ],
@@ -12323,13 +12323,13 @@
         },
         {
           "number": 46,
-          "stemEn": "Photosynthesis is the process of: Converting carbon dioxide and water into glucoseOxidizing food into carbon",
+          "stemEn": "Photosynthesis is the process of:",
           "stemUr": "فوٹوسینتھی عمل ہے:",
           "optionsEn": [
             "Breaking down glucose into energy",
-            "and oxygen using sunlight",
+            "Converting carbon dioxide and water into glucose and oxygen using sunlight",
             "Forming proteins from amino acids",
-            "dioxide and water"
+            "Oxidizing food into carbon dioxide and water"
           ],
           "optionsUr": [
             "گلوکوز کو انرجی میں توڑنا",
@@ -12437,13 +12437,13 @@
         },
         {
           "number": 52,
-          "stemEn": "What is one application of enzymes in the food industry? Enzymes are used to make Enzymes are used to Enzymes are used toEnzymes are used in",
+          "stemEn": "What is one application of enzymes in the food industry?",
           "stemUr": "خوراک کی صنعت میں اینزائم کا ایک استعمال کیا ہے؟",
           "optionsEn": [
-            "plastics",
-            "produce bread and cheese",
-            "make metals",
-            "cleaning clothes only"
+            "Enzymes are used to make plastics",
+            "Enzymes are used to produce bread and cheese",
+            "Enzymes are used to make metals",
+            "Enzymes are used in cleaning clothes only"
           ],
           "optionsUr": [
             "ہےپلاسٹک بنانے میں اینزائم کا استعمال کیا جاتا",
@@ -12513,11 +12513,11 @@
         },
         {
           "number": 56,
-          "stemEn": "Protein synthesis involves: Forming proteins from",
+          "stemEn": "Protein synthesis involves:",
           "stemUr": "پروٹین کی تیاری میں شامل ہے؟",
           "optionsEn": [
             "Breaking down proteins into amino acids",
-            "amino acids, vital for cell structure and function",
+            "Forming proteins from amino acids, vital for cell structure and function",
             "Oxidizing glucose into energy",
             "Converting water into oxygen"
           ],
@@ -12611,10 +12611,10 @@
           "stemEn": "The raw materials joined in photosynthesis to make glucose are:",
           "stemUr": "فوٹوستھیسز میں گلوکوز بنانے کے لیے جڑنے والے خام مادے ہیں:",
           "optionsEn": [
-            "CO2 O2 and",
-            "O2 H2O and",
-            "CO2 H2O and",
-            "O2 Glucose and"
+            "CO2 and O2",
+            "O2 and H2O",
+            "CO2 and H2O",
+            "Glucose and O2"
           ],
           "optionsUr": [
             "CO2 اور O2",
@@ -12760,12 +12760,12 @@
         },
         {
           "number": 69,
-          "stemEn": "The active site of an enzyme: Forms no chemical bondDetermines by its",
+          "stemEn": "The active site of an enzyme:",
           "stemUr": "کسی اینزائم کی ایکٹیو سائٹ:",
           "optionsEn": [
             "Never changes",
-            "with substrate",
-            "structure the specificity of the enzyme",
+            "Forms no chemical bond with substrate",
+            "Determines by its structure the specificity of the enzyme",
             "None"
           ],
           "optionsUr": [
@@ -12874,12 +12874,12 @@
         },
         {
           "number": 75,
-          "stemEn": "Cellular respiration involves: Oxidizing food glucose Converting sunlight into",
+          "stemEn": "Cellular respiration involves:",
           "stemUr": "سیلولر ایسپائریشن میں شامل ہے:",
           "optionsEn": [
-            "into carbon dioxide and water to produce energy",
+            "Oxidizing food glucose into carbon dioxide and water to produce energy",
             "Breaking down lipids into fatty acids and cholesterol",
-            "glucose and oxygen",
+            "Converting sunlight into glucose and oxygen",
             "Forming proteins from amino acids"
           ],
           "optionsUr": [
@@ -12897,7 +12897,7 @@
           "stemUr": "عام طور پر ایک انزائم میں ہوتے ہیں:",
           "optionsEn": [
             "100 to 1,000 amino acids",
-            "100 10 to 100 amino acids",
+            "10 to 100 amino acids",
             "1,000 to 10,000 amino acids",
             "Less than 10 amino acids"
           ],
@@ -12969,13 +12969,13 @@
         },
         {
           "number": 80,
-          "stemEn": "In complex metabolic reactions, how do enzymes function? Enzymes function Multiple enzymes work inOnly one enzyme isEnzymes catalyze",
+          "stemEn": "In complex metabolic reactions, how do enzymes function?",
           "stemUr": "پیچیدہ مٹابولک ری ایکشنز میں ، اینزائم کیسے کا م کرتےہیں؟",
           "optionsEn": [
-            "independently of each other",
-            "sequence, catalyzing specific steps",
-            "involved in the entire process",
-            "reactions but do not interact with each other"
+            "Enzymes function independently of each other",
+            "Multiple enzymes work in sequence, catalyzing specific steps",
+            "Only one enzyme is involved in the entire process",
+            "Enzymes catalyze reactions but do not interact with each other"
           ],
           "optionsUr": [
             "کرتے ہیںاینزائم ایک دوسرے سے آزادانہ طور پر کام",
@@ -13083,11 +13083,11 @@
         },
         {
           "number": 86,
-          "stemEn": "What is true about cofactors? Help facilitate enzyme",
+          "stemEn": "What is true about cofactors?",
           "stemUr": "کوفیکٹر کے بارے میں کیا درست ہے؟",
           "optionsEn": [
             "Break hydrogen bond in proteins",
-            "activity",
+            "Help facilitate enzyme activity",
             "Increase activation energy",
             "Are composed of proteins"
           ],
@@ -13273,11 +13273,11 @@
         },
         {
           "number": 96,
-          "stemEn": "How are enzymes used in the paper industry? To degrade starch and",
+          "stemEn": "How are enzymes used in the paper industry?",
           "stemUr": "کاغذ کی صنعت میں اینزائم کیسے کام کرتے ہیں؟",
           "optionsEn": [
             "To make paper stronger",
-            "lower viscosity in paper production",
+            "To degrade starch and lower viscosity in paper production",
             "To color paper",
             "To print on paper"
           ],
@@ -13380,10 +13380,10 @@
           "stemEn": "When yeast ferments glucose, the products are:",
           "stemUr": "جب یسٹ گلوکوز کی فرمیسن کرتا ہے تو، مصنوعات ہیں:",
           "optionsEn": [
-            "CO2 Alcohol and",
+            "Alcohol and CO2",
             "Alcohol and water",
-            "CO2 Lactic acid",
-            "H2O and"
+            "Lactic acid",
+            "CO2 and H2O"
           ],
           "optionsUr": [
             "الکحل اور کاربن ڈائی آکسائیڈ",
@@ -13609,7 +13609,7 @@
           "stemUr": "مندرجہ ذیل میں سے کونسا عمل پودے میں فوٹو سینتھی سیز کرنے کے عمل کے دوران آکسیجن بنانے کےلیے استعمال ہوتے ہیں؟",
           "optionsEn": [
             "Intake of water",
-            "CO2 Intake of",
+            "Intake of CO2",
             "Photolysis of water",
             "Calvin cycle"
           ],
@@ -13681,13 +13681,13 @@
         },
         {
           "number": 19,
-          "stemEn": "Electron flow in redox reactions generates energy in the form of ATP during: Cellular respiration and",
+          "stemEn": "Electron flow in redox reactions generates energy in the form of ATP during:",
           "stemUr": "ریڈاکس ری ایکشنز میں الیکٹرانز کا بہاؤ ATP کی شکل میں انرجی پیدا کرتا ہے:",
           "optionsEn": [
             "Digestion and absorption",
             "Osmosis and diffusion",
             "Mitosis and meiosis",
-            "photosynthesis"
+            "Cellular respiration and photosynthesis"
           ],
           "optionsUr": [
             "ڈائجیسچن اور ابزاربشن کے دوران",
@@ -13928,12 +13928,12 @@
         },
         {
           "number": 32,
-          "stemEn": "In the first phase of respiration, one molecule of glucose is broken down into: CO2",
+          "stemEn": "In the first phase of respiration, one molecule of glucose is broken down into:",
           "stemUr": "تنفس کے پہلے مرحلے میں گلوکوز کا ایک مالیکیول ٹوٹ کر بنتا ہے:",
           "optionsEn": [
             "Two molecules of lactic acid",
             "Two molecules of pyruvic acid",
-            "Six molecules of",
+            "Six molecules of CO2",
             "Two molecules of alcohol"
           ],
           "optionsUr": [
@@ -14368,8 +14368,8 @@
           "stemEn": "7.3 kcal of energy is equal to:",
           "stemUr": "7.3 kcal انرجی برابر ہے:",
           "optionsEn": [
-            "730730 calories",
-            "7373 calories",
+            "730 calories",
+            "73 calories",
             "73,000 calories",
             "7,300 calories"
           ],
@@ -14897,13 +14897,13 @@
         },
         {
           "number": 83,
-          "stemEn": "Before Krebs cycle, each pyruvic acid is converted into: CO2 Acetyl coenzyme-A, CO2",
+          "stemEn": "Before Krebs cycle, each pyruvic acid is converted into:",
           "stemUr": "کریبز سائیکل سے پہلے ہر پائرووِک ایسڈ تبدیل ہوتا ہے:",
           "optionsEn": [
             "Lactic acid",
             "Glucose",
-            "and NADH",
-            "Alcohol and"
+            "Acetyl coenzyme-A, CO2 and NADH",
+            "Alcohol and CO2"
           ],
           "optionsUr": [
             "لیکٹک ایسڈ میں",
@@ -15186,9 +15186,9 @@
           "stemUr": "ایروبک ریسپیریشن کے آخری پروڈکٹس ہیں:",
           "optionsEn": [
             "Lactic acid",
-            "CO2 H2O and",
-            "CO2 Ethanol and",
-            "O2 Glucose and"
+            "CO2 and H2O",
+            "Ethanol and CO2",
+            "Glucose and O2"
           ],
           "optionsUr": [
             "لیکٹک ایسڈ",
@@ -15251,10 +15251,10 @@
           "stemEn": "Which ion plays a role in the opening of stomata?",
           "stemUr": "سٹومیٹا کے کھولنے میں کون سا آئن کردار ادا کرتا ہے؟",
           "optionsEn": [
-            "Sodium ()",
-            "Potassium ()",
-            "(Ca2+) Calcium ()",
-            "(Mg2+) Magnesium ()"
+            "Sodium ( )",
+            "Potassium ( )",
+            "(Ca2+) Calcium ( )",
+            "(Mg2+) Magnesium ( )"
           ],
           "optionsUr": [
             "سوڈیم",
@@ -15286,13 +15286,13 @@
         },
         {
           "number": 3,
-          "stemEn": "What is TRUE according to the pressure flow mechanism of food transport? Water enters the source,Movement of food inSolutes move from low to",
+          "stemEn": "What is TRUE according to the pressure flow mechanism of food transport?",
           "stemUr": "خوراک کی ٹرانسپورٹ کے پریشر فلو میکانزم کے مطابق کیا درست ہے؟",
           "optionsEn": [
-            "creating pressure",
+            "Water enters the source, creating pressure",
             "Water is pulled from the sink",
-            "phloem is due to gravity",
-            "high concentration"
+            "Movement of food in phloem is due to gravity",
+            "Solutes move from low to high concentration"
           ],
           "optionsUr": [
             "پیدا ہوتا ہےپانی ماخذ میں داخل ہوتا ہے، جس سے پریشر",
@@ -15400,12 +15400,12 @@
         },
         {
           "number": 9,
-          "stemEn": "The primary function of root hairs is: Increase surface area for",
+          "stemEn": "The primary function of root hairs is:",
           "stemUr": "روٹ ہیئرز کا بنیادی کام یہ ہے:",
           "optionsEn": [
             "Transport of nutrients",
             "Storage of food",
-            "absorption",
+            "Increase surface area for absorption",
             "Synthesis of proteins"
           ],
           "optionsUr": [
@@ -15495,12 +15495,12 @@
         },
         {
           "number": 14,
-          "stemEn": "Contiunous water column is created in xylem due to: Force of attraction amongForce of water molecules",
+          "stemEn": "Contiunous water column is created in xylem due to:",
           "stemUr": "زائیلم میں پانی کا مسلسل کالم بنتا ہے:",
           "optionsEn": [
-            "water molecules",
+            "Force of attraction among water molecules",
             "Narrow diameter of xylem vessels",
-            "with walls of xylem vessels",
+            "Force of water molecules with walls of xylem vessels",
             "All of these"
           ],
           "optionsUr": [
@@ -15590,11 +15590,11 @@
         },
         {
           "number": 19,
-          "stemEn": "In osmosis, water molecules move through a semi- permeable membrane from a region of: Lower soluteHigher solute",
+          "stemEn": "In osmosis, water molecules move through a semi- permeable membrane from a region of:",
           "stemUr": "اوسموسس میں پانی کے مالیکیولز سیمی پرمی ایبل ممبرین کے پار حرکت کرتے ہیں:",
           "optionsEn": [
-            "concentration to higher solute concentration",
-            "concentration to lower solute concentration",
+            "Lower solute concentration to higher solute concentration",
+            "Higher solute concentration to lower solute concentration",
             "Equal solute concentrations only",
             "Any region using energy"
           ],
@@ -15823,7 +15823,7 @@
           "optionsEn": [
             "Diffusion",
             "Osmosis",
-            "Active transport",
+            "1 Active transport",
             "Cellular respiration"
           ],
           "optionsUr": [
@@ -16431,7 +16431,7 @@
           "optionsEn": [
             "CO2",
             "H2O",
-            "CO2 H2O and",
+            "CO2 and H2O",
             "N2"
           ],
           "optionsUr": [
@@ -17157,13 +17157,13 @@
       "questions": [
         {
           "number": 1,
-          "stemEn": "Which of the following statements is true about spore formation in fungi? Spores can only grow intoSpores are produced to They produce spores",
+          "stemEn": "Which of the following statements is true about spore formation in fungi?",
           "stemUr": "فنجائی میں سپور بنانے کے بارے میں کیا درست ہے؟",
           "optionsEn": [
-            "during sexual reproduction",
+            "They produce spores during sexual reproduction",
             "They produce two kinds of spores",
-            "new fungi in dry environment",
-            "withstand harsh conditions"
+            "Spores can only grow into new fungi in dry environment",
+            "Spores are produced to withstand harsh conditions"
           ],
           "optionsUr": [
             "بناتے ہیںوہ سیکسشوئل ری پروڈکشن کے دوران سپور",
@@ -17176,7 +17176,7 @@
         },
         {
           "number": 2,
-          "stemEn": "In the life cycle of flowering plants, which structure is triploid (3n)? 3N(",
+          "stemEn": "In the life cycle of flowering plants, which structure is triploid (3n)?",
           "stemUr": "پھول دار پودوں کے لائف سائیکل میں کون سی ساخت ٹرپلائیڈ )3N( ہے؟",
           "optionsEn": [
             "(3n)? Egg",
@@ -17366,13 +17366,13 @@
         },
         {
           "number": 12,
-          "stemEn": "Double fertilization involves: Fertilization of two eggs inFertilization of the egg and Fertilization of the egg byFertilization of the egg and",
+          "stemEn": "Double fertilization involves:",
           "stemUr": "ڈبل فرٹیلائزیشن کا مطلب ہے:",
           "optionsEn": [
-            "two male gametes",
-            "the same embryo sac by two sperms",
-            "fusion nucleus by two sperms",
-            "tube cell by two sperms"
+            "Fertilization of the egg by two male gametes",
+            "Fertilization of two eggs in the same embryo sac by two sperms",
+            "Fertilization of the egg and fusion nucleus by two sperms",
+            "Fertilization of the egg and tube cell by two sperms"
           ],
           "optionsUr": [
             "فرٹیلائزیشنایگ سیل کی دو نر گیمیٹس کے ذریعہ",
@@ -17537,10 +17537,10 @@
         },
         {
           "number": 21,
-          "stemEn": "Suckers are new shoots that emerge from: The base of the parent",
+          "stemEn": "Suckers are new shoots that emerge from:",
           "stemUr": "سکرز وہ نئی شاخیں ہیں جو نکلتی ہیں:",
           "optionsEn": [
-            "plant or its underground roots",
+            "The base of the parent plant or its underground roots",
             "The margins of leaves",
             "The flowers",
             "The seeds"
@@ -17613,10 +17613,10 @@
         },
         {
           "number": 25,
-          "stemEn": "Artificial propagation includes the methods in which: Humans produce new",
+          "stemEn": "Artificial propagation includes the methods in which:",
           "stemUr": "آرٹیفیشل پروپیگیسشںن میں وہ طریقے شامل ہیں جن میں:",
           "optionsEn": [
-            "plants by using the vegetative parts of plants",
+            "Humans produce new plants by using the vegetative parts of plants",
             "Plants reproduce on their own",
             "Insects transfer pollen grains",
             "Seeds are dispersed by wind"
@@ -17841,12 +17841,12 @@
         },
         {
           "number": 37,
-          "stemEn": "Artificial propagation is used to: Cultivate plants with",
+          "stemEn": "Artificial propagation is used to:",
           "stemUr": "آرٹیفیشل پروپیگیسشںن استعمال کی جاتی ہے:",
           "optionsEn": [
             "Produce new species",
             "Increase genetic variation",
-            "desirable characteristics",
+            "Cultivate plants with desirable characteristics",
             "Stop the growth of plants"
           ],
           "optionsUr": [
@@ -17936,10 +17936,10 @@
         },
         {
           "number": 42,
-          "stemEn": "As compared to the sexual method, vegetative propagation: Takes much less time to",
+          "stemEn": "As compared to the sexual method, vegetative propagation:",
           "stemUr": "جنسی طریقے کے مقابلے میں ویجیٹیٹو پروپیگیسشںن:",
           "optionsEn": [
-            "produce a new generation",
+            "Takes much less time to produce a new generation",
             "Takes much more time",
             "Produces more variations",
             "Requires fusion of gametes"
@@ -17955,10 +17955,10 @@
         },
         {
           "number": 43,
-          "stemEn": "An advantage of vegetative propagation is that it: Produces many new plants",
+          "stemEn": "An advantage of vegetative propagation is that it:",
           "stemUr": "ویجیٹیٹو پروپیگیسشںن کا ایک فائدہ یہ ہے کہ یہ:",
           "optionsEn": [
-            "in a short time",
+            "Produces many new plants in a short time",
             "Produces genetic variations",
             "Requires pollination",
             "Makes plants resistant to all diseases"
@@ -17993,11 +17993,11 @@
         },
         {
           "number": 45,
-          "stemEn": "When the bud has grown big, it: May separate from the",
+          "stemEn": "When the bud has grown big, it:",
           "stemUr": "جب بڈ بڑا ہو جاتا ہے تو وہ:",
           "optionsEn": [
             "Always dies",
-            "parent or may remain attached",
+            "May separate from the parent or may remain attached",
             "Changes into a spore",
             "Fuses with another bud"
           ],
@@ -18050,10 +18050,10 @@
         },
         {
           "number": 48,
-          "stemEn": "In sexual reproduction, the offspring: Have variations among",
+          "stemEn": "In sexual reproduction, the offspring:",
           "stemUr": "سیکسوئل ریپروڈکشن میں اولاد:",
           "optionsEn": [
-            "themselves and with the parents",
+            "Have variations among themselves and with the parents",
             "Are exact copies of one parent",
             "Are always identical to each other",
             "Have no genetic material from parents"
@@ -18525,12 +18525,12 @@
         },
         {
           "number": 73,
-          "stemEn": "What is the benefit of grafting? It combines the beneficial It makes plants resistant",
+          "stemEn": "What is the benefit of grafting?",
           "stemUr": "پودوں کے پروپیگنڈے میں گرافٹنگ کے کیا فوائد ہیں؟",
           "optionsEn": [
             "It increases genetic diversity",
-            "characteristics of two plants",
-            "to all diseases",
+            "It combines the beneficial characteristics of two plants",
+            "It makes plants resistant to all diseases",
             "None of these"
           ],
           "optionsUr": [
@@ -18601,10 +18601,10 @@
         },
         {
           "number": 77,
-          "stemEn": "The offspring from asexual reproduction in plants are likely to: Be more resistant than",
+          "stemEn": "The offspring from asexual reproduction in plants are likely to:",
           "stemUr": "پودوں میں اے سیکسشوئل ریپروڈکشن سے نئے پودے ملتے ہیں۔",
           "optionsEn": [
-            "their parent to disease",
+            "Be more resistant than their parent to disease",
             "Develop into a new variety",
             "Grow bigger than their parent",
             "Have the same flower colour as their parent"
@@ -18734,12 +18734,12 @@
         },
         {
           "number": 84,
-          "stemEn": "When seeds get suitable conditions, their embryos develop into: New plants (sporophytes",
+          "stemEn": "When seeds get suitable conditions, their embryos develop into:",
           "stemUr": "جب بیجوں کو موافق حالات ملتے ہیں تو ان کے ایمبریو تبدیل ہوتے ہیں:",
           "optionsEn": [
             "Gametophytes",
             "Spores",
-            "of the next generation)",
+            "New plants (sporophytes of the next generation)",
             "Pollen grains"
           ],
           "optionsUr": [

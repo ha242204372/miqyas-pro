@@ -40,7 +40,7 @@ function profileMatches(profile: Profile, curriculumId: string, gradeSlug?: stri
 
 const MCQ_MIN = 20;
 const MCQ_MAX = 100;
-const PAPER_MAX = { short: 20, long: 10 };
+const PAPER_MAX = { short: 24, long: 10 };
 
 function BuilderInner() {
   const router = useRouter();
@@ -220,10 +220,12 @@ function BuilderInner() {
     const presetMcq = nextCounts?.mcq || MCQ_MIN;
     const mcq = Math.min(MCQ_MAX, Math.max(MCQ_MIN, presetMcq));
     setChapterIds(included.map((ch) => ch.id));
+    const short = Math.min(PAPER_MAX.short, nextCounts?.short || 0);
+    const long = Math.min(PAPER_MAX.long, nextCounts?.long || 0);
     setCounts({
       mcq,
-      short: nextCounts?.short || 0,
-      long: nextCounts?.long || 0,
+      short,
+      long,
     });
     setSyllabusTag(pairingProfile?.slug || alpProfile?.slug || "");
     setPresetName(pairingProfile?.nameEn || alpProfile?.nameEn || "Official ALP / Smart Syllabus 2027");
@@ -232,7 +234,7 @@ function BuilderInner() {
     setPinned([]);
     markDirty();
     const presetNote = presetMcq < MCQ_MIN ? ` MCQs raised to ${MCQ_MIN} to meet the 20–100 MCQ rule.` : presetMcq > MCQ_MAX ? ` MCQs limited to ${MCQ_MAX}.` : "";
-    setMessage(`Applied ${pairingProfile?.nameEn || alpProfile?.nameEn || "official preset"}: ${included.length} chapters, ${mcq} MCQ / ${nextCounts?.short ?? 0} short / ${nextCounts?.long ?? 0} long.${presetNote}`);
+    setMessage(`Applied ${pairingProfile?.nameEn || alpProfile?.nameEn || "official preset"}: ${included.length} chapters, ${mcq} MCQ / ${short} short / ${long} long.${presetNote}`);
   }
 
   async function assemble(keepPinned = true) {
