@@ -8,20 +8,11 @@ import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { PublicAuthLink } from "@/components/PublicAuthLink";
 
 const LINKS = [
-  { href: "/pakistan", label: "Pakistan" },
-  { href: "/gcc", label: "GCC" },
-  { href: "/e-sheet", label: "E-Sheet 2027" },
   { href: "/ready-papers", label: "Ready Papers" },
-  { href: "/practice", label: "Free Practice" },
-  { href: "/tools", label: "Teacher Tools" },
-];
-
-const ACADEMIC = [
-  { href: "/resources", label: "Resources Hub" },
-  { href: "/syllabus-planner", label: "Syllabus Planner" },
-  { href: "/date-sheet", label: "Date Sheet" },
-  { href: "/revision-planner", label: "Revision Planner" },
-  { href: "/certificates", label: "Certificates" },
+  { href: "/e-sheet", label: "E-Sheet 2027" },
+  { href: "/practice", label: "Take Mock" },
+  { href: "/resources", label: "Resources" },
+  { href: "/#pricing", label: "Pricing" },
 ];
 
 export function PublicHeader() {
@@ -30,32 +21,28 @@ export function PublicHeader() {
   return (
     <>
       <header className="app-header no-print sticky top-0 z-30">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
           <BrandMark href="/" />
-          <nav className="hidden min-w-0 flex-1 items-center justify-end gap-0.5 text-sm lg:flex">
+          <nav className="hidden min-w-0 flex-1 items-center justify-end gap-1 text-sm xl:flex">
             {LINKS.map((item) => (
-              <Link key={item.href} href={item.href} className="nav-link whitespace-nowrap px-2 py-1.5">
+              <Link key={item.href} href={item.href} className="nav-link inline-flex min-h-11 items-center whitespace-nowrap px-2.5 py-2">
                 {item.label}
               </Link>
             ))}
-            <details className="relative">
-              <summary className="nav-link cursor-pointer list-none whitespace-nowrap px-2 py-1.5">Academic</summary>
-              <div className="glass-panel absolute end-0 z-40 mt-1 min-w-44 p-2">
-                {ACADEMIC.map((item) => (
-                  <Link key={item.href} href={item.href} className="nav-link block px-3 py-2">
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-            </details>
             <LanguageSwitch compact />
-            <span className="shrink-0">
-              <PublicAuthLink />
-            </span>
-          </nav>
-          <div className="flex items-center gap-2 lg:hidden">
             <PublicAuthLink />
-            <button type="button" className="btn-ghost px-3 py-1.5 text-sm" onClick={() => setOpen(true)} aria-label="Open menu">
+            <Link href="/builder" className="btn-primary inline-flex min-h-11 items-center whitespace-nowrap px-3 py-2 text-sm">
+              Create Paper
+            </Link>
+          </nav>
+          <div className="flex items-center gap-2 xl:hidden">
+            <PublicAuthLink />
+            <button
+              type="button"
+              className="btn-ghost inline-flex min-h-11 min-w-11 items-center justify-center px-3 py-2 text-sm"
+              onClick={() => setOpen(true)}
+              aria-label="Open menu"
+            >
               <Menu size={18} />
               Menu
             </button>
@@ -63,29 +50,37 @@ export function PublicHeader() {
         </div>
       </header>
       {open ? (
-        <div className="fixed inset-0 z-40 lg:hidden">
+        <div className="fixed inset-0 z-40 xl:hidden">
           <button className="absolute inset-0 bg-[color-mix(in_srgb,var(--th-text)_28%,transparent)]" onClick={() => setOpen(false)} aria-label="Close menu" />
           <aside className="glass-drawer absolute end-0 top-0 flex h-full w-[min(100%,20rem)] flex-col">
             <div className="flex items-center justify-between border-b border-[var(--th-border)] px-4 py-3">
               <BrandMark href="/" compact />
-              <button type="button" className="btn-ghost rounded-full p-2" onClick={() => setOpen(false)} aria-label="Close menu">
+              <button
+                type="button"
+                className="btn-ghost inline-flex min-h-11 min-w-11 items-center justify-center rounded-full p-2"
+                onClick={() => setOpen(false)}
+                aria-label="Close menu"
+              >
                 <X size={18} />
               </button>
             </div>
             <nav className="flex flex-col gap-1 p-3">
               {LINKS.map((item) => (
-                <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className="nav-link px-3 py-2.5 text-sm">
-                  {item.label}
-                </Link>
-              ))}
-              {ACADEMIC.map((item) => (
-                <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className="nav-link px-3 py-2.5 text-sm">
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="nav-link inline-flex min-h-11 items-center px-3 py-2.5 text-sm"
+                >
                   {item.label}
                 </Link>
               ))}
             </nav>
-            <div className="mt-auto flex items-center justify-between gap-2 border-t border-[var(--th-border)] p-4">
+            <div className="mt-auto space-y-3 border-t border-[var(--th-border)] p-4">
               <LanguageSwitch compact />
+              <Link href="/builder" onClick={() => setOpen(false)} className="btn-primary inline-flex min-h-11 w-full items-center justify-center px-3 py-2 text-sm">
+                Create Paper
+              </Link>
               <PublicAuthLink />
             </div>
           </aside>

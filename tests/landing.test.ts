@@ -3,25 +3,38 @@ import { describe, it } from "node:test";
 import { NextRequest } from "next/server";
 import { middleware } from "../src/middleware";
 import {
-  AUDIENCE_CARDS,
+  BENTO_CARDS,
+  BOARD_TABS,
   COMPARISON_ROWS,
+  HERO_SAMPLE_LINKS,
   HERO_SLIDES,
+  HERO_URDU_LINE,
   LANDING_FAQS,
   LANDING_PRICING,
-  QUICK_LINKS,
   WORKFLOW_STEPS,
 } from "../src/lib/landing-content";
+import { POSITIONING } from "../src/lib/marketing-pricing";
 import { postLoginPath } from "../src/lib/post-login";
 
 describe("Business landing content", () => {
-  it("ships four hero slides, four audiences, and a six-row comparison", () => {
+  it("ships the positioning hero, four slides, board tabs, bento cards, and comparison rows", () => {
+    assert.match(POSITIONING, /One Bank, Two Outputs/);
+    assert.match(HERO_URDU_LINE, /ایک بینک/);
     assert.equal(HERO_SLIDES.length, 4);
-    assert.equal(AUDIENCE_CARDS.length, 4);
+    assert.equal(HERO_SLIDES.every((slide) => slide.rows.length === 3), true);
+    assert.equal(HERO_SAMPLE_LINKS.length >= 3, true);
+    assert.deepEqual(
+      BOARD_TABS.map((tab) => tab.label),
+      ["Pakistan Boards", "GCC Exams"],
+    );
+    assert.equal(JSON.stringify(BOARD_TABS).includes("EmSAT"), false);
+    assert.equal(BENTO_CARDS.length, 4);
     assert.equal(COMPARISON_ROWS.length, 6);
     assert.equal(WORKFLOW_STEPS.length, 3);
-    assert.equal(QUICK_LINKS.some((item) => item.href === "/dashboard"), true);
-    assert.equal(QUICK_LINKS.some((item) => item.href === "/ready-papers/ptb/9th-class/biology"), true);
-    assert.match(HERO_SLIDES[0]?.title ?? "", /PTB, FBISE, and Cambridge/);
+    assert.deepEqual(
+      WORKFLOW_STEPS.map((step) => step.tone),
+      ["navy", "aqua", "coral"],
+    );
     assert.match(COMPARISON_ROWS[3]?.capability ?? "", /AI-Less/);
   });
 
@@ -30,9 +43,9 @@ describe("Business landing content", () => {
       LANDING_PRICING.map((plan) => plan.name),
       ["Free Teachers", "Academy Pro", "School Network"],
     );
-    assert.equal(LANDING_PRICING.every((plan) => plan.prices.some((price) => price.includes("PKR"))), true);
-    assert.equal(LANDING_PRICING.every((plan) => plan.prices.some((price) => price.includes("SAR"))), true);
-    assert.equal(LANDING_PRICING.every((plan) => plan.prices.some((price) => price.includes("AED"))), true);
+    assert.equal(LANDING_PRICING.every((plan) => plan.pkr.some((price) => price.includes("PKR"))), true);
+    assert.equal(LANDING_PRICING.every((plan) => plan.gcc.some((price) => price.includes("SAR"))), true);
+    assert.equal(LANDING_PRICING.every((plan) => plan.gcc.some((price) => price.includes("AED"))), true);
     assert.equal(LANDING_FAQS.length >= 4 && LANDING_FAQS.length <= 5, true);
     assert.equal(LANDING_FAQS.some((item) => /Ready Papers free/i.test(item.question)), true);
     assert.equal(LANDING_FAQS.some((item) => /Nastaleeq and OMR/i.test(item.question)), true);

@@ -1,23 +1,17 @@
 import Link from "next/link";
+import { BoardExamTabs } from "@/components/BoardExamTabs";
 import { HeroSlider } from "@/components/HeroSlider";
+import { PricingPreview } from "@/components/PricingPreview";
+import { ReadyJsonLd, siteUrl } from "@/components/ReadyJsonLd";
 import { getSessionUser } from "@/lib/auth";
-import {
-  AUDIENCE_CARDS,
-  COMPARISON_ROWS,
-  LANDING_FAQS,
-  LANDING_PRICING,
-  QUICK_LINKS,
-  WORKFLOW_STEPS,
-} from "@/lib/landing-content";
-import { PRICING_NOTE } from "@/lib/marketing-pricing";
-import { formatStat, loadPlatformStats } from "@/lib/platform-stats";
+import { BENTO_CARDS, COMPARISON_ROWS, LANDING_FAQS, WORKFLOW_STEPS } from "@/lib/landing-content";
 
 export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Miqyas Pro — Exam papers, mocks, and academic tools for schools",
   description:
-    "Business platform for Pakistani and GCC schools, coaching academies, and teachers: board-pattern A4 papers, ready papers, timed CBT mocks, and a complete academic suite.",
+    "One bank, two outputs: print-ready board papers and instant online timed mocks for Pakistani and GCC schools, academies, and teachers.",
   alternates: { canonical: "/" },
 };
 
@@ -28,43 +22,61 @@ export default async function LandingPage() {
   } catch {
     signedIn = false;
   }
-  const stats = await loadPlatformStats();
   const dashboardHref = signedIn ? "/dashboard" : "/login?next=/dashboard";
-  const dashboardLabel = signedIn ? "Open Dashboard" : "Open Dashboard / Sign in";
+  const dashboardLabel = signedIn ? "Dashboard" : "Sign in";
+  const base = siteUrl();
 
   return (
     <main className="min-w-0">
+      <ReadyJsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: `${base}/` }],
+        }}
+      />
       <HeroSlider signedIn={signedIn} />
+      <BoardExamTabs />
+
+      <section className="bg-[var(--th-surface)] py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--th-accent)]">How it works</p>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight text-[var(--th-text)]">Three steps from bank to classroom</h2>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            {WORKFLOW_STEPS.map((item) => (
+              <article key={item.step} className="glass-panel p-5">
+                <span
+                  className={`inline-flex h-11 w-11 items-center justify-center rounded-full text-sm font-bold text-white ${
+                    item.tone === "aqua"
+                      ? "bg-[var(--th-accent-2)]"
+                      : item.tone === "coral"
+                        ? "bg-[var(--th-pop)] text-[var(--th-text)]"
+                        : "bg-[var(--th-accent)]"
+                  }`}
+                >
+                  {item.step}
+                </span>
+                <h3 className="mt-4 text-lg font-semibold text-[var(--th-text)]">{item.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-[var(--th-text-2)]">{item.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--th-accent)]">Business platform</p>
-        <h2 className="mt-2 max-w-3xl text-3xl font-bold tracking-tight text-[var(--th-text)]">
-          Built for Schools, Academies & Educators
-        </h2>
-        <p className="mt-3 max-w-3xl text-sm leading-7 text-[var(--th-text-2)] sm:text-base">
-          Miqyas Pro is an exam and academic platform for Pakistani and GCC schools, coaching academies, teachers, and
-          education groups. Prepare PTB, FBISE, and Cambridge IGCSE/O-Level work in English, Urdu, and Arabic, then print
-          papers or launch timed mocks from the same bank.
-        </p>
-        <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {AUDIENCE_CARDS.map((card) => (
-            <article key={card.title} className="glass-panel p-5">
-              <h3 className="text-lg font-semibold text-[var(--th-text)]">{card.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-[var(--th-text-2)]">{card.body}</p>
-            </article>
-          ))}
-        </div>
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { label: "Verified Questions", value: formatStat(stats.questions) },
-            { label: "Ready Papers", value: formatStat(stats.readyPapers) },
-            { label: "Paper outputs", value: "Sets A–D + OMR" },
-            { label: "Media", value: "EN · UR · AR" },
-          ].map((item) => (
-            <div key={item.label} className="rounded-2xl border border-[var(--th-border)] bg-[var(--th-surface)] px-4 py-4">
-              <p className="text-2xl font-bold text-[var(--th-accent)]">{item.value}</p>
-              <p className="mt-1 text-sm text-[var(--th-text-2)]">{item.label}</p>
-            </div>
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--th-accent-2)]">Why Miqyas Pro</p>
+        <h2 className="mt-2 text-3xl font-bold tracking-tight text-[var(--th-text)]">Built for academy exam weeks</h2>
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          {BENTO_CARDS.map((item, index) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`glass-panel block min-h-11 p-6 ${index === 0 ? "md:col-span-2" : ""}`}
+            >
+              <h3 className="text-xl font-semibold text-[var(--th-text)]">{item.title}</h3>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--th-text-2)]">{item.body}</p>
+            </Link>
           ))}
         </div>
       </section>
@@ -101,70 +113,7 @@ export default async function LandingPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--th-accent)]">Workflow</p>
-        <h2 className="mt-2 text-3xl font-bold tracking-tight text-[var(--th-text)]">Three steps from bank to classroom</h2>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {WORKFLOW_STEPS.map((item) => (
-            <article key={item.step} className="glass-panel p-5">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--th-accent)] text-sm font-bold text-white">
-                {item.step}
-              </span>
-              <h3 className="mt-4 text-lg font-semibold text-[var(--th-text)]">{item.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-[var(--th-text-2)]">{item.body}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="bg-[var(--th-surface)] py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--th-accent-2)]">Quick access</p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-[var(--th-text)]">Open the tools your academy uses this week</h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {QUICK_LINKS.map((item) => (
-              <Link key={item.href} href={item.href} className="glass-panel block p-5 hover:border-[var(--th-highlight)]">
-                <h3 className="text-lg font-semibold text-[var(--th-text)]">{item.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-[var(--th-text-2)]">{item.body}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--th-accent)]">Pricing preview</p>
-        <h2 className="mt-2 max-w-3xl text-3xl font-bold tracking-tight text-[var(--th-text)]">
-          Schools & Academies Pricing Preview
-        </h2>
-        <p className="mt-3 max-w-3xl text-sm leading-7 text-[var(--th-text-2)]">
-          Transparent planning prices in PKR, SAR, and AED for free teacher access, academy seats, and school networks.
-        </p>
-        <p className="mt-2 text-sm text-[var(--th-text-2)]">{PRICING_NOTE}</p>
-        <div className="mt-8 grid gap-4 lg:grid-cols-3">
-          {LANDING_PRICING.map((plan, index) => (
-            <article
-              key={plan.name}
-              className={`glass-panel flex h-full flex-col p-5 ${index === 1 ? "ring-2 ring-[var(--th-highlight)]" : ""}`}
-            >
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--th-accent-2)]">{plan.name}</p>
-              <ul className="mt-3 space-y-1">
-                {plan.prices.map((price) => (
-                  <li key={price} className="text-lg font-bold text-[var(--th-text)]">
-                    {price}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-3 text-sm leading-6 text-[var(--th-text-2)]">{plan.audience}</p>
-              <ul className="mt-4 space-y-1.5 text-sm text-[var(--th-text)]">
-                {plan.features.map((feature) => (
-                  <li key={feature}>{feature}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </section>
+      <PricingPreview />
 
       <section className="bg-[var(--th-surface)] py-14">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
@@ -173,7 +122,7 @@ export default async function LandingPage() {
           <div className="mt-8 space-y-3">
             {LANDING_FAQS.map((item) => (
               <details key={item.question} className="landing-faq rounded-2xl border border-[var(--th-border)] bg-[var(--th-bg)] px-4 py-3">
-                <summary className="cursor-pointer list-none text-base font-semibold text-[var(--th-text)]">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center text-base font-semibold text-[var(--th-text)]">
                   {item.question}
                 </summary>
                 <p className="mt-2 text-sm leading-6 text-[var(--th-text-2)]">{item.answer}</p>
@@ -186,15 +135,18 @@ export default async function LandingPage() {
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
         <div className="landing-cta rounded-[1.5rem] px-6 py-10 text-white sm:px-10">
           <h2 className="max-w-2xl text-3xl font-bold tracking-tight">Ready to modernize your academy&apos;s exam workflow?</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-white/82">
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-white/90">
             Open the institute console for live metrics and paper building, or try public ready papers before you sign in.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href={dashboardHref} className="btn-primary px-4 py-2.5 text-sm">
-              {dashboardLabel}
+            <Link href="/ready-papers" className="btn-primary inline-flex min-h-11 items-center px-4 py-2.5 text-sm">
+              Browse Ready Papers
             </Link>
-            <Link href="/ready-papers" className="btn-ghost landing-hero-secondary px-4 py-2.5 text-sm">
-              Try Ready Papers Free
+            <Link href="/practice" className="btn-emerald inline-flex min-h-11 items-center px-4 py-2.5 text-sm">
+              Take a Timed Mock
+            </Link>
+            <Link href={dashboardHref} className="btn-ghost landing-hero-secondary inline-flex min-h-11 items-center px-4 py-2.5 text-sm">
+              {dashboardLabel}
             </Link>
           </div>
         </div>

@@ -638,10 +638,10 @@ bdi {
 
 .landing-hero {
   background:
-    radial-gradient(720px 380px at 12% 0%, color-mix(in srgb, var(--th-highlight) 28%, transparent), transparent 60%),
-    radial-gradient(640px 340px at 92% 18%, color-mix(in srgb, var(--th-pop) 22%, transparent), transparent 58%),
-    linear-gradient(160deg, #182c5a 0%, var(--th-accent) 52%, #1b4f78 100%);
-  color: #ffffff;
+    radial-gradient(720px 380px at 12% 0%, color-mix(in srgb, var(--th-highlight) 18%, transparent), transparent 60%),
+    radial-gradient(640px 340px at 92% 18%, color-mix(in srgb, var(--th-pop) 14%, transparent), transparent 58%),
+    var(--th-bg);
+  color: var(--th-text);
 }
 
 .landing-hero-secondary {
@@ -682,43 +682,49 @@ bdi {
 
 .landing-slider-btn {
   display: inline-flex;
-  height: 2.4rem;
-  width: 2.4rem;
+  height: 2.75rem;
+  width: 2.75rem;
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, #ffffff 32%, transparent);
-  background: color-mix(in srgb, #ffffff 10%, transparent);
-  color: #ffffff;
+  border: 1px solid var(--th-border);
+  background: var(--th-surface);
+  color: var(--th-accent);
 }
 
 .landing-slider-btn:hover,
 .landing-slider-btn:focus-visible {
-  background: color-mix(in srgb, #ffffff 20%, transparent);
+  background: var(--th-highlight-soft);
   outline: 3px solid color-mix(in srgb, var(--th-highlight) 55%, transparent);
   outline-offset: 2px;
 }
 
 .landing-dot {
-  min-width: 2rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, #ffffff 28%, transparent);
-  background: color-mix(in srgb, #ffffff 8%, transparent);
-  color: #ffffff;
+  border: 1px solid var(--th-border);
+  background: var(--th-surface);
+  color: var(--th-accent);
   font-size: 0.75rem;
   font-weight: 700;
   padding: 0.3rem 0.55rem;
 }
 
 .landing-dot-active {
-  background: var(--th-highlight);
-  border-color: var(--th-highlight);
-  color: #08352f;
+  background: var(--th-accent);
+  border-color: var(--th-accent);
+  color: #ffffff;
 }
 
 .landing-compare th,
 .landing-compare td {
   min-width: 0;
+}
+
+.app-header [aria-label="Language"] button {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
 }
 
 .landing-faq summary::-webkit-details-marker {

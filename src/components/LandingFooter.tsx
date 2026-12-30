@@ -3,10 +3,10 @@ import { BrandMark } from "@/components/BrandMark";
 
 const FOOTER_LINKS = [
   { href: "/ready-papers", label: "Ready Papers" },
-  { href: "/pakistan", label: "Pakistan" },
-  { href: "/gcc", label: "GCC" },
+  { href: "/e-sheet", label: "E-Sheet 2027" },
+  { href: "/practice", label: "Take Mock" },
   { href: "/resources", label: "Resources" },
-  { href: "/certificates", label: "Certificates" },
+  { href: "/#pricing", label: "Pricing" },
   { href: "/dashboard", label: "Dashboard" },
 ];
 

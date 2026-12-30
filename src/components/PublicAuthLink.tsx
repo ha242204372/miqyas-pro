@@ -16,9 +16,9 @@ export function PublicAuthLink() {
   return (
     <Link
       href={signedIn ? "/dashboard" : "/login?next=/dashboard"}
-      className="btn-primary max-w-[11.5rem] whitespace-normal px-3 py-1.5 text-center text-xs leading-4 sm:max-w-none sm:whitespace-nowrap sm:text-sm sm:leading-5"
+      className="btn-ghost inline-flex min-h-11 items-center justify-center whitespace-nowrap px-3 py-2 text-sm"
     >
-      {signedIn ? "Open Dashboard" : "Open Dashboard / Sign in"}
+      {signedIn ? "Dashboard" : "Sign in"}
     </Link>
   );
 }
