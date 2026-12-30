@@ -5,6 +5,7 @@ import { marketRegion } from "@/lib/catalog-refs";
 import { eq } from "drizzle-orm";
 import { getBranding } from "@/lib/branding";
 import { error, readJson, withUser } from "@/lib/http";
+import { stampMiqyasPaperPdf } from "@/lib/miqyas-pdf-payload";
 import { findPdfBrowser, renderUrlToPdf } from "@/lib/paper-pdf";
 import { renderPaperPdfFallback } from "@/lib/paper-pdf-fallback";
 import { dropPaperPreview, storePaperPreview } from "@/lib/paper-preview-store";
@@ -121,6 +122,12 @@ export async function POST(request: Request) {
     dropPaperPreview(token);
   }
   if (!bytes || bytes.subarray(0, 5).toString() !== "%PDF-") return error("PDF export did not produce a valid PDF", 500);
+  try {
+    bytes = await stampMiqyasPaperPdf(bytes, paper, mode, setLabel);
+  } catch {
+    return error("PDF export did not produce a valid PDF", 500);
+  }
+  if (bytes.subarray(0, 5).toString() !== "%PDF-") return error("PDF export did not produce a valid PDF", 500);
   const filename = `${paper.title.replace(/[^\w\-]+/g, "_")}${mode === "key" ? "_answer_key" : ""}.pdf`;
   return new Response(new Uint8Array(bytes), {
     headers: {

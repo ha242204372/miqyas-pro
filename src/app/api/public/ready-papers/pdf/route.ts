@@ -1,5 +1,6 @@
 import { loadReadyPaper } from "@/lib/ready-papers";
 import { error, readJson } from "@/lib/http";
+import { stampMiqyasPaperPdf } from "@/lib/miqyas-pdf-payload";
 import { findPdfBrowser, renderUrlToPdf } from "@/lib/paper-pdf";
 import { renderPaperPdfFallback } from "@/lib/paper-pdf-fallback";
 import { dropPaperPreview, storePaperPreview } from "@/lib/paper-preview-store";
@@ -71,6 +72,12 @@ async function renderReadyPdf(request: Request, input: {
     dropPaperPreview(token);
   }
   if (!bytes || bytes.subarray(0, 5).toString() !== "%PDF-") return error("PDF export did not produce a valid PDF", 500);
+  try {
+    bytes = await stampMiqyasPaperPdf(bytes, paper, input.mode, input.setLabel);
+  } catch {
+    return error("PDF export did not produce a valid PDF", 500);
+  }
+  if (bytes.subarray(0, 5).toString() !== "%PDF-") return error("PDF export did not produce a valid PDF", 500);
   const filename = `${input.paperSlug}-set-${input.setLabel}${input.mode === "key" ? "-answer-key" : ""}.pdf`;
   return new Response(new Uint8Array(bytes), {
     headers: {

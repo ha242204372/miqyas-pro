@@ -1,6 +1,7 @@
 import { error, withUser } from "@/lib/http";
 import { getBranding } from "@/lib/branding";
 import { getPaperById } from "@/lib/papers";
+import { stampMiqyasPaperPdf } from "@/lib/miqyas-pdf-payload";
 import { findPdfBrowser, renderUrlToPdf } from "@/lib/paper-pdf";
 import { renderPaperPdfFallback } from "@/lib/paper-pdf-fallback";
 import type { PaperSetLabel } from "@/lib/paper-sets";
@@ -49,6 +50,10 @@ export async function GET(request: Request, ctx: Ctx) {
         instituteAddress: branding.address,
       });
     }
+    if (bytes.subarray(0, 5).toString() !== "%PDF-") {
+      return error("PDF export did not produce a valid PDF", 500);
+    }
+    bytes = await stampMiqyasPaperPdf(bytes, paper, mode, setLabel);
     if (bytes.subarray(0, 5).toString() !== "%PDF-") {
       return error("PDF export did not produce a valid PDF", 500);
     }

@@ -4,13 +4,19 @@ import { tmpdir } from "os";
 import { join } from "path";
 import { inflateSync } from "zlib";
 import { cleanPdfText, emptyOptions, type PdfExtractLine, type PdfMcqRow } from "@/lib/pdf-mcq";
+import {
+  answerKeyTextFromPayload,
+  readMiqyasPdfPayload,
+  rowsFromMiqyasPaperPayload,
+} from "@/lib/miqyas-pdf-payload";
+import { PDFDocument } from "pdf-lib";
 
 export type ExtractedPdfText = {
   pageCount: number;
   text: string;
   lines: PdfExtractLine[];
   questions?: PdfMcqRow[];
-  engine: "pymupdf" | "pdfjs" | "biology-table";
+  engine: "pymupdf" | "pdfjs" | "biology-table" | "miqyas-embedded";
 };
 
 const PYTHON_COMMANDS: { bin: string; prefix: string[] }[] = [
@@ -331,11 +337,33 @@ function extractWithPython(buffer: Buffer, smartSyllabus: string, allowTable: bo
   }
 }
 
+async function extractEmbeddedPayload(buffer: Buffer, smartSyllabus: string): Promise<ExtractedPdfText | null> {
+  const payload = await readMiqyasPdfPayload(new Uint8Array(buffer));
+  if (!payload) return null;
+  let pageCount = 1;
+  try {
+    const pdf = await PDFDocument.load(buffer, { ignoreEncryption: true, updateMetadata: false });
+    pageCount = Math.max(1, pdf.getPageCount());
+  } catch {
+    pageCount = 1;
+  }
+  if (payload.mode === "key") {
+    const text = answerKeyTextFromPayload(payload);
+    return { pageCount, text, lines: [], engine: "miqyas-embedded" };
+  }
+  const questions = rowsFromMiqyasPaperPayload(payload, smartSyllabus);
+  if (!questions.length) return null;
+  const text = questions.map((row) => [row.stemEn, row.stemUr].filter(Boolean).join("\n")).join("\n");
+  return { pageCount, text, lines: [], questions, engine: "miqyas-embedded" };
+}
+
 export async function extractPdfMcqText(
   buffer: Buffer,
   smartSyllabus = "ptb-alp-2026",
   allowTable = true,
 ): Promise<ExtractedPdfText> {
+  const embedded = await extractEmbeddedPayload(buffer, smartSyllabus);
+  if (embedded) return embedded;
   const python = extractWithPython(buffer, smartSyllabus, allowTable);
   if (process.env.MIQYAS_PDF_ENGINE !== "pdfjs" && python && python.pageCount > 0) return python;
   return extractWithPdfJs(buffer);
