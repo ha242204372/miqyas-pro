@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { BrandMark } from "@/components/BrandMark";
 import { GlassCard3D } from "@/components/GlassCard3D";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
+import { postLoginPath } from "@/lib/post-login";
 
 function LoginForm() {
   const router = useRouter();
@@ -29,7 +30,7 @@ function LoginForm() {
       setError(data.error ?? "Login failed");
       return;
     }
-    router.push(params.get("next") || "/");
+    router.push(postLoginPath(params.get("next")));
   }
 
   async function demo() {
@@ -40,14 +41,14 @@ function LoginForm() {
       setError("Demo sign-in failed.");
       return;
     }
-    router.push("/");
+    router.push("/dashboard");
   }
 
   return (
     <div className="login-canvas flex min-h-screen flex-col">
       <header className="app-header px-4 py-3">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
-          <BrandMark href="/login" />
+          <BrandMark href="/" />
           <LanguageSwitch compact />
         </div>
       </header>

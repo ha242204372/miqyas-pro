@@ -31,7 +31,7 @@ export function PublicHeader() {
     <>
       <header className="app-header no-print sticky top-0 z-30">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
-          <BrandMark href="/ready-papers" />
+          <BrandMark href="/" />
           <nav className="hidden min-w-0 flex-1 items-center justify-end gap-0.5 text-sm lg:flex">
             {LINKS.map((item) => (
               <Link key={item.href} href={item.href} className="nav-link whitespace-nowrap px-2 py-1.5">
@@ -67,7 +67,7 @@ export function PublicHeader() {
           <button className="absolute inset-0 bg-[color-mix(in_srgb,var(--th-text)_28%,transparent)]" onClick={() => setOpen(false)} aria-label="Close menu" />
           <aside className="glass-drawer absolute end-0 top-0 flex h-full w-[min(100%,20rem)] flex-col">
             <div className="flex items-center justify-between border-b border-[var(--th-border)] px-4 py-3">
-              <BrandMark href="/ready-papers" compact />
+              <BrandMark href="/" compact />
               <button type="button" className="btn-ghost rounded-full p-2" onClick={() => setOpen(false)} aria-label="Close menu">
                 <X size={18} />
               </button>

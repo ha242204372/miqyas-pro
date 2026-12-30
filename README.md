@@ -45,7 +45,7 @@ npm run dev
 
 `requirements.txt` installs PyMuPDF, which the PDF MCQ ingest parser uses for table-layout papers and Nastaleeq text. If PyMuPDF is missing, ingest falls back to pdfjs and shows a warning.
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000) for the public business website. The institute console lives at [http://localhost:3000/dashboard](http://localhost:3000/dashboard).
 
 ### Demo admin login
 
@@ -54,7 +54,7 @@ After `npm run db:setup`:
 - Email: `admin@miqyas.local`
 - Password: `MiqyasPro-Admin-2026`
 
-The `/login` page also offers **1-click demo admin sign-in**. Console pages and admin APIs require a signed-in session. After pulling question-bank data fixes, apply them to an existing local database with `npm run db:setup`.
+The `/login` page also offers **1-click demo admin sign-in**. After sign-in, the app opens `/dashboard`. The public landing page at `/` stays available while signed in. Console pages and admin APIs require a signed-in session. After pulling question-bank data fixes, apply them to an existing local database with `npm run db:setup`.
 
 ### Adnan Class 9 Biology MCQ bank
 

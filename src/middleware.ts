@@ -46,7 +46,7 @@ const PUBLIC_PREFIXES = [
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (pathname.endsWith("/print")) {
+  if (pathname === "/" || pathname.endsWith("/print")) {
     return NextResponse.next();
   }
   const isPublicMock = pathname.startsWith("/mock/");
@@ -63,9 +63,9 @@ export function middleware(request: NextRequest) {
     if (pathname.startsWith("/api/")) {
       return NextResponse.json({ error: "Please sign in" }, { status: 401 });
     }
-    const protectedPage =
-      pathname === "/" ||
-      PROTECTED_PAGES.some((page) => pathname === page || pathname.startsWith(`${page}/`));
+    const protectedPage = PROTECTED_PAGES.some(
+      (page) => pathname === page || pathname.startsWith(`${page}/`),
+    );
     if (protectedPage) {
       const url = request.nextUrl.clone();
       url.pathname = "/login";

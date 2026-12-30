@@ -636,6 +636,97 @@ bdi {
   }
 }
 
+.landing-hero {
+  background:
+    radial-gradient(720px 380px at 12% 0%, color-mix(in srgb, var(--th-highlight) 28%, transparent), transparent 60%),
+    radial-gradient(640px 340px at 92% 18%, color-mix(in srgb, var(--th-pop) 22%, transparent), transparent 58%),
+    linear-gradient(160deg, #182c5a 0%, var(--th-accent) 52%, #1b4f78 100%);
+  color: #ffffff;
+}
+
+.landing-hero-secondary {
+  background: color-mix(in srgb, #ffffff 12%, transparent);
+  border-color: color-mix(in srgb, #ffffff 38%, transparent);
+  color: #ffffff;
+}
+
+.landing-hero-secondary:hover {
+  background: color-mix(in srgb, #ffffff 20%, transparent);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.landing-preview {
+  min-width: 0;
+}
+
+.landing-sheet {
+  border-radius: 1.25rem;
+  border: 1px solid color-mix(in srgb, #ffffff 28%, transparent);
+  background: var(--th-surface);
+  box-shadow: 0 24px 50px -28px color-mix(in srgb, #000000 55%, transparent);
+  padding: 1.15rem 1.2rem 1.25rem;
+}
+
+.landing-omr {
+  display: inline-flex;
+  height: 1.7rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1.5px solid var(--th-accent);
+  color: var(--th-accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.landing-slider-btn {
+  display: inline-flex;
+  height: 2.4rem;
+  width: 2.4rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, #ffffff 32%, transparent);
+  background: color-mix(in srgb, #ffffff 10%, transparent);
+  color: #ffffff;
+}
+
+.landing-slider-btn:hover,
+.landing-slider-btn:focus-visible {
+  background: color-mix(in srgb, #ffffff 20%, transparent);
+  outline: 3px solid color-mix(in srgb, var(--th-highlight) 55%, transparent);
+  outline-offset: 2px;
+}
+
+.landing-dot {
+  min-width: 2rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, #ffffff 28%, transparent);
+  background: color-mix(in srgb, #ffffff 8%, transparent);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.3rem 0.55rem;
+}
+
+.landing-dot-active {
+  background: var(--th-highlight);
+  border-color: var(--th-highlight);
+  color: #08352f;
+}
+
+.landing-compare th,
+.landing-compare td {
+  min-width: 0;
+}
+
+.landing-cta {
+  background:
+    radial-gradient(520px 240px at 90% 10%, color-mix(in srgb, var(--th-highlight) 28%, transparent), transparent 60%),
+    linear-gradient(135deg, var(--th-accent), #1b4f78);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-float,
   .glass-card-3d,
