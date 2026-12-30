@@ -32,7 +32,7 @@ export function ScaledPreview({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <div ref={outerRef} className="w-full">
+    <div ref={outerRef} className="w-full min-w-0 max-w-full">
       <div
         className="mx-auto overflow-hidden"
         style={{

@@ -1,8 +1,4 @@
-import { inArray } from "drizzle-orm";
-import { db } from "@/db";
-import { chapters, countries, curricula, questionAnswers, questions, questionTypes, subjects } from "@/db/schema";
-import { marketRegion } from "@/lib/catalog-refs";
-import { eq } from "drizzle-orm";
+import { assembleBuilderPaper, parseSetLabel, type BuilderExportBody } from "@/lib/assemble-builder-paper";
 import { getBranding } from "@/lib/branding";
 import { error, readJson, withUser } from "@/lib/http";
 import { stampMiqyasPaperPdf } from "@/lib/miqyas-pdf-payload";
@@ -10,7 +6,6 @@ import { findPdfBrowser, renderUrlToPdf } from "@/lib/paper-pdf";
 import { renderPaperPdfFallback } from "@/lib/paper-pdf-fallback";
 import { dropPaperPreview, storePaperPreview } from "@/lib/paper-preview-store";
 import type { PaperSetLabel } from "@/lib/paper-sets";
-import { mapQuestion } from "@/lib/questions";
 import type { PaperDTO } from "@/lib/types";
 
 export const runtime = "nodejs";
@@ -19,77 +14,19 @@ export const maxDuration = 60;
 export async function POST(request: Request) {
   const auth = await withUser();
   if (auth.response) return auth.response;
-  const parsed = await readJson(request);
+  const parsed = await readJson<BuilderExportBody>(request);
   if (parsed.response) return parsed.response;
   const body = parsed.data;
-  const questionIds: string[] = Array.isArray(body.questionIds) ? body.questionIds : [];
-  if (!body.title || !body.curriculumId || !body.subjectId || !questionIds.length) {
-    return error("Assemble a paper before downloading a PDF.");
-  }
+  const assembled = await assembleBuilderPaper(body);
+  if ("error" in assembled) return error(assembled.error === "Assemble a paper before downloading." ? "Assemble a paper before downloading a PDF." : assembled.error, assembled.status);
 
   const url = new URL(request.url);
   const mode = url.searchParams.get("mode") === "key" ? "key" : "paper";
-  const requestedSet = url.searchParams.get("set");
-  const setLabel: PaperSetLabel = requestedSet === "B" || requestedSet === "C" || requestedSet === "D" ? requestedSet : "A";
+  const setLabel: PaperSetLabel = parseSetLabel(url.searchParams.get("set"));
   const omrParam = url.searchParams.get("omr");
-
-  const rows = await db
-    .select({
-      question: questions,
-      questionType: questionTypes.code,
-      answer: questionAnswers,
-      chapterName: chapters.nameEn,
-      chapterNumber: chapters.sortOrder,
-    })
-    .from(questions)
-    .innerJoin(questionTypes, eq(questions.questionTypeId, questionTypes.id))
-    .innerJoin(chapters, eq(questions.chapterId, chapters.id))
-    .leftJoin(questionAnswers, eq(questionAnswers.questionId, questions.id))
-    .where(inArray(questions.id, questionIds));
-  const byId = new Map(rows.map((row) => [row.question.id, row]));
-  const ordered = questionIds.map((id) => byId.get(id)).filter((row): row is NonNullable<typeof row> => Boolean(row));
-  if (!ordered.length) return error("No questions found for this paper", 404);
-
-  const curriculum = (await db.select().from(curricula).where(eq(curricula.id, body.curriculumId)).limit(1))[0];
-  const country = curriculum
-    ? (await db.select().from(countries).where(eq(countries.id, curriculum.countryId)).limit(1))[0]
-    : null;
-  const subject = (await db.select().from(subjects).where(eq(subjects.id, body.subjectId)).limit(1))[0];
   const paper: PaperDTO = {
-    id: "studio-preview",
-    title: String(body.title),
-    curriculumId: String(body.curriculumId),
-    subjectId: String(body.subjectId),
-    medium: body.medium ?? "en",
-    layoutMode: body.layoutMode ?? "1-P",
-    watermarkText: body.watermarkText ?? null,
-    showAnswerKey: Boolean(body.showAnswerKey),
+    ...assembled.paper,
     showOmrSheet: mode === "paper" && (omrParam === null ? Boolean(body.showOmrSheet) : omrParam === "1"),
-    totalMarks: ordered.reduce((sum, row) => sum + row.question.marks, 0),
-    status: "draft",
-    headerJson: body.headerJson ?? null,
-    setCount: Number(body.setCount ?? 1),
-    orPairing: Boolean(body.orPairing),
-    answerSpace: body.answerSpace ?? "standard",
-    twoUp: Boolean(body.twoUp),
-    showQr: body.showQr !== false,
-    studioJson: body.studioJson ?? null,
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-    curriculumName: curriculum?.nameEn,
-    subjectName: subject?.nameEn,
-    region: marketRegion(country?.isoCode),
-    questions: ordered.map((row, index) => ({
-      ...mapQuestion({
-        question: row.question,
-        questionType: row.questionType as import("@/lib/types").QuestionType,
-        answer: row.answer,
-        chapterName: row.chapterName,
-        chapterNumber: row.chapterNumber,
-      }),
-      sortOrder: index,
-      marksOverride: row.question.marks,
-    })),
   };
 
   const branding = await getBranding(auth.user.instituteId);

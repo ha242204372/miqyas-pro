@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { PaperPreview } from "@/components/PaperPreview";
 import { ScaledPreview } from "@/components/ScaledPreview";
+import { WhatsAppShareButton } from "@/components/WhatsAppShareButton";
+import { downloadResponseFile, readErrorMessage } from "@/lib/download-file";
 import type { Medium, PaperDTO } from "@/lib/types";
 import type { ReadyPaperSummary, ReadySubjectRef } from "@/lib/ready-papers";
 import { buildPaperSet, SET_LABELS, type PaperSetLabel } from "@/lib/paper-sets";
@@ -84,20 +86,60 @@ export function ReadyPaperStudio({
       }),
     });
     if (!res.ok) {
-      const data = await res.json().catch(() => ({ error: "PDF export failed" }));
-      setMessage(data.error ?? "PDF export failed");
+      setMessage(await readErrorMessage(res, "PDF export failed"));
       return;
     }
-    const blob = await res.blob();
-    const href = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = href;
-    link.download = `${summary.slug}${mode === "key" ? "-answer-key" : ""}.pdf`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(href);
+    await downloadResponseFile(res, `${summary.slug}${mode === "key" ? "-answer-key" : ""}.pdf`);
     setMessage(mode === "key" ? "Answer key PDF downloaded." : "Paper PDF downloaded.");
+  }
+
+  async function downloadDocx(mode: "paper" | "key") {
+    setMessage(mode === "key" ? "Preparing editable answer key…" : "Preparing editable Word paper…");
+    const res = await fetch("/api/public/ready-papers/docx", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        board: subject.curriculumSlug,
+        classSlug: subject.classSlug,
+        subjectSlug: subject.subjectSlug,
+        paperSlug: summary.slug,
+        mode,
+        medium,
+        set: setLabel,
+        institute: brand.institute,
+        address: brand.address,
+      }),
+    });
+    if (!res.ok) {
+      setMessage(await readErrorMessage(res, "Word export failed"));
+      return;
+    }
+    await downloadResponseFile(res, `${summary.slug}${mode === "key" ? "-answer-key" : ""}.docx`);
+    setMessage(mode === "key" ? "Editable answer key downloaded." : "Editable Word paper downloaded.");
+  }
+
+  async function downloadBundle() {
+    setMessage("Preparing Sets A–D bundle…");
+    const res = await fetch("/api/public/ready-papers/bundle", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        board: subject.curriculumSlug,
+        classSlug: subject.classSlug,
+        subjectSlug: subject.subjectSlug,
+        paperSlug: summary.slug,
+        medium,
+        omr,
+        institute: brand.institute,
+        address: brand.address,
+      }),
+    });
+    if (!res.ok) {
+      setMessage(await readErrorMessage(res, "Bundle export failed"));
+      return;
+    }
+    await downloadResponseFile(res, `${summary.slug}-bundle.zip`);
+    setMessage("Full bundle downloaded: Sets A–D papers, answer keys, and summary.");
   }
 
   function printPaper() {
@@ -139,8 +181,21 @@ export function ReadyPaperStudio({
           </label>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button type="button" className="btn-ghost px-3 py-1.5 text-sm" onClick={() => download("paper")}>Download Paper PDF</button>
+          <button type="button" className="btn-primary px-3 py-1.5 text-sm" onClick={() => download("paper")}>Download PDF</button>
           <button type="button" className="btn-ghost px-3 py-1.5 text-sm" onClick={() => download("key")}>Download Answer Key PDF</button>
+          <button type="button" className="btn-ghost px-3 py-1.5 text-sm" onClick={() => downloadDocx("paper")}>Editable Word (.docx)</button>
+          <button type="button" className="btn-ghost px-3 py-1.5 text-sm" onClick={() => downloadDocx("key")}>Answer Key Word (.docx)</button>
+          <button type="button" className="btn-emerald px-3 py-1.5 text-sm" onClick={() => downloadBundle()}>Download Full Bundle (Sets A–D + Keys + OMR)</button>
+          <WhatsAppShareButton
+            share={{
+              title: summary.title,
+              classLabel: subject.gradeName,
+              subject: subject.subjectName,
+              marks: summary.marks,
+              url: typeof window !== "undefined" ? `${window.location.origin}${summary.href}` : summary.href,
+              mockUrl: typeof window !== "undefined" ? `${window.location.origin}${mockHref}` : mockHref,
+            }}
+          />
           <button type="button" className="btn-ghost px-3 py-1.5 text-sm" onClick={printPaper}>Print A4</button>
           <button type="button" className="btn-ghost px-3 py-1.5 text-sm" onClick={() => setBrandOpen((open) => !open)}>School name & logo</button>
           <Link href={studioHref} className="btn-ghost px-3 py-1.5 text-sm">Open in Paper Studio</Link>

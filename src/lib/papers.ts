@@ -4,6 +4,7 @@ import {
   chapters,
   countries,
   curricula,
+  mockExams,
   paperQuestions,
   papers,
   questionAnswers,
@@ -107,6 +108,12 @@ export async function listPapers(instituteId: string) {
     .where(eq(papers.instituteId, instituteId))
     .orderBy(desc(papers.updatedAt));
 
+  const mocks = await db
+    .select({ id: mockExams.id, paperId: mockExams.paperId })
+    .from(mockExams)
+    .where(eq(mockExams.instituteId, instituteId));
+  const mockByPaper = new Map(mocks.filter((row) => row.paperId).map((row) => [row.paperId as string, row.id]));
+
   return rows.map((r) => ({
     id: r.paper.id,
     title: r.paper.title,
@@ -125,5 +132,6 @@ export async function listPapers(instituteId: string) {
     curriculumName: r.curriculumName,
     subjectName: r.subjectName,
     region: r.region,
+    mockExamId: mockByPaper.get(r.paper.id) ?? null,
   }));
 }

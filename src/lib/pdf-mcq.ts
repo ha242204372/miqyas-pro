@@ -55,7 +55,7 @@ export function hasInvisible(value: string) {
 }
 
 export function cleanPdfText(value: string) {
-  return stripInvisible(value).normalize("NFKC").replace(/\u00a0/g, " ");
+  return stripInvisible(value).normalize("NFKC").replace(/\u00a0/g, " ").replace(/\u00ad/g, "-");
 }
 
 export function normalizeStem(value: string) {

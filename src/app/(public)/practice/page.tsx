@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { BidiMath, optionLabels } from "@/components/BidiMath";
 import { GlassCard3D } from "@/components/GlassCard3D";
+import { WhatsAppShareButton } from "@/components/WhatsAppShareButton";
 
 type Q = {
   id: string;
@@ -71,6 +72,27 @@ export default function PracticePage() {
         </div>
         <h1 className="text-2xl font-bold text-[var(--th-text)]">{readyTitle || "30-MCQ free practice portal"}</h1>
         {secondsLeft !== null && !done ? <p className="th-pop-pill mt-2 px-2.5 py-0.5 text-xs">Time left {Math.floor(secondsLeft / 60)}:{String(secondsLeft % 60).padStart(2, "0")}</p> : null}
+        {readyTitle ? (
+          <div className="mt-3">
+            <WhatsAppShareButton
+              share={{
+                title: readyTitle,
+                marks: questions.length,
+                url: typeof window !== "undefined" ? window.location.href : "/practice",
+                mockUrl: typeof window !== "undefined" ? window.location.href : "/practice",
+              }}
+            />
+          </div>
+        ) : (
+          <div className="mt-3">
+            <WhatsAppShareButton
+              share={{
+                title: "Miqyas Pro free practice",
+                url: typeof window !== "undefined" ? `${window.location.origin}/practice` : "/practice",
+              }}
+            />
+          </div>
+        )}
       </div>
       <div className="glass-panel flex flex-wrap gap-2 p-4">
         {[

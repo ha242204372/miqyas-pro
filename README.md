@@ -110,6 +110,8 @@ PostgreSQL 17 is the compose database image. The app reads only `DATABASE_URL`.
 - `/ingest` extracts questions from images or pasted text; `/syllabi` manages ALP and blueprint profiles, official Grades 9–12 presets, and the hosted PECTAA PDF library
 - `scripts/db-setup.mjs` creates the database if needed, applies migrations, then seeds
 - Papers are saved only when you click **Save Paper**
-- DOCX export: `GET /api/papers/[id]/export/docx`
+- PDF remains the primary export. Optional editable Word: `POST /api/builder/export/docx`, `GET /api/papers/[id]/export/docx`, `GET /api/public/ready-papers/docx`
+- Full Sets A–D bundle: `POST /api/builder/export/bundle`, `GET /api/papers/[id]/export/bundle`, `GET /api/public/ready-papers/bundle`
+- Zero-AI Text-to-Paper paste mode: `/text-to-paper`
 - Print/PDF view: `/papers/[id]/print` with A4 `@page` CSS
 - Urdu/Arabic math is isolated with `<bdi dir="ltr">` so KaTeX and Latin numerals do not break RTL sentences
