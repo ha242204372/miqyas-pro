@@ -476,11 +476,11 @@ function BuilderInner() {
     <div className="space-y-4">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-200">Paper builder</p>
-          <h1 className="text-2xl font-bold text-white">3-step paper generation</h1>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--th-accent)]">Paper builder</p>
+          <h1 className="text-2xl font-bold text-[var(--th-text)]">3-step paper generation</h1>
         </div>
         <div className="flex flex-wrap gap-2">
-          {dirty ? <span className="rounded-full border border-amber-300/40 bg-amber-400/15 px-3 py-1 text-xs font-semibold text-amber-100">Unsaved changes</span> : null}
+          {dirty ? <span className="rounded-full border border-[var(--th-pop)] bg-[#fff4e5] px-3 py-1 text-xs font-semibold text-[var(--th-warn)]">Unsaved changes</span> : null}
           <button type="button" onClick={() => savePaper()} disabled={noneChecked} className="btn-primary px-4 py-2 text-sm disabled:opacity-50">Save Paper</button>
         </div>
       </div>
@@ -498,7 +498,7 @@ function BuilderInner() {
           </button>
         ))}
       </div>
-      {message ? <p className="glass-panel px-3 py-2 text-sm text-slate-100">{message}</p> : null}
+      {message ? <p className="glass-panel px-3 py-2 text-sm text-[var(--th-text)]">{message}</p> : null}
 
       {step === 1 ? (
         <div className="glass-panel space-y-4 p-4">
@@ -540,7 +540,7 @@ function BuilderInner() {
               Apply Official ALP / Smart Syllabus 2027 Preset
             </button>
           ) : null}
-          {presetName ? <p className="text-sm text-emerald-200">Active preset: {presetName}</p> : null}
+          {presetName ? <p className="text-sm text-[var(--th-accent-2)]">Active preset: {presetName}</p> : null}
 
           <div>
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
@@ -600,7 +600,7 @@ function BuilderInner() {
                       setCounts((prev) => ({ ...prev, [key]: key === "mcq" ? next : Math.min(max, Math.max(0, next)) }));
                     }}
                   />
-                  <span className="mt-1 block text-[11px] normal-case text-slate-300">
+                  <span className="mt-1 block text-[11px] normal-case text-[var(--th-text-2)]">
                     {key === "mcq"
                       ? `Available ${poolCounts.mcq} · MCQs must be between 20 and 100`
                       : `Available ${poolCounts[key]} · paper max ${PAPER_MAX[key]} · use 0–${max}`}
@@ -609,7 +609,7 @@ function BuilderInner() {
               );
             })}
           </div>
-          {mcqOutOfRange ? <p className="text-sm text-amber-200">MCQs must be between 20 and 100</p> : null}
+          {mcqOutOfRange ? <p className="text-sm text-[var(--th-warn)]">MCQs must be between 20 and 100</p> : null}
           <button
             type="button"
             className="btn-primary px-4 py-2 text-sm"
@@ -630,7 +630,7 @@ function BuilderInner() {
 
       {step === 2 ? (
         <div className="space-y-3">
-          <div className="glass-panel flex flex-wrap items-center gap-3 p-3 text-sm text-slate-100">
+          <div className="glass-panel flex flex-wrap items-center gap-3 p-3 text-sm text-[var(--th-text)]">
             <span>Selected {printQuestions.length}/{selectedQuestions.length} · Total marks: {totalMarks}</span>
             <span>Easy {difficultyBalance.easy} · Medium {difficultyBalance.medium} · Hard {difficultyBalance.hard}</span>
             <span className="smart-badge-included rounded-full px-2 py-0.5 text-xs">Smart Syllabus 2027 · {smartCoverage}%</span>
@@ -639,11 +639,11 @@ function BuilderInner() {
             <button type="button" className="btn-ghost px-3 py-1 text-xs" disabled={!selectedQuestions.length} onClick={() => { setIncluded(selected); markDirty(); }}>Select all</button>
             <button type="button" className="btn-ghost px-3 py-1 text-xs" disabled={!included.length} onClick={() => { setIncluded([]); markDirty(); }}>Clear</button>
           </div>
-          {noneChecked ? <p className="text-sm text-amber-200">Select at least one question to open the studio, save, or export the paper.</p> : null}
+          {noneChecked ? <p className="text-sm text-[var(--th-warn)]">Select at least one question to open the studio, save, or export the paper.</p> : null}
           <div className="flex flex-wrap items-center gap-2">
             <button type="button" className="btn-primary px-4 py-2 text-sm" disabled={busy} onClick={() => assemble(true)}>{busy ? "Assembling…" : "Smart Auto-Assemble"}</button>
             <button type="button" className="btn-ghost px-4 py-2 text-sm" onClick={() => assemble(true)}>Reshuffle unpinned</button>
-            <label className="flex items-center gap-2 text-sm text-slate-100">
+            <label className="flex items-center gap-2 text-sm text-[var(--th-text)]">
               Medium
               <select
                 className="rounded-xl px-3 py-2"
@@ -677,7 +677,7 @@ function BuilderInner() {
               const optionCount = Math.max(q.optionsEn?.length ?? 0, q.optionsUr?.length ?? 0, q.optionsAr?.length ?? 0);
               return (
               <div key={q.id} className={`glass-panel flex flex-col gap-2 p-3 md:flex-row md:items-start md:justify-between ${checked ? "" : "opacity-50"}`}>
-                <div className="min-w-0 flex-1 text-sm text-slate-100">
+                <div className="min-w-0 flex-1 text-sm text-[var(--th-text)]">
                   <label className="flex items-start gap-2">
                     <input
                       type="checkbox"
@@ -686,12 +686,12 @@ function BuilderInner() {
                       aria-label={`Include question ${index + 1} in the final paper`}
                       onChange={(e) => toggleIncluded(q.id, e.target.checked)}
                     />
-                    <span className="text-xs uppercase text-indigo-200">{index + 1}. {q.questionType} · {q.difficulty} · {q.marks} mark · {q.chapterName}</span>
+                    <span className="text-xs uppercase text-[var(--th-accent)]">{index + 1}. {q.questionType} · {q.difficulty} · {q.marks} mark · {q.chapterName}</span>
                   </label>
                   <div className="mt-1 pl-6">
                     {showEn || (medium === "ur" && !urduStem) || (medium === "ar" && !arabicStem) ? <BidiMath text={q.stemEn} /> : null}
-                    {showUr && urduStem ? <p className="font-urdu mt-1 text-slate-200" dir="rtl">{urduStem}</p> : null}
-                    {showAr && arabicStem ? <p className="mt-1 text-right text-slate-200" dir="rtl">{arabicStem}</p> : null}
+                    {showUr && urduStem ? <p className="font-urdu mt-1 text-[var(--th-text-2)]" dir="rtl">{urduStem}</p> : null}
+                    {showAr && arabicStem ? <p className="mt-1 text-right text-[var(--th-text-2)]" dir="rtl">{arabicStem}</p> : null}
                     {q.questionType === "mcq" && optionCount ? (
                       <div className="mt-2 grid gap-1.5 sm:grid-cols-2">
                         {Array.from({ length: optionCount }).map((_, optionIndex) => {
@@ -701,11 +701,11 @@ function BuilderInner() {
                           const urduFallback = medium === "ur" && !urduOption;
                           const arabicFallback = medium === "ar" && !arabicOption;
                           return (
-                          <div key={optionIndex} className="rounded-lg border border-white/10 bg-white/5 px-2 py-1.5 text-xs text-slate-100">
-                            <span className="font-semibold text-indigo-200">({String.fromCharCode(65 + optionIndex)})</span>
+                          <div key={optionIndex} className="rounded-lg border border-[var(--th-border)] bg-[var(--th-surface)] px-2 py-1.5 text-xs text-[var(--th-text)]">
+                            <span className="font-semibold text-[var(--th-accent)]">({String.fromCharCode(65 + optionIndex)})</span>
                             {(showEn || urduFallback || arabicFallback) && englishOption ? <span className="ml-1"><BidiMath text={englishOption} /></span> : null}
-                            {showUr && urduOption ? <p className="font-urdu mt-0.5 text-right text-slate-200" dir="rtl">{urduOption}</p> : null}
-                            {showAr && arabicOption ? <p className="mt-0.5 text-right text-slate-200" dir="rtl">{arabicOption}</p> : null}
+                            {showUr && urduOption ? <p className="font-urdu mt-0.5 text-right text-[var(--th-text-2)]" dir="rtl">{urduOption}</p> : null}
+                            {showAr && arabicOption ? <p className="mt-0.5 text-right text-[var(--th-text-2)]" dir="rtl">{arabicOption}</p> : null}
                           </div>
                           );
                         })}
@@ -722,9 +722,9 @@ function BuilderInner() {
               </div>
               );
             })}
-            {!selectedQuestions.length ? <p className="text-sm text-slate-300">Assemble a paper to review, swap, and pin questions.</p> : null}
+            {!selectedQuestions.length ? <p className="text-sm text-[var(--th-text-2)]">Assemble a paper to review, swap, and pin questions.</p> : null}
           </div>
-          <label className="flex items-center gap-2 text-sm text-slate-100">
+          <label className="flex items-center gap-2 text-sm text-[var(--th-text)]">
             <input type="checkbox" checked={showAnswerKey} onChange={(e) => setShowAnswerKey(e.target.checked)} />
             Show teacher answer key from question_answers
           </label>
@@ -741,7 +741,7 @@ function BuilderInner() {
               Separate Answer Key
             </button>
             <a href="/e-sheet" target="_blank" rel="noreferrer" className="btn-ghost px-3 py-2 text-sm">Official PTB 2027 OSM E-Sheet</a>
-            <label className={`flex items-center gap-2 rounded-full border border-white/15 px-3 py-2 text-sm text-slate-100 ${previewQuestions.some((q) => q.questionType === "mcq") ? "" : "opacity-50"}`}>
+            <label className={`flex items-center gap-2 rounded-full border border-[var(--th-border)] px-3 py-2 text-sm text-[var(--th-text)] ${previewQuestions.some((q) => q.questionType === "mcq") ? "" : "opacity-50"}`}>
               <input
                 type="checkbox"
                 checked={showOmr && previewQuestions.some((q) => q.questionType === "mcq")}
@@ -763,16 +763,16 @@ function BuilderInner() {
             <button type="button" className="btn-emerald px-3 py-2 text-sm disabled:opacity-50" disabled={!printQuestions.length} onClick={publishMock}>Publish as Timed CBT Mock Exam</button>
           </div>
           {mockLink ? (
-            <div className="glass-panel flex flex-wrap items-center gap-2 p-3 text-sm text-slate-100">
-              <a href={mockLink} className="text-emerald-200 underline">{mockLink}</a>
+            <div className="glass-panel flex flex-wrap items-center gap-2 p-3 text-sm text-[var(--th-text)]">
+              <a href={mockLink} className="text-[var(--th-accent-2)] underline">{mockLink}</a>
               <button type="button" className="btn-ghost px-3 py-1 text-xs" onClick={() => navigator.clipboard.writeText(mockLink)}>Copy mock link</button>
             </div>
           ) : null}
           <div className="grid gap-3 md:grid-cols-4">
-            <label className="text-sm text-slate-100 md:col-span-2">Paper title
+            <label className="text-sm text-[var(--th-text)] md:col-span-2">Paper title
               <input className="mt-1 w-full rounded-xl px-3 py-2" value={title} onChange={(e) => { setTitle(e.target.value); markDirty(); }} />
             </label>
-            <label className="text-sm text-slate-100">Medium
+            <label className="text-sm text-[var(--th-text)]">Medium
               <select className="mt-1 w-full rounded-xl px-3 py-2" value={medium} onChange={(e) => { setMedium(e.target.value as Medium); markDirty(); }}>
                 <option value="en">English</option>
                 <option value="ur">Urdu</option>
@@ -781,13 +781,13 @@ function BuilderInner() {
                 <option value="dual_en_ar">Dual EN + AR</option>
               </select>
             </label>
-            <label className="text-sm text-slate-100">Layout
+            <label className="text-sm text-[var(--th-text)]">Layout
               <select className="mt-1 w-full rounded-xl px-3 py-2" value={layoutMode} onChange={(e) => setLayoutMode(e.target.value as "1-P" | "2-P")}>
                 <option value="1-P">1-P</option>
                 <option value="2-P">2-P</option>
               </select>
             </label>
-            <label className="text-sm text-slate-100">Time (minutes)
+            <label className="text-sm text-[var(--th-text)]">Time (minutes)
               <input className="mt-1 w-full rounded-xl px-3 py-2" inputMode="numeric" placeholder="—" value={durationMinutes} onChange={(e) => { setDurationMinutes(e.target.value.replace(/[^\d]/g, "")); markDirty(); }} />
             </label>
           </div>

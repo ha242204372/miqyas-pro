@@ -42,7 +42,7 @@ export function LanguageSwitch({ compact = false }: { compact?: boolean }) {
   }
 
   return (
-    <div className={`flex gap-1.5 ${compact ? "text-[10px]" : "text-[10px]"} font-semibold tracking-wide`} role="group" aria-label="Language">
+    <div className={`flex gap-1 rounded-full border border-[var(--th-border)] bg-[var(--th-surface)] p-0.5 ${compact ? "text-[10px]" : "text-[10px]"} font-semibold tracking-wide`} role="group" aria-label="Language">
       {LANGS.map((item) => {
         const active = lang === item.id;
         return (
@@ -51,8 +51,8 @@ export function LanguageSwitch({ compact = false }: { compact?: boolean }) {
             type="button"
             aria-pressed={active}
             onClick={() => choose(item.id)}
-            className={`rounded-full border px-2 py-0.5 ${
-              active ? "border-emerald-300/70 bg-emerald-400/20 text-emerald-100" : "border-white/15 text-slate-100"
+            className={`rounded-full px-2 py-0.5 ${
+              active ? "bg-[var(--th-accent)] text-white" : "text-[var(--th-text-2)]"
             }`}
           >
             {item.label}

@@ -121,8 +121,8 @@ export default function ToolsPage() {
   return (
     <div className="space-y-5">
       <div className="no-print">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-200">Free teacher tools</p>
-        <h1 className="text-2xl font-bold text-white">Teacher Tools Suite</h1>
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--th-accent)]">Free teacher tools</p>
+        <h1 className="text-2xl font-bold text-[var(--th-text)]">Teacher Tools Suite</h1>
         <div className="mt-3 flex flex-wrap gap-2">
           {TABS.map((t) => (
             <button key={t.id} type="button" onClick={() => setTab(t.id)} className={tab === t.id ? "btn-primary px-3 py-2 text-sm" : "btn-ghost px-3 py-2 text-sm"}>
@@ -305,7 +305,7 @@ export default function ToolsPage() {
           <button type="button" className="btn-ghost px-3 py-2 text-sm" onClick={() => setGpaRows((prev) => [...prev, { subject: "", marks: 0, credit: 3 }])}>
             Add subject
           </button>
-          <p className="text-lg font-bold text-white">
+          <p className="text-lg font-bold text-[var(--th-text)]">
             Percentage {gpa.avg}% · GPA/CGPA {gpa.cgpa} / 4.0
           </p>
         </div>
@@ -322,17 +322,17 @@ export default function ToolsPage() {
             <button type="button" className="btn-primary px-3 py-2 text-sm" onClick={savePlan}>
               Save lesson plan
             </button>
-            <p className="text-xs text-slate-300">{signedIn ? "Saved to PostgreSQL with no plan cap." : "Sign in to persist plans. Local drafts stay unlimited."}</p>
+            <p className="text-xs text-[var(--th-text-2)]">{signedIn ? "Saved to PostgreSQL with no plan cap." : "Sign in to persist plans. Local drafts stay unlimited."}</p>
           </div>
           {plans.map((plan) => (
             <div key={plan.id} className="glass-panel p-4">
               <div className="flex justify-between gap-2">
-                <h2 className="font-semibold text-white">{plan.title}</h2>
+                <h2 className="font-semibold text-[var(--th-text)]">{plan.title}</h2>
                 <button type="button" className="btn-ghost px-2 py-1 text-xs" onClick={() => removePlan(plan.id)}>
                   Delete
                 </button>
               </div>
-              <p className="mt-1 text-sm text-slate-200">{plan.objectives}</p>
+              <p className="mt-1 text-sm text-[var(--th-text-2)]">{plan.objectives}</p>
             </div>
           ))}
         </div>

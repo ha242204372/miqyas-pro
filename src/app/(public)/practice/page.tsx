@@ -64,9 +64,9 @@ export default function PracticePage() {
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-200">No login required</p>
-        <h1 className="text-2xl font-bold text-white">{readyTitle || "30-MCQ free practice portal"}</h1>
-        {secondsLeft !== null && !done ? <p className="mt-1 text-sm text-emerald-200">Time left {Math.floor(secondsLeft / 60)}:{String(secondsLeft % 60).padStart(2, "0")}</p> : null}
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--th-accent)]">No login required</p>
+        <h1 className="text-2xl font-bold text-[var(--th-text)]">{readyTitle || "30-MCQ free practice portal"}</h1>
+        {secondsLeft !== null && !done ? <p className="mt-1 text-sm text-[var(--th-accent-2)]">Time left {Math.floor(secondsLeft / 60)}:{String(secondsLeft % 60).padStart(2, "0")}</p> : null}
       </div>
       <div className="glass-panel flex flex-wrap gap-2 p-4">
         {[
@@ -84,7 +84,7 @@ export default function PracticePage() {
       </div>
       {done ? (
         <GlassCard3D className="p-5" tilt={false}>
-          <p className="text-2xl font-bold text-white">
+          <p className="text-2xl font-bold text-[var(--th-text)]">
             Score {score}/{questions.length}
           </p>
         </GlassCard3D>
@@ -92,12 +92,12 @@ export default function PracticePage() {
       <div className="space-y-3">
         {questions.map((q, i) => (
           <GlassCard3D key={q.id} className="p-4" tilt={false}>
-            <p className="text-sm text-slate-300">Q{i + 1}</p>
-            <p className="text-white">
+            <p className="text-sm text-[var(--th-text-2)]">Q{i + 1}</p>
+            <p className="text-[var(--th-text)]">
               <BidiMath text={q.stemEn} />
             </p>
             {q.stemUr ? (
-              <p className="font-urdu mt-1 text-slate-100" dir="rtl">
+              <p className="font-urdu mt-1 text-[var(--th-text)]" dir="rtl">
                 <BidiMath text={q.stemUr} dir="rtl" />
               </p>
             ) : null}
@@ -108,7 +108,7 @@ export default function PracticePage() {
                   type="button"
                   onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: idx }))}
                   className={`rounded-xl border px-3 py-2 text-left text-sm ${
-                    answers[q.id] === idx ? "border-indigo-300 bg-indigo-400/20" : "border-white/15"
+                    answers[q.id] === idx ? "border-[var(--th-accent)] bg-[var(--th-highlight-soft)]" : "border-[var(--th-border)]"
                   }`}
                 >
                   {optionLabels("en")[idx]}) <BidiMath text={opt} />
@@ -116,7 +116,7 @@ export default function PracticePage() {
               ))}
             </div>
             {done ? (
-              <p className="mt-2 text-sm text-emerald-200">
+              <p className="mt-2 text-sm text-[var(--th-accent-2)]">
                 {answers[q.id] === q.correctOptionIndex ? "Correct" : "Incorrect"} · {q.explanationEn || "Review the official key."}
               </p>
             ) : null}

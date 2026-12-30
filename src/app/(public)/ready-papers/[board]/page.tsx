@@ -22,13 +22,13 @@ export default async function ReadyBoardPage({ params }: Props) {
   if (!match) notFound();
   return (
     <div className="space-y-5">
-      <p className="text-sm text-slate-300"><Link href="/ready-papers">Ready Papers</Link> / {match.boardLabel}</p>
-      <h1 className="text-3xl font-bold text-white">{match.boardLabel}</h1>
+      <p className="text-sm text-[var(--th-text-2)]"><Link href="/ready-papers">Ready Papers</Link> / {match.boardLabel}</p>
+      <h1 className="text-3xl font-bold text-[var(--th-text)]">{match.boardLabel}</h1>
       <div className="grid gap-3 md:grid-cols-2">
         {match.grades.map((grade) => (
           <Link key={grade.classSlug} href={grade.href} className="glass-panel block p-5">
-            <h2 className="text-xl font-semibold text-white">{grade.gradeName}</h2>
-            <p className="mt-1 text-sm text-slate-300">{grade.subjectCount} subjects · {grade.paperCount} papers</p>
+            <h2 className="text-xl font-semibold text-[var(--th-text)]">{grade.gradeName}</h2>
+            <p className="mt-1 text-sm text-[var(--th-text-2)]">{grade.subjectCount} subjects · {grade.paperCount} papers</p>
           </Link>
         ))}
       </div>

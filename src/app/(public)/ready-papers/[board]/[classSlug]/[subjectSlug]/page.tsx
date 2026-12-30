@@ -36,7 +36,7 @@ export default async function ReadySubjectPage({ params }: Props) {
           ],
         }}
       />
-      <p className="text-sm text-slate-300">
+      <p className="text-sm text-[var(--th-text-2)]">
         <Link href="/">Home</Link> / <Link href="/ready-papers">Ready Papers</Link> / <Link href={`/ready-papers/${board}`}>{loaded.subject.boardLabel}</Link> / <Link href={`/ready-papers/${board}/${classSlug}`}>{loaded.subject.gradeName}</Link> / {loaded.subject.subjectName}
       </p>
       <ReadySubjectCatalog

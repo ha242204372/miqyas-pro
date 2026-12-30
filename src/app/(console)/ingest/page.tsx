@@ -160,9 +160,9 @@ export default function IngestPage() {
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-200">Knowledge ingest</p>
-        <h1 className="text-2xl font-bold text-white">Book, image, and text to question bank</h1>
-        <p className="mt-2 inline-flex rounded-full border border-white/15 bg-white/8 px-3 py-1 text-xs text-emerald-100">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--th-accent)]">Knowledge ingest</p>
+        <h1 className="text-2xl font-bold text-[var(--th-text)]">Book, image, and text to question bank</h1>
+        <p className="mt-2 inline-flex rounded-full border border-[var(--th-border)] bg-[var(--th-surface-2)] px-3 py-1 text-xs text-[var(--th-accent-2)]">
           {badge}
         </p>
       </div>
@@ -171,7 +171,7 @@ export default function IngestPage() {
 
       <GlassCard3D className="p-4" tilt={false}>
         <div
-          className="rounded-2xl border border-dashed border-white/20 p-4"
+          className="rounded-2xl border border-dashed border-[var(--th-border)] p-4"
           onDragOver={(e) => e.preventDefault()}
           onDrop={(e) => {
             e.preventDefault();
@@ -179,7 +179,7 @@ export default function IngestPage() {
             if (file) onFile(file);
           }}
         >
-          <p className="text-sm text-slate-200">Drop a PNG / JPG / WebP textbook or past-paper image, or paste text below.</p>
+          <p className="text-sm text-[var(--th-text-2)]">Drop a PNG / JPG / WebP textbook or past-paper image, or paste text below.</p>
           <input
             className="mt-3 block w-full text-sm"
             type="file"
@@ -191,7 +191,7 @@ export default function IngestPage() {
           />
           {preview ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={preview} alt="Source preview" className="mt-3 max-h-56 rounded-xl border border-white/10" />
+            <img src={preview} alt="Source preview" className="mt-3 max-h-56 rounded-xl border border-[var(--th-border)]" />
           ) : null}
         </div>
         <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
@@ -232,33 +232,33 @@ export default function IngestPage() {
           Extract questions
         </button>
         {message ? (
-          <p className={`mt-2 text-sm ${messageTone === "error" ? "text-amber-200" : "text-emerald-200"}`}>{message}</p>
+          <p className={`mt-2 text-sm ${messageTone === "error" ? "text-[var(--th-warn)]" : "text-[var(--th-accent-2)]"}`}>{message}</p>
         ) : null}
       </GlassCard3D>
 
       <div className="grid gap-4 xl:grid-cols-2">
         <GlassCard3D className="p-4" tilt={false}>
-          <h2 className="mb-3 font-semibold text-white">Original source</h2>
+          <h2 className="mb-3 font-semibold text-[var(--th-text)]">Original source</h2>
           {sources[0]?.imageDataUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={sources[0].imageDataUrl} alt="Stored source" className="mb-3 max-h-64 rounded-xl" />
           ) : null}
-          <pre className="max-h-[480px] overflow-auto whitespace-pre-wrap text-sm text-slate-200">
+          <pre className="max-h-[480px] overflow-auto whitespace-pre-wrap text-sm text-[var(--th-text-2)]">
             {text || sources[0]?.extractedText}
           </pre>
         </GlassCard3D>
         <div className="space-y-3">
-          <h2 className="font-semibold text-white">Review & approve queue</h2>
+          <h2 className="font-semibold text-[var(--th-text)]">Review & approve queue</h2>
           {pending.map((draft) => (
             <GlassCard3D key={draft.id} className="p-4" tilt={false}>
               <div className="mb-2 flex flex-wrap gap-2 text-xs">
-                <span className={`rounded-full px-2 py-1 ${draft.latexValid ? "bg-emerald-500/20 text-emerald-100" : "bg-amber-500/20 text-amber-100"}`}>
+                <span className={`rounded-full px-2 py-1 ${draft.latexValid ? "bg-[var(--th-highlight-soft)] text-[var(--th-accent-2)]" : "bg-[#fff4e5] text-[var(--th-warn)]"}`}>
                   {draft.latexValid ? "LaTeX Valid" : "LaTeX Warning"}
                 </span>
-                <span className="rounded-full bg-white/10 px-2 py-1 text-slate-100">
+                <span className="rounded-full bg-[var(--th-highlight-soft)] px-2 py-1 text-[var(--th-text)]">
                   Duplicate {(draft.duplicateScore * 100).toFixed(0)}%
                 </span>
-                <span className="rounded-full bg-white/10 px-2 py-1">{draft.questionType}</span>
+                <span className="rounded-full bg-[var(--th-highlight-soft)] px-2 py-1">{draft.questionType}</span>
               </div>
               <textarea
                 className="w-full rounded-xl p-2 text-sm"
@@ -268,16 +268,16 @@ export default function IngestPage() {
                   setDrafts((prev) => prev.map((d) => (d.id === draft.id ? { ...d, stemEn: e.target.value } : d)))
                 }
               />
-              <div className="mt-2 text-sm text-slate-100">
+              <div className="mt-2 text-sm text-[var(--th-text)]">
                 <BidiMath text={draft.stemEn} />
               </div>
               {draft.stemUr ? (
-                <p className="font-urdu mt-2 text-slate-100" dir="rtl">
+                <p className="font-urdu mt-2 text-[var(--th-text)]" dir="rtl">
                   <BidiMath text={draft.stemUr} dir="rtl" />
                 </p>
               ) : null}
               {draft.stemAr ? (
-                <p className="font-arabic mt-2 text-slate-100" dir="rtl">
+                <p className="font-arabic mt-2 text-[var(--th-text)]" dir="rtl">
                   <BidiMath text={draft.stemAr} dir="rtl" />
                 </p>
               ) : null}
@@ -294,7 +294,7 @@ export default function IngestPage() {
               </div>
             </GlassCard3D>
           ))}
-          {!pending.length ? <p className="text-sm text-slate-300">No pending drafts.</p> : null}
+          {!pending.length ? <p className="text-sm text-[var(--th-text-2)]">No pending drafts.</p> : null}
         </div>
       </div>
     </div>

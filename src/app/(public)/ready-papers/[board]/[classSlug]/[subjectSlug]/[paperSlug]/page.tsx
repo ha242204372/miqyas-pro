@@ -48,12 +48,12 @@ export default async function ReadyPaperDetailPage({ params }: Props) {
           },
         ]}
       />
-      <p className="text-sm text-slate-300">
+      <p className="text-sm text-[var(--th-text-2)]">
         <Link href="/">Home</Link> / <Link href="/ready-papers">Ready Papers</Link> / <Link href={`/ready-papers/${board}`}>{loaded.subject.boardLabel}</Link> / <Link href={`/ready-papers/${board}/${classSlug}`}>{loaded.subject.gradeName}</Link> / <Link href={`/ready-papers/${board}/${classSlug}/${subjectSlug}`}>{loaded.subject.subjectName}</Link> / {loaded.summary.title}
       </p>
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-200">{loaded.subject.boardLabel} · {loaded.subject.gradeName}</p>
-        <h1 className="text-3xl font-bold text-white">{loaded.summary.title}</h1>
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--th-accent)]">{loaded.subject.boardLabel} · {loaded.subject.gradeName}</p>
+        <h1 className="text-3xl font-bold text-[var(--th-text)]">{loaded.summary.title}</h1>
       </div>
       <ReadyPaperStudio
         paper={loaded.paper}

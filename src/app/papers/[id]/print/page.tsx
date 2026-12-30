@@ -80,7 +80,7 @@ export default function PrintPaperPage() {
             key={label}
             type="button"
             onClick={() => setActiveSet(label)}
-            className={activeSet === label ? "rounded-full bg-indigo-700 px-3 py-1 text-sm font-semibold text-white" : "rounded-full border border-slate-400 bg-white px-3 py-1 text-sm font-semibold text-slate-800"}
+            className={activeSet === label ? "rounded-full bg-[var(--th-accent)] px-3 py-1 text-sm font-semibold text-white" : "rounded-full border border-slate-400 bg-white px-3 py-1 text-sm font-semibold text-slate-800"}
           >
             Set {label}
           </button>
@@ -96,7 +96,7 @@ export default function PrintPaperPage() {
         </label>
         <button
           type="button"
-          className="rounded-full bg-indigo-700 px-4 py-2 text-sm font-semibold text-white"
+          className="rounded-full bg-[var(--th-accent)] px-4 py-2 text-sm font-semibold text-white"
           onClick={() => downloadPdf(paper.id, "paper", activeSet, omrOn, setError)}
         >
           Download Paper PDF

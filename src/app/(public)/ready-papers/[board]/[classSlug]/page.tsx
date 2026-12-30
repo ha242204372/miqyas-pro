@@ -21,15 +21,15 @@ export default async function ReadyClassPage({ params }: Props) {
   if (!match || !grade) notFound();
   return (
     <div className="space-y-5">
-      <p className="text-sm text-slate-300">
+      <p className="text-sm text-[var(--th-text-2)]">
         <Link href="/ready-papers">Ready Papers</Link> / <Link href={match.href}>{match.boardLabel}</Link> / {grade.gradeName}
       </p>
-      <h1 className="text-3xl font-bold text-white">{grade.gradeName}</h1>
+      <h1 className="text-3xl font-bold text-[var(--th-text)]">{grade.gradeName}</h1>
       <div className="grid gap-3 md:grid-cols-2">
         {grade.subjects.map((subject) => (
           <Link key={subject.subjectSlug} href={subject.href} className="glass-panel block p-5">
-            <h2 className="text-xl font-semibold text-white">{subject.subjectName}</h2>
-            <p className="mt-1 text-sm text-slate-300">{subject.paperCount} papers · {subject.chapterCount} chapters · {subject.questionCount} questions</p>
+            <h2 className="text-xl font-semibold text-[var(--th-text)]">{subject.subjectName}</h2>
+            <p className="mt-1 text-sm text-[var(--th-text-2)]">{subject.paperCount} papers · {subject.chapterCount} chapters · {subject.questionCount} questions</p>
           </Link>
         ))}
       </div>

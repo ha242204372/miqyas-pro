@@ -133,7 +133,7 @@ export function ReadyPaperStudio({
           <button type="button" className={view === "key" ? "btn-primary px-3 py-1.5 text-sm" : "btn-ghost px-3 py-1.5 text-sm"} onClick={() => setView("key")}>
             Answer Key
           </button>
-          <label className={`flex items-center gap-2 rounded-full border border-white/15 px-3 py-1.5 text-sm ${mcqCount ? "" : "opacity-50"}`}>
+          <label className={`flex items-center gap-2 rounded-full border border-[var(--th-border)] px-3 py-1.5 text-sm ${mcqCount ? "" : "opacity-50"}`}>
             <input type="checkbox" checked={omr && mcqCount > 0 && view === "paper"} disabled={!mcqCount || view === "key"} onChange={(e) => setOmr(e.target.checked)} />
             Include OMR Sheet
           </label>
@@ -171,17 +171,17 @@ export function ReadyPaperStudio({
             </label>
           </div>
         ) : null}
-        {message ? <p className="text-sm text-emerald-200">{message}</p> : null}
+        {message ? <p className="text-sm text-[var(--th-accent-2)]">{message}</p> : null}
       </div>
 
       <div className="grid gap-3 md:grid-cols-4">
-        <div className="glass-panel p-3 text-sm"><p className="text-xs uppercase text-indigo-200">Marks</p><p className="text-xl font-semibold">{summary.marks}</p></div>
-        <div className="glass-panel p-3 text-sm"><p className="text-xs uppercase text-indigo-200">Time</p><p className="text-xl font-semibold">{summary.durationMinutes} min</p></div>
-        <div className="glass-panel p-3 text-sm"><p className="text-xs uppercase text-indigo-200">Questions</p><p className="text-xl font-semibold">{summary.questionCount}</p></div>
-        <div className="glass-panel p-3 text-sm"><p className="text-xs uppercase text-indigo-200">Chapters</p><p className="text-sm leading-snug">{chapterLine}</p></div>
+        <div className="glass-panel p-3 text-sm"><p className="text-xs uppercase text-[var(--th-accent)]">Marks</p><p className="text-xl font-semibold">{summary.marks}</p></div>
+        <div className="glass-panel p-3 text-sm"><p className="text-xs uppercase text-[var(--th-accent)]">Time</p><p className="text-xl font-semibold">{summary.durationMinutes} min</p></div>
+        <div className="glass-panel p-3 text-sm"><p className="text-xs uppercase text-[var(--th-accent)]">Questions</p><p className="text-xl font-semibold">{summary.questionCount}</p></div>
+        <div className="glass-panel p-3 text-sm"><p className="text-xs uppercase text-[var(--th-accent)]">Chapters</p><p className="text-sm leading-snug">{chapterLine}</p></div>
       </div>
 
-      <div className="rounded-[1.5rem] border border-white/10 bg-slate-950/40 p-3 shadow-[0_24px_80px_rgba(2,6,23,0.45)] sm:p-6">
+      <div className="rounded-[1.5rem] border border-[var(--th-border)] bg-[var(--th-surface)] p-3 shadow-[var(--glass-shadow)] sm:p-6">
         <ScaledPreview>
           <PaperPreview
             instituteName={brand.institute}
@@ -206,13 +206,13 @@ export function ReadyPaperStudio({
       </div>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-white">More {subject.subjectName} papers</h2>
+        <h2 className="text-lg font-semibold text-[var(--th-text)]">More {subject.subjectName} papers</h2>
         <div className="grid gap-3 md:grid-cols-2">
           {related.map((item) => (
-            <Link key={item.slug} href={item.href} className="glass-panel block p-4 hover:border-indigo-300/40">
-              <p className="text-xs uppercase tracking-wide text-emerald-200">{item.category}</p>
-              <p className="font-semibold text-white">{item.title}</p>
-              <p className="text-sm text-slate-300">{item.marks} marks · {item.questionCount} questions</p>
+            <Link key={item.slug} href={item.href} className="glass-panel block p-4 hover:border-[var(--th-accent)]">
+              <p className="text-xs uppercase tracking-wide text-[var(--th-accent-2)]">{item.category}</p>
+              <p className="font-semibold text-[var(--th-text)]">{item.title}</p>
+              <p className="text-sm text-[var(--th-text-2)]">{item.marks} marks · {item.questionCount} questions</p>
             </Link>
           ))}
         </div>

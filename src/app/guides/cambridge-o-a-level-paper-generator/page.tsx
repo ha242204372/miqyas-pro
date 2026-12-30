@@ -9,7 +9,7 @@ export default function CambridgeGuidePage() {
         Miqyas Pro builds Cambridge IGCSE, O Level, and A Level papers from the same bank used for timed online mocks.
         Export is PDF. This page quotes only public claims recorded in the 23–24 Dec 2026 research.
       </p>
-      <h2 className="text-lg font-semibold text-white">Dated public claims</h2>
+      <h2 className="text-lg font-semibold text-[var(--th-text)]">Dated public claims</h2>
       <ul className="list-disc space-y-2 pl-5">
         <li>GeneratePaper (24 Dec 2026) lists “Cambridge O/A Level (optional)” among supported boards, offers “Online Tests: Practice and instant scoring”, and Teacher Pro advertises “Create Set A, Set B, and Set C”.</li>
         <li>Muallim.org (24 Dec 2026) lists Cambridge/O-Level as “(Coming Soon)”.</li>

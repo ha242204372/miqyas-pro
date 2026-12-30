@@ -12,7 +12,7 @@ export default function ESheetGuidePage() {
         <Link href="/e-sheet" className="btn-primary px-3 py-2">Open the E-Sheet</Link>
         <a href="/api/public/samples/e-sheet" className="btn-ghost px-3 py-2">Download E-Sheet PDF</a>
       </div>
-      <h2 className="text-lg font-semibold text-white">Dated public claims</h2>
+      <h2 className="text-lg font-semibold text-[var(--th-text)]">Dated public claims</h2>
       <ul className="list-disc space-y-2 pl-5">
         <li>PaperBanao (24 Dec 2026) describes itself as “Free Online Paper Generator in Pakistan.” and offers a free E-Sheet 2027.</li>
         <li>Correction recorded 23 Dec 2026: PaperBanao E-Sheet 2027 is an interactive custom-logo generator, not only a static booklet (paperbanao.app/e-sheet).</li>

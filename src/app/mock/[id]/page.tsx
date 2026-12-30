@@ -158,46 +158,46 @@ export default function MockRunnerPage() {
     setResult(data.result);
   }
 
-  if (error && !exam) return <p className="app-canvas p-8 text-rose-200">{error}</p>;
-  if (!exam) return <p className="app-canvas p-8 text-slate-200">Loading exam…</p>;
+  if (error && !exam) return <p className="app-canvas p-8 text-[var(--th-danger)]">{error}</p>;
+  if (!exam) return <p className="app-canvas p-8 text-[var(--th-text-2)]">Loading exam…</p>;
 
   if (result) {
     return (
       <div className="app-canvas mx-auto max-w-4xl space-y-5 px-4 py-8">
         <GlassCard3D className="p-6" tilt={false}>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-200">Auto-graded result</p>
-          <h1 className="text-2xl font-bold text-white">{result.examTitle}</h1>
-          <p className="mt-2 text-4xl font-black text-indigo-200">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--th-accent-2)]">Auto-graded result</p>
+          <h1 className="text-2xl font-bold text-[var(--th-text)]">{result.examTitle}</h1>
+          <p className="mt-2 text-4xl font-black text-[var(--th-accent)]">
             {result.score}/{result.totalMarks} · {result.percentage}%
           </p>
-          <p className="text-sm text-slate-300">Time spent: {result.timeSpentSeconds}s</p>
+          <p className="text-sm text-[var(--th-text-2)]">Time spent: {result.timeSpentSeconds}s</p>
         </GlassCard3D>
         <GlassCard3D className="p-6" tilt={false}>
-          <h2 className="mb-3 font-semibold text-white">Parent / school scorecard</h2>
-          <p className="text-sm text-slate-200">
+          <h2 className="mb-3 font-semibold text-[var(--th-text)]">Parent / school scorecard</h2>
+          <p className="text-sm text-[var(--th-text-2)]">
             Score {result.score}/{result.totalMarks} · {result.percentage}% 
           </p>
-          <p className="font-urdu mt-1 text-slate-100" dir="rtl">
+          <p className="font-urdu mt-1 text-[var(--th-text)]" dir="rtl">
             اسکور {result.score}/{result.totalMarks} · {result.percentage}%
           </p>
           <div className="mt-3 grid gap-3 md:grid-cols-2">
             <div>
-              <p className="text-xs font-semibold uppercase text-rose-200">Weak SLOs (&lt; 60%)</p>
+              <p className="text-xs font-semibold uppercase text-[var(--th-danger)]">Weak SLOs (&lt; 60%)</p>
               {(result.weakSlos ?? []).map((s) => (
-                <p key={s.code} className="text-sm text-slate-100">
+                <p key={s.code} className="text-sm text-[var(--th-text)]">
                   {s.code} · {s.title} · {s.accuracy}%
                 </p>
               ))}
-              {!(result.weakSlos ?? []).length ? <p className="text-sm text-slate-400">None</p> : null}
+              {!(result.weakSlos ?? []).length ? <p className="text-sm text-[var(--th-text-2)]">None</p> : null}
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase text-emerald-200">Strong SLOs (≥ 80%)</p>
+              <p className="text-xs font-semibold uppercase text-[var(--th-accent-2)]">Strong SLOs (≥ 80%)</p>
               {(result.strongSlos ?? []).map((s) => (
-                <p key={s.code} className="text-sm text-slate-100">
+                <p key={s.code} className="text-sm text-[var(--th-text)]">
                   {s.code} · {s.title} · {s.accuracy}%
                 </p>
               ))}
-              {!(result.strongSlos ?? []).length ? <p className="text-sm text-slate-400">None</p> : null}
+              {!(result.strongSlos ?? []).length ? <p className="text-sm text-[var(--th-text-2)]">None</p> : null}
             </div>
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -226,11 +226,11 @@ export default function MockRunnerPage() {
           </div>
         </GlassCard3D>
         <GlassCard3D className="p-6" tilt={false}>
-          <h2 className="mb-3 font-semibold text-white">Chapter / topic accuracy</h2>
+          <h2 className="mb-3 font-semibold text-[var(--th-text)]">Chapter / topic accuracy</h2>
           <div className="space-y-3">
             {Object.entries(result.breakdown).map(([chapter, row]) => (
               <div key={chapter}>
-                <div className="flex justify-between text-sm text-slate-100">
+                <div className="flex justify-between text-sm text-[var(--th-text)]">
                   <span>{chapter}</span>
                   <span>
                     {row.correct}/{row.total} · {row.accuracy}%
@@ -250,19 +250,19 @@ export default function MockRunnerPage() {
             const reviewStem =
               reviewLang === "ur" ? item.stemUr || item.stemEn : reviewLang === "ar" ? item.stemAr || item.stemEn : item.stemEn;
             return (
-              <GlassCard3D key={item.questionId} className={`p-4 ${item.isCorrect ? "ring-1 ring-emerald-300/40" : "ring-1 ring-rose-300/40"}`} tilt={false}>
-                <p className="text-xs text-slate-300">
+              <GlassCard3D key={item.questionId} className={`p-4 ${item.isCorrect ? "ring-1 ring-[var(--th-highlight)]" : "ring-1 ring-[var(--th-pop)]"}`} tilt={false}>
+                <p className="text-xs text-[var(--th-text-2)]">
                   Q{i + 1} · {item.chapterName} · {item.isCorrect ? "Correct" : "Incorrect"}
                 </p>
-                <p className={`${fontFor(reviewLang)} text-white`} dir={reviewDir}>
+                <p className={`${fontFor(reviewLang)} text-[var(--th-text)]`} dir={reviewDir}>
                   <BidiMath text={reviewStem} dir={reviewDir} />
                 </p>
-                <p className="mt-2 text-sm text-slate-200">
+                <p className="mt-2 text-sm text-[var(--th-text-2)]">
                   Your answer: {item.selectedOptionIndex === null ? "—" : optionLabels(reviewLang)[item.selectedOptionIndex]} ·
                   Correct: {item.correctOptionIndex === null ? "—" : optionLabels(reviewLang)[item.correctOptionIndex]}
                 </p>
                 {item.explanationEn || item.explanationAr ? (
-                  <p className="mt-1 text-sm text-slate-300">
+                  <p className="mt-1 text-sm text-[var(--th-text-2)]">
                     <BidiMath text={reviewLang === "ar" ? item.explanationAr || item.explanationEn : item.explanationEn} dir={reviewDir} />
                   </p>
                 ) : null}
@@ -278,23 +278,23 @@ export default function MockRunnerPage() {
     return (
       <div className="app-canvas flex min-h-screen items-center justify-center px-4">
         <form onSubmit={start} className="glass-panel w-full max-w-md space-y-3 p-6">
-          <h1 className="text-xl font-bold text-white">{exam.title}</h1>
-          <p className="text-sm text-slate-300">
+          <h1 className="text-xl font-bold text-[var(--th-text)]">{exam.title}</h1>
+          <p className="text-sm text-[var(--th-text-2)]">
             {exam.durationMinutes} minutes · {questions.length} questions · {exam.totalMarks} marks
           </p>
-          <label className="block text-sm text-slate-100">
+          <label className="block text-sm text-[var(--th-text)]">
             Student name
             <input className="mt-1 w-full rounded-xl px-3 py-2" value={name} onChange={(e) => setName(e.target.value)} />
           </label>
-          <label className="block text-sm text-slate-100">
+          <label className="block text-sm text-[var(--th-text)]">
             Email
             <input className="mt-1 w-full rounded-xl px-3 py-2" value={email} onChange={(e) => setEmail(e.target.value)} />
           </label>
-          <label className="block text-sm text-slate-100">
+          <label className="block text-sm text-[var(--th-text)]">
             Access code
             <input className="mt-1 w-full rounded-xl px-3 py-2" value={code} onChange={(e) => setCode(e.target.value)} />
           </label>
-          {error ? <p className="text-sm text-rose-300">{error}</p> : null}
+          {error ? <p className="text-sm text-[var(--th-danger)]">{error}</p> : null}
           <button className="btn-primary w-full py-2.5">Begin timed exam</button>
         </form>
       </div>
@@ -306,14 +306,14 @@ export default function MockRunnerPage() {
 
   return (
     <div className="app-canvas min-h-screen">
-      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-white/10 bg-slate-950/50 px-4 py-3 backdrop-blur-xl">
+      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-[var(--th-border)] bg-[var(--glass-bg-strong)] px-4 py-3 backdrop-blur-xl">
         <div>
-          <p className="text-sm font-semibold text-white">{exam.title}</p>
-          <p className="text-xs text-slate-300">
+          <p className="text-sm font-semibold text-[var(--th-text)]">{exam.title}</p>
+          <p className="text-xs text-[var(--th-text-2)]">
             Question {index + 1} of {questions.length}
           </p>
         </div>
-        <div className="glass-panel rounded-xl px-3 py-2 font-mono text-white">
+        <div className="glass-panel rounded-xl px-3 py-2 font-mono text-[var(--th-text)]">
           {mm}:{ss}
         </div>
       </header>
@@ -330,8 +330,8 @@ export default function MockRunnerPage() {
                     key={i}
                     type="button"
                     onClick={() => setAnswers((prev) => ({ ...prev, [current.id]: i }))}
-                    className={`flex w-full items-start gap-3 rounded-2xl border px-3 py-3 text-left text-white ${
-                      answers[current.id] === i ? "border-indigo-300 bg-indigo-400/20" : "border-white/15 bg-white/5"
+                    className={`flex w-full items-start gap-3 rounded-2xl border px-3 py-3 text-left text-[var(--th-text)] ${
+                      answers[current.id] === i ? "border-[var(--th-accent)] bg-[var(--th-highlight-soft)]" : "border-[var(--th-border)] bg-[var(--th-surface)]"
                     }`}
                   >
                     <span className="font-semibold">{labels[i]}</span>
@@ -366,7 +366,7 @@ export default function MockRunnerPage() {
           ) : null}
         </section>
         <aside className="glass-panel p-4">
-          <p className="mb-3 text-sm font-semibold text-white">Palette</p>
+          <p className="mb-3 text-sm font-semibold text-[var(--th-text)]">Palette</p>
           <div className="grid grid-cols-5 gap-2">
             {questions.map((q, i) => {
               const answered = answers[q.id] !== undefined && answers[q.id] !== null;
@@ -377,12 +377,12 @@ export default function MockRunnerPage() {
                   onClick={() => setIndex(i)}
                   className={`h-9 rounded-lg text-xs font-semibold ${
                     flagged[q.id]
-                      ? "bg-amber-300 text-slate-900"
+                      ? "bg-[#fde68a] text-slate-900"
                       : answered
-                        ? "bg-emerald-500 text-white shadow-[0_0_16px_rgba(16,185,129,0.45)]"
+                        ? "bg-[var(--th-accent-2)] text-white shadow-[0_0_16px_rgba(16,185,129,0.45)]"
                         : i === index
-                          ? "bg-indigo-500 text-white shadow-[0_0_16px_rgba(99,102,241,0.45)]"
-                          : "bg-white/10 text-slate-100"
+                          ? "bg-[var(--th-accent)] text-white shadow-[0_0_16px_rgba(99,102,241,0.45)]"
+                          : "bg-[var(--th-highlight-soft)] text-[var(--th-text)]"
                   }`}
                 >
                   {i + 1}
