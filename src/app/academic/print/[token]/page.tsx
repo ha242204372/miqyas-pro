@@ -1,17 +1,14 @@
+import { notFound } from "next/navigation";
 import { AcademicPrintDocument } from "@/components/AcademicPrintDocument";
 import { readAcademicPreview } from "@/lib/academic-preview-store";
 import type { AcademicExportBody } from "@/lib/academic-export";
 
+export const dynamic = "force-dynamic";
+
 export default async function AcademicPrintPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
-  const entry = readAcademicPreview(token);
-  if (!entry) {
-    return (
-      <div className="print-root p-8 text-black">
-        <p>This academic preview expired. Generate the PDF again.</p>
-      </div>
-    );
-  }
+  const entry = await readAcademicPreview(token);
+  if (!entry) notFound();
   const landscape =
     entry.kind === "certificates" &&
     typeof entry.payload === "object" &&

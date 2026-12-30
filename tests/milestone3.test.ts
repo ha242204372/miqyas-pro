@@ -145,10 +145,18 @@ describe("Certificate CSV bulk parser", () => {
     const parsed = parseCertificateCsv(SAMPLE_CERTIFICATE_CSV);
     assert.equal(parsed.errors.length, 0);
     assert.equal(parsed.rowCount, 6);
-    assert.equal(parsed.skippedBlank >= 1, true);
+    assert.equal(parsed.skippedBlank, 0);
     assert.equal(parsed.recipients[1]?.name, "محمد علی");
     assert.equal(parsed.recipients[3]?.name, "Hassan, Ahmed");
     assert.equal(parsed.recipients[4]?.name, "زینب فاطمہ");
+
+    const withBlank = parseCertificateCsv(`name,rollNo,className,position,remarks
+Ayesha Khan,101,9th Biology,1st,Academic Excellence
+
+Hamza Sheikh,106,1st Year ICS,,Science Fair
+`);
+    assert.equal(withBlank.rowCount, 2);
+    assert.equal(withBlank.skippedBlank, 1);
 
     const aliased = parseCertificateCsv(`Student Name,Roll No,Class,Rank,Notes
 "Ayesha Khan",101,9th Biology,1st,Top

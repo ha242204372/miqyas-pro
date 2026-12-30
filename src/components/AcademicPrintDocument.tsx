@@ -149,9 +149,9 @@ export function AcademicPrintDocument({ doc }: { doc: AcademicExportBody }) {
       {doc.recipients.map((recipient, index) => (
         <section
           key={`${recipient.rollNo}-${recipient.name}-${index}`}
-          className={`${landscape ? "a4-sheet-landscape" : "a4-sheet"} ${index ? "print-break" : ""} mx-auto bg-white p-10 text-black`}
+          className={`${landscape ? "a4-sheet-landscape" : "a4-sheet"} certificate-print-page mx-auto bg-white p-6 text-black`}
         >
-          <div className="flex h-full min-h-[180mm] flex-col justify-between border-4 border-black p-8">
+          <div className="certificate-frame flex h-full min-h-[168mm] flex-col justify-between border-4 border-black p-6">
             <div className="text-center">
               <p className="text-2xl font-black">{doc.studio.schoolName}</p>
               <p className="mt-1 text-sm">{doc.studio.subtitle}</p>

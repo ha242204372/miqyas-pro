@@ -188,7 +188,7 @@ export default function CertificatesPage() {
           </label>
 
           {mode === "single" ? (
-            <div className="grid gap-2">
+            <div key="single-mode" className="grid gap-2">
               <input className="rounded-xl px-3 py-2" placeholder="Student name" value={single.name} onChange={(e) => setSingle({ ...single, name: e.target.value })} />
               <input className="rounded-xl px-3 py-2" placeholder="Roll no." value={single.rollNo} onChange={(e) => setSingle({ ...single, rollNo: e.target.value })} />
               <input className="rounded-xl px-3 py-2" placeholder="Class" value={single.className} onChange={(e) => setSingle({ ...single, className: e.target.value })} />
@@ -196,8 +196,8 @@ export default function CertificatesPage() {
               <input className="rounded-xl px-3 py-2" placeholder="Remarks" value={single.remarks} onChange={(e) => setSingle({ ...single, remarks: e.target.value })} />
             </div>
           ) : (
-            <div className="space-y-2">
-              <input type="file" accept=".csv,text/csv" onChange={(e) => onCsvFile(e.target.files?.[0] ?? null)} />
+            <div key="bulk-mode" className="space-y-2">
+              <input key="csv-file-input" type="file" accept=".csv,text/csv" onChange={(e) => onCsvFile(e.target.files?.[0] ?? null)} />
               <textarea
                 className="w-full rounded-xl px-3 py-2 font-mono text-xs"
                 rows={6}
@@ -217,7 +217,7 @@ export default function CertificatesPage() {
                 </button>
               </div>
               <p className="text-xs text-[var(--th-text-2)]">
-                {parsed.rowCount} recipients · {parsed.skippedBlank} blank lines skipped
+                {parsed.rowCount} recipients · {parsed.skippedBlank} blank line{parsed.skippedBlank === 1 ? "" : "s"} skipped
                 {parsed.errors.length ? ` · ${parsed.errors[0]}` : ""}
               </p>
             </div>

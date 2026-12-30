@@ -162,8 +162,6 @@ Ayesha Khan,101,9th Biology,1st,Academic Excellence
 Fatima Noor,103,9th Biology,3rd,Best Attendance
 "Hassan, Ahmed",104,10th Physics,,Course Completion
 زینب فاطمہ,105,9th Biology,,مسلسل حاضری
-
-Hamza Sheikh,106,1st Year ICS,,Science Fair
-`;
+Hamza Sheikh,106,1st Year ICS,,Science Fair`;
 
 export const SAMPLE_CERTIFICATE_CSV_FILENAME = "miqyas-certificates-sample.csv";

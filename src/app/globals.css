@@ -744,6 +744,33 @@ textarea {
   .print-landscape {
     page: landscape;
   }
+  .print-root {
+    min-height: 0 !important;
+  }
+  .certificate-print-page {
+    break-after: page;
+    page-break-after: always;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+  .certificate-print-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+  .a4-sheet.certificate-print-page {
+    height: 277mm;
+  }
+  .a4-sheet-landscape.certificate-print-page {
+    width: 277mm;
+    height: 190mm;
+    min-height: 0;
+  }
+  .certificate-frame {
+    min-height: 0 !important;
+    height: 100%;
+  }
   .print-break {
     break-before: page;
   }

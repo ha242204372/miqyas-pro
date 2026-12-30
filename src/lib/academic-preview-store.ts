@@ -1,4 +1,7 @@
 import { randomBytes } from "node:crypto";
+import { mkdir, readdir, readFile, stat, unlink, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
 
 export type AcademicPreviewKind = "syllabus" | "datesheet" | "revision" | "certificates";
 
@@ -8,28 +11,64 @@ export type AcademicPreviewEntry = {
   expiresAt: number;
 };
 
-const TTL_MS = 3 * 60 * 1000;
-const previews = new Map<string, AcademicPreviewEntry>();
+const TOKEN_RE = /^[a-f0-9]{16,64}$/;
+const TTL_MS = 10 * 60 * 1000;
+const PREVIEW_DIR = path.join(os.tmpdir(), "miqyas-academic-previews");
 
-function sweep() {
-  const now = Date.now();
-  for (const [token, entry] of previews) {
-    if (entry.expiresAt <= now) previews.delete(token);
-  }
+export function isAcademicPreviewToken(token: string) {
+  return TOKEN_RE.test(token);
 }
 
-export function storeAcademicPreview(kind: AcademicPreviewKind, payload: unknown) {
-  sweep();
+function previewPath(token: string) {
+  return path.join(PREVIEW_DIR, `${token}.json`);
+}
+
+async function ensurePreviewDir() {
+  await mkdir(PREVIEW_DIR, { recursive: true });
+}
+
+async function sweepExpiredPreviews() {
+  await ensurePreviewDir();
+  const now = Date.now();
+  const files = await readdir(PREVIEW_DIR).catch(() => [] as string[]);
+  await Promise.all(
+    files.map(async (file) => {
+      if (!file.endsWith(".json")) return;
+      const full = path.join(PREVIEW_DIR, file);
+      try {
+        const info = await stat(full);
+        if (now - info.mtimeMs > TTL_MS) await unlink(full);
+      } catch {
+        /* ignore races while sweeping */
+      }
+    }),
+  );
+}
+
+export async function storeAcademicPreview(kind: AcademicPreviewKind, payload: unknown) {
+  await sweepExpiredPreviews();
   const token = randomBytes(24).toString("hex");
-  previews.set(token, { kind, payload, expiresAt: Date.now() + TTL_MS });
+  const entry: AcademicPreviewEntry = { kind, payload, expiresAt: Date.now() + TTL_MS };
+  await writeFile(previewPath(token), JSON.stringify(entry), "utf8");
   return token;
 }
 
-export function readAcademicPreview(token: string) {
-  sweep();
-  return previews.get(token) ?? null;
+export async function readAcademicPreview(token: string) {
+  if (!isAcademicPreviewToken(token)) return null;
+  try {
+    const raw = await readFile(previewPath(token), "utf8");
+    const entry = JSON.parse(raw) as AcademicPreviewEntry;
+    if (!entry || typeof entry !== "object" || entry.expiresAt <= Date.now()) {
+      await dropAcademicPreview(token);
+      return null;
+    }
+    return entry;
+  } catch {
+    return null;
+  }
 }
 
-export function dropAcademicPreview(token: string) {
-  previews.delete(token);
+export async function dropAcademicPreview(token: string) {
+  if (!isAcademicPreviewToken(token)) return;
+  await unlink(previewPath(token)).catch(() => undefined);
 }

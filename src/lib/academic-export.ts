@@ -64,13 +64,15 @@ async function fallbackPdf(body: AcademicExportBody) {
 }
 
 export async function renderAcademicPdf(body: AcademicExportBody, origin: string) {
-  const token = storeAcademicPreview(body.kind as AcademicPreviewKind, body);
+  const token = await storeAcademicPreview(body.kind as AcademicPreviewKind, body);
   const printUrl = new URL(`/academic/print/${token}`, origin);
   let bytes: Buffer | null = null;
   try {
     const browser = await findPdfBrowser();
     if (browser) {
       try {
+        const preview = await fetch(printUrl, { cache: "no-store" });
+        if (!preview.ok) throw new Error("Academic preview is unavailable");
         bytes = await renderUrlToPdf(printUrl.toString(), browser);
       } catch {
         bytes = null;
@@ -78,7 +80,7 @@ export async function renderAcademicPdf(body: AcademicExportBody, origin: string
     }
     if (!bytes) bytes = await fallbackPdf(body);
   } finally {
-    dropAcademicPreview(token);
+    await dropAcademicPreview(token);
   }
   return { bytes, filename: filenameFor(body) };
 }
