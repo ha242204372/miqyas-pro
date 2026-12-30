@@ -300,8 +300,8 @@ export default function MockRunnerPage() {
             share={{
               title: exam.title,
               marks: exam.totalMarks,
-              url: typeof window !== "undefined" ? window.location.href : `/mock/${exam.id}`,
-              mockUrl: typeof window !== "undefined" ? window.location.href : `/mock/${exam.id}`,
+              url: `/mock/${exam.id}`,
+              mockUrl: `/mock/${exam.id}`,
             }}
           />
           <button className="btn-primary w-full py-2.5">Begin timed exam</button>

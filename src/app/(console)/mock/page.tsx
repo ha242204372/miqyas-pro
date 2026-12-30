@@ -67,8 +67,8 @@ export default function MockListPage() {
                   title: exam.title,
                   subject: exam.curriculumName,
                   marks: exam.totalMarks,
-                  url: typeof window !== "undefined" ? `${window.location.origin}/mock/${exam.id}` : `/mock/${exam.id}`,
-                  mockUrl: typeof window !== "undefined" ? `${window.location.origin}/mock/${exam.id}` : `/mock/${exam.id}`,
+                  url: `/mock/${exam.id}`,
+                  mockUrl: `/mock/${exam.id}`,
                 }}
               />
             </div>

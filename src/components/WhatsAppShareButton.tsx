@@ -1,7 +1,12 @@
 "use client";
 
-import { useState } from "react";
-import { buildWhatsAppShareMessage, buildWhatsAppShareUrl, type WhatsAppShareInput } from "@/lib/whatsapp-share";
+import { useEffect, useState } from "react";
+import {
+  buildWhatsAppShareMessage,
+  buildWhatsAppShareUrl,
+  resolveShareUrl,
+  type WhatsAppShareInput,
+} from "@/lib/whatsapp-share";
 
 export function WhatsAppShareButton({
   share,
@@ -11,8 +16,13 @@ export function WhatsAppShareButton({
   className?: string;
 }) {
   const [copied, setCopied] = useState(false);
-  const href = buildWhatsAppShareUrl(share);
-  const message = buildWhatsAppShareMessage(share);
+  const [origin, setOrigin] = useState("");
+  const href = buildWhatsAppShareUrl(share, origin);
+  const message = buildWhatsAppShareMessage(share, origin);
+
+  useEffect(() => {
+    setOrigin(window.location.origin);
+  }, []);
 
   return (
     <span className="inline-flex flex-wrap items-center gap-2">
@@ -24,7 +34,8 @@ export function WhatsAppShareButton({
         className="btn-ghost px-3 py-1.5 text-sm"
         onClick={async () => {
           try {
-            await navigator.clipboard.writeText(share.url || message);
+            const liveOrigin = origin || window.location.origin;
+            await navigator.clipboard.writeText(resolveShareUrl(share.url, liveOrigin) || message);
             setCopied(true);
             window.setTimeout(() => setCopied(false), 1600);
           } catch {

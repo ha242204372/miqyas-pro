@@ -21,6 +21,7 @@ export default function PracticePage() {
   const [done, setDone] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState<number | null>(null);
   const [readyTitle, setReadyTitle] = useState("");
+  const [sharePath, setSharePath] = useState("/practice");
 
   async function start() {
     const ready = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("ready") : null;
@@ -47,7 +48,9 @@ export default function PracticePage() {
   const score = questions.filter((q) => answers[q.id] === q.correctOptionIndex).length;
 
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("ready")) start();
+    const ready = new URLSearchParams(window.location.search).get("ready");
+    setSharePath(ready ? `/practice?ready=${ready}` : "/practice");
+    if (ready) start();
     // Start the ready-paper mock once when the page opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -78,8 +81,8 @@ export default function PracticePage() {
               share={{
                 title: readyTitle,
                 marks: questions.length,
-                url: typeof window !== "undefined" ? window.location.href : "/practice",
-                mockUrl: typeof window !== "undefined" ? window.location.href : "/practice",
+                url: sharePath,
+                mockUrl: sharePath,
               }}
             />
           </div>
@@ -88,7 +91,7 @@ export default function PracticePage() {
             <WhatsAppShareButton
               share={{
                 title: "Miqyas Pro free practice",
-                url: typeof window !== "undefined" ? `${window.location.origin}/practice` : "/practice",
+                url: sharePath,
               }}
             />
           </div>

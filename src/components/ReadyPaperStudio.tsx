@@ -192,8 +192,8 @@ export function ReadyPaperStudio({
               classLabel: subject.gradeName,
               subject: subject.subjectName,
               marks: summary.marks,
-              url: typeof window !== "undefined" ? `${window.location.origin}${summary.href}` : summary.href,
-              mockUrl: typeof window !== "undefined" ? `${window.location.origin}${mockHref}` : mockHref,
+              url: summary.href,
+              mockUrl: mockHref,
             }}
           />
           <button type="button" className="btn-ghost px-3 py-1.5 text-sm" onClick={printPaper}>Print A4</button>

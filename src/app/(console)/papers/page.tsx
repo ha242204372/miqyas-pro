@@ -96,9 +96,8 @@ export default function PapersPage() {
       {message ? <p className="text-sm text-[var(--th-accent-2)]">{message}</p> : null}
       <div className="grid gap-4">
         {filtered.map((p) => {
-          const origin = typeof window !== "undefined" ? window.location.origin : "";
-          const paperUrl = `${origin}/papers/${p.id}/print`;
-          const mockUrl = p.mockExamId ? `${origin}/mock/${p.mockExamId}` : null;
+          const paperUrl = `/papers/${p.id}/print`;
+          const mockUrl = p.mockExamId ? `/mock/${p.mockExamId}` : null;
           return (
             <GlassCard3D key={p.id} className="p-4" tilt={false}>
               <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">

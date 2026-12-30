@@ -6,7 +6,7 @@ import { cleanPdfText } from "../src/lib/pdf-mcq";
 import { isDocxZip, renderPaperDocx } from "../src/lib/paper-docx";
 import { BUNDLE_KEY_FILES, BUNDLE_PAPER_FILES, BUNDLE_SUMMARY_FILE, isZip, renderPaperBundle } from "../src/lib/paper-bundle";
 import { parseTextToPaper, TEXT_TO_PAPER_SAMPLE, paperFromTextToPaper } from "../src/lib/text-to-paper";
-import { buildWhatsAppShareMessage, buildWhatsAppShareUrl } from "../src/lib/whatsapp-share";
+import { buildWhatsAppShareMessage, buildWhatsAppShareUrl, resolveShareUrl } from "../src/lib/whatsapp-share";
 import type { PaperDTO } from "../src/lib/types";
 
 function samplePaper(): PaperDTO {
@@ -135,5 +135,26 @@ describe("WhatsApp share URL builder", () => {
     const href = buildWhatsAppShareUrl(input);
     assert.equal(href.startsWith("https://wa.me/?text="), true);
     assert.equal(decodeURIComponent(href.slice("https://wa.me/?text=".length)), message);
+  });
+
+  it("resolves relative share paths against origin into absolute URLs", () => {
+    const origin = "http://localhost:3000";
+    assert.equal(resolveShareUrl("/ready-papers/ptb/9th-class/biology/chapter-1", origin), `${origin}/ready-papers/ptb/9th-class/biology/chapter-1`);
+    assert.equal(resolveShareUrl("https://miqyas.example/practice", origin), "https://miqyas.example/practice");
+    const href = buildWhatsAppShareUrl(
+      {
+        title: "Chapter 1 Test",
+        classLabel: "Class 9",
+        subject: "Biology",
+        marks: 23,
+        url: "/ready-papers/ptb/9th-class/biology/chapter-1",
+        mockUrl: "/practice?ready=ptb/9th-class/biology/chapter-1",
+      },
+      origin,
+    );
+    const message = decodeURIComponent(href.slice("https://wa.me/?text=".length));
+    assert.match(message, /Paper: http:\/\/localhost:3000\/ready-papers\/ptb\/9th-class\/biology\/chapter-1/);
+    assert.match(message, /Timed Mock: http:\/\/localhost:3000\/practice\?ready=ptb\/9th-class\/biology\/chapter-1/);
+    assert.equal(message.includes("Paper: /ready-papers/"), false);
   });
 });
