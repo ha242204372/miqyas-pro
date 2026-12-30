@@ -549,6 +549,14 @@ bdi {
   box-shadow: 0 10px 40px rgba(15, 23, 42, 0.12);
 }
 
+.a4-sheet-landscape {
+  width: 297mm;
+  min-height: 210mm;
+  background: #ffffff !important;
+  color: #000000 !important;
+  box-shadow: 0 10px 40px rgba(15, 23, 42, 0.12);
+}
+
 .a4-sheet .katex,
 .a4-sheet .katex * {
   color: #0f172a !important;
@@ -590,7 +598,8 @@ bdi {
 }
 
 @media screen and (max-width: 800px) {
-  .a4-sheet {
+  .a4-sheet,
+  .a4-sheet-landscape {
     max-width: 100%;
   }
 }
@@ -706,6 +715,10 @@ textarea {
     size: A4;
     margin: 10mm;
   }
+  @page landscape {
+    size: A4 landscape;
+    margin: 10mm;
+  }
   .paper-question-row {
     break-inside: avoid;
     page-break-inside: avoid;
@@ -719,11 +732,17 @@ textarea {
   .no-print {
     display: none !important;
   }
-  .a4-sheet {
+  .a4-sheet,
+  .a4-sheet-landscape {
     width: auto;
     min-height: auto;
     box-shadow: none;
     margin: 0;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-landscape {
+    page: landscape;
   }
   .print-break {
     break-before: page;

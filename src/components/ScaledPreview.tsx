@@ -2,7 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export function ScaledPreview({ children }: { children: React.ReactNode }) {
+export function ScaledPreview({
+  children,
+  landscape = false,
+}: {
+  children: React.ReactNode;
+  landscape?: boolean;
+}) {
   const outerRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
@@ -43,7 +49,7 @@ export function ScaledPreview({ children }: { children: React.ReactNode }) {
         <div
           ref={innerRef}
           style={{
-            width: "210mm",
+            width: landscape ? "297mm" : "210mm",
             transform: `scale(${scale})`,
             transformOrigin: "top left",
           }}

@@ -16,6 +16,14 @@ const LINKS = [
   { href: "/tools", label: "Teacher Tools" },
 ];
 
+const ACADEMIC = [
+  { href: "/resources", label: "Resources Hub" },
+  { href: "/syllabus-planner", label: "Syllabus Planner" },
+  { href: "/date-sheet", label: "Date Sheet" },
+  { href: "/revision-planner", label: "Revision Planner" },
+  { href: "/certificates", label: "Certificates" },
+];
+
 export function PublicHeader() {
   const [open, setOpen] = useState(false);
 
@@ -24,14 +32,26 @@ export function PublicHeader() {
       <header className="app-header no-print sticky top-0 z-30">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
           <BrandMark href="/ready-papers" />
-          <nav className="hidden items-center gap-1 text-sm lg:flex">
+          <nav className="hidden min-w-0 flex-1 items-center justify-end gap-0.5 text-sm lg:flex">
             {LINKS.map((item) => (
-              <Link key={item.href} href={item.href} className="nav-link px-3 py-1.5">
+              <Link key={item.href} href={item.href} className="nav-link whitespace-nowrap px-2 py-1.5">
                 {item.label}
               </Link>
             ))}
+            <details className="relative">
+              <summary className="nav-link cursor-pointer list-none whitespace-nowrap px-2 py-1.5">Academic</summary>
+              <div className="glass-panel absolute end-0 z-40 mt-1 min-w-44 p-2">
+                {ACADEMIC.map((item) => (
+                  <Link key={item.href} href={item.href} className="nav-link block px-3 py-2">
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </details>
             <LanguageSwitch compact />
-            <PublicAuthLink />
+            <span className="shrink-0">
+              <PublicAuthLink />
+            </span>
           </nav>
           <div className="flex items-center gap-2 lg:hidden">
             <PublicAuthLink />
@@ -54,6 +74,11 @@ export function PublicHeader() {
             </div>
             <nav className="flex flex-col gap-1 p-3">
               {LINKS.map((item) => (
+                <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className="nav-link px-3 py-2.5 text-sm">
+                  {item.label}
+                </Link>
+              ))}
+              {ACADEMIC.map((item) => (
                 <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className="nav-link px-3 py-2.5 text-sm">
                   {item.label}
                 </Link>
