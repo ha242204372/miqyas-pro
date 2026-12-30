@@ -52,9 +52,26 @@ export function templateAward(template: CertificateTemplateId, medium: Certifica
   return found.awardEn;
 }
 
+export function citationPositionPhrase(position: string, medium: CertificateMedium = "en") {
+  const value = position.trim();
+  if (!value) return "";
+  if (medium === "ur") return value;
+  return `with ${value} position`;
+}
+
+function tidyCitation(text: string) {
+  return text.replace(/\s+([.۔])/g, "$1").replace(/[ \t]{2,}/g, " ").trim();
+}
+
 export function renderCertificateCitation(studio: CertificateStudio, recipient: CertificateRecipient) {
-  const source = studio.medium === "ur" ? DEFAULT_CITATION_UR : studio.citation || DEFAULT_CITATION;
-  return interpolateCitation(source, recipient);
+  const urdu = studio.medium === "ur";
+  const source = urdu ? DEFAULT_CITATION_UR : studio.citation || DEFAULT_CITATION;
+  return tidyCitation(
+    interpolateCitation(source, {
+      ...recipient,
+      position: citationPositionPhrase(recipient.position, urdu ? "ur" : "en"),
+    }),
+  );
 }
 
 export const EMPTY_RECIPIENT: CertificateRecipient = {

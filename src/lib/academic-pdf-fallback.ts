@@ -3,7 +3,7 @@ import path from "node:path";
 import fontkit from "@pdf-lib/fontkit";
 import { PDFDocument, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import { formatDisplayDate } from "@/lib/academic-dates";
-import { renderCertificateCitation, type CertificateStudio } from "@/lib/certificates";
+import { renderCertificateCitation, templateAward, type CertificateStudio } from "@/lib/certificates";
 import type { CertificateRecipient } from "@/lib/certificate-csv";
 import { prepareDateSheetRows, type DateSheetInput } from "@/lib/date-sheet";
 import type { RevisionPlan } from "@/lib/revision-planner";
@@ -131,12 +131,12 @@ export async function renderDateSheetPdfFallback(sheet: DateSheetInput) {
 
   drawText(page, sheet.schoolName, MARGIN, y, 14, fonts, { align: "center", width });
   y -= 18;
-  if (sheet.medium !== "en") {
-    drawText(page, sheet.schoolName, MARGIN, y, 12, fonts, { align: "center", width });
-    y -= 16;
-  }
   drawText(page, sheet.examTitle, MARGIN, y, 13, fonts, { align: "center", width });
   y -= 16;
+  if (sheet.medium !== "en") {
+    drawText(page, "تاریخ نامہ امتحان", MARGIN, y, 12, fonts, { align: "center", width });
+    y -= 16;
+  }
   drawText(
     page,
     `${sheet.board} · ${sheet.classLabel} · ${sheet.city} · ${sheet.shift} Shift`,
@@ -264,11 +264,24 @@ export async function renderCertificatesPdfFallback(studio: CertificateStudio, r
     drawText(page, studio.subtitle, 48, y, 11, fonts, { align: "center", width: width - 96 });
     y -= 28;
     drawText(page, studio.awardTitle, 48, y, 18, fonts, { align: "center", width: width - 96 });
-    y -= 32;
+    y -= 22;
+    if (studio.medium !== "en") {
+      drawText(page, templateAward(studio.template, "ur"), 48, y, 14, fonts, { align: "center", width: width - 96 });
+      y -= 22;
+    } else {
+      y -= 10;
+    }
     const citation = renderCertificateCitation(studio, recipient);
     for (const line of wrap(citation, hasArabicScript(citation) ? fonts.urdu : fonts.latin, 12, width - 140)) {
       drawText(page, line, 70, y, 12, fonts, { align: "center", width: width - 140 });
       y -= 18;
+    }
+    if (studio.medium === "dual") {
+      const urduCitation = renderCertificateCitation({ ...studio, medium: "ur" }, recipient);
+      for (const line of wrap(urduCitation, fonts.urdu, 12, width - 140)) {
+        drawText(page, line, 70, y, 12, fonts, { align: "center", width: width - 140 });
+        y -= 18;
+      }
     }
     y -= 10;
     drawText(page, recipient.name, 48, y, 20, fonts, { align: "center", width: width - 96 });
