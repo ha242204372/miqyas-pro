@@ -721,6 +721,26 @@ bdi {
   min-width: 0;
 }
 
+.landing-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.landing-faq summary::after {
+  content: "+";
+  float: right;
+  color: var(--th-accent);
+  font-weight: 700;
+}
+
+.landing-faq[open] summary::after {
+  content: "–";
+}
+
+.landing-faq summary:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--th-highlight) 55%, transparent);
+  outline-offset: 2px;
+}
+
 .landing-cta {
   background:
     radial-gradient(520px 240px at 90% 10%, color-mix(in srgb, var(--th-highlight) 28%, transparent), transparent 60%),

@@ -4,9 +4,12 @@ import { getSessionUser } from "@/lib/auth";
 import {
   AUDIENCE_CARDS,
   COMPARISON_ROWS,
+  LANDING_FAQS,
+  LANDING_PRICING,
   QUICK_LINKS,
   WORKFLOW_STEPS,
 } from "@/lib/landing-content";
+import { PRICING_NOTE } from "@/lib/marketing-pricing";
 import { formatStat, loadPlatformStats } from "@/lib/platform-stats";
 
 export const dynamic = "force-dynamic";
@@ -124,6 +127,57 @@ export default async function LandingPage() {
                 <h3 className="text-lg font-semibold text-[var(--th-text)]">{item.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-[var(--th-text-2)]">{item.body}</p>
               </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--th-accent)]">Pricing preview</p>
+        <h2 className="mt-2 max-w-3xl text-3xl font-bold tracking-tight text-[var(--th-text)]">
+          Schools & Academies Pricing Preview
+        </h2>
+        <p className="mt-3 max-w-3xl text-sm leading-7 text-[var(--th-text-2)]">
+          Transparent planning prices in PKR, SAR, and AED for free teacher access, academy seats, and school networks.
+        </p>
+        <p className="mt-2 text-sm text-[var(--th-text-2)]">{PRICING_NOTE}</p>
+        <div className="mt-8 grid gap-4 lg:grid-cols-3">
+          {LANDING_PRICING.map((plan, index) => (
+            <article
+              key={plan.name}
+              className={`glass-panel flex h-full flex-col p-5 ${index === 1 ? "ring-2 ring-[var(--th-highlight)]" : ""}`}
+            >
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--th-accent-2)]">{plan.name}</p>
+              <ul className="mt-3 space-y-1">
+                {plan.prices.map((price) => (
+                  <li key={price} className="text-lg font-bold text-[var(--th-text)]">
+                    {price}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-sm leading-6 text-[var(--th-text-2)]">{plan.audience}</p>
+              <ul className="mt-4 space-y-1.5 text-sm text-[var(--th-text)]">
+                {plan.features.map((feature) => (
+                  <li key={feature}>{feature}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-[var(--th-surface)] py-14">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--th-accent-2)]">FAQ</p>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight text-[var(--th-text)]">Questions schools ask first</h2>
+          <div className="mt-8 space-y-3">
+            {LANDING_FAQS.map((item) => (
+              <details key={item.question} className="landing-faq rounded-2xl border border-[var(--th-border)] bg-[var(--th-bg)] px-4 py-3">
+                <summary className="cursor-pointer list-none text-base font-semibold text-[var(--th-text)]">
+                  {item.question}
+                </summary>
+                <p className="mt-2 text-sm leading-6 text-[var(--th-text-2)]">{item.answer}</p>
+              </details>
             ))}
           </div>
         </div>

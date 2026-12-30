@@ -2,7 +2,7 @@
 
 Production-grade Pakistan + GCC exam paper generator and online timed mock exam platform.
 
-Phase 1 rebuilds the PakTestSolutions workflow and adds GCC curricula (Saudi Qudurat, Saudi Tahsili, Cambridge IGCSE / O & A Levels, UAE EmSAT) plus interactive auto-graded mock exams.
+Phase 1 rebuilds the PakTestSolutions workflow and adds GCC curricula (Saudi Qudurat, Saudi Tahsili, Cambridge IGCSE / O & A Levels) plus interactive auto-graded mock exams.
 
 Phase 2 adds SLOs, ALP / pairing / GCC blueprint profiles, book-image-text ingestion, and a review queue. Extraction uses `AI_API_KEY` / `AI_BASE_URL` / `AI_MODEL` when configured, otherwise a local structured parser.
 

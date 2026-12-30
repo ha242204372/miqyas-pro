@@ -149,3 +149,64 @@ export const FALLBACK_STATS = {
   questions: 2120,
   readyPapers: 18,
 };
+
+export const LANDING_PRICING = [
+  {
+    name: "Free Teachers",
+    audience: "Individual teachers previewing board papers before they subscribe",
+    prices: ["PKR 0", "SAR 0", "AED 0"],
+    features: [
+      "Public Ready Papers with no login",
+      "Print and PDF preview",
+      "Free practice mocks",
+    ],
+  },
+  {
+    name: "Academy Pro",
+    audience: "A coaching academy sharing one verified question bank",
+    prices: ["PKR 15,000/year (10 teachers)", "SAR 1,800/year (10 seats)", "AED 1,800/year (10 seats)"],
+    features: [
+      "Sets A–D, answer keys, and OMR",
+      "Timed CBT mocks",
+      "School portal",
+    ],
+  },
+  {
+    name: "School Network",
+    audience: "A school group running papers across more teacher seats",
+    prices: ["PKR 25,000/year (30 teachers)", "SAR 1,800/year (school seats)", "AED 3,500/year (25 seats)"],
+    features: [
+      "Academy Pro for the listed seats",
+      "White-label institute console",
+      "Academic suite planners",
+    ],
+  },
+] as const;
+
+export const LANDING_FAQS = [
+  {
+    question: "Are Ready Papers free?",
+    answer:
+      "Yes. PTB 9th Biology chapter, quarter, half, full-book, and board-pattern papers can be previewed, printed, and downloaded without an account.",
+  },
+  {
+    question: "Do papers support Urdu Nastaleeq and OMR sheets?",
+    answer:
+      "Yes. Board-pattern A4 papers can print English, RTL Urdu Nastaleeq, Arabic, or dual medium, and MCQ papers can attach automatic OMR bubble sheets.",
+  },
+  {
+    question: "Can I export Sets A–D from one paper?",
+    answer:
+      "Yes. One click builds Sets A–D with shuffled order, matching answer keys, OMR sheets, a .zip bundle, and an editable Word .docx file.",
+  },
+  {
+    question: "Can a school self-host Miqyas Pro without vendor lock-in?",
+    answer:
+      "Yes. The platform runs on standard PostgreSQL and Node.js, so an institute can host it locally or in a Pakistan or GCC datacenter.",
+  },
+  {
+    question: "Can any saved paper become a timed online mock?",
+    answer:
+      "Yes. A paper can be published as a timed CBT mock with instant auto-grading and a WhatsApp share link for students.",
+  },
+] as const;
