@@ -15,7 +15,7 @@ function PreviewCard({ slideIndex }: { slideIndex: number }) {
   }, [slideIndex]);
 
   return (
-    <div className="th-hero-panel p-4 sm:p-5">
+    <div className="th-hero-panel w-full min-w-0 max-w-full p-4 sm:p-5">
       <p className="text-sm font-semibold">{slide.previewTitle}</p>
       <p className="mt-1 text-xs text-white/85">{slide.previewSubtitle}</p>
       <div className="mt-4 space-y-2">
@@ -30,7 +30,7 @@ function PreviewCard({ slideIndex }: { slideIndex: number }) {
               }`}
               onClick={() => setActiveRow(index)}
             >
-              <span>
+              <span className="min-w-0">
                 <span className="block text-sm font-semibold text-[var(--th-text)]">{row.title}</span>
                 <span className="block text-xs text-[var(--th-text-2)]">{row.detail}</span>
               </span>
@@ -71,7 +71,7 @@ export function HeroSlider({ signedIn }: { signedIn: boolean }) {
 
   return (
     <section
-      className="landing-hero"
+      className="landing-hero min-w-0 max-w-full overflow-x-hidden"
       tabIndex={0}
       aria-roledescription="carousel"
       aria-labelledby={labelId}
@@ -94,16 +94,16 @@ export function HeroSlider({ signedIn }: { signedIn: boolean }) {
         }
       }}
     >
-      <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.08fr_0.92fr] lg:py-14">
-        <div className="min-w-0">
+      <div className="mx-auto grid w-full min-w-0 max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.08fr_0.92fr] lg:py-14">
+        <div className="min-w-0 max-w-full">
           <div className="flex flex-wrap gap-2">
             <span className="th-aqua-pill px-2.5 py-1 text-xs">Pakistan + GCC</span>
             <span className="th-pop-pill px-2.5 py-1 text-xs">{slide.kicker}</span>
           </div>
-          <h1 id={labelId} className="mt-4 max-w-2xl text-3xl font-bold tracking-tight text-[var(--th-text)] sm:text-4xl lg:text-[2.55rem] lg:leading-[1.15]">
+          <h1 id={labelId} className="mt-4 max-w-2xl break-words text-3xl font-bold tracking-tight text-[var(--th-text)] sm:text-4xl lg:text-[2.55rem] lg:leading-[1.15]">
             {POSITIONING}
           </h1>
-          <p className="font-urdu mt-3 max-w-2xl text-base text-[var(--th-text)]" dir="rtl">
+          <p className="font-urdu mt-3 max-w-2xl break-words text-base text-[var(--th-text)]" dir="rtl">
             {HERO_URDU_LINE}
           </p>
           <p className="mt-4 max-w-xl text-sm leading-7 text-[var(--th-text-2)] sm:text-base">{slide.body}</p>
@@ -131,7 +131,7 @@ export function HeroSlider({ signedIn }: { signedIn: boolean }) {
         <PreviewCard slideIndex={index} />
       </div>
 
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 pb-8 sm:px-6">
+      <div className="mx-auto flex w-full min-w-0 max-w-7xl flex-wrap items-center justify-between gap-3 px-4 pb-8 sm:px-6">
         <div className="flex items-center gap-2">
           <button type="button" className="landing-slider-btn" onClick={() => go(index - 1)} aria-label="Previous slide">
             <ChevronLeft size={18} />

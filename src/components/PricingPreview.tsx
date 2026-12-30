@@ -8,7 +8,7 @@ export function PricingPreview() {
   const [currency, setCurrency] = useState<"pkr" | "gcc">("pkr");
 
   return (
-    <section id="pricing" className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+    <section id="pricing" className="mx-auto w-full min-w-0 max-w-7xl overflow-x-hidden px-4 py-14 sm:px-6">
       <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--th-accent)]">Pricing preview</p>
       <h2 className="mt-2 max-w-3xl text-3xl font-bold tracking-tight text-[var(--th-text)]">
         Schools & Academies Pricing Preview
@@ -37,11 +37,11 @@ export function PricingPreview() {
           SAR/AED
         </button>
       </div>
-      <div className="mt-8 grid gap-4 lg:grid-cols-3">
+      <div className="mt-8 grid min-w-0 gap-4 lg:grid-cols-3">
         {LANDING_PRICING.map((plan, index) => (
           <article
             key={plan.name}
-            className={`glass-panel flex h-full flex-col p-5 ${index === 1 ? "ring-2 ring-[var(--th-highlight)]" : ""}`}
+            className={`glass-panel flex h-full min-w-0 flex-col p-5 ${index === 1 ? "ring-2 ring-[var(--th-highlight)]" : ""}`}
           >
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--th-accent-2)]">{plan.name}</p>
             <ul className="mt-3 space-y-1">

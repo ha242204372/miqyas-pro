@@ -20,9 +20,11 @@ export function PublicHeader() {
 
   return (
     <>
-      <header className="app-header no-print sticky top-0 z-30">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
-          <BrandMark href="/" />
+      <header className="app-header no-print sticky top-0 z-30 max-w-full overflow-x-hidden">
+        <div className="mx-auto flex w-full min-w-0 max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-4">
+          <div className="min-w-0 shrink">
+            <BrandMark href="/" />
+          </div>
           <nav className="hidden min-w-0 flex-1 items-center justify-end gap-1 text-sm xl:flex">
             {LINKS.map((item) => (
               <Link key={item.href} href={item.href} className="nav-link inline-flex min-h-11 items-center whitespace-nowrap px-2.5 py-2">
@@ -35,11 +37,11 @@ export function PublicHeader() {
               Create Paper
             </Link>
           </nav>
-          <div className="flex items-center gap-2 xl:hidden">
+          <div className="flex shrink-0 items-center gap-2 xl:hidden">
             <PublicAuthLink />
             <button
               type="button"
-              className="btn-ghost inline-flex min-h-11 min-w-11 items-center justify-center px-3 py-2 text-sm"
+              className="btn-ghost inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center px-3 py-2 text-sm"
               onClick={() => setOpen(true)}
               aria-label="Open menu"
             >

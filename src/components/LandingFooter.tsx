@@ -12,8 +12,8 @@ const FOOTER_LINKS = [
 
 export function LandingFooter() {
   return (
-    <footer className="border-t border-[var(--th-border)] bg-[var(--th-surface)]">
-      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-8 sm:px-6 md:flex-row md:items-start md:justify-between">
+    <footer className="max-w-full overflow-x-hidden border-t border-[var(--th-border)] bg-[var(--th-surface)]">
+      <div className="mx-auto flex w-full min-w-0 max-w-7xl flex-col gap-6 px-4 py-8 sm:px-6 md:flex-row md:items-start md:justify-between">
         <div className="max-w-sm">
           <BrandMark href="/" />
           <p className="mt-3 text-sm leading-6 text-[var(--th-text-2)]">

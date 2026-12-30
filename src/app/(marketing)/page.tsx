@@ -27,7 +27,7 @@ export default async function LandingPage() {
   const base = siteUrl();
 
   return (
-    <main className="min-w-0">
+    <main className="min-w-0 max-w-full overflow-x-hidden">
       <ReadyJsonLd
         data={{
           "@context": "https://schema.org",
@@ -39,12 +39,12 @@ export default async function LandingPage() {
       <BoardExamTabs />
 
       <section className="bg-[var(--th-surface)] py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="mx-auto w-full min-w-0 max-w-7xl px-4 sm:px-6">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--th-accent)]">How it works</p>
           <h2 className="mt-2 text-3xl font-bold tracking-tight text-[var(--th-text)]">Three steps from bank to classroom</h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="mt-8 grid min-w-0 gap-4 md:grid-cols-3">
             {WORKFLOW_STEPS.map((item) => (
-              <article key={item.step} className="glass-panel p-5">
+              <article key={item.step} className="glass-panel min-w-0 p-5">
                 <span
                   className={`inline-flex h-11 w-11 items-center justify-center rounded-full text-sm font-bold text-white ${
                     item.tone === "aqua"
@@ -64,15 +64,15 @@ export default async function LandingPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <section className="mx-auto w-full min-w-0 max-w-7xl overflow-x-hidden px-4 py-14 sm:px-6">
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--th-accent-2)]">Why Miqyas Pro</p>
         <h2 className="mt-2 text-3xl font-bold tracking-tight text-[var(--th-text)]">Built for academy exam weeks</h2>
-        <div className="mt-8 grid gap-4 md:grid-cols-2">
+        <div className="mt-8 grid min-w-0 gap-4 md:grid-cols-2">
           {BENTO_CARDS.map((item, index) => (
             <Link
               key={item.href}
               href={item.href}
-              className={`glass-panel block min-h-11 p-6 ${index === 0 ? "md:col-span-2" : ""}`}
+              className={`glass-panel block min-h-11 min-w-0 p-6 ${index === 0 ? "md:col-span-2" : ""}`}
             >
               <h3 className="text-xl font-semibold text-[var(--th-text)]">{item.title}</h3>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--th-text-2)]">{item.body}</p>
@@ -82,7 +82,7 @@ export default async function LandingPage() {
       </section>
 
       <section className="bg-[var(--th-surface)] py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="mx-auto w-full min-w-0 max-w-7xl px-4 sm:px-6">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--th-accent-2)]">Comparison</p>
           <h2 className="mt-2 max-w-3xl text-3xl font-bold tracking-tight text-[var(--th-text)]">
             Why Schools Switch to Miqyas Pro
@@ -90,7 +90,7 @@ export default async function LandingPage() {
           <p className="mt-3 max-w-3xl text-sm leading-7 text-[var(--th-text-2)]">
             Compare the workflows Miqyas Pro already ships with traditional paper tools and generic generators.
           </p>
-          <div className="landing-compare mt-8 overflow-x-auto rounded-2xl border border-[var(--th-border)]">
+          <div className="landing-compare mt-8 max-w-full min-w-0 overflow-x-auto rounded-2xl border border-[var(--th-border)]">
             <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
               <thead>
                 <tr className="bg-[var(--th-accent)] text-white">
@@ -116,7 +116,7 @@ export default async function LandingPage() {
       <PricingPreview />
 
       <section className="bg-[var(--th-surface)] py-14">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+        <div className="mx-auto w-full min-w-0 max-w-3xl px-4 sm:px-6">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--th-accent-2)]">FAQ</p>
           <h2 className="mt-2 text-3xl font-bold tracking-tight text-[var(--th-text)]">Questions schools ask first</h2>
           <div className="mt-8 space-y-3">
@@ -132,8 +132,8 @@ export default async function LandingPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        <div className="landing-cta rounded-[1.5rem] px-6 py-10 text-white sm:px-10">
+      <section className="mx-auto w-full min-w-0 max-w-7xl overflow-x-hidden px-4 py-14 sm:px-6">
+        <div className="landing-cta max-w-full rounded-[1.5rem] px-6 py-10 text-white sm:px-10">
           <h2 className="max-w-2xl text-3xl font-bold tracking-tight">Ready to modernize your academy&apos;s exam workflow?</h2>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-white/90">
             Open the institute console for live metrics and paper building, or try public ready papers before you sign in.
