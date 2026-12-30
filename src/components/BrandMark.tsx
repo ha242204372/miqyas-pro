@@ -10,7 +10,7 @@ export function BrandMark({
   compact?: boolean;
 }) {
   return (
-    <Link href={href} className="brand-mark min-w-0 shrink-0">
+    <Link href={href} className="brand-mark min-h-11 min-w-0 shrink-0">
       <span className="brand-mark-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none">
           <rect x="4" y="5" width="16" height="3.2" rx="1.2" fill="currentColor" />
