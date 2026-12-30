@@ -6,6 +6,7 @@ import {
   parseCertificateCsv,
   SAMPLE_CERTIFICATE_CSV,
 } from "../src/lib/certificate-csv";
+import { defaultCertificateStudio, renderCertificateCitation } from "../src/lib/certificates";
 import { defaultDateSheetRows, prepareDateSheetRows, sortDateSheetRows, validateDateSheet } from "../src/lib/date-sheet";
 import { planRevision } from "../src/lib/revision-planner";
 import { milestoneKinds, planSyllabus } from "../src/lib/syllabus-planner";
@@ -177,5 +178,27 @@ Hamza Sheikh,106,1st Year ICS,,Science Fair
     assert.equal(text.includes("103"), true);
     assert.equal(text.includes("3rd"), true);
     assert.equal(text.includes("{{name}}"), false);
+  });
+
+  it("formats honour phrasing with and without a position", () => {
+    const studio = defaultCertificateStudio();
+    const ranked = renderCertificateCitation(studio, {
+      name: "Ayesha Khan",
+      rollNo: "101",
+      className: "9th Biology",
+      position: "1st",
+      remarks: "",
+    });
+    const unranked = renderCertificateCitation(studio, {
+      name: "Hassan, Ahmed",
+      rollNo: "104",
+      className: "10th Physics",
+      position: "",
+      remarks: "",
+    });
+    assert.equal(ranked.includes("awarded this honour with 1st position."), true);
+    assert.equal(unranked.includes("awarded this honour."), true);
+    assert.equal(unranked.includes("honour ."), false);
+    assert.equal(unranked.includes("honour  ."), false);
   });
 });

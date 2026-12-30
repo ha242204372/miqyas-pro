@@ -230,11 +230,6 @@ export default function DateSheetPage() {
       <ScaledPreview>
         <section className="a4-sheet bg-white p-8 text-black">
           <h2 className="text-center text-xl font-black">{schoolName}</h2>
-          {showUr ? (
-            <p className="font-urdu text-center text-lg" dir="rtl">
-              {schoolName}
-            </p>
-          ) : null}
           <p className="text-center text-lg font-bold">{examTitle}</p>
           {showUr ? (
             <p className="font-urdu text-center" dir="rtl">

@@ -1,6 +1,6 @@
 import { formatDisplayDate } from "@/lib/academic-dates";
 import type { AcademicExportBody } from "@/lib/academic-export";
-import { renderCertificateCitation } from "@/lib/certificates";
+import { renderCertificateCitation, templateAward } from "@/lib/certificates";
 import {
   DATE_SHEET_INSTRUCTIONS_EN,
   DATE_SHEET_INSTRUCTIONS_UR,
@@ -50,8 +50,12 @@ export function AcademicPrintDocument({ doc }: { doc: AcademicExportBody }) {
     return (
       <section className="a4-sheet mx-auto bg-white p-8 text-black">
         <h1 className="text-center text-xl font-black">{doc.sheet.schoolName}</h1>
-        {showUr ? <p className="font-urdu text-center text-lg">{doc.sheet.schoolName}</p> : null}
         <p className="text-center text-lg font-bold">{doc.sheet.examTitle}</p>
+        {showUr ? (
+          <p className="font-urdu text-center" dir="rtl">
+            تاریخ نامہ امتحان
+          </p>
+        ) : null}
         <p className="text-center text-sm">
           {doc.sheet.board} · {doc.sheet.classLabel} · {doc.sheet.city} · {doc.sheet.shift} Shift
         </p>
@@ -158,11 +162,11 @@ export function AcademicPrintDocument({ doc }: { doc: AcademicExportBody }) {
               <p className="mt-6 text-xl font-bold">{doc.studio.awardTitle}</p>
               {doc.studio.medium !== "en" ? (
                 <p className="font-urdu mt-2 text-lg" dir="rtl">
-                  {doc.studio.awardTitle}
+                  {templateAward(doc.studio.template, "ur")}
                 </p>
               ) : null}
             </div>
-            <div className="text-center">
+            <div className="text-center" dir={doc.studio.medium === "ur" ? "rtl" : "ltr"}>
               <p className="text-3xl font-black">{recipient.name}</p>
               <p className="mt-3 text-sm">
                 {[recipient.className, recipient.rollNo ? `Roll No. ${recipient.rollNo}` : "", recipient.position]
@@ -172,6 +176,11 @@ export function AcademicPrintDocument({ doc }: { doc: AcademicExportBody }) {
               <p className={`mx-auto mt-4 max-w-xl text-sm ${doc.studio.medium === "ur" ? "font-urdu" : ""}`} dir={doc.studio.medium === "ur" ? "rtl" : "ltr"}>
                 {renderCertificateCitation(doc.studio, recipient)}
               </p>
+              {doc.studio.medium === "dual" ? (
+                <p className="font-urdu mx-auto mt-2 max-w-xl text-sm" dir="rtl">
+                  {renderCertificateCitation({ ...doc.studio, medium: "ur" }, recipient)}
+                </p>
+              ) : null}
               {recipient.remarks ? <p className="mt-2 text-xs">{recipient.remarks}</p> : null}
             </div>
             <div className="flex items-end justify-between text-sm">
