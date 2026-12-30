@@ -182,7 +182,11 @@ export default function SyllabiPage() {
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--th-accent)]">Syllabus engine</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--th-accent)]">Syllabus engine</p>
+          <span className="th-aqua-pill px-2.5 py-0.5 text-xs">ALP profiles</span>
+          <span className="th-pop-pill px-2.5 py-0.5 text-xs">Smart Syllabus 2027</span>
+        </div>
         <h1 className="text-2xl font-bold text-[var(--th-text)]">Smart Syllabus 2027 and pairing scheme upload</h1>
         <p className="text-sm text-[var(--th-text-2)]">اسمارٹ نصاب اور پیئرنگ اسکیم — upload, paste, or import an official preset.</p>
       </div>
@@ -338,7 +342,7 @@ export default function SyllabiPage() {
       <GlassCard3D className="overflow-x-auto p-5" tilt={false}>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-semibold text-[var(--th-text)]">Editable preview</h2>
-          <span className="smart-badge-included rounded-full px-2 py-0.5 text-xs">Smart Syllabus 2027</span>
+          <span className="th-pop-pill px-2 py-0.5 text-xs">Smart Syllabus 2027</span>
         </div>
         <h3 className="mb-2 text-sm font-semibold text-[var(--th-text-2)]">Smart Syllabus rows</h3>
         <div className="mb-4 overflow-x-auto">

@@ -476,11 +476,15 @@ function BuilderInner() {
     <div className="space-y-4">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--th-accent)]">Paper builder</p>
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--th-accent)]">Paper builder</p>
+            <span className="th-aqua-pill px-2.5 py-0.5 text-xs">Dual medium</span>
+            <span className="th-pop-pill px-2.5 py-0.5 text-xs">20–100 MCQs</span>
+          </div>
           <h1 className="text-2xl font-bold text-[var(--th-text)]">3-step paper generation</h1>
         </div>
         <div className="flex flex-wrap gap-2">
-          {dirty ? <span className="rounded-full border border-[var(--th-pop)] bg-[#fff4e5] px-3 py-1 text-xs font-semibold text-[var(--th-warn)]">Unsaved changes</span> : null}
+          {dirty ? <span className="th-pop-pill px-3 py-1 text-xs">Unsaved changes</span> : null}
           <button type="button" onClick={() => savePaper()} disabled={noneChecked} className="btn-primary px-4 py-2 text-sm disabled:opacity-50">Save Paper</button>
         </div>
       </div>
@@ -609,7 +613,7 @@ function BuilderInner() {
               );
             })}
           </div>
-          {mcqOutOfRange ? <p className="text-sm text-[var(--th-warn)]">MCQs must be between 20 and 100</p> : null}
+          {mcqOutOfRange ? <p className="th-pop-pill px-3 py-1 text-xs">MCQs must be between 20 and 100</p> : null}
           <button
             type="button"
             className="btn-primary px-4 py-2 text-sm"

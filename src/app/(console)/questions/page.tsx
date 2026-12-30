@@ -104,7 +104,11 @@ export default function QuestionsPage() {
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--th-accent)]">Question bank</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--th-accent)]">Question bank</p>
+          <span className="th-aqua-pill px-2.5 py-0.5 text-xs">Smart Syllabus 2027</span>
+          <span className="th-pop-pill px-2.5 py-0.5 text-xs">Custom items</span>
+        </div>
         <h1 className="text-2xl font-bold text-[var(--th-text)]">Search, filter, and add items</h1>
       </div>
       <div className="glass-panel grid gap-3 p-3 md:grid-cols-3 xl:grid-cols-6">

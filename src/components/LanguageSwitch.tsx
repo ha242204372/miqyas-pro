@@ -42,7 +42,7 @@ export function LanguageSwitch({ compact = false }: { compact?: boolean }) {
   }
 
   return (
-    <div className={`flex gap-1 rounded-full border border-[var(--th-border)] bg-[var(--th-surface)] p-0.5 ${compact ? "text-[10px]" : "text-[10px]"} font-semibold tracking-wide`} role="group" aria-label="Language">
+    <div className={`flex gap-1 rounded-full border border-[color-mix(in_srgb,var(--th-highlight)_48%,var(--th-border))] bg-[var(--th-highlight-soft)] p-0.5 ${compact ? "text-[10px]" : "text-[10px]"} font-semibold tracking-wide`} role="group" aria-label="Language">
       {LANGS.map((item) => {
         const active = lang === item.id;
         return (

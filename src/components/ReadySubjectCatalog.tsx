@@ -42,7 +42,10 @@ export function ReadySubjectCatalog({
   return (
     <div className="space-y-5">
       <section className="glass-panel overflow-hidden p-5">
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--th-accent)]">{boardLabel} · {gradeName}</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--th-accent)]">{boardLabel} · {gradeName}</p>
+          <span className="th-pop-pill px-2.5 py-0.5 text-xs">Ready papers</span>
+        </div>
         <h1 className="mt-1 text-3xl font-bold text-[var(--th-text)]">{subjectName} ready papers</h1>
         <p className="mt-2 max-w-2xl text-sm text-[var(--th-text-2)]">Built from the verified question bank. Preview, brand, print, and download without signing in.</p>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">

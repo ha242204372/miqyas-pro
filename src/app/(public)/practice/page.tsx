@@ -64,9 +64,13 @@ export default function PracticePage() {
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--th-accent)]">No login required</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--th-accent)]">No login required</p>
+          <span className="th-aqua-pill px-2.5 py-0.5 text-xs">30 MCQs</span>
+          <span className="th-pop-pill px-2.5 py-0.5 text-xs">Free practice</span>
+        </div>
         <h1 className="text-2xl font-bold text-[var(--th-text)]">{readyTitle || "30-MCQ free practice portal"}</h1>
-        {secondsLeft !== null && !done ? <p className="mt-1 text-sm text-[var(--th-accent-2)]">Time left {Math.floor(secondsLeft / 60)}:{String(secondsLeft % 60).padStart(2, "0")}</p> : null}
+        {secondsLeft !== null && !done ? <p className="th-pop-pill mt-2 px-2.5 py-0.5 text-xs">Time left {Math.floor(secondsLeft / 60)}:{String(secondsLeft % 60).padStart(2, "0")}</p> : null}
       </div>
       <div className="glass-panel flex flex-wrap gap-2 p-4">
         {[
@@ -108,7 +112,7 @@ export default function PracticePage() {
                   type="button"
                   onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: idx }))}
                   className={`rounded-xl border px-3 py-2 text-left text-sm ${
-                    answers[q.id] === idx ? "border-[var(--th-accent)] bg-[var(--th-highlight-soft)]" : "border-[var(--th-border)]"
+                    answers[q.id] === idx ? "border-[var(--th-highlight)] bg-[var(--th-highlight-soft)]" : "border-[color-mix(in_srgb,var(--th-highlight)_36%,var(--th-border))]"
                   }`}
                 >
                   {optionLabels("en")[idx]}) <BidiMath text={opt} />

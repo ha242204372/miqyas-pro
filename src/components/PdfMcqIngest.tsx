@@ -474,7 +474,7 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
                   {row.needsReview ? <span className="rounded-full bg-[#fff4e5] px-2 py-1 text-[var(--th-warn)]">Needs review</span> : null}
                   {invalid ? <span className="rounded-full bg-[#ffe8e4] px-2 py-1 text-[var(--th-danger)]">Invalid</span> : null}
                   {row.duplicateMatch ? (
-                    <span className="rounded-full bg-[var(--th-highlight-soft)] px-2 py-1 text-[var(--th-accent)]">Duplicate of existing question</span>
+                    <span className="th-pop-pill px-2 py-1 text-xs">Duplicate of existing question</span>
                   ) : null}
                   <button
                     type="button"

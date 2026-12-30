@@ -15,21 +15,21 @@ export function DashboardHero3D({
             <p className="text-sm font-semibold">A4 Paper</p>
             <p className="text-xs text-[var(--th-text-2)]">EN / UR · KaTeX</p>
           </div>
-          <p className="text-sm font-bold">Print</p>
+          <p className="text-sm font-bold text-[var(--th-accent)]">Print</p>
         </div>
         <div className="th-bid th-bid-active flex items-center justify-between px-3 py-2.5">
           <div>
             <p className="text-sm font-semibold">{scoreLabel}</p>
             <p className="text-xs text-[var(--th-text-2)]">Live auto-grade preview</p>
           </div>
-          <p className="text-sm font-bold">{scoreValue}</p>
+          <p className="text-sm font-bold text-[var(--th-accent-2)]">{scoreValue}</p>
         </div>
-        <div className="th-bid flex items-center justify-between px-3 py-2.5">
+        <div className="th-bid th-bid-coral flex items-center justify-between px-3 py-2.5">
           <div>
             <p className="text-sm font-semibold">OMR Sheet</p>
             <p className="text-xs text-[var(--th-text-2)]">Board-ready bubbles</p>
           </div>
-          <p className="text-sm font-bold">A4</p>
+          <p className="text-sm font-bold text-[var(--th-pop-ink)]">A4</p>
         </div>
       </div>
     </div>

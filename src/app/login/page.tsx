@@ -53,7 +53,11 @@ function LoginForm() {
       </header>
       <div className="flex flex-1 items-center justify-center px-4 py-10">
         <GlassCard3D className="w-full max-w-md p-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--th-accent)]">Miqyas Pro</p>
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--th-accent)]">Miqyas Pro</p>
+            <span className="th-aqua-pill px-2.5 py-0.5 text-xs">PK + GCC</span>
+            <span className="th-pop-pill px-2.5 py-0.5 text-xs">Institute console</span>
+          </div>
           <h1 className="mt-2 text-2xl font-bold text-[var(--th-text)]">Sign in to the institute console</h1>
           <p className="mt-2 text-sm text-[var(--th-text-2)]">
             Pakistan boards and GCC exam tracks, dual-medium papers, and timed mock exams.
@@ -84,7 +88,7 @@ function LoginForm() {
               {loading ? "Signing in…" : "Sign in"}
             </button>
           </form>
-          <button type="button" onClick={demo} className="btn-ghost mt-3 w-full py-2.5 text-sm">
+          <button type="button" onClick={demo} className="btn-emerald mt-3 w-full py-2.5 text-sm">
             1-click demo admin sign-in
           </button>
         </GlassCard3D>

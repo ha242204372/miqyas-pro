@@ -160,7 +160,11 @@ export default function IngestPage() {
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--th-accent)]">Knowledge ingest</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--th-accent)]">Knowledge ingest</p>
+          <span className="th-aqua-pill px-2.5 py-0.5 text-xs">Local parser</span>
+          <span className="th-pop-pill px-2.5 py-0.5 text-xs">Review queue</span>
+        </div>
         <h1 className="text-2xl font-bold text-[var(--th-text)]">Book, image, and text to question bank</h1>
         <p className="mt-2 inline-flex rounded-full border border-[var(--th-border)] bg-[var(--th-surface-2)] px-3 py-1 text-xs text-[var(--th-accent-2)]">
           {badge}
@@ -255,7 +259,7 @@ export default function IngestPage() {
                 <span className={`rounded-full px-2 py-1 ${draft.latexValid ? "bg-[var(--th-highlight-soft)] text-[var(--th-accent-2)]" : "bg-[#fff4e5] text-[var(--th-warn)]"}`}>
                   {draft.latexValid ? "LaTeX Valid" : "LaTeX Warning"}
                 </span>
-                <span className="rounded-full bg-[var(--th-highlight-soft)] px-2 py-1 text-[var(--th-text)]">
+                <span className="th-pop-pill px-2 py-1 text-xs">
                   Duplicate {(draft.duplicateScore * 100).toFixed(0)}%
                 </span>
                 <span className="rounded-full bg-[var(--th-highlight-soft)] px-2 py-1">{draft.questionType}</span>

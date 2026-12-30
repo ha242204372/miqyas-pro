@@ -49,7 +49,11 @@ export default function PapersPage() {
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--th-accent)]">Library</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--th-accent)]">Library</p>
+          <span className="th-aqua-pill px-2.5 py-0.5 text-xs">Print ready</span>
+          <span className="th-pop-pill px-2.5 py-0.5 text-xs">Saved drafts</span>
+        </div>
         <h1 className="text-2xl font-bold text-[var(--th-text)]">Saved papers</h1>
       </div>
       <div className="glass-panel grid gap-3 p-3 md:grid-cols-3">
@@ -81,8 +85,9 @@ export default function PapersPage() {
               <div>
                 <h2 className="font-semibold text-[var(--th-text)]">{p.title}</h2>
                 <p className="text-sm text-[var(--th-text-2)]">
-                  {p.curriculumName} · {p.subjectName} · {p.medium} · {p.totalMarks} marks · {p.status}
+                  {p.curriculumName} · {p.subjectName} · {p.medium} · {p.totalMarks} marks
                 </p>
+                <span className={`mt-2 px-2.5 py-0.5 text-xs ${p.status === "published" ? "th-aqua-pill" : "th-pop-pill"}`}>{p.status}</span>
               </div>
               <div className="flex flex-wrap gap-2 text-sm">
                 <Link href={`/builder?paperId=${p.id}`} className="btn-ghost px-3 py-1.5">

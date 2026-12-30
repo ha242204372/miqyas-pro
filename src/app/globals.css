@@ -21,6 +21,7 @@
   --color-th-highlight: #00c2a8;
   --color-th-highlight-soft: #d9f5f0;
   --color-th-pop: #ff7d6b;
+  --color-th-pop-ink: #9a2b1d;
   --color-th-text: #172c56;
   --color-th-text-2: #455568;
 }
@@ -36,13 +37,15 @@
   --th-highlight: #00c2a8;
   --th-highlight-soft: #d9f5f0;
   --th-pop: #ff7d6b;
+  --th-pop-soft: color-mix(in srgb, var(--th-pop) 16%, var(--th-surface));
+  --th-pop-ink: #9a2b1d;
   --th-text: #172c56;
   --th-text-2: #455568;
   --th-warn: #9a3412;
   --th-danger: #9f1239;
   --glass-bg: color-mix(in srgb, var(--th-surface) 76%, transparent);
   --glass-bg-strong: color-mix(in srgb, var(--th-surface) 88%, transparent);
-  --glass-border: color-mix(in srgb, var(--th-border) 90%, var(--th-accent) 10%);
+  --glass-border: color-mix(in srgb, var(--th-highlight) 42%, var(--th-border));
   --glass-shadow: 0 18px 40px -24px color-mix(in srgb, var(--th-accent-hover) 45%, transparent);
   --bg-midnight: var(--th-bg);
   --glass-fill: var(--glass-bg);
@@ -66,9 +69,10 @@ body {
   font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
   background-color: var(--th-bg);
   background-image:
-    radial-gradient(980px 560px at 6% -8%, color-mix(in srgb, var(--th-highlight) 22%, transparent), transparent 58%),
-    radial-gradient(860px 520px at 96% 4%, color-mix(in srgb, var(--th-accent) 14%, transparent), transparent 55%),
-    radial-gradient(700px 420px at 50% 110%, color-mix(in srgb, var(--th-accent-2) 12%, transparent), transparent 60%);
+    radial-gradient(980px 560px at 6% -8%, color-mix(in srgb, var(--th-highlight) 26%, transparent), transparent 58%),
+    radial-gradient(860px 520px at 96% 4%, color-mix(in srgb, var(--th-accent) 16%, transparent), transparent 55%),
+    radial-gradient(640px 400px at 82% 16%, color-mix(in srgb, var(--th-pop) 14%, transparent), transparent 56%),
+    radial-gradient(700px 420px at 42% 112%, color-mix(in srgb, var(--th-accent-2) 16%, transparent), transparent 60%);
   background-attachment: fixed;
 }
 
@@ -162,6 +166,61 @@ bdi {
   transform: translateZ(28px);
 }
 
+.glass-icon-badge-navy {
+  background: color-mix(in srgb, var(--th-accent) 12%, var(--th-surface));
+  color: var(--th-accent);
+}
+
+.glass-icon-badge-teal {
+  background: var(--th-highlight-soft);
+  color: var(--th-accent-2);
+}
+
+.glass-icon-badge-coral {
+  background: var(--th-pop-soft);
+  color: var(--th-pop-ink);
+  border-color: color-mix(in srgb, var(--th-pop) 42%, var(--th-border));
+}
+
+.th-pop-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--th-pop) 42%, var(--th-border));
+  background: var(--th-pop-soft);
+  color: var(--th-text);
+  font-weight: 650;
+}
+
+.th-pop-pill::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--th-pop);
+}
+
+.th-metric-navy { box-shadow: inset 3px 0 0 var(--th-accent), var(--glass-shadow); }
+.th-metric-teal { box-shadow: inset 3px 0 0 var(--th-highlight), var(--glass-shadow); }
+.th-metric-coral { box-shadow: inset 3px 0 0 var(--th-pop), var(--glass-shadow); }
+
+.th-aqua-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--th-highlight) 55%, var(--th-border));
+  background: var(--th-highlight-soft);
+  color: var(--th-accent-2);
+  font-weight: 650;
+}
+
+.th-aqua-surface {
+  background: var(--th-surface-2);
+  border: 1px solid color-mix(in srgb, var(--th-highlight) 40%, var(--th-border));
+}
+
 .glass-input,
 .glass-panel input,
 .glass-panel select,
@@ -174,7 +233,7 @@ bdi {
 .app-canvas textarea,
 .login-canvas input {
   background: var(--th-surface);
-  border: 1px solid var(--th-border);
+  border: 1px solid color-mix(in srgb, var(--th-highlight) 28%, var(--th-border));
   color: var(--th-text);
   outline: none;
 }
@@ -190,8 +249,8 @@ bdi {
 .app-canvas textarea:focus,
 .login-canvas input:focus,
 .glass-input:focus {
-  border-color: var(--th-accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--th-accent) 22%, transparent);
+  border-color: var(--th-highlight);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--th-highlight) 28%, transparent);
 }
 
 .glass-panel input::placeholder,
@@ -258,12 +317,12 @@ bdi {
 
 .btn-ghost {
   background: var(--th-surface);
-  border: 1px solid var(--th-border);
+  border: 1px solid color-mix(in srgb, var(--th-highlight) 48%, var(--th-border));
   color: var(--th-accent);
 }
 
 .btn-ghost:hover {
-  border-color: var(--th-accent);
+  border-color: var(--th-highlight);
   background: var(--th-highlight-soft);
 }
 
@@ -272,7 +331,7 @@ bdi {
 .btn-ghost:focus-visible,
 .nav-link:focus-visible,
 .brand-mark:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--th-accent) 45%, transparent);
+  outline: 3px solid color-mix(in srgb, var(--th-highlight) 55%, transparent);
   outline-offset: 2px;
 }
 
@@ -298,7 +357,7 @@ bdi {
 
 .app-header {
   background: var(--glass-bg-strong);
-  border-bottom: 1px solid var(--glass-border);
+  border-bottom: 2px solid color-mix(in srgb, var(--th-highlight) 55%, var(--th-border));
   box-shadow: var(--glass-shadow);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
@@ -332,7 +391,7 @@ bdi {
 }
 
 .quota-fill {
-  background: linear-gradient(90deg, var(--th-highlight), var(--th-accent));
+  background: linear-gradient(90deg, var(--th-highlight), var(--th-accent) 62%, var(--th-pop));
 }
 
 .hero-scene {
@@ -395,6 +454,10 @@ bdi {
   outline: 2px solid var(--th-highlight);
 }
 
+.th-hero-panel .th-bid-coral {
+  outline: 2px solid var(--th-pop);
+}
+
 @keyframes float-soft {
   0%,
   100% {
@@ -418,8 +481,8 @@ bdi {
   color: var(--th-accent-2);
 }
 .smart-badge-partial {
-  background: #fff4e5;
-  color: var(--th-warn);
+  background: var(--th-pop-soft);
+  color: var(--th-pop-ink);
 }
 .smart-badge-excluded {
   background: #ffe8e4;
