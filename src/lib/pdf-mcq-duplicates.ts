@@ -1,9 +1,14 @@
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
-import { chapters, questions } from "@/db/schema";
-import { normalizeStem, type DuplicateMatch, type PdfMcqRow } from "@/lib/pdf-mcq";
+import { chapters, questionTypes, questions } from "@/db/schema";
+import { matchDuplicate, type DuplicateMatch, type PdfMcqRow } from "@/lib/pdf-mcq";
 
-export async function findSubjectDuplicates(subjectId: string) {
+export { matchDuplicate };
+export type { DuplicateMatch, PdfMcqRow };
+
+export async function findSubjectDuplicates(subjectId: string, questionType?: "mcq" | "short" | "long") {
+  const filters = [eq(chapters.subjectId, subjectId)];
+  if (questionType) filters.push(eq(questionTypes.code, questionType));
   return db
     .select({
       id: questions.id,
@@ -13,24 +18,6 @@ export async function findSubjectDuplicates(subjectId: string) {
     })
     .from(questions)
     .innerJoin(chapters, eq(questions.chapterId, chapters.id))
-    .where(eq(chapters.subjectId, subjectId));
-}
-
-export function matchDuplicate(
-  row: Pick<PdfMcqRow, "stemEn" | "stemUr">,
-  existing: { id: string; chapterId: string; stemEn: string; stemUr: string | null }[],
-  chapterId: string,
-): DuplicateMatch | null {
-  const stemEn = normalizeStem(row.stemEn);
-  const stemUr = normalizeStem(row.stemUr);
-  if (!stemEn && !stemUr) return null;
-  const ranked = [...existing].sort((a, b) => Number(b.chapterId === chapterId) - Number(a.chapterId === chapterId));
-  for (const item of ranked) {
-    const sameEn = stemEn && normalizeStem(item.stemEn) === stemEn;
-    const sameUr = stemUr && item.stemUr && normalizeStem(item.stemUr) === stemUr;
-    if (sameEn || sameUr) {
-      return { id: item.id, stemEn: item.stemEn, chapterId: item.chapterId };
-    }
-  }
-  return null;
+    .innerJoin(questionTypes, eq(questions.questionTypeId, questionTypes.id))
+    .where(and(...filters));
 }

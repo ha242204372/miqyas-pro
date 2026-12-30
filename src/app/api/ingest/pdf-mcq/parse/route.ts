@@ -1,7 +1,5 @@
-import { eq } from "drizzle-orm";
-import { db } from "@/db";
-import { chapters, curricula, grades, subjects } from "@/db/schema";
 import { error, json, withUser } from "@/lib/http";
+import { headerTextFromExtracted, resolveCatalogNode } from "@/lib/ingest-catalog";
 import { findSubjectDuplicates, matchDuplicate } from "@/lib/pdf-mcq-duplicates";
 import { extractPdfMcqText } from "@/lib/pdf-mcq-extract";
 import { applyAnswerKey, parseAnswerKeyText, parseMcqLines, validatePdfUpload } from "@/lib/pdf-mcq";
@@ -42,22 +40,8 @@ export async function POST(request: Request) {
   const uploadError = validatePdfUpload({ name: file.name, type: file.type, size: file.size }, bytes);
   if (uploadError) return error(uploadError);
 
-  const node = (
-    await db
-      .select({
-        chapterId: chapters.id,
-        subjectId: subjects.id,
-        gradeId: grades.id,
-        curriculumId: curricula.id,
-      })
-      .from(chapters)
-      .innerJoin(subjects, eq(chapters.subjectId, subjects.id))
-      .innerJoin(grades, eq(subjects.gradeId, grades.id))
-      .innerJoin(curricula, eq(grades.curriculumId, curricula.id))
-      .where(eq(chapters.id, chapterId))
-      .limit(1)
-  )[0];
-  if (!node || node.subjectId !== subjectId || node.gradeId !== gradeId || node.curriculumId !== curriculumId) {
+  const node = await resolveCatalogNode({ curriculumId, gradeId, subjectId, chapterId });
+  if (!node) {
     return error("The selected chapter does not belong to that curriculum, class, and subject.");
   }
 
@@ -92,6 +76,7 @@ export async function POST(request: Request) {
   return json({
     engine: extracted.engine,
     pageCount: extracted.pageCount,
+    headerText: headerTextFromExtracted(extracted.text),
     rows: withDuplicates,
     saved: false,
   });

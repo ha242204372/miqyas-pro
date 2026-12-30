@@ -1,9 +1,7 @@
+import { MCQ_MAX, mcqCountInRange } from "@/lib/builder-limits";
 import { error, json, readJson, withUser } from "@/lib/http";
 import { countQuestions, queryQuestions } from "@/lib/questions";
 import type { QuestionDTO } from "@/lib/types";
-
-const MCQ_MIN = 20;
-const MCQ_MAX = 100;
 const PAPER_MAX = { short: 24, long: 10 } as const;
 
 function clampCount(value: unknown, max: number) {
@@ -91,7 +89,7 @@ export async function POST(request: Request) {
     : { mcq: available.mcq, short: available.short, long: available.long };
 
   const requestedMcq = Math.floor(Number(body.counts?.mcq ?? 0));
-  if (!Number.isFinite(requestedMcq) || requestedMcq < MCQ_MIN || requestedMcq > MCQ_MAX) {
+  if (!mcqCountInRange(requestedMcq)) {
     return error("MCQs must be between 20 and 100");
   }
   const limits = {
