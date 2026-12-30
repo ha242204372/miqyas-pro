@@ -134,6 +134,58 @@ bdi {
   overflow: hidden;
 }
 
+.glass-card.paper-card {
+  overflow: visible;
+}
+
+.paper-actions-menu {
+  position: fixed;
+  z-index: 80;
+  width: min(280px, calc(100vw - 16px));
+  padding: 0.4rem;
+  border-radius: 0.9rem;
+  background: var(--th-surface);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.paper-menu-label {
+  margin: 0.35rem 0.55rem 0.15rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--th-text-2);
+}
+
+.paper-menu-item {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: start;
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.65rem;
+  color: var(--th-text);
+  font-size: 0.875rem;
+}
+
+.paper-menu-item:hover,
+.paper-menu-item:focus-visible {
+  background: var(--th-highlight-soft);
+  outline: none;
+}
+
+.paper-menu-divider {
+  height: 1px;
+  margin: 0.4rem 0.4rem 0.15rem;
+  background: var(--th-border);
+}
+
+.paper-menu-danger {
+  color: var(--th-pop-ink);
+}
+
 .glass-sheen {
   pointer-events: none;
   position: absolute;

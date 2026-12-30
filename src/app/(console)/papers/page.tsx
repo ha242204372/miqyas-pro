@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { GlassCard3D } from "@/components/GlassCard3D";
-import { WhatsAppShareButton } from "@/components/WhatsAppShareButton";
+import { PaperActionsMenu } from "@/components/PaperActionsMenu";
 import { downloadResponseFile, readErrorMessage } from "@/lib/download-file";
 import type { PaperDTO } from "@/lib/types";
 
@@ -99,7 +99,7 @@ export default function PapersPage() {
           const paperUrl = `/papers/${p.id}/print`;
           const mockUrl = p.mockExamId ? `/mock/${p.mockExamId}` : null;
           return (
-            <GlassCard3D key={p.id} className="p-4" tilt={false}>
+            <GlassCard3D key={p.id} className="paper-card p-4" tilt={false}>
               <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                 <div>
                   <h2 className="font-semibold text-[var(--th-text)]">{p.title}</h2>
@@ -108,13 +108,10 @@ export default function PapersPage() {
                   </p>
                   <span className={`mt-2 px-2.5 py-0.5 text-xs ${p.status === "published" ? "th-aqua-pill" : "th-pop-pill"}`}>{p.status}</span>
                 </div>
-                <div className="flex flex-wrap gap-2 text-sm">
+                <div className="flex flex-wrap items-center gap-2 text-sm">
                   <Link href={`/builder?paperId=${p.id}`} className="btn-ghost px-3 py-1.5">
                     Open
                   </Link>
-                  <button type="button" onClick={() => duplicate(p.id)} className="btn-ghost px-3 py-1.5">
-                    Duplicate
-                  </button>
                   <button
                     type="button"
                     className="btn-primary px-3 py-1.5"
@@ -122,24 +119,7 @@ export default function PapersPage() {
                   >
                     Download PDF
                   </button>
-                  <button
-                    type="button"
-                    className="btn-ghost px-3 py-1.5"
-                    onClick={() => download(`/api/papers/${p.id}/export/docx?mode=paper&set=A&medium=${p.medium}`, `${p.title}.docx`, "Preparing editable Word…")}
-                  >
-                    Editable Word (.docx)
-                  </button>
-                  <button
-                    type="button"
-                    className="btn-emerald px-3 py-1.5"
-                    onClick={() => download(`/api/papers/${p.id}/export/bundle?omr=${p.showOmrSheet ? "1" : "0"}`, `${p.title}-bundle.zip`, "Preparing Sets A–D bundle…")}
-                  >
-                    Download Full Bundle (Sets A–D + Keys + OMR)
-                  </button>
-                  <a href={`/papers/${p.id}/print`} target="_blank" className="btn-ghost px-3 py-1.5">
-                    Print
-                  </a>
-                  <WhatsAppShareButton
+                  <PaperActionsMenu
                     share={{
                       title: p.title,
                       classLabel: p.headerJson?.classLabel,
@@ -148,13 +128,13 @@ export default function PapersPage() {
                       url: paperUrl,
                       mockUrl,
                     }}
+                    onWord={() => download(`/api/papers/${p.id}/export/docx?mode=paper&set=A&medium=${p.medium}`, `${p.title}.docx`, "Preparing editable Word…")}
+                    onBundle={() => download(`/api/papers/${p.id}/export/bundle?omr=${p.showOmrSheet ? "1" : "0"}`, `${p.title}-bundle.zip`, "Preparing Sets A–D bundle…")}
+                    printHref={`/papers/${p.id}/print`}
+                    onPublish={() => publish(p.id)}
+                    onDuplicate={() => duplicate(p.id)}
+                    onDelete={() => remove(p.id)}
                   />
-                  <button type="button" onClick={() => publish(p.id)} className="btn-emerald px-3 py-1.5">
-                    Publish mock
-                  </button>
-                  <button type="button" onClick={() => remove(p.id)} className="btn-ghost px-3 py-1.5 text-[var(--th-danger)]">
-                    Delete
-                  </button>
                 </div>
               </div>
             </GlassCard3D>
