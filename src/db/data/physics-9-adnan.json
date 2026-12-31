@@ -129,7 +129,7 @@
         {
           "number": 7,
           "stemEn": "Four students measure the diameter of a cylinder with Vernier Callipers. Which of the following readings is correct?",
-          "stemUr": "ورنیئر کیلی پرز کی مدد سے چار طلبہ نے سلنڈر کا ڈایا میٹر ماپا۔ ان میں سے کون سی پیمائش در ہے؟",
+          "stemUr": "ورنیئر کیلی پرز کی مدد سے چار طلبہ نے سلنڈر کا ڈایا میٹر ماپا۔ ان میں سے کون سی پیمائش درست ہے؟",
           "optionsEn": [
             "3.4 cm",
             "3.475 cm",
@@ -1448,7 +1448,7 @@
             "Meter"
           ],
           "optionsUr": [
-            "سکینڈ",
+            "سیکنڈ",
             "ایمپیئر",
             "کنڈ یلا",
             "کیلون"
@@ -2228,7 +2228,7 @@
         {
           "number": 19,
           "stemEn": "A person walks 4 m towards east and then 3 m towards north. The magnitude of his displacement is:",
-          "stemUr": "ایک شخص 4 m مشرق کی طرف اور پھر 3 m شمال کی طرف چلتا ہے۔ اس کے ڈسن کی مقدار ہے:",
+          "stemUr": "ایک شخص 4 m مشرق کی طرف اور پھر 3 m شمال کی طرف چلتا ہے۔ اس کے ڈسپلیسم کی مقدار ہے:",
           "optionsEn": [
             "7 m",
             "1 m",
@@ -2323,7 +2323,7 @@
         {
           "number": 24,
           "stemEn": "If a cyclist has acceleration of 2 m/s² for 5 seconds, the change in velocity of the cyclist is:",
-          "stemUr": "اگر ایک سائیکل سوار کا ایکسلریشن 5 سیکنڈ کے لیے 2 /sm² ہے تو سائیکلسٹ کی ولاسٹی میںن تبدیلی ہوگی:",
+          "stemUr": "اگر ایک سائیکل سوار کا ایکسلریشن 5 سیکنڈ کے لیے 2 /sm² ہے تو سائیکلسٹ کی ولاسٹی میں تبدیلی ہوگی:",
           "optionsEn": [
             "2 m/s",
             "10 m/s",
@@ -2456,7 +2456,7 @@
         {
           "number": 31,
           "stemEn": "A rider is training a horse. Horse moves 60 meters towards right in 3 seconds. Then it turns back and travels 30 meters in 2 seconds. Find its average velocity.",
-          "stemUr": "سکایک گھڑ سوار گھوڑے کو ٹرینگ دے رہا ہے،گھوڑا 3 سکینڈ میں دائیں طرف 60 میٹر حرکت کرتا ہے۔ پھر وہ واپس مڑتا ہے اور 2 یڈ میں 30 میٹر سفر کرتا ہے۔اس کی مجموعی ولاسٹی ن معلوم کریں:",
+          "stemUr": "ایک گھڑ سوار گھوڑے کو ٹرینگ دے رہا ہے،گھوڑا 3 سیکنڈ میں دائیں طرف 60 میٹر حرکت کرتا ہے۔ پھر وہ واپس مڑتا ہے اور 2 سیکنڈ میں 30 میٹر سفر کرتا ہے۔اس کی مجموعی ولاسٹی معلوم کریں:",
           "optionsEn": [
             "6 m/s",
             "18 m/s",
@@ -2703,7 +2703,7 @@
         {
           "number": 44,
           "stemEn": "In 5s a car accelerates so that its velocity increases by 20 m/s. The acceleration is:",
-          "stemUr": "یکسل5 سکینڈ میں ایک کار اتنی تیز ہوتی ہے کہ اس کی رفتار 20 m/s بڑھ جاتی ہے۔اسکا اریشن ہوگا:",
+          "stemUr": "5 سیکنڈ میں ایک کار اتنی تیز ہوتی ہے کہ اس کی رفتار 20 m/s بڑھ جاتی ہے۔اسکا ایکسلریشن ہوگا:",
           "optionsEn": [
             "0.25 m/s²",
             "4 m/s²",
@@ -2760,7 +2760,7 @@
         {
           "number": 47,
           "stemEn": "A ball is thrown vertically upward with a velocity of 20 m s⁻¹ . The time to reach the highest point is:",
-          "stemUr": "ایک گیند کو 20 m s⁻¹ کی ولاسٹی سے عمودااً اوپر پھینکا جاتا ہے۔ سب سے اونچے نقطے تک پہنچنے کا و ہے:",
+          "stemUr": "ایک گیند کو 20 m s⁻¹ کی ولاسٹی سے عمودااً اوپر پھینکا جاتا ہے۔ سب سے اونچے نقطے تک پہنچنے کا وقت ہے:",
           "optionsEn": [
             "20 s",
             "0.5 s",
@@ -2969,7 +2969,7 @@
         {
           "number": 58,
           "stemEn": "A car moving at 20 m s⁻¹ stops after covering 40 m with uniform deceleration. Its acceleration is:",
-          "stemUr": "یکسل20 m s⁻¹ سے چلتی کار یکساں ڈیسلریشن سے 40 m طے کر کے رک جاتی ہے۔ اس کا اریشن ہے:",
+          "stemUr": "20 m s⁻¹ سے چلتی کار یکساں ڈیسلریشن سے 40 m طے کر کے رک جاتی ہے۔ اس کا ایکسلریشن ہے:",
           "optionsEn": [
             "−10 m s⁻²",
             "−5 m s⁻²",
@@ -2988,7 +2988,7 @@
         {
           "number": 59,
           "stemEn": "A girl walks 3 km towards west and 4 km towards south. What is the magnitude of her total distance and displacement respectively?",
-          "stemUr": "پلیسمنٹایک لڑکی مغرب کی طرف 3 کلومیٹر اور جنوب کی طرف 4 کلومیٹر چلتی ہے۔ بالترتیب اس کے کل فاصلے اور ڈس کی عددی قیمت کیا ہوگی؟",
+          "stemUr": "ایک لڑکی مغرب کی طرف 3 کلومیٹر اور جنوب کی طرف 4 کلومیٹر چلتی ہے۔ بالترتیب اس کے کل فاصلے اور ڈس پلیسمنٹ کی عددی قیمت کیا ہوگی؟",
           "optionsEn": [
             "7 km, 7 km",
             "1km, 7 km",
@@ -3102,7 +3102,7 @@
         {
           "number": 65,
           "stemEn": "The speed of a car increases as 0, 8, 16, 24, 32 and 40 m s⁻¹ after every one second. Its acceleration is:",
-          "stemUr": "یکسلایک کار کی سپیڈ ہر ایک سیکنڈ بعد 0، 8، 16، 24، 32 اور 40 m s⁻¹ ہو جاتی ہے۔ اس کا اریشن ہے:",
+          "stemUr": "ایک کار کی سپیڈ ہر ایک سیکنڈ بعد 0، 8، 16، 24، 32 اور 40 m s⁻¹ ہو جاتی ہے۔ اس کا ایکسلریشن ہے:",
           "optionsEn": [
             "40 m s⁻²",
             "4 m s⁻²",
@@ -3226,7 +3226,7 @@
           "optionsUr": [
             "میٹر",
             "سیکنڈ",
-            "میٹر فی سکینڈ",
+            "میٹر فی سیکنڈ",
             "میٹر فی مربع سیکنڈ"
           ],
           "answer": "C",
@@ -3235,7 +3235,7 @@
         {
           "number": 72,
           "stemEn": "A car moves with a constant speed of 20 m s⁻¹ for 5 s. The distance covered, found from the area under its speed-time graph, is:",
-          "stemUr": "ایک کار 5 s تک 20 m s⁻¹ کی مستقل سپیڈ سے حرکت کرتی ہے۔ اس کے سپیڈ-و گراف کے نیچے کے رقبے سے طے کردہ فاصلہ ہے:",
+          "stemUr": "ایک کار 5 s تک 20 m s⁻¹ کی مستقل سپیڈ سے حرکت کرتی ہے۔ اس کے سپیڈ-وقت گراف کے نیچے کے رقبے سے طے کردہ فاصلہ ہے:",
           "optionsEn": [
             "4 m",
             "25 m",
@@ -3406,7 +3406,7 @@
         {
           "number": 81,
           "stemEn": "A car moves with an average speed of 72 km h⁻¹ . The time taken to cover 360 km is:",
-          "stemUr": "ایک کار 72 km h⁻¹ کی اوسط سپیڈ سے حرکت کرتی ہے۔ 360 km طے کرنے میں لگنے والا و ہے:",
+          "stemUr": "ایک کار 72 km h⁻¹ کی اوسط سپیڈ سے حرکت کرتی ہے۔ 360 km طے کرنے میں لگنے والا وقت ہے:",
           "optionsEn": [
             "3 h",
             "4 h",
@@ -3463,7 +3463,7 @@
         {
           "number": 84,
           "stemEn": "A plane starts from rest and attains a velocity of 252 km h⁻¹ in 20 s. Its average acceleration is:",
-          "stemUr": "یکسلایک جہاز سکون سے چل کر 20 s میں 252 km h⁻¹ کی ولاسٹی حاصل کرتا ہے۔ اس کا اوسط اریشن ہے:",
+          "stemUr": "ایک جہاز سکون سے چل کر 20 s میں 252 km h⁻¹ کی ولاسٹی حاصل کرتا ہے۔ اس کا اوسط ایکسلریشن ہے:",
           "optionsEn": [
             "3.5 m s⁻²",
             "12.6 m s⁻²",
@@ -3852,7 +3852,7 @@
         {
           "number": 4,
           "stemEn": "A lubricant is usually introduced between two surfaces to decrease friction. The lubricant:",
-          "stemUr": "چکندو سطحوں کے درمیان فرکشن کم کرنے کے لیے عام طور پر ایک چکنا کرنے والا مادہ ڈالا جاتا ہے۔ یہ ا کرنے والا مادہ:",
+          "stemUr": "دو سطحوں کے درمیان فرکشن کم کرنے کے لیے عام طور پر ایک چکنا کرنے والا مادہ ڈالا جاتا ہے۔ یہ چکنا کرنے والا مادہ:",
           "optionsEn": [
             "decreases temperature",
             "acts as ball bearings",
@@ -4042,7 +4042,7 @@
         {
           "number": 14,
           "stemEn": "The space around a mass in which another mass experiences a force due to gravitational attraction is called:",
-          "stemUr": "کسی ماس کے گرد وہ جگہ جہاں دوسری ماس کششِ کی وجہ سے فورس محسوس کرتی ہےن کہلاتی ہے:",
+          "stemUr": "کسی ماس کے گرد وہ جگہ جہاں دوسری ماس کششِ ثقل کی وجہ سے فورس محسوس کرتی ہے کہلاتی ہے:",
           "optionsEn": [
             "magnetic field",
             "electric field",
@@ -4156,7 +4156,7 @@
         {
           "number": 20,
           "stemEn": "The gravitational force acting on unit mass is called:",
-          "stemUr": "یونٹ ماس پر عمل کرنے والی گریویٹیسشنل فورس (کششِ ثقل) کو کیا کہتے ہیں:",
+          "stemUr": "یونٹ ماس پر عمل کرنے والی گریویٹیشنل فورس (کششِ ثقل) کو کیا کہتے ہیں:",
           "optionsEn": [
             "Electric field strength",
             "Gravitational field strength",
@@ -4175,7 +4175,7 @@
         {
           "number": 21,
           "stemEn": "The force required to increase the velocity of an 800 kg car from 10 m s⁻¹ to 30 m s⁻¹ in 10 s is:",
-          "stemUr": "800 kg کی کار کی ولاسٹی 10 s میں 10 m s⁻¹ سے 30 m s⁻¹ ٹیشنلٹیشنل کے لیے درکار فورس ہے:",
+          "stemUr": "800 kg کی کار کی ولاسٹی 10 s میں 10 m s⁻¹ سے 30 m s⁻¹ تک بڑھانے کے لیے درکار فورس ہے:",
           "optionsEn": [
             "800 N",
             "2400 N",
@@ -4355,7 +4355,7 @@
           ],
           "optionsUr": [
             "فیلڈ فورس",
-            "کششِ کی فورس ثقل",
+            "کششِ ثقل کی فورس",
             "کنٹیکٹ فورس",
             "نیوکلیئر فورس"
           ],
@@ -4375,7 +4375,7 @@
           "optionsUr": [
             "ہڈیاں پالش شدہ ہوتی ہیں",
             "جوڑوں میں بال بیئرنگز ہوتے ہیں",
-            "ٹن ہمارے جسم میں قدرتی لُبریکیگ فلوئڈ ہوتا ہے",
+            "ہمارے جسم میں قدرتی لُبریکیٹنگ فلوئڈ ہوتا ہے",
             "ہڈیاں کبھی ایک دوسرے کو نہیں چھوتیں"
           ],
           "answer": "C",
@@ -4716,7 +4716,7 @@
           ],
           "optionsUr": [
             "یہ اس کا وزن کم کر دیتا ہے",
-            "سٹن اس کا بڑا سطحی رقبہ ہوا کی ریزس بڑھا دیتا ہے",
+            "اس کا بڑا سطحی رقبہ ہوا کی ریزسٹنس بڑھا دیتا ہے",
             "یہ کششِ کم کر دیتا ہے ثقل",
             "یہ اس کی ماس بڑھا دیتا ہے"
           ],
@@ -5163,7 +5163,7 @@
         {
           "number": 73,
           "stemEn": "The constant velocity attained by a falling object when air resistance balances its weight is called:",
-          "stemUr": "گرتے ہوئے جسم کی وہ مستقل ولاسٹی جو ہوا کی ریزسس کے اس کے وزن کو متوازن کرنے پرن حاصل ہوتی ہے کہلاتی ہے:",
+          "stemUr": "گرتے ہوئے جسم کی وہ مستقل ولاسٹی جو ہوا کی ریزسٹنس کے اس کے وزن کو متوازن کرنے پر حاصل ہوتی ہے کہلاتی ہے:",
           "optionsEn": [
             "initial velocity",
             "terminal velocity",
@@ -5201,7 +5201,7 @@
         {
           "number": 75,
           "stemEn": "The value of acceleration produced by a 20 N force in a mass of 8 kg is:",
-          "stemUr": "ایک 8kg ماس والے جسم میں 20 نیوٹن فورس سے پیدا ہونے والے ایکسلریشن کی قیمتن ہے۔",
+          "stemUr": "ایک 8kg ماس والے جسم میں 20 نیوٹن فورس سے پیدا ہونے والے ایکسلریشن کی قیمت ہے۔",
           "optionsEn": [
             "2.5 ms⁻²",
             "3.5 ms⁻²",
@@ -5268,7 +5268,7 @@
           "optionsUr": [
             "کونٹیکٹ فورس",
             "نان-کونٹیکٹ فورس",
-            "گریوی فورس ٹیشنل",
+            "گریوی ٹیشنل فورس",
             "الیکٹرومیگنیٹک فورس"
           ],
           "answer": "A",
@@ -5353,7 +5353,7 @@
         {
           "number": 83,
           "stemEn": "The product F × Δ t is called:",
-          "stemUr": "کا حاصل ضرب کہلاتا ہے۔ tF ن",
+          "stemUr": "کا حاصل ضرب کہلاتا ہے۔ tF",
           "optionsEn": [
             "Impulse",
             "Momentum",
@@ -5638,7 +5638,7 @@
         {
           "number": 98,
           "stemEn": "How is gravitational field strength (g) defined?",
-          "stemUr": "گریویٹیسشنل فیلڈ سٹرینتھ )g( کی تعریف کیسے کی جاتی ہے؟",
+          "stemUr": "گریویٹیشنل فیلڈ سٹرینتھ )g( کی تعریف کیسے کی جاتی ہے؟",
           "optionsEn": [
             "Mass per unit area",
             "Gravitational force acting on unit mass",
@@ -6293,7 +6293,7 @@
         {
           "number": 32,
           "stemEn": "A metre stick pinned at one end has a perpendicular force of 18 N at its free end (1 m). A perpendicular opposing force of 30 N must act from the pinned end at a distance of:",
-          "stemUr": "ِپِنایک سرے سے ِپِن شدہ میٹر سٹک کے آزاد سرے 1( )m پر 18 N کی عمودی فورس لگی ہے۔ مخالف سمت میں 30 N کی عمودی فورس کو شدہ سرے سے کتنے فاصلے پر عمل کرنا چاہیے:",
+          "stemUr": "ایک سرے سے پِن شدہ میٹر سٹک کے آزاد سرے 1( )m پر 18 N کی عمودی فورس لگی ہے۔ مخالف سمت میں 30 N کی عمودی فورس کو ِپِن شدہ سرے سے کتنے فاصلے پر عمل کرنا چاہیے:",
           "optionsEn": [
             "0.3 m",
             "0.6 m",
@@ -6597,7 +6597,7 @@
         {
           "number": 49,
           "stemEn": "A parachutist of mass 80 kg descends with constant velocity. The air resistance on him is (g = 10 m s⁻² ):",
-          "stemUr": "80 kg ماس کا پیرا شوٹر مستقل ولاسٹی سے نیچے اترتا ہے۔ اس پر ہوا کی ریزسٹنس ہے =( g m s⁻² :)10",
+          "stemUr": "80 kg ماس کا پیرا شوٹر مستقل ولاسٹی سے نیچے اترتا ہے۔ اس پر ہوا کی ریزسٹنس ہے =( g m s⁻² :)210",
           "optionsEn": [
             "80 N",
             "0 N",
@@ -6909,7 +6909,7 @@
             "torque"
           ],
           "optionsUr": [
-            "سینٹری فورس پیٹل",
+            "سینٹری پیٹل فورس",
             "فرکشن کی فورس",
             "کپل",
             "ٹارک"
@@ -7082,7 +7082,7 @@
           "optionsUr": [
             "جزوی فورس",
             "حاصل فورس",
-            "سینٹری فورس پیٹل",
+            "سینٹری پیٹل فورس",
             "نارمل فورس"
           ],
           "answer": "B",
@@ -7281,7 +7281,7 @@
         {
           "number": 85,
           "stemEn": "A 150 g stone tied to a 1.2 m string is whirled at 8 m s⁻¹ in a horizontal circle. The centripetal force is:",
-          "stemUr": "1.2 m دھاگے سے بندھا 150 g کا پتھر 8 m s⁻¹ کی سپیڈ سے افقی دائرے میں گھمایا جاتا ہے۔ سینٹری فورس ہے:",
+          "stemUr": "1.2 m دھاگے سے بندھا 150 g کا پتھر 8 m s⁻¹ کی سپیڈ سے افقی دائرے میں گھمایا جاتا ہے۔ سینٹری پیٹل فورس ہے:",
           "optionsEn": [
             "1 N",
             "80 N",
@@ -7442,7 +7442,7 @@
         {
           "number": 7,
           "stemEn": "A body of mass 2 kg is raised to a height of 5 m. Its gain in potential energy is (g = 10 m s⁻² ):",
-          "stemUr": "2 kg ماس کا جسم 5 m بلندی تک اٹھایا جاتا ہے۔ اس کی پوٹینشل انرجی میں اضافہ ہے (g = 10 m s⁻²)",
+          "stemUr": "2 kg ماس کا جسم 5 m بلندی تک اٹھایا جاتا ہے۔ اس کی پوٹینشل انرجی میں اضافہ ہے g( m s⁻² 10 :)2=",
           "optionsEn": [
             "10 J",
             "50 J",
@@ -7537,7 +7537,7 @@
         {
           "number": 12,
           "stemEn": "A body falls freely from height h. At a height x above the ground, its kinetic energy is (air resistance negligible):",
-          "stemUr": "سایک جسم بلندی h سے آزادانہ گرتا ہے۔ زمین سے x بلندی پر اس کی کائنیٹک انرجی ہے (ہوا کی ریزس نظرانداز:) ٹن",
+          "stemUr": "ایک جسم بلندی h سے آزادانہ گرتا ہے۔ زمین سے x بلندی پر اس کی کائنیٹک انرجی ہے (ہوا کی ریزسٹنس نظرانداز:)",
           "optionsEn": [
             "mg(h − x)",
             "mgx",
@@ -7556,7 +7556,7 @@
         {
           "number": 13,
           "stemEn": "If the height of a body above the ground is doubled, its gravitational potential energy becomes:",
-          "stemUr": "اگر زمین سے کسی جسم کی بلندی دگنی کر دی جائے تو اس کی گریوییل پویل انرجی ہو جاتی ہے:",
+          "stemUr": "اگر زمین سے کسی جسم کی بلندی دگنی کر دی جائے تو اس کی گریوییل پوینشل انرجی ہو جاتی ہے:",
           "optionsEn": [
             "four times",
             "half",
@@ -7632,7 +7632,7 @@
         {
           "number": 17,
           "stemEn": "The average efficiency of diesel engine:",
-          "stemUr": "ڈیزل انجن کی اوسط ایفی سشینسی:",
+          "stemUr": "ڈیزل انجن کی اوسط ایفی شینسی:",
           "optionsEn": [
             "15",
             "85",
@@ -7898,7 +7898,7 @@
         {
           "number": 31,
           "stemEn": "A truck of mass 3000 kg moves with a velocity of 15 m s⁻¹ . Its kinetic energy is:",
-          "stemUr": "3000 kg ماس کا ٹرک 15 m s⁻¹ کی ولاسٹی سے حرکت کر رہا ہے۔ اس کی کا انرجی ہے:",
+          "stemUr": "3000 kg ماس کا ٹرک 15 m s⁻¹ کی ولاسٹی سے حرکت کر رہا ہے۔ اس کی کائنیٹک انرجی ہے:",
           "optionsEn": [
             "675 kJ",
             "45 kJ",
@@ -7955,7 +7955,7 @@
         {
           "number": 35,
           "stemEn": "80% is efficiency of:",
-          "stemUr": "80 فی صدایفی سشینسی ہے۔",
+          "stemUr": "80 فی صدایفی شینسی ہے۔",
           "optionsEn": [
             "Petrol engine",
             "Bicycle",
@@ -7993,7 +7993,7 @@
         {
           "number": 37,
           "stemEn": "To find the kinetic energy of a moving body, an opposing force is applied to stop it. The kinetic energy equals:",
-          "stemUr": "ئنیٹکمتحرک جسم کی کائنیٹک انرجی معلوم کرنے کے لیے اسے روکنے کو مخالف فورس لگائی جاتی ہے۔ کا انرجی برابر ہوتی ہے:",
+          "stemUr": "متحرک جسم کی کائنیٹک انرجی معلوم کرنے کے لیے اسے روکنے کو مخالف فورس لگائی جاتی ہے۔ کائنیٹک انرجی برابر ہوتی ہے:",
           "optionsEn": [
             "the opposing force only",
             "the work done by the opposing force",
@@ -8392,7 +8392,7 @@
         {
           "number": 58,
           "stemEn": "James watt is...... engineer.",
-          "stemUr": "یمز واٹ...... انجینئر ہے۔",
+          "stemUr": "جیمز واٹ...... انجینئر ہے۔",
           "optionsEn": [
             "Scottish",
             "Arabic",
@@ -8791,7 +8791,7 @@
         {
           "number": 79,
           "stemEn": "A body of mass 50 kg is raised to a height of 3 m, its potential energy will be:",
-          "stemUr": "ایک 50 کلوگرام ماس والے جس کو 3 میٹرکی بلندی تک اٹھایا گیا ہے اس کی پوٹیشنل انرجین ہوگی۔",
+          "stemUr": "ایک 50 کلوگرام ماس والے جس کو 3 میٹرکی بلندی تک اٹھایا گیا ہے اس کی پوٹیشنل انرجی ہوگی۔",
           "optionsEn": [
             "1200 J",
             "1300 J",
@@ -8867,7 +8867,7 @@
         {
           "number": 83,
           "stemEn": "A motor takes 2000 W of power and gives 1500 W of useful power. Its efficiency is:",
-          "stemUr": "ایک موٹر 2000 W پاور لیتی ہے اور 1500 W مفید پاور دیتی ہے۔ اس کی ایفیشیسی ہے:",
+          "stemUr": "ایک موٹر 2000 W پاور لیتی ہے اور 1500 W مفید پاور دیتی ہے۔ اس کی ایفیشینسی ہے:",
           "optionsEn": [
             "133%",
             "25%",
@@ -8981,7 +8981,7 @@
         {
           "number": 89,
           "stemEn": "The average efficiency of bicycle is:",
-          "stemUr": "بائیکل کی اوسط ایفی سشینسی ہے۔",
+          "stemUr": "بائیکل کی اوسط ایفی شینسی ہے۔",
           "optionsEn": [
             "35%",
             "25%",
@@ -9076,7 +9076,7 @@
         {
           "number": 94,
           "stemEn": "A weight lifter of power 1960 watt lifts a load of mass M from the ground to a height of 2m in 3 seconds. M is:",
-          "stemUr": "تکپاور 1960 واٹ کا وزن اٹھانے والا ماس M کا بوجھ زمین سے 3 سکینڈ میں 2 میٹر کی بلندی اٹھاتا ہے، M ہے:",
+          "stemUr": "پاور 1960 واٹ کا وزن اٹھانے والا ماس M کا بوجھ زمین سے 3 سیکنڈ میں 2 میٹر کی بلندی تک اٹھاتا ہے، M ہے:",
           "optionsEn": [
             "100 kg",
             "200 kg",
@@ -9275,7 +9275,7 @@
         {
           "number": 4,
           "stemEn": "A wire is stretched by a weight w. If the diameter of the wire is reduced to half of its previous value, the extension will become:",
-          "stemUr": "ایک تار کو وزن W لٹکا کر کھینچا گیا ہے۔ اگر تار کا ڈایا میٹر پہلے سے آدھا کر دیا جائے تو اس کین لمبائی میں اضافہ ہوگا:",
+          "stemUr": "ایک تار کو وزن W لٹکا کر کھینچا گیا ہے۔ اگر تار کا ڈایا میٹر پہلے سے آدھا کر دیا جائے تو اس کی لمبائی میں اضافہ ہوگا:",
           "optionsEn": [
             "one half",
             "double",
@@ -9362,7 +9362,7 @@
             "بحالی فورس",
             "فرکشن کی فورس",
             "بگاڑ پیدا کرنے والی فورس",
-            "سینٹری فورس پیٹل"
+            "سینٹری پیٹل فورس"
           ],
           "answer": "C",
           "page": 1
@@ -9617,7 +9617,7 @@
         {
           "number": 22,
           "stemEn": "The property of a material due to which it restores its original size and shape after removal of the deforming force is:",
-          "stemUr": "مادے کی وہ خاصیت جس کی وجہ سے بگاڑ پیدا کرنے والی فورس ہٹانے پر وہ اپنی اصل جسا اور شکل میں واپس آ جائے کہلاتی ہے:",
+          "stemUr": "مادے کی وہ خاصیت جس کی وجہ سے بگاڑ پیدا کرنے والی فورس ہٹانے پر وہ اپنی اصل جسامت اور شکل میں واپس آ جائے کہلاتی ہے:",
           "optionsEn": [
             "elasticity",
             "density",
@@ -9997,7 +9997,7 @@
         {
           "number": 42,
           "stemEn": "What is the spring constant of a spring that requires a force of 20N to extends by 0.1m?",
-          "stemUr": "سپر کاسپرنگ کانسٹنٹ کیا ہے جس کو 0.1mتک پھیلانے کے لیے 20Nکی فورس درکار ہوتی ہے؟",
+          "stemUr": "سپرنگ کاسپرنگ کانسٹنٹ کیا ہے جس کو 0.1mتک پھیلانے کے لیے 20Nکی فورس درکار ہوتی ہے؟",
           "optionsEn": [
             "200N/m",
             "100N/m",
@@ -10130,7 +10130,7 @@
         {
           "number": 49,
           "stemEn": "What is the force applied to a spring that extends by 0.3m if its spring constant is¹⁰⁰ N/m ?",
-          "stemUr": "سپر پر کیا فورس استعمال ہوتی ہے جو 0.3mتک پھیلی ہوتی ہے اگر اس کاسپرنگ کانسٹنٹ 100N/mہے؟",
+          "stemUr": "سپرنگ پر کیا فورس استعمال ہوتی ہے جو 0.3mتک پھیلی ہوتی ہے اگر اس کاسپرنگ کانسٹنٹ 100N/mہے؟",
           "optionsEn": [
             "10N",
             "20N",
@@ -11023,7 +11023,7 @@
         {
           "number": 96,
           "stemEn": "A mass of 2 kg is hung by spring, which displaces it through 5 cm. the spring constant is:",
-          "stemUr": "2 کلو گرام کا ایک ماس سپرنگ کے ذریعے لٹکایا جاتا ہے جو اسے 5 سینٹی میٹر پرے ہٹا دیا جاتا ہے، تو سپر کونسٹنٹ ہوگا:",
+          "stemUr": "2 کلو گرام کا ایک ماس سپرنگ کے ذریعے لٹکایا جاتا ہے جو اسے 5 سینٹی میٹر پرے ہٹا دیا جاتا ہے، تو سپرنگ کونسٹنٹ ہوگا:",
           "optionsEn": [
             "400 N/m",
             "40 N/m",
@@ -11088,8 +11088,8 @@
             "density of liquid increases"
           ],
           "optionsUr": [
-            "بو میں پریشر کم ہو جاتا ہے تل",
-            "بو میں پریشر بڑھ جاتا ہے تل",
+            "بوتل میں پریشر کم ہو جاتا ہے",
+            "بوتل میں پریشر بڑھ جاتا ہے",
             "ٹمپریچر صفر ہو جاتا ہے",
             "مائع کی ڈینسٹی بڑھ جاتی ہے"
           ],
@@ -11231,7 +11231,7 @@
           ],
           "optionsUr": [
             "یہ زیادہ پھیلاؤ کی صلاحیت رکھتی ہے",
-            "ن اس کا نقطہ اجماد )C112( بہت نیچا ہے",
+            "اس کا نقطہ انجماد )C112( بہت نیچا ہے",
             "یہ شیشے کی ٹیوب کو گیلا کرتی ہے",
             "اس کا پھیلاؤ خطی ہے"
           ],
@@ -11697,7 +11697,7 @@
         {
           "number": 31,
           "stemEn": "The Celsius scale is also known as:",
-          "stemUr": "س اسکیل کو یہ بھی کہا جاتا ہے:",
+          "stemUr": "سیلسیس اسکیل کو یہ بھی کہا جاتا ہے:",
           "optionsEn": [
             "absolute scale",
             "centigrade scale",
@@ -11953,9 +11953,9 @@
           ],
           "optionsUr": [
             "کیلون",
-            "میٹر فی سکینڈ",
+            "میٹر فی سیکنڈ",
             "جول",
-            "جول فی سکینڈ"
+            "جول فی سیکنڈ"
           ],
           "answer": "C",
           "page": 3
@@ -12020,7 +12020,7 @@
         {
           "number": 48,
           "stemEn": "Potential energy is associated with molecules because of their:",
-          "stemUr": "مالیکیولز کے ساتھ پوٹینسشل انرجی وابستہ ہوتی ہے ان کی:",
+          "stemUr": "مالیکیولز کے ساتھ پوٹینشل انرجی وابستہ ہوتی ہے ان کی:",
           "optionsEn": [
             "random motion",
             "vibration",
@@ -12058,7 +12058,7 @@
         {
           "number": 50,
           "stemEn": "The sum of kinetic and potential energy of the molecules of object is called ......:",
-          "stemUr": "مالیکیولز کی کائنیٹک اور پوٹینسشل انرجی کا مجموعہ ...... کہلاتا ہے:",
+          "stemUr": "مالیکیولز کی کائنیٹک اور پوٹینشل انرجی کا مجموعہ ...... کہلاتا ہے:",
           "optionsEn": [
             "Internal energy",
             "Thermal energy",
@@ -12077,7 +12077,7 @@
         {
           "number": 51,
           "stemEn": "On the Celsius scale, the space between the two fixed points is divided into:",
-          "stemUr": "س اسکیل پر دونوں معین نقاط کے درمیانی فاصلے کو تقسیم کیا جاتا ہے:",
+          "stemUr": "سیلسیس اسکیل پر دونوں معین نقاط کے درمیانی فاصلے کو تقسیم کیا جاتا ہے:",
           "optionsEn": [
             "100 equal parts",
             "180 equal parts",
@@ -12248,7 +12248,7 @@
         {
           "number": 60,
           "stemEn": "In Celsius scale difference between two fixed point value is ......:",
-          "stemUr": "س پیمانے میں دو فکسڈ پوائنٹ ویلیو کے درمیان فرق...... ہے۔",
+          "stemUr": "سیلسیس پیمانے میں دو فکسڈ پوائنٹ ویلیو کے درمیان فرق...... ہے۔",
           "optionsEn": [
             "100",
             "10",
@@ -12457,7 +12457,7 @@
         {
           "number": 71,
           "stemEn": "In Celsius scale the fixed point divided hundred equal parts each part is known as......:",
-          "stemUr": "س سکیل میں فکسڈ پوائنٹ کو 100 برابر حصوں میں تقسیم کیا جاتا ہے ہر حصے کو کہا جاتا ہے:",
+          "stemUr": "سیلسیس سکیل میں فکسڈ پوائنٹ کو 100 برابر حصوں میں تقسیم کیا جاتا ہے ہر حصے کو کہا جاتا ہے:",
           "optionsEn": [
             "1 °K",
             "2°C",
@@ -12742,7 +12742,7 @@
         {
           "number": 86,
           "stemEn": "Conversion of Celsius to Fahrenheit Scale is done by formula:",
-          "stemUr": "س کی فارن ہائیٹ سکیل میں تبدیلی کا فارمولا ہے:",
+          "stemUr": "سیلسیس کی فارن ہائیٹ سکیل میں تبدیلی کا فارمولا ہے:",
           "optionsEn": [
             "TF = 9/5 TC + 32",
             "TF = 5/9 (TC −32)",
@@ -12780,7 +12780,7 @@
         {
           "number": 88,
           "stemEn": "In a thermocouple, the greater the difference of temperatures between the junctions, the voltage produced is:",
-          "stemUr": "تھرمو کپل میں جنکسشنز کے درمیان ٹمپریچر کا فرق جتنا زیادہ ہو، پیدا ہونے والا وولٹیج ہوتا ہے:",
+          "stemUr": "تھرمو کپل میں جنکشنز کے درمیان ٹمپریچر کا فرق جتنا زیادہ ہو، پیدا ہونے والا وولٹیج ہوتا ہے:",
           "optionsEn": [
             "greater",
             "smaller",
@@ -12979,7 +12979,7 @@
         {
           "number": 9,
           "stemEn": "How many types of magnets?",
-          "stemUr": "نیٹ کی کتنی اقسام ہیں:",
+          "stemUr": "میگنیٹ کی کتنی اقسام ہیں:",
           "optionsEn": [
             "One",
             "Two",
@@ -13093,7 +13093,7 @@
         {
           "number": 15,
           "stemEn": "When a compass is brought near the N-pole of a bar magnet, the N-pole of the compass needle points:",
-          "stemUr": "جب قطب نما کو بار میگنٹ کے شمالی قطب کے قریب لایا جائے تو سوئی کا شمالی قطب اشارہ کرتانن ہے:",
+          "stemUr": "جب قطب نما کو بار میگنٹ کے شمالی قطب کے قریب لایا جائے تو سوئی کا شمالی قطب اشارہ کرتا ہے:",
           "optionsEn": [
             "towards the N-pole of the magnet",
             "away from the N-pole of the magnet",
@@ -13112,7 +13112,7 @@
         {
           "number": 16,
           "stemEn": "The levitation electromagnets of a maglev train:",
-          "stemUr": "یگلیو ٹرین کے معلق کرنے والے الیکٹرو میگنیٹ:",
+          "stemUr": "میگلیو ٹرین کے معلق کرنے والے الیکٹرو میگنیٹ:",
           "optionsEn": [
             "push the train forward",
             "stop the train",
@@ -13454,7 +13454,7 @@
         {
           "number": 34,
           "stemEn": "To magnetise a steel bar with a solenoid, the current passed through the solenoid is:",
-          "stemUr": "فولاد کی سلاخ کو سولینائیڈ سے میگنیٹ بنانے کے لیے سولینائیڈ میں گزارا جانے والا کرنٹ ہوتان ہے:",
+          "stemUr": "فولاد کی سلاخ کو سولینائیڈ سے میگنیٹ بنانے کے لیے سولینائیڈ میں گزارا جانے والا کرنٹ ہوتا ہے:",
           "optionsEn": [
             "alternating current",
             "direct current",
@@ -13473,7 +13473,7 @@
         {
           "number": 35,
           "stemEn": "The real test to identify a magnet is:",
-          "stemUr": "نیٹ کی پہچان کا اصل امتحان ہے:",
+          "stemUr": "میگنیٹ کی پہچان کا اصل امتحان ہے:",
           "optionsEn": [
             "attraction",
             "repulsion",
@@ -13671,7 +13671,7 @@
             "magnetic force"
           ],
           "optionsUr": [
-            "کششِ کی فورس ثقل",
+            "کششِ ثقل کی فورس",
             "فرکشن کی فورس",
             "ہوا کا پریشر",
             "میگنیٹک فورس"
@@ -13796,7 +13796,7 @@
         {
           "number": 52,
           "stemEn": "In the medical field ...... magnets are used to remove iron splinters from the eyes:",
-          "stemUr": "میڈیکل کے شعبے میں ....... میگنیس کو آنکھوں سے لوہے کے ذرات نکالنے کےلیے استعمال کیا جاتا ہے:",
+          "stemUr": "میڈیکل کے شعبے میں ....... میگنیٹس کو آنکھوں سے لوہے کے ذرات نکالنے کےلیے استعمال کیا جاتا ہے:",
           "optionsEn": [
             "Permanent magnets",
             "Electromagnets",
@@ -13824,7 +13824,7 @@
           ],
           "optionsUr": [
             "تانبے کی تار",
-            "شیشے کی بو تل",
+            "شیشے کی بوتل",
             "پلاسٹک کی کنگھی",
             "نکل کی انگوٹھی"
           ],
@@ -13872,7 +13872,7 @@
         {
           "number": 56,
           "stemEn": "Maglev stands for:",
-          "stemUr": "یگلیو سے مراد ہے:",
+          "stemUr": "میگلیو سے مراد ہے:",
           "optionsEn": [
             "magnetic level",
             "magnetic lever",
@@ -13900,7 +13900,7 @@
           ],
           "optionsUr": [
             "گرم ہونے پر میگنیٹزم کھو دیتا ہے",
-            "منٹ ایکسٹرنل فیلڈ کو ہٹانے پر یگیزم کھو دیتا ہے",
+            "ایکسٹرنل فیلڈ کو ہٹانے پر میگنیٹزم کھو دیتا ہے",
             "میگنیٹزم کو ہمیشہ برقرار رکھتاہے",
             "میگنیٹزم کبھی نہیں کھوتا"
           ],
@@ -14043,7 +14043,7 @@
         {
           "number": 65,
           "stemEn": "A chain of iron nails hanging from a magnet collapses when the top nail is pulled away because the magnetism in iron is:",
-          "stemUr": "ینیٹ سے لٹکی لوہے کی کیلوں کی زنجیر اوپر والی کیل ہٹانے پر گر جاتی ہے کیونکہ لوہے میں زم: ٹ ن",
+          "stemUr": "میگنیٹ سے لٹکی لوہے کی کیلوں کی زنجیر اوپر والی کیل ہٹانے پر گر جاتی ہے کیونکہ لوہے میں میگنیٹزم:",
           "optionsEn": [
             "permanent",
             "temporary",
@@ -14195,7 +14195,7 @@
         {
           "number": 73,
           "stemEn": "Steel nails remain attached to each other for some time after removal from a magnet because the induced magnetism in steel is:",
-          "stemUr": "میگینیٹ سے ہٹانے کے بعد فولاد کی کیلیں کچھ دیر ایک دوسرے سے چپکی رہتی ہیں کیونکہ فولاد میں امالی زم: ٹ ن",
+          "stemUr": "میگنیٹ سے ہٹانے کے بعد فولاد کی کیلیں کچھ دیر ایک دوسرے سے چپکی رہتی ہیں کیونکہ فولاد میں امالی میگنیٹزم:",
           "optionsEn": [
             "temporary",
             "zero",
@@ -14613,7 +14613,7 @@
         {
           "number": 95,
           "stemEn": "Magnetism is a force that acts:",
-          "stemUr": "نیٹزم ایک ایسی فورس ہے جو عمل کرتی ہے:",
+          "stemUr": "میگنیٹزم ایک ایسی فورس ہے جو عمل کرتی ہے:",
           "optionsEn": [
             "only by direct contact",
             "at a distance upon magnetic materials",
@@ -14915,7 +14915,7 @@
             "Geophysics"
           ],
           "optionsUr": [
-            "کمپیو فزکس ٹیشنل",
+            "کمپیوٹیشنل فزکس",
             "با ئیو فزکس",
             "موسمیاتی فزکس",
             "جیو فزکس"
@@ -15222,7 +15222,7 @@
             "میڈیکل فزکس میں",
             "بائیو فزکس میں",
             "جیو فزکس میں",
-            "کمپیو فزکس میں ٹیشنل"
+            "کمپیوٹیشنل فزکس میں"
           ],
           "answer": "C",
           "page": 2
@@ -15363,7 +15363,7 @@
         {
           "number": 34,
           "stemEn": "The field which applies physical principles to develop techniques for health diagnosis and treatment is:",
-          "stemUr": "وہ شعبہ جو صحت کی تسشیص اور علاج کی تکنیکیں تیار کرنے کے لیے طبعی اصولوں کا اطلاق کرتا ہے:",
+          "stemUr": "وہ شعبہ جو صحت کی تشخیص اور علاج کی تکنیکیں تیار کرنے کے لیے طبعی اصولوں کا اطلاق کرتا ہے:",
           "optionsEn": [
             "medical physics",
             "climate physics",
@@ -15488,7 +15488,7 @@
             "ذراتی فزکس",
             "سالڈسٹیٹ فزکس",
             "فلکیات",
-            "کوآ میکینکس نٹم"
+            "کوانٹم میکینکس"
           ],
           "answer": "B",
           "page": 3
@@ -15686,7 +15686,7 @@
         {
           "number": 51,
           "stemEn": "In which century, Albert Einstein declared that mass and energy, the two concerns of physics, are forms of each other:",
-          "stemUr": "سکلیکس صدی میں، البرٹ آئن سٹائن نے اعلان کیا کہ ماس اور انرجی،فزکس کے دو اصلاحات، ایک دوسرے کی ں ہیں:",
+          "stemUr": "کس صدی میں، البرٹ آئن سٹائن نے اعلان کیا کہ ماس اور انرجی،فزکس کے دو اصلاحات، ایک دوسرے کی شکلیں ہیں:",
           "optionsEn": [
             "18th",
             "19th",
@@ -15827,7 +15827,7 @@
             "None of these"
           ],
           "optionsUr": [
-            "کمپیو طریقہ کا مطالعہ ٹیشنل",
+            "کمپیوٹیشنل طریقہ کا مطالعہ",
             "فزکس کا استعمال کرتے ہوئے بائیولوجیکل عمل کا مطالعہ",
             "زمین کی جسمانی خصوصیات کا مطالعہ",
             "ان میں سے کوئی بھی نہیں"
@@ -16009,7 +16009,7 @@
         {
           "number": 68,
           "stemEn": "Gears in a mechanical system are an example related to:",
-          "stemUr": "نل نظام میں گیئرز کی مثال تعلق رکھتی ہے:",
+          "stemUr": "مکینیکل نظام میں گیئرز کی مثال تعلق رکھتی ہے:",
           "optionsEn": [
             "optics",
             "nuclear physics",
@@ -16188,7 +16188,7 @@
             "geophysics"
           ],
           "optionsUr": [
-            "کوا میکانیات نٹم",
+            "کوانٹم میکانیات",
             "کلاسیکل میکانیات",
             "صوتیات",
             "جیو فزکس"
@@ -16360,7 +16360,7 @@
           ],
           "optionsUr": [
             "صوتیات",
-            "کوا میکانیات نٹم",
+            "کوانٹم میکانیات",
             "کلاسیکل میکانیات",
             "فلکیات"
           ],

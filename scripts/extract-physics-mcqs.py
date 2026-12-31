@@ -625,14 +625,159 @@ def attach_raised_urdu_digits(runs: list[dict]) -> list[dict]:
 
 
 def _join_urdu_stem(runs: list[dict]) -> str:
-    """Join an Urdu stem from every run on its lines, including wrapped continuations."""
+    """Join an Urdu stem, keeping Nastaleeq marks on the baseline they belong to.
+
+    Marks such as نگ, تک, یک, and ش sit several points off the baseline, and a
+    wrapped line can start only about 8 pt lower. Grouping those marks by their
+    own y either drops them or splices them onto the start of the stem. Stream
+    order already places a mark inside its word once the mark is on the right line.
+    """
     runs = [run for run in runs if run["text"].strip() or run["text"] == " "]
     if not runs:
         return ""
-    joined = BIO.join_urdu_lines(runs)
+    ordered = sorted(runs, key=lambda run: run["y"])
+    groups: list[list[dict]] = []
+    for run in ordered:
+        if groups and abs(run["y"] - groups[-1][0]["y"]) <= 1.2:
+            groups[-1].append(run)
+        else:
+            groups.append([run])
+    baselines: list[dict] = []
+    marks: list[dict] = []
+    for group in groups:
+        xs = [run["x"] for run in group]
+        span = max(xs) - min(xs)
+        text = "".join(run["text"] for run in group)
+        letters = sum(len(run["text"].strip()) for run in group)
+        wide = span >= 70 and len(group) >= 8
+        # A wrapped ending such as ہے؟ is short, but it is its own line. Splicing it
+        # into the line above follows stream order and moves the ending to the front.
+        continued = any(mark in text for mark in "؟۔:") and letters >= 2
+        if wide or continued:
+            baselines.append({
+                "y": sorted(run["y"] for run in group)[len(group) // 2],
+                "runs": list(group),
+                "low": min(run["order"] for run in group),
+                "high": max(run["order"] for run in group),
+            })
+        else:
+            marks.extend(group)
+    if not baselines:
+        joined = BIO.join_urdu_lines(runs)
+    else:
+        # A Nastaleeq fragment painted on the baseline y, but separated by a wide
+        # gap, belongs to another column. Keep the cluster that carries the stem.
+        for item in baselines:
+            ordered_x = sorted(item["runs"], key=lambda run: run["x"])
+            if len(ordered_x) < 4:
+                continue
+            gaps = [
+                (ordered_x[index + 1]["x"] - ordered_x[index]["x"], index)
+                for index in range(len(ordered_x) - 1)
+            ]
+            gap, index = max(gaps)
+            if gap < 36:
+                continue
+            left = ordered_x[: index + 1]
+            right = ordered_x[index + 1 :]
+            # Urdu starts on the right, so a short right-hand cluster is the opening
+            # letter. Only a short cluster across a wide left gap is foreign.
+            stray = left if len(left) <= 3 and len(right) >= 6 else []
+            if not stray:
+                continue
+            stray_ids = {id(run) for run in stray}
+            item["runs"] = [run for run in item["runs"] if id(run) not in stray_ids]
+            item["low"] = min(run["order"] for run in item["runs"])
+            item["high"] = max(run["order"] for run in item["runs"])
+            marks.extend(stray)
+        # A Nastaleeq fragment painted on the baseline y, but far left of the stem,
+        # is not part of the sentence.
+        stem_left = min(min(run["x"] for run in item["runs"]) for item in baselines) - 24
+        # Opening letters of the first word often sit to the right of the baseline glyphs.
+        stem_right = max(max(run["x"] for run in item["runs"]) for item in baselines) + 32
+        for item in baselines:
+            kept = []
+            for run in item["runs"]:
+                if stem_left <= run["x"] <= stem_right:
+                    kept.append(run)
+                else:
+                    marks.append(run)
+            item["runs"] = kept or item["runs"]
+        first_y = min(item["y"] for item in baselines)
+        mark_ids: set[int] = set()
+        for run in marks:
+            latin_mark = bool(re.search(r"[A-Za-z0-9=]", run["text"]))
+            if run["y"] < first_y - (8 if latin_mark else 3.5):
+                continue
+            if not (stem_left <= run["x"] <= stem_right):
+                continue
+            owners = []
+            for item in baselines:
+                xs = [host["x"] for host in item["runs"]]
+                if min(xs) - 28 <= run["x"] <= max(xs) + 32:
+                    owners.append(item)
+            if not owners:
+                continue
+            # Stream order ties a low mark to the line that painted it, even when a
+            # wrapped line starts closer in y.
+            ordered = [item for item in owners if item["low"] <= run["order"] <= item["high"]]
+            if ordered:
+                owner = min(ordered, key=lambda item: abs(item["y"] - run["y"]))
+                owner["runs"].append(run)
+                continue
+            # The mark sits on or below its own line. A later line that starts just
+            # under the mark must not steal it.
+            above = [item for item in owners if item["y"] <= run["y"] + 1.4]
+            owner = None
+            if above:
+                candidate = max(above, key=lambda item: item["y"])
+                limit = 24 if re.search(r"[A-Za-z0-9=]", run["text"]) else 22
+                if run["y"] - candidate["y"] <= limit:
+                    owner = candidate
+            if owner is None:
+                candidate = min(owners, key=lambda item: abs(item["y"] - run["y"]))
+                if abs(candidate["y"] - run["y"]) <= 8:
+                    owner = candidate
+            if owner is not None:
+                owner["runs"].append(run)
+                mark_ids.add(id(run))
+        baselines.sort(key=lambda item: item["y"])
+        parts = []
+        for item in baselines:
+            line = item["runs"]
+            sheen = [run for run in line if run["text"].strip() == "ش"]
+            line = [
+                run
+                for run in line
+                if not (
+                    run["text"].strip() == "س"
+                    and any(abs(run["x"] - other["x"]) <= 2.5 and abs(run["y"] - other["y"]) <= 12 for other in sheen)
+                )
+            ]
+            parts.append(BIO.join_urdu(line))
+        joined = re.sub(r"\s+", " ", " ".join(part for part in parts if part)).strip()
     if joined.startswith("نیکل") and any(run["text"].strip() == "مکینیک" for run in runs):
         joined = "میکانیکل" + joined[len("نیکل"):]
     return joined
+
+
+def _repair_split_urdu_option(text: str, runs: list[dict]) -> str:
+    """Rebuild an option only when the current join left a Nastaleeq fragment in front."""
+    split = bool(
+        re.match(r"^(ٹن|سٹن|منٹ|کوآ|کوا|ن) ", text)
+        or re.search(r"فورس ثقل|فورس.{0,4}پیٹل|فورس.{0,4}ٹیشنل|فزکس.{0,12}ٹیشنل|مطالعہ ٹیشنل|میکینکس نٹم|میکانیات نٹم|بو تل|بو میں|یگیزم|لبریکیگ|ریزس |اجماد", text)
+    )
+    if not split or not runs:
+        return text
+    candidate = _join_urdu_stem(runs).replace("سکینڈ", "سیکنڈ").replace("کوآنٹم", "کوانٹم")
+    if candidate.startswith("ہے") and "ہے" not in candidate[2:]:
+        candidate = candidate[2:].strip() + " ہے"
+    if re.match(r"^\d", candidate) and not re.match(r"^\d", text):
+        candidate = re.sub(r"^\d+", "", candidate).strip()
+    last = text.split()[-1] if text.split() else ""
+    if not candidate or candidate.startswith(last):
+        return text
+    return candidate
 
 
 def _join_urdu_option(runs: list[dict]) -> str:
@@ -936,11 +1081,14 @@ def rebuild_urdu(pdf: Path) -> dict[int, dict]:
                 ]
             )
             stem = BIO.clean_urdu_stem(_join_urdu_stem(stem_runs)).replace("?", "؟")
+            # Nastaleeq paints the yeh of this word after the kaf.
+            stem = stem.replace("سکینڈ", "سیکنڈ")
             stem = re.sub(r"([:؟۔])\s*ن$", r"\1", stem).strip()
             options = []
             for col in bounds:
                 cell = attach_raised_urdu_digits([run for run in urdu_options if BIO.in_column(run, col)])
-                text = _join_urdu_option(cell)
+                text = _join_urdu_option(cell).replace("سکینڈ", "سیکنڈ")
+                text = _repair_split_urdu_option(text, cell)
                 latin_cell = [
                     run
                     for run in latin
