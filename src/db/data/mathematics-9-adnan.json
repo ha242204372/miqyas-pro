@@ -3,14 +3,14 @@
   "subject": "Mathematics",
   "grade": "9",
   "curriculum": "ptb",
-  "total": 1154,
+  "total": 1156,
   "chapters": [
     {
       "chapter": 1,
       "slug": "real-numbers",
       "pdf": "Maths/Ch1.pdf",
       "expected": 100,
-      "count": 99,
+      "count": 100,
       "questions": [
         {
           "number": 1,
@@ -375,8 +375,8 @@
         },
         {
           "number": 20,
-          "stemEn": "The product √2 × √2 is: √4",
-          "stemUr": "√2 × √2 : √4 حاصل ضرب ہے:",
+          "stemEn": "The product √2 × √2 is:",
+          "stemUr": "√2 × √2 حاصل ضرب ہے:",
           "optionsEn": [
             "2, a rational number",
             "√4, an irrational number √",
@@ -722,13 +722,13 @@
           "optionsEn": [
             "2.236067 …",
             "√7",
-            "–/6 0.",
+            "− 0.6",
             "π"
           ],
           "optionsUr": [
             "2.236067 …",
             "√7",
-            "–/6 0.",
+            "− 0.6",
             "π"
           ],
           "answer": "C",
@@ -736,8 +736,8 @@
         },
         {
           "number": 39,
-          "stemEn": "Inⁿ√a, n is called the:",
-          "stemUr": "√a, na میں nⁿ کہلاتا ہے:",
+          "stemEn": "In ⁿ√a, n is called the:",
+          "stemUr": "ⁿ√a, na میں n کہلاتا ہے:",
           "optionsEn": [
             "radicand",
             "index of the radical",
@@ -851,7 +851,7 @@
         {
           "number": 45,
           "stemEn": "22/7 = 3.142857142857... is:",
-          "stemUr": "22/7 = ...3.142857142857 ہے:",
+          "stemUr": "22/7 = 3.142857142857...  ہے:",
           "optionsEn": [
             "an irrational number",
             "a terminating decimal",
@@ -945,8 +945,8 @@
         },
         {
           "number": 50,
-          "stemEn": "( 27/8 ) 1/3 is equal to:",
-          "stemUr": "( 27/8 ) 1/3 برابر ہے:",
+          "stemEn": "(27/8)^(1/3) is equal to:",
+          "stemUr": "(27/8)^(1/3) برابر ہے:",
           "optionsEn": [
             "9/8",
             "2/3",
@@ -1015,6 +1015,25 @@
             "قدرتی اعداد",
             "غیر ناطق اعداد",
             "ان میں سے کوئی نہیں"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 54,
+          "stemEn": "Which is equivalent to (√3+√2)/(√3−√2)=?",
+          "stemUr": "(√3+√2)/(√3−√2)=؟ کے برابر کیا ہے:",
+          "optionsEn": [
+            "5 + 2√6",
+            "1",
+            "√6",
+            "5 −2√6"
+          ],
+          "optionsUr": [
+            "5 + 2√6",
+            "1",
+            "√6",
+            "5 −2√6"
           ],
           "answer": "A",
           "page": 3
@@ -1401,7 +1420,7 @@
         },
         {
           "number": 75,
-          "stemEn": "The decimal expansion of 1/7 is: Non-terminating and non-",
+          "stemEn": "The decimal expansion of 1/7 is:",
           "stemUr": "1/7 کا اعشاری پھیلاؤ ہے:",
           "optionsEn": [
             "Terminating",
@@ -1420,8 +1439,8 @@
         },
         {
           "number": 76,
-          "stemEn": "a × (¹ ) = 1 (a ≠ 0) is the: a",
-          "stemUr": "0( )a 1 = )1a( a خاصیت ہے:",
+          "stemEn": "a × (1/a) = 1 (a ≠ 0) is the:",
+          "stemUr": "a × (1/a) = 1 (a ≠ 0) خاصیت ہے:",
           "optionsEn": [
             "multiplicative inverse property",
             "multiplicative identity property",
@@ -1497,7 +1516,7 @@
         {
           "number": 80,
           "stemEn": "(x³y⁶)^(2/3) is equal to:",
-          "stemUr": "(x³y⁶)^(2/3) ³⁶ برابر ہے:",
+          "stemUr": "(x³y⁶)^(2/3) برابر ہے:",
           "optionsEn": [
             "x⁶ y⁹",
             "x² y⁴",
@@ -1572,8 +1591,8 @@
         },
         {
           "number": 84,
-          "stemEn": "1 If x = 3 + √8, then value of x + will be: x",
-          "stemUr": "1 x = 3 + √8, x + : x اگر ہوتو کی قیمت ہوگی:",
+          "stemEn": "1 If x = 3 + √8, then value of x + will be:",
+          "stemUr": "1 x = 3 + √8, x + اگر ہوتو کی قیمت ہوگی:",
           "optionsEn": [
             "18",
             "x 6 + √8",
@@ -1649,7 +1668,7 @@
         {
           "number": 88,
           "stemEn": "The conjugate of √a + √b is:",
-          "stemUr": "√a + √bکاکانجوگیٹ ہے:",
+          "stemUr": "√a + √b کا کانجوگیٹ ہے:",
           "optionsEn": [
             "√a − √b",
             "√(a + b)",
@@ -1705,38 +1724,38 @@
         },
         {
           "number": 91,
-          "stemEn": "√n am is equal to:",
-          "stemUr": "√n nam برابر ہے:",
+          "stemEn": "ⁿ√aᵐ is equal to:",
+          "stemUr": "ⁿ√aᵐ برابر ہے:",
           "optionsEn": [
-            "aⁿm",
-            "amn",
-            "a m/n",
-            "am+n"
+            "a^(n/m)",
+            "a^(mn)",
+            "a^(m/n)",
+            "a^(m+n)"
           ],
           "optionsUr": [
-            "aⁿm",
-            "amn",
-            "a m/n",
-            "am+n"
+            "a^(n/m)",
+            "a^(mn)",
+            "a^(m/n)",
+            "a^(m+n)"
           ],
           "answer": "C",
           "page": 5
         },
         {
           "number": 92,
-          "stemEn": "x₂1 · x₃1 is equal to:",
-          "stemUr": "x₂1 · x₃1 برابر ہے:",
+          "stemEn": "x^(1/2) · x^(1/3) is equal to:",
+          "stemUr": "x^(1/2) · x^(1/3) برابر ہے:",
           "optionsEn": [
-            "x₆5",
-            "x₆1",
-            "x₅1",
-            "x₅2"
+            "x^(5/6)",
+            "x^(1/6)",
+            "x^(1/5)",
+            "x^(2/5)"
           ],
           "optionsUr": [
-            "x₆5",
-            "x₆1",
-            "x₅1",
-            "x₅2"
+            "x^(5/6)",
+            "x^(1/6)",
+            "x^(1/5)",
+            "x^(2/5)"
           ],
           "answer": "A",
           "page": 5
@@ -1862,14 +1881,14 @@
           "optionsEn": [
             "1/5 , 1/2",
             "8/3 , 9/4",
-            "7/12 13/,/12",
-            "2 2/3 ,/4"
+            "7/12 , 13/12",
+            "2/3 , 2/4"
           ],
           "optionsUr": [
             "1/5 , 1/2",
             "8/3 , 9/4",
-            "7/12 13/,/12",
-            "2 2/3 ,/4"
+            "7/12 , 13/12",
+            "2/3 , 2/4"
           ],
           "answer": "A",
           "page": 6
@@ -2323,7 +2342,7 @@
         {
           "number": 23,
           "stemEn": "antilog (0.2568) =",
-          "stemUr": ")0.2568( کی قیمت ہے:",
+          "stemUr": "(0.2568) کی قیمت ہے:",
           "optionsEn": [
             "18.06",
             "0.1806",
@@ -3011,13 +3030,13 @@
           "optionsEn": [
             "e² = x",
             "10² = x",
-            "2¹⁰ = x",
+            "2^(10)= x",
             "x² = e"
           ],
           "optionsUr": [
             "e² = x",
             "10² = x",
-            "2¹⁰ = x",
+            "2^(10)= x",
             "x² = e"
           ],
           "answer": "A",
@@ -3463,7 +3482,7 @@
         {
           "number": 84,
           "stemEn": "antilog (2.1245) =",
-          "stemUr": ")2.1245( کی قیمت ہے:",
+          "stemUr": "(2.1245) کی قیمت ہے:",
           "optionsEn": [
             "13.32",
             "1332",
@@ -3558,7 +3577,7 @@
         {
           "number": 89,
           "stemEn": "If log (5x-10) = 2, then value of x will be:",
-          "stemUr": "اگر)5x-10(=2 logہوتوxکی قیمت ہوگی:",
+          "stemUr": "اگر(5x-10)=2 logہوتوxکی قیمت ہوگی:",
           "optionsEn": [
             "20",
             "21",
@@ -3617,13 +3636,13 @@
           "stemEn": "5 = log₁₀ 100000 in exponential form is:",
           "stemUr": "5 = log₁₀ 100000 قوت نمائی شکل میں ہے:",
           "optionsEn": [
-            "5¹⁰ = 100000",
+            "5^(10) = 100000",
             "100000⁵ = 10",
             "10¹⁰⁰⁰⁰⁰ = 5",
             "10⁵ = 100000"
           ],
           "optionsUr": [
-            "5¹⁰ = 100000",
+            "5^(10) = 100000",
             "100000⁵ = 10",
             "10¹⁰⁰⁰⁰⁰ = 5",
             "10⁵ = 100000"
@@ -4080,7 +4099,7 @@
         {
           "number": 17,
           "stemEn": "If A = {1, 2, 3}, B = {2, 3, 4, 5} and C = {3, 4, 5, 6, 7, 8}, then A ∩ B ∩ C is:",
-          "stemUr": "اگر B = {2, 3, 4, 5} ، A = {1, 2, 3} اور C = {3, 4, 5, 6, 7, 8} ہوں تو A ∩ B ∩ C ہے:",
+          "stemUr": "اگر A = {1, 2, 3} ، B = {2, 3, 4, 5} اور C = {3, 4, 5, 6, 7, 8} ہوں تو A ∩ B ∩ C ہے:",
           "optionsEn": [
             "{2, 3}",
             "{3, 4, 5}",
@@ -4194,7 +4213,7 @@
         {
           "number": 23,
           "stemEn": "If T={a,b,c,d,g,h}, U={c,d,e,f,j}, then U-T is:",
-          "stemUr": "اگرU={c,d,e,f,j} T={a,b,c,d,g,h},ہوتوU-Tہے:",
+          "stemUr": "اگرT = {a,b,c,d,g,h} اور U = {c,d,e,f,j},ہوتوU-Tہے:",
           "optionsEn": [
             "{a,b,c,d,e,f}",
             "{a,b,g,h}",
@@ -6407,7 +6426,7 @@
         {
           "number": 52,
           "stemEn": "While factorization of (5x + 15) we get the factor(s):",
-          "stemUr": ")5x+15(کی تجزی کرنےسےہمیں اجزائے ضربی حاصل ہوتےہیں:",
+          "stemUr": "(5x+15)کی تجزی کرنےسےہمیں اجزائے ضربی حاصل ہوتےہیں:",
           "optionsEn": [
             "5",
             "(x + 3)",
@@ -6749,7 +6768,7 @@
         {
           "number": 70,
           "stemEn": "The product of factors (3y −2)(y −3) is:",
-          "stemUr": "اجزائےضربی)3y−2((y3)کاحاصل ضرب ہے:",
+          "stemUr": "اجزائےضربی(3y−2)(y3)کاحاصل ضرب ہے:",
           "optionsEn": [
             "3y² + 11y −6",
             "3y² −11y −6",
@@ -7186,7 +7205,7 @@
         {
           "number": 93,
           "stemEn": "(2x + 3)³ is equal to:",
-          "stemUr": ")2x+3(3 برابر ہے:",
+          "stemUr": "(2x+3)3 برابر ہے:",
           "optionsEn": [
             "8x³ + 36x² + 54x + 27",
             "8x³ + 18x² + 27x + 27",
@@ -7404,7 +7423,7 @@
         {
           "number": 4,
           "stemEn": "(0,0) is solution of inequality:",
-          "stemUr": ")0,0( کا حل ہے:",
+          "stemUr": "(0,0) کا حل ہے:",
           "optionsEn": [
             "4x + 5y > 8",
             "3x + y > 6",
@@ -7518,7 +7537,7 @@
         {
           "number": 10,
           "stemEn": "Solution of 2 = 7(2x + 4) + 12x is:",
-          "stemUr": "2=7)2x+4(+12x کا حل ہے:",
+          "stemUr": "2=7(2x+4)+12x کا حل ہے:",
           "optionsEn": [
             "−1",
             "1",
@@ -7860,7 +7879,7 @@
         {
           "number": 28,
           "stemEn": "If the test point (0, 0) satisfies an inequality, then the solution region is the half plane:",
-          "stemUr": "اگر آزمائشی نقطہ )0,0( غیر مساوات کو پورا کرے تو حل کا خطہ وہ نصف مستوی ہے:",
+          "stemUr": "اگر آزمائشی نقطہ (0,0) غیر مساوات کو پورا کرے تو حل کا خطہ وہ نصف مستوی ہے:",
           "optionsEn": [
             "not containing the origin",
             "above the x-axis only",
@@ -7897,8 +7916,8 @@
         },
         {
           "number": 30,
-          "stemEn": "For what value of x, the inequality 1/4x −1/2≤−1 +1/2x is true?",
-          "stemUr": "xکی کس قیمت کےلیےغیرمساوات1/4x −1/2≤−1 +1/2xدرست ہے؟",
+          "stemEn": "For what value of x, the inequality (1/4)x −1/2≤−1 +(1/2)x is true?",
+          "stemUr": "xکی کس قیمت کےلیےغیرمساوات (1/4)x −1/2≤−1 +(1/2)xدرست ہے؟",
           "optionsEn": [
             "x = 2",
             "x = 4",
@@ -9408,7 +9427,7 @@
         {
           "number": 20,
           "stemEn": "cos θ.sec θ = .................?",
-          "stemUr": "؟۔۔۔۔۔۔۔۔۔۔۔۔sec.=cos θ",
+          "stemUr": "cos θ.sec θ = .................؟",
           "optionsEn": [
             "−1",
             "1",
@@ -10320,7 +10339,7 @@
         {
           "number": 68,
           "stemEn": "If r = 4.8/π and θ = 5π/6 , then area of sector will be:",
-          "stemUr": "اگرr=48اور=5π/6ہوتوعلاقےکارقبہ ہوگا:",
+          "stemUr": "اگر r = 4.8/π اور θ = 5π/6 ہو تو علاقے کا رقبہ ہوگا:",
           "optionsEn": [
             "6.12cm²",
             "3.06cm²",
@@ -10951,7 +10970,7 @@
       "slug": "coordinate-geometry",
       "pdf": "Maths/ch7.pdf",
       "expected": 100,
-      "count": 100,
+      "count": 99,
       "questions": [
         {
           "number": 1,
@@ -10977,37 +10996,18 @@
           "stemEn": "2x + 3y −6 = 0 in the slope-intercept form is:",
           "stemUr": "2x+3y−6=0 کی ڈھلوان قاطع شکل ہے:",
           "optionsEn": [
-            "y =(−2)/3x + 2",
-            "y = 2/3 x −2",
-            "y = 2/3 x + 1",
-            "y =(−2)/3x −2"
+            "y = (−2/3)x + 2",
+            "y = (2/3)x −2",
+            "y = (2/3)x + 1",
+            "y = (−2/3)x −2"
           ],
           "optionsUr": [
-            "y =(−2)/3x + 2",
-            "y = 2/3 x −2",
-            "y = 2/3 x + 1",
-            "y =(−2)/3x −2"
+            "y = (−2/3)x + 2",
+            "y = (2/3)x −2",
+            "y = (2/3)x + 1",
+            "y = (−2/3)x −2"
           ],
           "answer": "A",
-          "page": 1
-        },
-        {
-          "number": 3,
-          "stemEn": "The midpoint of a line segment with endpoints (-2,4) and (6,-2) is:",
-          "stemUr": "قطعہ خط کے سروں )2,4-( اور )−2,6( کا وسطی نقطہ ہوتا ہے:",
-          "optionsEn": [
-            "(4,2)",
-            "(2,1)",
-            "(1,1)",
-            "(0,0)"
-          ],
-          "optionsUr": [
-            "(4,2)",
-            "(2,1)",
-            "(1,1)",
-            "(0,0)"
-          ],
-          "answer": "B",
           "page": 1
         },
         {
@@ -11108,7 +11108,7 @@
         {
           "number": 9,
           "stemEn": "A line passing through points (1,2) and (4,5) is:",
-          "stemUr": "نقاط )1,2(اور )4,5( میں سے گزرنے والا خط ہے:",
+          "stemUr": "نقاط (1,2)اور (4,5) میں سے گزرنے والا خط ہے:",
           "optionsEn": [
             "y = x + 1",
             "y = 2x + 3",
@@ -11127,7 +11127,7 @@
         {
           "number": 10,
           "stemEn": "Distance between two points P(1,2) and Q(4,6) is:",
-          "stemUr": "نقاط P)1,2( اور Q)4,6( کے درمیان فاصلہ ہوتا ہے:",
+          "stemUr": "نقاط P(1,2) اور Q(4,6) کے درمیان فاصلہ ہوتا ہے:",
           "optionsEn": [
             "5",
             "6",
@@ -11203,7 +11203,7 @@
         {
           "number": 14,
           "stemEn": "What is slop of line joining the points (−2, 4) and (5, 11)?",
-          "stemUr": "نقاط)−2,4(اور)5,11(سےبننےوالی لائن کی ڈھلوان کیاہے؟",
+          "stemUr": "نقاط(−2,4)اور(5,11)سےبننےوالی لائن کی ڈھلوان کیاہے؟",
           "optionsEn": [
             "0",
             "1",
@@ -11222,7 +11222,7 @@
         {
           "number": 15,
           "stemEn": "The distance between (2, 3) and (2, 10) is:",
-          "stemUr": ")2,3( اور )2,10( کے درمیان فاصلہ ہے:",
+          "stemUr": "(2,3) اور (2,10) کے درمیان فاصلہ ہے:",
           "optionsEn": [
             "7",
             "13",
@@ -11241,7 +11241,7 @@
         {
           "number": 16,
           "stemEn": "The slope of the line through (2, 3) and (4, 7) is:",
-          "stemUr": ")2,3( اور )4,7( سے گزرنے والے خط کی ڈھلوان ہے:",
+          "stemUr": "(2,3) اور (4,7) سے گزرنے والے خط کی ڈھلوان ہے:",
           "optionsEn": [
             "1/2",
             "4",
@@ -11260,7 +11260,7 @@
         {
           "number": 17,
           "stemEn": "The ends of a diameter of a circle are (−5, −2) and (5, −4). The centre of the circle is:",
-          "stemUr": "دائرے کے قطر کے سرے )−5,2( اور )5,4( ہیں۔ دائرے کا مرکز ہے:",
+          "stemUr": "دائرے کے قطر کے سرے (−5,2) اور (5,4) ہیں۔ دائرے کا مرکز ہے:",
           "optionsEn": [
             "(5, −3)",
             "(0, −3)",
@@ -11279,7 +11279,7 @@
         {
           "number": 18,
           "stemEn": "The slope of the line through (−1, 4) and (3, −4) is:",
-          "stemUr": ")−1,4( اور )3,4( سے گزرنے والے خط کی ڈھلوان ہے:",
+          "stemUr": "(−1,4) اور (3,4) سے گزرنے والے خط کی ڈھلوان ہے:",
           "optionsEn": [
             "2",
             "− 1/2",
@@ -11336,7 +11336,7 @@
         {
           "number": 21,
           "stemEn": "If A (2, 3), B (4, 5) and C (6, 7) are collinear, then distance:",
-          "stemUr": "اگرB )2,3(, A )4,5(اورC )6,7(ہم خط ہیں توفاصلہ:",
+          "stemUr": "اگرB (2,3), A (4,5)اورC (6,7)ہم خط ہیں توفاصلہ:",
           "optionsEn": [
             "AB + BC = AC",
             "AB > AC",
@@ -11355,7 +11355,7 @@
         {
           "number": 22,
           "stemEn": "Equation of the vertical line through (−5, 3) is:",
-          "stemUr": "نقطہ)−5,3(سےعمودی لائن کی مساوات ہے:",
+          "stemUr": "نقطہ(−5,3)سےعمودی لائن کی مساوات ہے:",
           "optionsEn": [
             "y = 8",
             "y = −3",
@@ -11393,7 +11393,7 @@
         {
           "number": 24,
           "stemEn": "The value of \"K\" will be if the line joining A (7, 3), B (K, −6) is perpendicular to the line joining C (−4, 5), D (−6, 4):",
-          "stemUr": "\"K\"کی قیمت کیاہوگی اگرنقاط−6( )K, B )7,3(, Aسےبننےوالی لائن عمودی ہےنقاطD )4,5(, C )6,4(سےبننےوالی لائن کے:",
+          "stemUr": "\"K\"کی قیمت کیاہوگی اگرنقاط−6( )K, B (7,3), Aسےبننےوالی لائن عمودی ہےنقاطD (4,5), C (6,4)سےبننےوالی لائن کے:",
           "optionsEn": [
             "−11",
             "5",
@@ -11507,7 +11507,7 @@
         {
           "number": 30,
           "stemEn": "The equation of a line through (−8, 5) having undefined slope is:",
-          "stemUr": ")−8,5( سے گزرنے والے اور غیر معین ڈھلوان والے خط کی مساوات ہے:",
+          "stemUr": "(−8,5) سے گزرنے والے اور غیر معین ڈھلوان والے خط کی مساوات ہے:",
           "optionsEn": [
             "y = 5",
             "x = −8",
@@ -11526,7 +11526,7 @@
         {
           "number": 31,
           "stemEn": "The ordinate of the point (7, −2) is:",
-          "stemUr": "نقطہ )7,−2( کا آرڈینیٹ ہے:",
+          "stemUr": "نقطہ (7,−2) کا آرڈینیٹ ہے:",
           "optionsEn": [
             "7",
             "2",
@@ -11678,7 +11678,7 @@
         {
           "number": 39,
           "stemEn": "The radius of a circle with centre C(−5, 3) and passing through P (7, −2) is:",
-          "stemUr": "مرکز C)−5,3( والے اور نقطہ P )7,2( سے گزرنے والے دائرے کا رداس ہے:",
+          "stemUr": "مرکز C(−5,3) والے اور نقطہ P (7,2) سے گزرنے والے دائرے کا رداس ہے:",
           "optionsEn": [
             "12 units",
             "13 units",
@@ -11697,7 +11697,7 @@
         {
           "number": 40,
           "stemEn": "The equation of the line through (5, 1) with slope −2 is:",
-          "stemUr": ")5,1( سے گزرنے والے ڈھلوان −2 والے خط کی مساوات ہے:",
+          "stemUr": "(5,1) سے گزرنے والے ڈھلوان −2 والے خط کی مساوات ہے:",
           "optionsEn": [
             "2x + y −11 = 0",
             "2x − y −9 = 0",
@@ -11735,7 +11735,7 @@
         {
           "number": 42,
           "stemEn": "A line through (−8, 5) gives equation x = −8. The slop of the line is:",
-          "stemUr": "نقطہ)−8,5(سےبننےوالی لائن کی مساواتx=8ہے۔ لائن کی ڈھلوان ہے:",
+          "stemUr": "نقطہ(−8,5)سےبننےوالی لائن کی مساواتx=8ہے۔ لائن کی ڈھلوان ہے:",
           "optionsEn": [
             "100",
             "250",
@@ -11868,7 +11868,7 @@
         {
           "number": 49,
           "stemEn": "The point (0, −5) lies on:",
-          "stemUr": "نقطہ )0,−5( واقع ہے:",
+          "stemUr": "نقطہ (0,−5) واقع ہے:",
           "optionsEn": [
             "x-axis",
             "quadrant IV",
@@ -11944,7 +11944,7 @@
         {
           "number": 53,
           "stemEn": "What is the distance between (0, 0) and (0, 5)?",
-          "stemUr": ")0,0( اور )0,5( کے درمیان فاصلہ کیا ہے؟",
+          "stemUr": "(0,0) اور (0,5) کے درمیان فاصلہ کیا ہے؟",
           "optionsEn": [
             "0",
             "5",
@@ -12001,7 +12001,7 @@
         {
           "number": 56,
           "stemEn": "The distance between (0, 0) and (3, 4) is:",
-          "stemUr": ")0,0( اور )3,4( کے درمیان فاصلہ ہے:",
+          "stemUr": "(0,0) اور (3,4) کے درمیان فاصلہ ہے:",
           "optionsEn": [
             "7",
             "5",
@@ -12039,7 +12039,7 @@
         {
           "number": 58,
           "stemEn": "If the midpoint of A (2, y) and B (x, 6) is (4, 5), then x is:",
-          "stemUr": "اگر A )2,y( اور B (6) کا وسطی نقطہ )4,5( ہو تو x ہے:",
+          "stemUr": "اگر A (2,y) اور B (6) کا وسطی نقطہ (4,5) ہو تو x ہے:",
           "optionsEn": [
             "6",
             "2",
@@ -12096,7 +12096,7 @@
         {
           "number": 61,
           "stemEn": "The abscissa of the point (−8, 3) is:",
-          "stemUr": "نقطہ )−8,3( کا ایبسیسا ہے:",
+          "stemUr": "نقطہ (−8,3) کا ایبسیسا ہے:",
           "optionsEn": [
             "3",
             "−8",
@@ -12191,7 +12191,7 @@
         {
           "number": 66,
           "stemEn": "The midpoint of the segment joining (1, 2) and (3, 8) is:",
-          "stemUr": ")1,2( اور )3,8( کو ملانے والے قطعہ خط کا وسطی نقطہ ہے:",
+          "stemUr": "(1,2) اور (3,8) کو ملانے والے قطعہ خط کا وسطی نقطہ ہے:",
           "optionsEn": [
             "(4, 10)",
             "(1, 3)",
@@ -12229,7 +12229,7 @@
         {
           "number": 68,
           "stemEn": "The midpoint of the segment joining A (2, 3) and B (8, 7) is:",
-          "stemUr": "A )2,3( اور B )8,7( کو ملانے والے قطعہ خط کا وسطی نقطہ ہے:",
+          "stemUr": "A (2,3) اور B (8,7) کو ملانے والے قطعہ خط کا وسطی نقطہ ہے:",
           "optionsEn": [
             "(5, 5)",
             "(10, 10)",
@@ -12248,7 +12248,7 @@
         {
           "number": 69,
           "stemEn": "The distance between A (5, 6) and B (5, −2) is:",
-          "stemUr": "A )5,6( اور B )5,−2( کے درمیان فاصلہ ہے:",
+          "stemUr": "A (5,6) اور B (5,−2) کے درمیان فاصلہ ہے:",
           "optionsEn": [
             "4",
             "64",
@@ -12305,7 +12305,7 @@
         {
           "number": 72,
           "stemEn": "The midpoint of A(−8, 3) and B (2, −1) is:",
-          "stemUr": "A)−8,3( اور B )2,1( کا وسطی نقطہ ہے:",
+          "stemUr": "A(−8,3) اور B (2,1) کا وسطی نقطہ ہے:",
           "optionsEn": [
             "(−3, 1)",
             "(−5, 2)",
@@ -12324,7 +12324,7 @@
         {
           "number": 73,
           "stemEn": "The point (6, 0) lies on:",
-          "stemUr": "نقطہ )6,0( واقع ہے:",
+          "stemUr": "نقطہ (6,0) واقع ہے:",
           "optionsEn": [
             "y-axis",
             "x-axis",
@@ -12343,7 +12343,7 @@
         {
           "number": 74,
           "stemEn": "The distance between L (0, 3) and M(−2, −4) is:",
-          "stemUr": "L )0,3( اور M)−2,4( کے درمیان فاصلہ ہے:",
+          "stemUr": "L (0,3) اور M(−2,4) کے درمیان فاصلہ ہے:",
           "optionsEn": [
             "√53",
             "√45",
@@ -12362,7 +12362,7 @@
         {
           "number": 75,
           "stemEn": "The midpoint of the segment joining (a, 0) and (0, b) is:",
-          "stemUr": "0( )a, اور )0,b( کو ملانے والے قطعہ خط کا وسطی نقطہ ہے:",
+          "stemUr": "0( )a, اور (0,b) کو ملانے والے قطعہ خط کا وسطی نقطہ ہے:",
           "optionsEn": [
             "(a, b)",
             "(₂ b ,₂ a )",
@@ -12400,7 +12400,7 @@
         {
           "number": 77,
           "stemEn": "The point (4, −7) lies in:",
-          "stemUr": "نقطہ )4,−7( واقع ہے:",
+          "stemUr": "نقطہ (4,−7) واقع ہے:",
           "optionsEn": [
             "quadrant I",
             "quadrant II",
@@ -12476,7 +12476,7 @@
         {
           "number": 81,
           "stemEn": "What is the midpoint of line segment joining A (3, 1) and B (−2, −4)?",
-          "stemUr": "A )3,1(اور B )−2,4(میں شامل ہونے والے لائن سیگمنٹ کا وسطی پوائنٹ کیا ہے؟",
+          "stemUr": "A (3,1)اور B (−2,4)میں شامل ہونے والے لائن سیگمنٹ کا وسطی پوائنٹ کیا ہے؟",
           "optionsEn": [
             "(0.5, −1.5)",
             "(1, −1.5)",
@@ -12495,7 +12495,7 @@
         {
           "number": 82,
           "stemEn": "Which quadrant does the point (−3, 4) belong to?",
-          "stemUr": "نقطہ)−3,4(کس ربع سے تعلق رکھتا ہے؟",
+          "stemUr": "نقطہ(−3,4)کس ربع سے تعلق رکھتا ہے؟",
           "optionsEn": [
             "I",
             "II",
@@ -12552,7 +12552,7 @@
         {
           "number": 85,
           "stemEn": "The center of the circle with endpoints of the diameter (4, −2) , (−6, 4) is:",
-          "stemUr": "قطر )4,−2(,)6,4(کے اختتامی نقطوں کے ساتھ دائرے کا مرکز ہے:",
+          "stemUr": "قطر (4,−2),(6,4)کے اختتامی نقطوں کے ساتھ دائرے کا مرکز ہے:",
           "optionsEn": [
             "(−1, 1)",
             "(−2, 3)",
@@ -12609,7 +12609,7 @@
         {
           "number": 88,
           "stemEn": "The point (−3, 5) lies in:",
-          "stemUr": "نقطہ )−3,5( واقع ہے:",
+          "stemUr": "نقطہ (−3,5) واقع ہے:",
           "optionsEn": [
             "quadrant I",
             "quadrant II",
@@ -12628,7 +12628,7 @@
         {
           "number": 89,
           "stemEn": "The distance of the point (−6, 8) from the origin is:",
-          "stemUr": "نقطہ )−6,8( کا مبدا سے فاصلہ ہے:",
+          "stemUr": "نقطہ (−6,8) کا مبدا سے فاصلہ ہے:",
           "optionsEn": [
             "14",
             "2",
@@ -12685,7 +12685,7 @@
         {
           "number": 92,
           "stemEn": "If the midpoint of A (2, y) and B (x, 6) is (4, 5), then y is:",
-          "stemUr": "اگر A )2,y( اور B (6) کا وسطی نقطہ )4,5( ہو تو y ہے:",
+          "stemUr": "اگر A (2,y) اور B (6) کا وسطی نقطہ (4,5) ہو تو y ہے:",
           "optionsEn": [
             "5",
             "4",
@@ -12704,7 +12704,7 @@
         {
           "number": 93,
           "stemEn": "If a triangle has vertices (0, 0), (3, 4), and (3, 0), then it is ......... triangle.",
-          "stemUr": "اگر ایک مثلث کےراس,)0,0( )3,4(اور)3,0(ہوں تو ہے۔",
+          "stemUr": "اگر ایک مثلث کےراس,(0,0) (3,4)اور(3,0)ہوں تو ہے۔",
           "optionsEn": [
             "Isosceles",
             "Right-angled",
@@ -12742,7 +12742,7 @@
         {
           "number": 95,
           "stemEn": "\"5.6\" is ........... between the points A (2, 3) and B (6, 7).",
-          "stemUr": "نقاطA )2,3(اور B )6,7(کےدرمیان5.6\"",
+          "stemUr": "نقاطA (2,3)اور B (6,7)کےدرمیان5.6\"",
           "optionsEn": [
             "Distance",
             "Midpoint",
@@ -12780,7 +12780,7 @@
         {
           "number": 97,
           "stemEn": "What is the distance between A (6, 7) and B (0, −2)?",
-          "stemUr": "A )6,7(اور B )0,−2(کے درمیان فاصلہ کیا ہے؟",
+          "stemUr": "A (6,7)اور B (0,−2)کے درمیان فاصلہ کیا ہے؟",
           "optionsEn": [
             "√117",
             "11",
@@ -12818,7 +12818,7 @@
         {
           "number": 99,
           "stemEn": "If M (1, 2) is the midpoint of AB and A is (3, 5), then B is:",
-          "stemUr": "اگر M )1,2( قطعہ AB کا وسطی نقطہ ہو اور A )3,5( ہو تو B ہے:",
+          "stemUr": "اگر M (1,2) قطعہ AB کا وسطی نقطہ ہو اور A (3,5) ہو تو B ہے:",
           "optionsEn": [
             "(2, 3.5)",
             "(5, 8)",
@@ -12860,7 +12860,7 @@
       "slug": "similar-figures",
       "pdf": "Maths/ch9.pdf",
       "expected": 92,
-      "count": 88,
+      "count": 91,
       "questions": [
         {
           "number": 1,
@@ -12906,14 +12906,14 @@
           "stemUr": "اگر دو متشابہ اجسام کے حجم 125 cm³ اور 27 cm³ ہوں تو ان کی متناظرہ بلندی کی نسبت ہے:",
           "optionsEn": [
             "3:5",
-            "3",
-            "9",
+            "5:3",
+            "25:9",
             "9:25"
           ],
           "optionsUr": [
             "3:5",
-            "3",
-            "9",
+            "5:3",
+            "25:9",
             "9:25"
           ],
           "answer": "B",
@@ -12997,8 +12997,8 @@
         },
         {
           "number": 8,
-          "stemEn": "–/mAB = 5 cm–– Quadrilaterals ABCD and EFGH are similar with –/and mEF = 10 cm. The scale factor from ABCD to EFGH is:",
-          "stemUr": "چوکور اور متشابہ ہیں جن میں mAB = 5 cm اور mEF = 10 cm ہیں۔ سے کا اسکیل فیکٹر ہے:",
+          "stemEn": "Quadrilaterals ABCD and EFGH are similar with mAB = 5 cm and mEF = 10 cm. The scale factor from ABCD to EFGH is:",
+          "stemUr": "چوکور ABCD اور EFGH متشابہ ہیں جن میں mAB = 5 cm اور mEF = 10 cm ہیں۔ ABCD سے EFGH کا اسکیل فیکٹر ہے:",
           "optionsEn": [
             "1/2",
             "5",
@@ -13019,13 +13019,13 @@
           "stemEn": "The areas of two similar triangles are 49 cm² and 64 cm² . The ratio of their corresponding sides is:",
           "stemUr": "دو متشابہ مثلثوں کے رقبے 49 cm² اور 64 cm² ہیں۔ ان کے متناظرہ اضلاع کی نسبت ہے:",
           "optionsEn": [
-            "64",
+            "49 : 64",
             "343 : 512",
             "7 : 8",
             "8 : 7"
           ],
           "optionsUr": [
-            "64",
+            "49 : 64",
             "343 : 512",
             "7 : 8",
             "8 : 7"
@@ -13097,13 +13097,13 @@
           "optionsEn": [
             "64 : 125",
             "16 : 25",
-            "5",
+            "4 : 5",
             "12 : 15"
           ],
           "optionsUr": [
             "64 : 125",
             "16 : 25",
-            "5",
+            "4 : 5",
             "12 : 15"
           ],
           "answer": "A",
@@ -13133,16 +13133,16 @@
           "stemEn": "If the ratio of areas of two similar polygons is 9 : 25, the ratio of their perimeters is:",
           "stemUr": "اگر دو متشابہ کثیرالاضلاع کے رقبوں کی نسبت 9 : 25 ہو تو ان کے احاطوں کی نسبت ہے:",
           "optionsEn": [
-            "25",
+            "9 : 25",
             "3 : 5",
             "81 : 625",
-            "3"
+            "5 : 3"
           ],
           "optionsUr": [
-            "25",
+            "9 : 25",
             "3 : 5",
             "81 : 625",
-            "3"
+            "5 : 3"
           ],
           "answer": "B",
           "page": 2
@@ -13152,16 +13152,16 @@
           "stemEn": "Two right cones have volumes in ratio 64:125. The ratio in their heights is:",
           "stemUr": "دوقائمہ کونزکےحجموں میں نسبت64:125ہے۔ ان کی اونچائیوں میں نسبت ہے:",
           "optionsEn": [
-            "125",
+            "64:125",
             "8:25",
             "16:25",
-            "5"
+            "4:5"
           ],
           "optionsUr": [
-            "125",
+            "64:125",
             "8:25",
             "16:25",
-            "5"
+            "4:5"
           ],
           "answer": "D",
           "page": 2
@@ -13209,13 +13209,13 @@
           "stemEn": "If two similar cylindrical tanks have volumes 270 cubic meter and 1250 cubic meter. The ratio in their lengths is:",
           "stemUr": "اگر دوایک جیسے سلنڈریکل ٹینکوں کا حجم 270 کیوبک میٹر اور 1250 کیوبک میٹر ہے۔ ان کی لمبائی میں نسبت ہے:",
           "optionsEn": [
-            "125",
+            "27:125",
             "3:5",
             "9:25",
             "None of these"
           ],
           "optionsUr": [
-            "125",
+            "27:125",
             "3:5",
             "9:25",
             "ان میں سے کوئی بھی نہیں"
@@ -13325,13 +13325,13 @@
           "optionsEn": [
             "3 : 4",
             "9 : 16",
-            "64",
+            "27 : 64",
             "16 : 9"
           ],
           "optionsUr": [
             "3 : 4",
             "9 : 16",
-            "64",
+            "27 : 64",
             "16 : 9"
           ],
           "answer": "B",
@@ -13363,13 +13363,13 @@
           "optionsEn": [
             "3 : 4",
             "27 : 64",
-            "8",
+            "6 : 8",
             "9 : 16"
           ],
           "optionsUr": [
             "3 : 4",
             "27 : 64",
-            "8",
+            "6 : 8",
             "9 : 16"
           ],
           "answer": "D",
@@ -13378,7 +13378,7 @@
         {
           "number": 28,
           "stemEn": "(ℓ)² In the relation A₁/A₂ = ℓ1/2 = k², the number k is called:",
-          "stemUr": "تعلق A1/A2 = )1/2( = k² میں عدد k کہلاتا ہے:",
+          "stemUr": "تعلق A1/A2 = (1/2) = k² میں عدد k کہلاتا ہے:",
           "optionsEn": [
             "area factor",
             "scale factor",
@@ -13395,19 +13395,57 @@
           "page": 2
         },
         {
+          "number": 29,
+          "stemEn": "If ΔABC ~ ΔDEF with mAB = 3 cm and mDE = 9 cm, then the ratio mBC : mEF is:",
+          "stemUr": "اگر ΔABC ~ ΔDEF ہو اور mAB = 3 cm اور mDE = 9 cm ہوں تو نسبت mBC : mEF ہے:",
+          "optionsEn": [
+            "3 : 1",
+            "1 : 3",
+            "1 : 9",
+            "9 : 1"
+          ],
+          "optionsUr": [
+            "3 : 1",
+            "1 : 3",
+            "1 : 9",
+            "9 : 1"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 30,
+          "stemEn": "If area of similar figures has ratio 64:81, then their lengths must have ratio:",
+          "stemUr": "اگرایک جسی اشکال کارقبہ کی نسبت64:81ہوتوان کی لمبائیوں میں ضرورنسبت ہوگی:",
+          "optionsEn": [
+            "64:81",
+            "8:81",
+            "64:9",
+            "8:9"
+          ],
+          "optionsUr": [
+            "64:81",
+            "8:81",
+            "64:9",
+            "8:9"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
           "number": 31,
           "stemEn": "Two similar cylindrical tanks have volumes 270 cubic meter and 1250 cubic meter. The ratio in their areas is:",
           "stemUr": "اگر دوایک جیسے سلنڈریکل ٹینکوں کا حجم 270 کیوبک میٹر اور 1250 کیوبک میٹر ہے۔ ان کی رقبوں میں نسبت ہے:",
           "optionsEn": [
             "3:5",
             "9:25",
-            "3",
+            "5:3",
             "None of these"
           ],
           "optionsUr": [
             "3:5",
             "9:25",
-            "3",
+            "5:3",
             "ان میں سے کوئی بھی نہیں"
           ],
           "answer": "B",
@@ -13437,13 +13475,13 @@
           "stemEn": "Two right cones have volumes ratio 64:125. The ratio in their base areas is:",
           "stemUr": "دوقائمہ کونزکےحجموں میں نسبت64:125ہے۔ ان کےقاعدہ کےرقبوں میں نسبت ہے:",
           "optionsEn": [
-            "5",
+            "4:5",
             "16:25",
             "8:25",
             "8:5"
           ],
           "optionsUr": [
-            "5",
+            "4:5",
             "16:25",
             "8:25",
             "8:5"
@@ -13495,13 +13533,13 @@
           "stemUr": "دوسفیئرزکےرداسوں میں نسبت3:4ہے۔ان کےحجموں میں نسبت کیاہے؟",
           "optionsEn": [
             "9:16",
-            "4",
+            "3:4",
             "27:64",
             "None of these"
           ],
           "optionsUr": [
             "9:16",
-            "4",
+            "3:4",
             "27:64",
             "ان میں سے کوئی بھی نہیں"
           ],
@@ -13532,16 +13570,16 @@
           "stemEn": "If the corresponding lengths of two similar figures are in the ratio 2:7, then the ratio of their areas is:",
           "stemUr": "ایک جسی اشکال کےرقبہ کی لمبائی کی نسبت2:7ہوتورقبہ کی نسبت ہوگی:",
           "optionsEn": [
-            "49",
+            "2:49",
             "4:7",
             "4:49",
-            "7"
+            "2:7"
           ],
           "optionsUr": [
-            "49",
+            "2:49",
             "4:7",
             "4:49",
-            "7"
+            "2:7"
           ],
           "answer": "C",
           "page": 3
@@ -13757,19 +13795,19 @@
         },
         {
           "number": 51,
-          "stemEn": "––/In ΔABC, DE ∥ mAD : mAB– BC with D on AB. If = 1 : 2, then –area of ΔADE : area of trapezium DBCE is:",
-          "stemUr": "ABC میں BC DE ہے جبکہ D ضلع AB پر ہے۔ اگر mAD : mAB = 1 : 2 ہو تو ADE کا رقبہ : ذوزنقہ کا رقبہ ہے:",
+          "stemEn": "In ΔABC, DE ∥ BC with D on AB. If mAD : mAB = 1 : 2, then area of ΔADE : area of trapezium DBCE is:",
+          "stemUr": "ΔABC میں DE ∥ BC ہے جبکہ D ضلع AB پر ہے۔ اگر mAD : mAB = 1 : 2 ہو تو ΔADE کا رقبہ : ذوزنقہ کا رقبہ ہے:",
           "optionsEn": [
-            "3",
-            "4",
-            "2",
-            "Δ 1 : 1"
+            "1 : 3",
+            "1 : 4",
+            "1 : 2",
+            "1 : 1"
           ],
           "optionsUr": [
-            "3",
-            "4",
-            "2",
-            "Δ 1 : 1"
+            "1 : 3",
+            "1 : 4",
+            "1 : 2",
+            "1 : 1"
           ],
           "answer": "A",
           "page": 4
@@ -13781,13 +13819,13 @@
           "optionsEn": [
             "512:27",
             "64:729",
-            "3",
+            "2:3",
             "4:9"
           ],
           "optionsUr": [
             "512:27",
             "64:729",
-            "3",
+            "2:3",
             "4:9"
           ],
           "answer": "C",
@@ -13874,15 +13912,15 @@
           "stemEn": "If/2l₁ = 15 cm , A₁ = 150 cm² and l₂ = 12 cm , A₂ = 96 cm , then length and area ratios are:",
           "stemUr": "l1=15رگا , cm l2=12روا cm² A1=150 , cm cm A2=96 یئابملوتوہ2 اوررقبہ کی نسبتیں ہیں:",
           "optionsEn": [
-            "4,25:16",
+            "5:4,25:16",
             "4:5,25:16",
-            "4,16:25",
+            "5:4,16:25",
             "None of these"
           ],
           "optionsUr": [
-            "4,25:16",
+            "5:4,25:16",
             "4:5,25:16",
-            "4,16:25",
+            "5:4,16:25",
             "ان میں سے کوئی بھی نہیں"
           ],
           "answer": "A",
@@ -13893,15 +13931,15 @@
           "stemEn": "The radii of two similar spheres are 3 cm and 7 cm. The ratio of their surface areas is:",
           "stemUr": "دو متشابہ کروں کے رداس 3 cm اور 7 cm ہیں۔ ان کے سطحی رقبوں کی نسبت ہے:",
           "optionsEn": [
-            "7",
+            "3 : 7",
             "27 : 343",
-            "3",
+            "7 : 3",
             "9 : 49"
           ],
           "optionsUr": [
-            "7",
+            "3 : 7",
             "27 : 343",
-            "3",
+            "7 : 3",
             "9 : 49"
           ],
           "answer": "D",
@@ -13929,7 +13967,7 @@
         {
           "number": 60,
           "stemEn": "If the area of a smaller circle is 36π cm² and the ratio of radii is 2:3, what is the area of the larger circle?",
-          "stemUr": "اگر ایک چھوٹے دائرے کا رقبہcm 36πہو اور اس کے رداسوں میں نسبت 2:3 ہوتو۔ بڑے دائرے کا رقبہ کیا ہوگا؟",
+          "stemUr": "اگر ایک چھوٹے دائرے کا رقبہ36π cm²ہو اور اس کے رداسوں میں نسبت 2:3 ہوتو۔ بڑے دائرے کا رقبہ کیا ہوگا؟",
           "optionsEn": [
             "54π cm²",
             "81π cm²",
@@ -14062,7 +14100,7 @@
         {
           "number": 67,
           "stemEn": "If in ΔABC and ΔDEF, m/m∠ ∠F is:∠A = m∠D = 40° and m∠B = ∠ E = 70°, then m",
-          "stemUr": "اگر ABC اور DEF میں 40 = m∠D = m∠A اور = m∠B 70 = m∠E ہوں تو m∠F ہے:",
+          "stemUr": "اگر ΔABC اور ΔDEF میں 40 = m∠D = m∠A اور = m∠B 70 = m∠E ہوں تو m∠F ہے:",
           "optionsEn": [
             "40°",
             "60°",
@@ -14269,9 +14307,28 @@
           "page": 5
         },
         {
+          "number": 78,
+          "stemEn": "If the area ratio in two similar shapes is 36:25, then the volumes ratio of the shapes is:",
+          "stemUr": "اگردوایک جیسی اشکال کےرقبوں میں نسبت36:25ہےتوان اشکال کےحجموں میں نسبت ہے:",
+          "optionsEn": [
+            "12:25",
+            "36:5",
+            "216:125",
+            "6:5"
+          ],
+          "optionsUr": [
+            "12:25",
+            "36:5",
+            "D ضلع AB پر اور E ضلع AC پر ہے۔ اگر",
+            "ABC میں BC DE ہے جبکہ"
+          ],
+          "answer": "C",
+          "page": 6
+        },
+        {
           "number": 79,
-          "stemEn": "–/In ΔABC, DE ∥ mAD = 2 cm, BC with D on AB and E on AC. If –––––––/mAB = 6 cm and mBC mDE is: = 9 cm, then",
-          "stemUr": "ABC میں BC DE ہے جبکہ D ضلع AB پر اور E ضلع AC پر ہے۔ اگر mAD = 2 cm 6 = mAB ،cm اور mBC = 9 cm ہوں تو mDE ہے:",
+          "stemEn": "In ΔABC, DE ∥ BC with D on AB and E on AC. If mAD = 2 cm, mAB = 6 cm and mBC = 9 cm, then mDE is:",
+          "stemUr": "ΔABC میں DE ∥ BC ہے جبکہ D ضلع AB پر اور E ضلع AC پر ہے۔ اگر mAD = 2 cm mAB = 6 cm اور mBC = 9 cm ہوں تو mDE ہے:",
           "optionsEn": [
             "4.5 cm",
             "2 cm",
@@ -14292,16 +14349,16 @@
           "stemEn": "If two similar spheres have volumes in the ratio 1 : 8, the ratio of their radii is:",
           "stemUr": "اگر دو متشابہ کروں کے حجموں کی نسبت 1 : 8 ہو تو ان کے رداس کی نسبت ہے:",
           "optionsEn": [
-            "4",
-            "2",
-            "8",
-            "64"
+            "1 : 4",
+            "1 : 2",
+            "1 : 8",
+            "1 : 64"
           ],
           "optionsUr": [
-            "4",
-            "2",
-            "8",
-            "64"
+            "1 : 4",
+            "1 : 2",
+            "1 : 8",
+            "1 : 64"
           ],
           "answer": "B",
           "page": 6
@@ -14441,8 +14498,8 @@
         },
         {
           "number": 88,
-          "stemEn": "––––/If ΔABC ~ ΔPQR, mAB = 5 cm, mPQ = 10 cm and mBC–/Δ –/mQR is: –– = 7 cm, then",
-          "stemUr": "اگر cm 10 = mPQ ،cm 5 = mAB ،PQR ~ ABC اور mBC = 7 cm ہوں تو mQR ہے:",
+          "stemEn": "If ΔABC ~ ΔPQR, mAB = 5 cm, mPQ = 10 cm and mBC = 7 cm, then mQR is:",
+          "stemUr": "اگر mPQ = 10 cm ،mAB = 5 cm ،ΔABC ~ ΔPQR اور mBC = 7 cm ہوں تو mQR ہے:",
           "optionsEn": [
             "3.5 cm",
             "12 cm",
@@ -14830,8 +14887,8 @@
         },
         {
           "number": 16,
-          "stemEn": "The graph of y = x⁻¹ consists of:",
-          "stemUr": "y = x1 کا گراف مشتمل ہوتا ہے:",
+          "stemEn": "The graph of y = x^(−1) consists of:",
+          "stemUr": "y = x^(−1) کا گراف مشتمل ہوتا ہے:",
           "optionsEn": [
             "one straight line",
             "one parabola",
@@ -15229,7 +15286,7 @@
         },
         {
           "number": 37,
-          "stemEn": "Which of the following is the domain of the reciprocal function y =1/x? All real numbers except",
+          "stemEn": "Which of the following is the domain of the reciprocal function y =1/x?",
           "stemUr": "درج ذیل میں سے معکوس تفاعل y=1x کی ڈومین کیا ہے؟",
           "optionsEn": [
             "All real numbers except zero",
@@ -15704,8 +15761,8 @@
         },
         {
           "number": 62,
-          "stemEn": "For y = x⁻¹ , the value of y at x = −0.1 is:",
-          "stemUr": "y = x1 میں −0.1 = x پر y کی قیمت ہے:",
+          "stemEn": "For y = x^(−1), the value of y at x = −0.1 is:",
+          "stemUr": "y = x^(−1), y at x = −0.1 میں پر کی قیمت ہے:",
           "optionsEn": [
             "10",
             "−0.1",
@@ -16797,7 +16854,7 @@
         {
           "number": 19,
           "stemEn": "In ΔDEF, mDE = 6 cm and m∠D = 30°. If mEF = 3.6 cm, the number of triangles possible is:",
-          "stemUr": "DEF میں cm 6 = mDE اور 30 = m∠D ہے۔ اگر = mEF cm 3.6 ہو تو ممکنہ مثلثوں کی تعداد ہے:",
+          "stemUr": "ΔDEF میں mDE = 6 cm اور 30 = m∠D ہے۔ اگر = mEF cm 3.6 ہو تو ممکنہ مثلثوں کی تعداد ہے:",
           "optionsEn": [
             "0",
             "1",
@@ -16835,7 +16892,7 @@
         {
           "number": 21,
           "stemEn": "In ΔGHI, m∠G = 68° and m∠H = 50°. Then m∠I is:",
-          "stemUr": "GHI میں 68 = m∠G اور 50 = m∠H ہے۔ تو m∠I ہے:",
+          "stemUr": "ΔGHI میں 68 = m∠G اور 50 = m∠H ہے۔ تو m∠I ہے:",
           "optionsEn": [
             "72°",
             "52°",
@@ -17101,7 +17158,7 @@
         {
           "number": 35,
           "stemEn": "Using a scale of 10 m = 1 cm, a distance of 69 m is drawn as:",
-          "stemUr": "10 cm 1 = m پیمانے کے مطابق 69 m فاصلہ کھینچا جاتا ہے:",
+          "stemUr": "10 m = 1 cm پیمانے کے مطابق 69 m فاصلہ کھینچا جاتا ہے:",
           "optionsEn": [
             "6.9 cm",
             "0.69 cm",
@@ -17291,7 +17348,7 @@
         {
           "number": 45,
           "stemEn": "In ΔPQR, mPQ = 4 cm, m∠P = 120° and mQR = 7 cm. The number of triangles possible is:",
-          "stemUr": "PQR میں 120 = m∠P ،cm 4 = mPQ اور cm 7 = mQR ہے۔ ممکنہ مثلثوں کی تعداد ہے:",
+          "stemUr": "ΔPQR میں 120 = m∠P ،mPQ = 4 cm اور mQR = 7 cm ہے۔ ممکنہ مثلثوں کی تعداد ہے:",
           "optionsEn": [
             "1",
             "0",
@@ -17329,7 +17386,7 @@
         {
           "number": 47,
           "stemEn": "While constructing ΔDEF with mDE = 6 cm, m∠D = 110° and mEF = 9 cm, the angle 110° is drawn using:",
-          "stemUr": "DEF بناتے ہوئے جبکہ 110 = m∠D ،cm 6 = mDE اور mEF cm 9 = ہو، 110 کا زاویہ بنایا جاتا ہے:",
+          "stemUr": "ΔDEF بناتے ہوئے جبکہ 110 = m∠D ،mDE = 6 cm اور mEF cm 9 = ہو، 110 کا زاویہ بنایا جاتا ہے:",
           "optionsEn": [
             "a protractor",
             "a pair of compasses only",
@@ -17348,7 +17405,7 @@
         {
           "number": 48,
           "stemEn": "In ΔDEF with mDE = 6 cm, m∠D = 30° and mEF = 3 cm, the triangle formed is:",
-          "stemUr": "DEF میں 30 = m∠D ،cm 6 = mDE اور cm 3 = mEF ہو تو بننے والی مثلث ہوتی ہے:",
+          "stemUr": "ΔDEF میں 30 = m∠D ،mDE = 6 cm اور mEF = 3 cm ہو تو بننے والی مثلث ہوتی ہے:",
           "optionsEn": [
             "obtuse angled",
             "right angled",
@@ -17785,7 +17842,7 @@
         {
           "number": 72,
           "stemEn": "In ΔCDE, m∠D = 30° and m∠E = 120°. Then m∠C is: ∠",
-          "stemUr": "CDE میں 30 = m∠D اور 120 = m∠E ہے۔ تو Cm ہوگا:",
+          "stemUr": "ΔCDE میں 30 = m∠D اور 120 = m∠E ہے۔ تو Cm ہوگا:",
           "optionsEn": [
             "20°",
             "30°",
@@ -17823,7 +17880,7 @@
         {
           "number": 74,
           "stemEn": "In ΔBCD, mBC = 5 cm, m∠B = 62° and mCD = 4.7 cm. The number of triangles possible is:",
-          "stemUr": "BCD میں 62 = m∠B ،cm 5 = mBC اور 4.7 = CmD cm ہے۔ ممکنہ مثلثوں کی تعداد ہے:",
+          "stemUr": "ΔBCD میں 62 = m∠B ،mBC = 5 cm اور 4.7 = CmD cm ہے۔ ممکنہ مثلثوں کی تعداد ہے:",
           "optionsEn": [
             "0",
             "2",
@@ -17842,7 +17899,7 @@
         {
           "number": 75,
           "stemEn": "In ΔDEF, mDE = 6 cm and m∠D = 30°. If mEF = 2.5 cm, the number of triangles possible is:",
-          "stemUr": "DEF میں cm 6 = mDE اور 30 = m∠D ہے۔ اگر = mEF cm 2.5 ہو تو ممکنہ مثلثوں کی تعداد ہے:",
+          "stemUr": "ΔDEF میں mDE = 6 cm اور 30 = m∠D ہے۔ اگر = mEF cm 2.5 ہو تو ممکنہ مثلثوں کی تعداد ہے:",
           "optionsEn": [
             "0",
             "1",
@@ -18051,7 +18108,7 @@
         {
           "number": 86,
           "stemEn": "In ΔDEF, mDE = 6 cm and m∠D = 30°. If mEF = 3 cm, the number of triangles possible is:",
-          "stemUr": "DEF میں cm 6 = mDE اور 30 = m∠D ہے۔ اگر 3 = mEF cm ہو تو ممکنہ مثلثوں کی تعداد ہے:",
+          "stemUr": "ΔDEF میں mDE = 6 cm اور 30 = m∠D ہے۔ اگر mEF = 3 cm cm ہو تو ممکنہ مثلثوں کی تعداد ہے:",
           "optionsEn": [
             "0",
             "2",
@@ -18222,7 +18279,7 @@
         {
           "number": 95,
           "stemEn": "If the median from vertex G of ΔEFG meets EF at A, then A is:",
-          "stemUr": "اگر EFG میں راس G سے وسطانیہ EF کو نقطہ A پر ملے تو A ہے:",
+          "stemUr": "اگر ΔEFG میں راس G سے وسطانیہ EF کو نقطہ A پر ملے تو A ہے:",
           "optionsEn": [
             "the foot of the altitude",
             "the centroid",
@@ -18667,8 +18724,8 @@
         },
         {
           "number": 21,
-          "stemEn": "–/X are:– If D=x-25, ΣFD = 300, Σf = 20, then A and",
-          "stemUr": "اگرf=20 FD=300, D=x-25,توAاورXہیں:",
+          "stemEn": "If D=x-25, ΣFD = 300, Σf = 20, then A and X are:",
+          "stemUr": "اگر D = x − 25، ΣFD = 300 اور Σf = 20 ہوں تو A اور X ہیں:",
           "optionsEn": [
             "−25, 40",
             "25, −40",
@@ -19010,7 +19067,7 @@
         {
           "number": 39,
           "stemEn": "If Σfx = 4490 and Σf = 100, then the arithmetic mean is:",
-          "stemUr": "اگر 4490 = fx اور 100 = f ہو تو حسابی اوسط ہے:",
+          "stemUr": "اگر Σfx = 4490 اور Σf = 100 ہو تو حسابی اوسط ہے:",
           "optionsEn": [
             "44.9",
             "449",
@@ -19029,7 +19086,7 @@
         {
           "number": 40,
           "stemEn": "A toy factory sold toys with Σfx = 4905 and Σf = 137. The average sale is approximately:",
-          "stemUr": "ایک کھلونا فیکٹری کی فروخت میں 4905 = fx اور 137 = f ہے۔ اوسط فروخت تقریباً ہے:",
+          "stemUr": "ایک کھلونا فیکٹری کی فروخت میں Σfx = 4905 اور Σf = 137 ہے۔ اوسط فروخت تقریباً ہے:",
           "optionsEn": [
             "35",
             "36",
@@ -19048,7 +19105,7 @@
         {
           "number": 41,
           "stemEn": "For the set of data (148,145,160,157,156,160) the correct option is:",
-          "stemUr": "ڈیٹا)148,145,160,157,156,160(کےمطابق درست جواب ہے:",
+          "stemUr": "ڈیٹا(148,145,160,157,156,160)کےمطابق درست جواب ہے:",
           "optionsEn": [
             "Mean > Median > Mode",
             "Mode > Mean > Median",
@@ -19713,7 +19770,7 @@
         {
           "number": 77,
           "stemEn": "If x̄ = 15.9, A = 12.5 and n = 10, then ΣD is:",
-          "stemUr": "اگر 12.5 = A ،15.9 = اور 10 = n ہو تو D ہے:",
+          "stemUr": "اگر 12.5 = A ،15.9 = اور 10 = n ہو تو ΣD ہے:",
           "optionsEn": [
             "3.4",
             "34",
@@ -19922,7 +19979,7 @@
         {
           "number": 89,
           "stemEn": "If A = 52, ΣD = 7 and n = 8, then the arithmetic mean is:",
-          "stemUr": "اگر 7 = D ،52 = A اور 8 = n ہو تو حسابی اوسط ہے:",
+          "stemUr": "اگر ΣD = 7 ،52 = A اور 8 = n ہو تو حسابی اوسط ہے:",
           "optionsEn": [
             "52",
             "59",
@@ -20154,7 +20211,7 @@
       "slug": "probability",
       "pdf": "Maths/ch13.pdf",
       "expected": 100,
-      "count": 99,
+      "count": 98,
       "questions": [
         {
           "number": 1,
@@ -21155,7 +21212,7 @@
             "number of outcomes"
           ],
           "optionsUr": [
-            "f (کل تعدد)",
+            "Σf (کل تعدد)",
             "جماعتوں کی تعداد",
             "سب سے بڑا تعدد",
             "نتائج کی تعداد"
@@ -21641,7 +21698,7 @@
         {
           "number": 80,
           "stemEn": "If (60,50,87,x,32,15,10) is data of deaths from horse-kicks in Russia and Σf = 294, then find x=?",
-          "stemUr": "اگر (32,15,10,60,50,87) روس میں ہارس ریک سےاموات کا ڈیٹا اور f=294ہے، تو =x؟",
+          "stemUr": "اگر (32,15,10,60,50,87) روس میں ہارس ریک سےاموات کا ڈیٹا اور Σf=294ہے، تو =x؟",
           "optionsEn": [
             "46",
             "42",
@@ -21674,25 +21731,6 @@
             "S سے"
           ],
           "answer": "D",
-          "page": 5
-        },
-        {
-          "number": 82,
-          "stemEn": "Ali’s test report shows math = 75, Eng = 60, Isl = 50, Sci = 90 and Comp = 75, then ΣF and relative frequency of Σ Islamiat is:",
-          "stemUr": "علی کی ٹیسٹ رپورٹ ظاہرکرتی ہےکہ ریاضی میں75،انگریزی میں60،اسلامیات میں50،سائنس میں90اورکمپیوٹرسائنس میں75نمبرہیں تواسلامیات کاFاورنسبتی تعدد ہے:",
-          "optionsEn": [
-            "350,0.14",
-            "350,0.15",
-            "350,0.18",
-            "350,1.25"
-          ],
-          "optionsUr": [
-            "350,0.14",
-            "350,0.15",
-            "350,0.18",
-            "350,1.25"
-          ],
-          "answer": "A",
           "page": 5
         },
         {
