@@ -1,6 +1,6 @@
 import { assembleBuilderPaper, parseSetLabel, type BuilderExportBody } from "@/lib/assemble-builder-paper";
 import { getBranding } from "@/lib/branding";
-import { guardBuilderExport } from "@/lib/builder-export-guard";
+import { freePaperQuotaHeaders, guardBuilderExport } from "@/lib/builder-export-guard";
 import { getSessionUser } from "@/lib/auth";
 import { error, readJson } from "@/lib/http";
 import { stampMiqyasPaperPdf } from "@/lib/miqyas-pdf-payload";
@@ -76,6 +76,7 @@ export async function POST(request: Request) {
       "Content-Type": "application/pdf",
       "Content-Disposition": `attachment; filename="${filename}"`,
       "Cache-Control": "no-store",
+      ...freePaperQuotaHeaders(guarded.remaining),
     },
   });
 }

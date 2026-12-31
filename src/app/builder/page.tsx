@@ -102,6 +102,14 @@ function BuilderInner() {
   const [filled, setFilled] = useState({ mcq: 0, short: 0, long: 0 });
   const [signedIn, setSignedIn] = useState(false);
   const [quotaNote, setQuotaNote] = useState("");
+
+  function applyQuotaFromDownload(res: Response) {
+    const raw = res.headers.get("X-Free-Papers-Remaining");
+    if (raw === null || raw === "") return;
+    const remaining = Number(raw);
+    if (!Number.isFinite(remaining)) return;
+    setQuotaNote(`${remaining} free paper${remaining === 1 ? "" : "s"} left today`);
+  }
   const [freeWatermark, setFreeWatermark] = useState(false);
 
   useEffect(() => {
@@ -499,6 +507,7 @@ function BuilderInner() {
       setMessage(data.error ?? "PDF export failed");
       return;
     }
+    applyQuotaFromDownload(res);
     await downloadResponseFile(res, mode === "key" ? "answer-key.pdf" : "paper.pdf");
     const downloaded = mode === "key" ? "Answer key PDF downloaded." : "Paper PDF downloaded.";
     setMessage(saved && saved.title !== title ? `${downloaded} Saved as “${saved.title}”.` : downloaded);
@@ -547,6 +556,7 @@ function BuilderInner() {
       setMessage(await readErrorMessage(res, "Word export failed"));
       return;
     }
+    applyQuotaFromDownload(res);
     await downloadResponseFile(res, mode === "key" ? "answer-key.docx" : "paper.docx");
     setMessage(mode === "key" ? "Editable answer key downloaded." : "Editable Word paper downloaded.");
   }
@@ -570,6 +580,7 @@ function BuilderInner() {
       setMessage(await readErrorMessage(res, "Bundle export failed"));
       return;
     }
+    applyQuotaFromDownload(res);
     await downloadResponseFile(res, "paper-bundle.zip");
     setMessage("Full bundle downloaded: Sets A–D papers, answer keys, and summary.");
   }

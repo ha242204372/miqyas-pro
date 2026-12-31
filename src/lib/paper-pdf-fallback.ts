@@ -4,7 +4,7 @@ import fontkit from "@pdf-lib/fontkit";
 import { degrees, PDFDocument, rgb, type PDFFont } from "pdf-lib";
 import { chapterHeaderLabel, chaptersFromQuestions } from "./paper-chapters";
 import { formatPaperDuration, paperDurationMinutes } from "./paper-duration";
-import { validateLogoDataUrl } from "./logo-data";
+import { resolveExportLogo } from "./export-logo";
 import { buildPaperSet, type PaperSetLabel } from "./paper-sets";
 import { FREE_WATERMARK_TEXT } from "./plans";
 import type { PaperDTO, QuestionDTO } from "./types";
@@ -80,15 +80,14 @@ async function loadFonts(pdf: PDFDocument) {
 }
 
 async function embedLogo(pdf: PDFDocument, logoData: string | null | undefined) {
-  const parsed = validateLogoDataUrl(logoData);
-  if (!parsed.ok || !parsed.bytes || !parsed.mime) return null;
+  const logo = await resolveExportLogo(logoData);
+  if (!logo) return null;
   try {
-    if (parsed.mime === "png") return await pdf.embedPng(parsed.bytes);
-    if (parsed.mime === "jpeg") return await pdf.embedJpg(parsed.bytes);
+    if (logo.mime === "png") return await pdf.embedPng(logo.bytes);
+    return await pdf.embedJpg(logo.bytes);
   } catch {
     return null;
   }
-  return null;
 }
 
 function drawFreeWatermark(page: ReturnType<PDFDocument["addPage"]>, font: PDFFont) {

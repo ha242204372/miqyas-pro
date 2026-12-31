@@ -1345,7 +1345,7 @@
         {
           "number": 71,
           "stemEn": "a = b ∧ b = c ⇒ a = c is the ____ property of equality:",
-          "stemUr": "c = a c = b b = a مساوات کی ____ خاصیت ہے:",
+          "stemUr": "a = b ∧ b = c ⇒ a = c مساوات کی ____ خاصیت ہے:",
           "optionsEn": [
             "symmetric",
             "reflexive",
@@ -1820,7 +1820,7 @@
         {
           "number": 96,
           "stemEn": "a = b ⇒ a + c = b + c is the:",
-          "stemUr": "c + b = c + a b = a خاصیت ہے:",
+          "stemUr": "a = b ⇒ a + c = b + c خاصیت ہے:",
           "optionsEn": [
             "additive property of equality",
             "multiplicative property of equality",
@@ -2038,7 +2038,7 @@
         {
           "number": 7,
           "stemEn": "If log 2 = 0.3010, then log 200 is:",
-          "stemUr": "اگر 0.3010 = log 2 ہوتو log 200 ہے:",
+          "stemUr": "اگر log 2 = 0.3010 ہوتو log 200 ہے:",
           "optionsEn": [
             "1.3010",
             "0.6010",
@@ -3653,7 +3653,7 @@
         {
           "number": 93,
           "stemEn": "The mantissa of log 345 (given log 345 = 2.5378) is:",
-          "stemUr": "345 ( 345 = 2.5378) کا منٹیسا ہے:",
+          "stemUr": "log 345 (دیا گیا log 345 = 2.5378) کا مینٹیسا ہے:",
           "optionsEn": [
             "2",
             "0.5378",
@@ -4612,7 +4612,7 @@
         {
           "number": 49,
           "stemEn": "If U = Z, then E′ is:",
-          "stemUr": "اگر Z = U ہو تو E ہے:",
+          "stemUr": "اگر U = Z ہو تو E′ ہے:",
           "optionsEn": [
             "O",
             "N",
@@ -8050,7 +8050,7 @@
         {
           "number": 37,
           "stemEn": "The graph of the line ax + by = c divides the plane into:",
-          "stemUr": "خط ax+ =c کا گراف مستوی کو تقسیم کرتا ہے:",
+          "stemUr": "خط ax + by = c کا گراف مستوی کو تقسیم کرتا ہے:",
           "optionsEn": [
             "two disjoint half planes",
             "four quadrants",
@@ -8297,7 +8297,7 @@
         {
           "number": 50,
           "stemEn": "The line ax + by = c is called the ________ of each half plane:",
-          "stemUr": "خط ax+ =c ہر نصف مستوی کا ________ کہلاتا ہے:",
+          "stemUr": "خط ax + by = c ہر نصف مستوی کا ________ کہلاتا ہے:",
           "optionsEn": [
             "corner point",
             "boundary",
@@ -8335,7 +8335,7 @@
         {
           "number": 52,
           "stemEn": "The intersection of x + y = 4 and x − y = 2 is:",
-          "stemUr": "y = 4 اور 2 = y x کا قاطع ہوگا:",
+          "stemUr": "x + y = 4 اور x − y = 2 کا قاطع ہوگا:",
           "optionsEn": [
             "(1, 3)",
             "(3, 1)",
@@ -8639,7 +8639,7 @@
         {
           "number": 69,
           "stemEn": "The solution of the system x − y = 2 and x + y = 6 is:",
-          "stemUr": "سسٹمy = 2 اور2 = y x کا حل ہے:",
+          "stemUr": "سسٹم x − y = 2 اور x + y = 6 کا حل ہے:",
           "optionsEn": [
             "(4, 2)",
             "(2, 4)",
@@ -9503,7 +9503,7 @@
         {
           "number": 24,
           "stemEn": "In a right triangle ACB with m∠C = 90∘ and m∠A = θ, m∠ B is:",
-          "stemUr": "قائمۃ الزاویہ مثلث ACB میں Cm=90∘ اور m∠A= ہو تو m",
+          "stemUr": "قائمۃ الزاویہ مثلث ACB میں m∠C = 90° اور m∠A = θ ہو تو m∠B ہے:",
           "optionsEn": [
             "180∘ − θ",
             "90∘ − θ",
@@ -14840,8 +14840,8 @@
           ],
           "optionsUr": [
             "-yمحور کو",
-            "خطy = 1 کو",
-            "خط 1 = x کو",
+            "خط y = 1 کو",
+            "خط x = 1 کو",
             "-xمحور کو"
           ],
           "answer": "D",
@@ -15163,8 +15163,8 @@
           ],
           "optionsUr": [
             "-xمحور کے لحاظ سے",
-            "خطy = x کے لحاظ سے",
-            "خط 1 = x کے لحاظ سے",
+            "خط y = x کے لحاظ سے",
+            "خط x = 1 کے لحاظ سے",
             "-yمحور کے لحاظ سے"
           ],
           "answer": "D",
@@ -15582,7 +15582,7 @@
           "optionsUr": [
             "x < 0",
             "تمام حقیقی x کے لیے",
-            "صرف 0 = x کے لیے",
+            "صرف x = 0 کے لیے",
             "x ≥ 0"
           ],
           "answer": "D",
@@ -15923,8 +15923,8 @@
           ],
           "optionsUr": [
             "x = 1",
-            "0 = x -y(محور)",
-            "y = 0 (محور)",
+            "x = 0 (y-محور)",
+            "y = 0 (x-محور)",
             "y = 1"
           ],
           "answer": "B",
@@ -16112,8 +16112,8 @@
             "y = x"
           ],
           "optionsUr": [
-            "y = 0 (محور)",
-            "0 = x -y(محور)",
+            "y = 0 (x-محور)",
+            "x = 0 (y-محور)",
             "y = 1",
             "y = x"
           ],
@@ -16218,7 +16218,7 @@
         {
           "number": 86,
           "stemEn": "For y = 3ˣ, the value of y at x = −1 is approximately:",
-          "stemUr": "y = 3ˣ میں −1 = x پر y کی قیمت تقریباً ہے:",
+          "stemUr": "y = 3ˣ میں x = −1 پر y کی قیمت تقریباً ہے:",
           "optionsEn": [
             "0.33",
             "−3",
@@ -16237,7 +16237,7 @@
         {
           "number": 87,
           "stemEn": "For y = −x³ , the value of y at x = −3 is:",
-          "stemUr": "y = −x³ میں −3 = x پر y کی قیمت ہے:",
+          "stemUr": "y = −x³ میں x = −3 پر y کی قیمت ہے:",
           "optionsEn": [
             "−27",
             "27",
@@ -16332,7 +16332,7 @@
         {
           "number": 92,
           "stemEn": "For y = 1/x, the value of y at x = 0.1 is:",
-          "stemUr": "y = 1x میں 0.1 = x پر y کی قیمت ہے:",
+          "stemUr": "y = 1/x میں x = 0.1 پر y کی قیمت ہے:",
           "optionsEn": [
             "10",
             "0.1",
@@ -16484,7 +16484,7 @@
         {
           "number": 100,
           "stemEn": "If t = 0 represents the year 2010, then t = 30 represents the year:",
-          "stemUr": "اگرt = 0 سال 2010 کو ظاہر کرے تو 30 = t سال کو ظاہر کرتا ہے:",
+          "stemUr": "اگر t = 0 سال 2010 کو ظاہر کرے تو t = 30 سال کو ظاہر کرتا ہے:",
           "optionsEn": [
             "2040",
             "2030",
@@ -16740,7 +16740,7 @@
         {
           "number": 13,
           "stemEn": "Using a scale of 1 cm = 10 m, a line of 1.3 cm on the drawing represents:",
-          "stemUr": "1 m 10 = cm پیمانے کے مطابق ڈرائنگ میں 1.3 cm کا خط ظاہر کرتا ہے:",
+          "stemUr": "1 cm = 10 m پیمانے کے مطابق ڈرائنگ میں 1.3 cm کا خط ظاہر کرتا ہے:",
           "optionsEn": [
             "1.3",
             "130",
@@ -16816,7 +16816,7 @@
         {
           "number": 17,
           "stemEn": "Using a scale of 1 cm = 10 km, a distance of 24 km is drawn as:",
-          "stemUr": "1 km 10 = cm پیمانے کے مطابق 24 km فاصلہ کھینچا جاتا ہے:",
+          "stemUr": "1 cm = 10 km پیمانے کے مطابق 24 km فاصلہ کھینچا جاتا ہے:",
           "optionsEn": [
             "24 cm",
             "0.24 cm",
@@ -16854,7 +16854,7 @@
         {
           "number": 19,
           "stemEn": "In ΔDEF, mDE = 6 cm and m∠D = 30°. If mEF = 3.6 cm, the number of triangles possible is:",
-          "stemUr": "ΔDEF میں mDE = 6 cm اور 30∘ = m∠D ہے۔ اگر = mEF cm 3.6 ہو تو ممکنہ مثلثوں کی تعداد ہے:",
+          "stemUr": "ΔDEF میں mDE = 6 cm اور m∠D = 30° ہے۔ اگر mEF = 3.6 cm ہو تو ممکنہ مثلثوں کی تعداد ہے:",
           "optionsEn": [
             "0",
             "1",
@@ -16892,7 +16892,7 @@
         {
           "number": 21,
           "stemEn": "In ΔGHI, m∠G = 68° and m∠H = 50°. Then m∠I is:",
-          "stemUr": "ΔGHI میں 68∘ = m∠G اور 50∘ = m∠H ہے۔ تو m∠I ہے:",
+          "stemUr": "ΔGHI میں m∠G = 68° اور m∠H = 50° ہے۔ تو m∠I ہے:",
           "optionsEn": [
             "72°",
             "52°",
@@ -17348,7 +17348,7 @@
         {
           "number": 45,
           "stemEn": "In ΔPQR, mPQ = 4 cm, m∠P = 120° and mQR = 7 cm. The number of triangles possible is:",
-          "stemUr": "ΔPQR میں 120∘ = m∠P ،mPQ = 4 cm اور mQR = 7 cm ہے۔ ممکنہ مثلثوں کی تعداد ہے:",
+          "stemUr": "ΔPQR میں mPQ = 4 cm، m∠P = 120° اور mQR = 7 cm ہے۔ ممکنہ مثلثوں کی تعداد ہے:",
           "optionsEn": [
             "1",
             "0",
@@ -17386,7 +17386,7 @@
         {
           "number": 47,
           "stemEn": "While constructing ΔDEF with mDE = 6 cm, m∠D = 110° and mEF = 9 cm, the angle 110° is drawn using:",
-          "stemUr": "ΔDEF بناتے ہوئے جبکہ 110∘ = m∠D ،mDE = 6 cm اور mEF cm 9 = ہو، 110 کا زاویہ بنایا جاتا ہے:",
+          "stemUr": "ΔDEF بناتے ہوئے جبکہ mDE = 6 cm، m∠D = 110° اور mEF = 9 cm ہو، 110° کا زاویہ بنایا جاتا ہے:",
           "optionsEn": [
             "a protractor",
             "a pair of compasses only",
@@ -17405,7 +17405,7 @@
         {
           "number": 48,
           "stemEn": "In ΔDEF with mDE = 6 cm, m∠D = 30° and mEF = 3 cm, the triangle formed is:",
-          "stemUr": "ΔDEF میں 30∘ = m∠D ،mDE = 6 cm اور mEF = 3 cm ہو تو بننے والی مثلث ہوتی ہے:",
+          "stemUr": "ΔDEF میں mDE = 6 cm، m∠D = 30° اور mEF = 3 cm ہو تو بننے والی مثلث ہوتی ہے:",
           "optionsEn": [
             "obtuse angled",
             "right angled",
@@ -17709,7 +17709,7 @@
         {
           "number": 65,
           "stemEn": "The region inside a field less than 30 m from corner C, using scale 1 cm = 10 m, lies inside a circle of radius:",
-          "stemUr": "کھیت میں کونے C سے 30 m سے کم فاصلے والا علاقہ، پیمانہ 1 m 10 = cm کے مطابق، اس رداس والے دائرے کے اندر ہے:",
+          "stemUr": "کھیت میں کونے C سے 30 m سے کم فاصلے والا علاقہ، پیمانہ 1 cm = 10 m کے مطابق، اس رداس والے دائرے کے اندر ہے:",
           "optionsEn": [
             "30 cm",
             "0.3 cm",
@@ -17842,7 +17842,7 @@
         {
           "number": 72,
           "stemEn": "In ΔCDE, m∠D = 30° and m∠E = 120°. Then m∠C is: ∠",
-          "stemUr": "ΔCDE میں 30∘ = m∠D اور 120∘ = m∠E ہے۔ تو Cm ہوگا:",
+          "stemUr": "ΔCDE میں m∠D = 30° اور m∠E = 120° ہے۔ تو m∠C ہوگا:",
           "optionsEn": [
             "20°",
             "30°",
@@ -17880,7 +17880,7 @@
         {
           "number": 74,
           "stemEn": "In ΔBCD, mBC = 5 cm, m∠B = 62° and mCD = 4.7 cm. The number of triangles possible is:",
-          "stemUr": "ΔBCD میں 62∘ = m∠B ،mBC = 5 cm اور 4.7 = CmD cm ہے۔ ممکنہ مثلثوں کی تعداد ہے:",
+          "stemUr": "ΔBCD میں mBC = 5 cm، m∠B = 62° اور mCD = 4.7 cm ہے۔ ممکنہ مثلثوں کی تعداد ہے:",
           "optionsEn": [
             "0",
             "2",
@@ -17899,7 +17899,7 @@
         {
           "number": 75,
           "stemEn": "In ΔDEF, mDE = 6 cm and m∠D = 30°. If mEF = 2.5 cm, the number of triangles possible is:",
-          "stemUr": "ΔDEF میں mDE = 6 cm اور 30∘ = m∠D ہے۔ اگر = mEF cm 2.5 ہو تو ممکنہ مثلثوں کی تعداد ہے:",
+          "stemUr": "ΔDEF میں mDE = 6 cm اور m∠D = 30° ہے۔ اگر mEF = 2.5 cm ہو تو ممکنہ مثلثوں کی تعداد ہے:",
           "optionsEn": [
             "0",
             "1",
@@ -19295,7 +19295,7 @@
         {
           "number": 51,
           "stemEn": "If l = 52, h = 2, fm = 10, f₁ = 7 and f₂ = 9, then the mode is:",
-          "stemUr": "اگر 7 = f1 ،10 = fm ،2 = h ،52 = l اور f2 = 9 ہو تو عادہ ہے:",
+          "stemUr": "اگر l = 52، h = 2، fm = 10، f₁ = 7 اور f₂ = 9 ہو تو عادہ ہے:",
           "optionsEn": [
             "52",
             "53.5",
@@ -19770,7 +19770,7 @@
         {
           "number": 77,
           "stemEn": "If x̄ = 15.9, A = 12.5 and n = 10, then ΣD is:",
-          "stemUr": "اگر 12.5 = A ،15.9 = اور 10 = n ہو تو ΣD ہے:",
+          "stemUr": "اگر x̄ = 15.9، A = 12.5 اور n = 10 ہو تو ΣD ہے:",
           "optionsEn": [
             "3.4",
             "34",
@@ -19979,7 +19979,7 @@
         {
           "number": 89,
           "stemEn": "If A = 52, ΣD = 7 and n = 8, then the arithmetic mean is:",
-          "stemUr": "اگر ΣD = 7 ،52 = A اور 8 = n ہو تو حسابی اوسط ہے:",
+          "stemUr": "اگر A = 52، ΣD = 7 اور n = 8 ہو تو حسابی اوسط ہے:",
           "optionsEn": [
             "52",
             "59",
@@ -21337,7 +21337,7 @@
         {
           "number": 60,
           "stemEn": "If f = 9 and N = 43, the relative frequency (to two decimal places) is:",
-          "stemUr": "اگرf = 9 اور 43 = N ہو تو اضافی تعدد (دو اعشاریہ تک) ہے:",
+          "stemUr": "اگر f = 9 اور N = 43 ہو تو اضافی تعدد (دو اعشاریہ تک) ہے:",
           "optionsEn": [
             "0.09",
             "0.21",
@@ -21641,7 +21641,7 @@
         {
           "number": 76,
           "stemEn": "If f = 20 and N = 80, the relative frequency is:",
-          "stemUr": "اگرf = 20 اور 80 = N ہو تو اضافی تعدد ہے:",
+          "stemUr": "اگر f = 20 اور N = 80 ہو تو اضافی تعدد ہے:",
           "optionsEn": [
             "0.4",
             "0.25",

@@ -1,7 +1,7 @@
 import { assembleBuilderPaper, type BuilderExportBody } from "@/lib/assemble-builder-paper";
 import { getSessionUser } from "@/lib/auth";
 import { getBranding } from "@/lib/branding";
-import { guardBuilderExport } from "@/lib/builder-export-guard";
+import { freePaperQuotaHeaders, guardBuilderExport } from "@/lib/builder-export-guard";
 import { error, readJson } from "@/lib/http";
 import { bundleFilename, isZip, renderPaperBundle } from "@/lib/paper-bundle";
 
@@ -36,6 +36,7 @@ export async function POST(request: Request) {
         "Content-Type": "application/zip",
         "Content-Disposition": `attachment; filename="${bundleFilename(assembled.paper)}"`,
         "Cache-Control": "no-store",
+        ...freePaperQuotaHeaders(guarded.remaining),
       },
     });
   } catch (err) {

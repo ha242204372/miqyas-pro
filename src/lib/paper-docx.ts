@@ -18,7 +18,7 @@ import {
 import { englishCopy, englishOptionCopies, hasEnglishOptions } from "@/lib/english-copy";
 import { chapterHeaderLabel, chaptersFromQuestions } from "@/lib/paper-chapters";
 import { formatPaperDuration, paperDurationMinutes } from "@/lib/paper-duration";
-import { validateLogoDataUrl } from "@/lib/logo-data";
+import { resolveExportLogo } from "@/lib/export-logo";
 import { buildPaperSet, type PaperSetLabel } from "@/lib/paper-sets";
 import { FREE_WATERMARK_TEXT } from "@/lib/plans";
 import type { Medium, PaperDTO, QuestionDTO } from "@/lib/types";
@@ -149,8 +149,8 @@ export async function renderPaperDocx(input: {
   const duration = formatPaperDuration(paperDurationMinutes(paper.studioJson));
   const rtl = secondaryLang(medium);
   const children: (Paragraph | Table)[] = [];
-  const logo = validateLogoDataUrl(input.logoData || paper.headerJson?.logoData);
-  if (logo.ok && logo.bytes && (logo.mime === "png" || logo.mime === "jpeg")) {
+  const logo = await resolveExportLogo(input.logoData || paper.headerJson?.logoData);
+  if (logo) {
     children.push(
       new Paragraph({
         alignment: AlignmentType.CENTER,

@@ -12,6 +12,7 @@ export default function QuestionsPage() {
   const [questions, setQuestions] = useState<QuestionDTO[]>([]);
   const [region, setRegion] = useState("");
   const [curriculumId, setCurriculumId] = useState("");
+  const [gradeId, setGradeId] = useState("");
   const [subjectId, setSubjectId] = useState("");
   const [chapterId, setChapterId] = useState("");
   const [type, setType] = useState("");
@@ -74,7 +75,10 @@ export default function QuestionsPage() {
 
   const curricula = catalog.filter((c) => !region || c.region === region);
   const curriculum = catalog.find((c) => c.id === curriculumId);
-  const subjects = curriculum?.grades.flatMap((g) => g.subjects) ?? [];
+  const grades = curriculum?.grades ?? [];
+  const subjects = (gradeId ? grades.filter((g) => g.id === gradeId) : grades).flatMap((g) =>
+    g.subjects.map((subject) => ({ ...subject, gradeName: g.nameEn })),
+  );
   const chapters = subjects.find((s) => s.id === subjectId)?.chapters ?? [];
 
   async function onSubmit(e: FormEvent) {
@@ -118,7 +122,16 @@ export default function QuestionsPage() {
           <option value="PK">Pakistan</option>
           <option value="GCC">GCC</option>
         </select>
-        <select className="rounded-xl px-3 py-2" value={curriculumId} onChange={(e) => setCurriculumId(e.target.value)}>
+        <select
+          className="rounded-xl px-3 py-2"
+          value={curriculumId}
+          onChange={(e) => {
+            setCurriculumId(e.target.value);
+            setGradeId("");
+            setSubjectId("");
+            setChapterId("");
+          }}
+        >
           <option value="">Curriculum</option>
           {curricula.map((c) => (
             <option key={c.id} value={c.id}>
@@ -126,11 +139,27 @@ export default function QuestionsPage() {
             </option>
           ))}
         </select>
+        <select
+          className="rounded-xl px-3 py-2"
+          value={gradeId}
+          onChange={(e) => {
+            setGradeId(e.target.value);
+            setSubjectId("");
+            setChapterId("");
+          }}
+        >
+          <option value="">Class</option>
+          {grades.map((g) => (
+            <option key={g.id} value={g.id}>
+              {g.nameEn}
+            </option>
+          ))}
+        </select>
         <select className="rounded-xl px-3 py-2" value={subjectId} onChange={(e) => setSubjectId(e.target.value)}>
           <option value="">Subject</option>
           {subjects.map((s) => (
             <option key={s.id} value={s.id}>
-              {s.nameEn}
+              {gradeId ? s.nameEn : `${s.gradeName} · ${s.nameEn}`}
             </option>
           ))}
         </select>

@@ -1,5 +1,6 @@
 import { loadReadyPaper } from "@/lib/ready-papers";
 import { error, readJson } from "@/lib/http";
+import { getBranding } from "@/lib/branding";
 import { validateLogoDataUrl } from "@/lib/logo-data";
 import { stampMiqyasPaperPdf } from "@/lib/miqyas-pdf-payload";
 import { findPdfBrowser, renderUrlToPdf } from "@/lib/paper-pdf";
@@ -28,7 +29,8 @@ async function renderReadyPdf(request: Request, input: {
 }) {
   const loaded = await loadReadyPaper(input.board, input.classSlug, input.subject, input.paperSlug, input.medium);
   if (!loaded) return error("Ready paper not found", 404);
-  const logo = validateLogoDataUrl(input.logoData);
+  const branding = await getBranding();
+  const logo = validateLogoDataUrl(input.logoData || branding.logoData || "/logo.svg");
   if (!logo.ok) return error(logo.error);
   const setQuestions = buildPaperSet(loaded.paper.questions ?? [], input.setLabel, loaded.paper.id);
   const paper: PaperDTO = {
