@@ -8,6 +8,7 @@ import { runRowGates } from "../src/lib/ingest/gates";
 import { evaluateQuestion } from "../src/lib/ingest/parse";
 import { listProfiles, profileForSubject } from "../src/lib/ingest/profiles";
 import { publicExtractorError, runIngestPython } from "../src/lib/ingest/python";
+import { parseIngestText } from "../src/lib/ingest/text";
 
 describe("ingest engine profiles", () => {
   it("registers the reviewed subject extractors", () => {
@@ -161,5 +162,23 @@ describe("ingest python UTF-8 stdout", () => {
       publicExtractorError("Traceback (most recent call last):\nUnicodeEncodeError: 'charmap' codec can't encode"),
       "The PDF could not be read.",
     );
+  });
+});
+
+describe("ingest text parser", () => {
+  it("parses pasted MCQs through the same gates", () => {
+    const result = parseIngestText({
+      text: `1. What is the value of 3^2 + 2?
+A. 9
+B. 11
+C. 12
+D. 15
+Answer: B`,
+      subjectSlug: "mathematics",
+    });
+    assert.equal(result.engine, "text");
+    assert.equal(result.questions.length, 1);
+    assert.equal(result.questions[0]?.answer, "B");
+    assert.equal(result.saved, false);
   });
 });

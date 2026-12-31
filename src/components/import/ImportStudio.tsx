@@ -112,9 +112,10 @@ export function ImportStudio() {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [paste, setPaste] = useState("");
-  const [imageDrafts, setImageDrafts] = useState<
-    { id: string; stemEn: string; stemUr: string | null; questionType: string; status: string }[]
-  >([]);
+  const [imageCurriculumId, setImageCurriculumId] = useState("");
+  const [imageGradeId, setImageGradeId] = useState("");
+  const [imageSubjectId, setImageSubjectId] = useState("");
+  const [imageChapterId, setImageChapterId] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const keyRef = useRef<HTMLInputElement>(null);
   const imageRef = useRef<HTMLInputElement>(null);
@@ -122,7 +123,18 @@ export function ImportStudio() {
   useEffect(() => {
     fetch("/api/catalog")
       .then((res) => res.json())
-      .then((data) => setCatalog((data.catalog ?? []) as CatalogCurriculum[]))
+      .then((data) => {
+        const next = (data.catalog ?? []) as CatalogCurriculum[];
+        setCatalog(next);
+        const curriculum = next.find((item) => item.slug === "ptb") ?? next[0];
+        const grade = curriculum?.grades[0];
+        const subject = grade?.subjects[0];
+        const chapter = subject?.chapters[0];
+        setImageCurriculumId(curriculum?.id ?? "");
+        setImageGradeId(grade?.id ?? "");
+        setImageSubjectId(subject?.id ?? "");
+        setImageChapterId(chapter?.id ?? "");
+      })
       .catch(() => setCatalog([]));
     try {
       const raw = localStorage.getItem(DRAFT_KEY);
@@ -452,36 +464,100 @@ export function ImportStudio() {
     }
   }
 
+  function switchTab(next: Tab) {
+    setTab(next);
+    setStep(1);
+    setRows([]);
+    setResult(null);
+    setMessage("");
+    setSelected([]);
+    setOpenId(null);
+    setFileFilter("all");
+  }
+
+  function applyImageCatalog(field: "curriculumId" | "gradeId" | "subjectId" | "chapterId", value: string) {
+    const curriculum = catalog.find((item) => item.id === (field === "curriculumId" ? value : imageCurriculumId));
+    const grade = curriculum?.grades.find((item) => item.id === (field === "gradeId" ? value : imageGradeId)) ?? curriculum?.grades[0];
+    const subject =
+      grade?.subjects.find((item) => item.id === (field === "subjectId" ? value : imageSubjectId)) ?? grade?.subjects[0];
+    const chapter =
+      subject?.chapters.find((item) => item.id === (field === "chapterId" ? value : imageChapterId)) ?? subject?.chapters[0];
+    setImageCurriculumId(curriculum?.id ?? "");
+    setImageGradeId(grade?.id ?? "");
+    setImageSubjectId(subject?.id ?? "");
+    setImageChapterId(chapter?.id ?? "");
+  }
+
   async function extractImage() {
-    if (!imagePreview && !paste.trim()) {
-      setMessage("Paste question text or upload an image before extracting.");
+    if (!paste.trim()) {
+      setMessage(imagePreview ? "Type or paste the questions from this image." : "Paste question text before reading.");
       return;
     }
-    const curriculum = catalog.find((item) => item.slug === "ptb") ?? catalog[0];
-    const grade = curriculum?.grades[0];
-    const subject = grade?.subjects.find((item) => item.slug === "physics") ?? grade?.subjects[0];
-    const chapter = subject?.chapters[0];
-    const res = await fetch("/api/ingest", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        title: imageFile?.name || "Pasted exam text",
-        curriculumId: curriculum?.id,
-        subjectId: subject?.id,
-        chapterId: chapter?.id,
-        syllabusTag: syllabus,
-        sourceType: imagePreview ? "past_paper_image" : "raw_text",
-        fileName: imageFile?.name,
-        mimeType: imageFile?.type,
-        imageDataUrl: imagePreview,
-        text: paste,
-      }),
-    });
-    const data = await res.json().catch(() => ({}));
-    setMessage(data.note || (res.ok ? `Extracted ${data.drafts?.length ?? 0} drafts` : data.error || "Could not extract questions."));
-    const queue = await fetch("/api/ingest").then((item) => item.json());
-    setImageDrafts((queue.drafts ?? []).filter((draft: { status: string }) => draft.status === "pending_review"));
-    setStep(2);
+    const curriculum = catalog.find((item) => item.id === imageCurriculumId);
+    const grade = curriculum?.grades.find((item) => item.id === imageGradeId);
+    const subject = grade?.subjects.find((item) => item.id === imageSubjectId);
+    const chapter = subject?.chapters.find((item) => item.id === imageChapterId);
+    if (!curriculum || !grade || !subject || !chapter) {
+      setMessage("Choose class, subject and chapter before reading.");
+      return;
+    }
+    setBusy(true);
+    setMessage("");
+    try {
+      const res = await fetch("/api/ingest/engine/text", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          text: paste,
+          fileName: imageFile?.name || "pasted-text",
+          profile: profileForSubject(subject.slug),
+          subjectSlug: subject.slug,
+          subjectId: subject.id,
+          chapterId: chapter.id,
+        }),
+      });
+      const data = (await res.json()) as IngestParseResult & { error?: string };
+      if (!res.ok) throw new Error(data.error || "Could not read the pasted questions.");
+      const source = imageFile ?? new File([paste], "pasted-text.txt", { type: "text/plain" });
+      const fileId = `text-${data.fileHash}`;
+      setFiles([
+        {
+          id: fileId,
+          file: source,
+          name: source.name,
+          sizeLabel: sizeLabel(source),
+          curriculumId: curriculum.id,
+          gradeId: grade.id,
+          subjectId: subject.id,
+          chapterId: chapter.id,
+          board: curriculum.slug === "ptb" ? "PTB" : curriculum.nameEn,
+          classLabel: grade.slug,
+          subject: subject.nameEn,
+          chapter: String(chapter.sortOrder ?? ""),
+          profile: data.profile,
+          state: "done",
+          progress: 100,
+          error: "",
+          parse: data,
+        },
+      ]);
+      setRows(
+        data.questions.map((question) => ({
+          ...question,
+          localId: `${fileId}-${question.localId}`,
+          fileId,
+          skipped: false,
+          saved: false,
+          difficulty,
+          marks: Number(marks) || 1,
+        })),
+      );
+      setStep(2);
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Could not read the pasted questions.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   useEffect(() => {
@@ -527,10 +603,10 @@ export function ImportStudio() {
             <p>Bring your papers into the question bank. You check everything before it saves.</p>
           </div>
           <div className="tabs" role="tablist" aria-label="Import source">
-            <button role="tab" aria-selected={tab === "pdf"} onClick={() => setTab("pdf")}>
+            <button role="tab" aria-selected={tab === "pdf"} onClick={() => switchTab("pdf")}>
               <FileText size={16} /> PDF
             </button>
-            <button role="tab" aria-selected={tab === "image"} onClick={() => setTab("image")}>
+            <button role="tab" aria-selected={tab === "image"} onClick={() => switchTab("image")}>
               <ImageIcon size={16} /> Image or text
             </button>
           </div>
@@ -839,8 +915,8 @@ export function ImportStudio() {
           <section className="view" aria-label="Upload image or text">
             <div className="sectionhead">
               <div>
-                <h2>Add an image or paste text</h2>
-                <p className="sub">Use a textbook page, a worksheet, or copied questions.</p>
+                <h2>Image or text</h2>
+                <p className="sub">Upload a page image, then type or paste the questions from it. Nothing is read from the picture itself.</p>
               </div>
             </div>
             <div className="drop compact" onClick={() => imageRef.current?.click()}>
@@ -854,63 +930,83 @@ export function ImportStudio() {
                 </div>
               </div>
             </div>
-            {imagePreview ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={imagePreview} alt="Source preview" style={{ marginTop: 16, maxHeight: 220, borderRadius: 12 }} />
-            ) : null}
-            <div className="surface paste" style={{ marginTop: 24 }}>
-              <label htmlFor="paste-text">Or paste text</label>
-              <textarea id="paste-text" rows={6} value={paste} onChange={(event) => setPaste(event.target.value)} placeholder="Paste questions here…" />
-              <div className="uploadfoot">
-                <p className="sub">Image and text extraction stays on the current local parser.</p>
-                <button className="btn primary" type="button" onClick={() => void extractImage()}>
-                  Read questions
-                </button>
+            <div className="imagetext">
+              <div className="surface imagepane">
+                {imagePreview ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={imagePreview} alt="Uploaded page" />
+                ) : (
+                  <p className="sub">The uploaded image will appear here.</p>
+                )}
+              </div>
+              <div className="surface paste">
+                <label htmlFor="paste-text">Type or paste the questions from this image</label>
+                <textarea
+                  id="paste-text"
+                  rows={10}
+                  value={paste}
+                  onChange={(event) => setPaste(event.target.value)}
+                  placeholder="Type or paste the questions from this image"
+                />
               </div>
             </div>
-          </section>
-        )}
-
-        {step === 2 && tab === "image" && (
-          <section className="view" aria-label="Check image drafts">
-            <div className="sectionhead">
-              <div>
-                <h2>Check your questions</h2>
-                <p className="sub">Review extracted drafts, then approve them one by one.</p>
+            <div className="surface editor" style={{ marginTop: 16 }}>
+              <div className="fields">
+                <label className="field">
+                  Board
+                  <select value={imageCurriculumId} onChange={(event) => applyImageCatalog("curriculumId", event.target.value)}>
+                    {catalog.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.nameEn}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="field">
+                  Class
+                  <select value={imageGradeId} onChange={(event) => applyImageCatalog("gradeId", event.target.value)}>
+                    {(catalog.find((item) => item.id === imageCurriculumId)?.grades ?? []).map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.nameEn}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="field">
+                  Subject
+                  <select value={imageSubjectId} onChange={(event) => applyImageCatalog("subjectId", event.target.value)}>
+                    {(catalog.find((item) => item.id === imageCurriculumId)?.grades.find((item) => item.id === imageGradeId)?.subjects ?? []).map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.nameEn}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="field">
+                  Chapter
+                  <select value={imageChapterId} onChange={(event) => applyImageCatalog("chapterId", event.target.value)}>
+                    {(catalog
+                      .find((item) => item.id === imageCurriculumId)
+                      ?.grades.find((item) => item.id === imageGradeId)
+                      ?.subjects.find((item) => item.id === imageSubjectId)?.chapters ?? []).map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.nameEn}
+                      </option>
+                    ))}
+                  </select>
+                </label>
               </div>
-              <button className="btn ghost small" type="button" onClick={() => setStep(1)}>
-                Back to upload
+            </div>
+            <div className="uploadfoot">
+              <p className="sub">{message || "The same text parser and checks used for PDFs will open the Check step."}</p>
+              <button className="btn primary" type="button" disabled={busy} onClick={() => void extractImage()}>
+                {busy ? "Reading…" : "Read questions"}
               </button>
             </div>
-            <div className="surface savebody">
-              {imageDrafts.map((draft) => (
-                <div className="saverow" key={draft.id}>
-                  <div>
-                    <h3>{draft.stemEn}</h3>
-                    {draft.stemUr ? (
-                      <p className="ur" dir="rtl" lang="ur">
-                        {draft.stemUr}
-                      </p>
-                    ) : null}
-                  </div>
-                  <button
-                    className="btn small"
-                    type="button"
-                    onClick={async () => {
-                      await fetch(`/api/ingest/drafts/${draft.id}/approve`, { method: "POST" });
-                      setImageDrafts((prev) => prev.filter((item) => item.id !== draft.id));
-                    }}
-                  >
-                    Approve
-                  </button>
-                </div>
-              ))}
-              {!imageDrafts.length ? <p className="sub">No pending drafts.</p> : null}
-            </div>
           </section>
         )}
 
-        {step === 2 && tab === "pdf" && (
+        {step === 2 && (tab === "pdf" || tab === "image") && (
           <section className="view" aria-label="Check questions">
             <div className="sectionhead">
               <div>
