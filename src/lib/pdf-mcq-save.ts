@@ -179,7 +179,10 @@ export async function writeMcqRows(
         .where(and(eq(questions.chapterId, input.chapterId), eq(questions.stemEn, row.draft.stemEn)))
         .limit(1)
     )[0];
-    if (clash) throw new Error("A question with this English stem already exists in the chapter.");
+    if (clash) {
+      skipped += 1;
+      continue;
+    }
 
     const created = (await tx.insert(questions).values(values).returning())[0];
     await tx.insert(questionAnswers).values({

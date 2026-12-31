@@ -12,7 +12,9 @@ import { letterIndex, runRowGates } from "@/lib/ingest/gates";
 import { isProfileId } from "@/lib/ingest/profiles";
 import { runIngestPython } from "@/lib/ingest/python";
 import type {
+  DuplicateAction,
   GlyphFlags,
+  IngestBucket,
   IngestDetect,
   IngestDuplicateMatch,
   IngestParseResult,
@@ -28,6 +30,7 @@ const EMPTY_GLYPHS: GlyphFlags = {
   times: false,
   sqrt: false,
   logBase: false,
+  logBaseMissing: false,
 };
 
 function four(values: string[] | undefined): [string, string, string, string] {
@@ -103,8 +106,8 @@ export function reevaluateQuestions(
   existing: { id: string; chapterId: string; stemEn: string; stemUr: string | null }[] = [],
   chapterId = "",
 ) {
-  return questions.map((row, index) =>
-    evaluateQuestion(
+  return questions.map((row, index) => {
+    const next = evaluateQuestion(
       {
         number: row.number,
         stemEn: row.stemEn,
@@ -115,14 +118,30 @@ export function reevaluateQuestions(
         page: row.page,
         bbox: row.bbox,
         glyphs: row.glyphs,
-        valid: true,
-        reasons: [],
+        valid: row.extractorReasons.length ? false : true,
+        reasons: row.extractorReasons,
       },
       index,
       existing,
       chapterId,
-    ),
-  );
+    );
+    const duplicateMatch =
+      next.duplicateMatch ??
+      (existing.length === 0 && row.bucket === "already_in_bank" ? row.duplicateMatch : null);
+    const bucket: IngestBucket = duplicateMatch ? "already_in_bank" : next.reasons.length || next.confidence < 95 ? "needs_fix" : "ready";
+    return {
+      ...next,
+      localId: row.localId,
+      page: row.page,
+      bbox: row.bbox,
+      cropUrl: row.cropUrl,
+      difficulty: row.difficulty,
+      marks: row.marks,
+      duplicateMatch,
+      duplicateAction: (row.duplicateAction === "update" ? "update" : "skip") as DuplicateAction,
+      bucket,
+    };
+  });
 }
 
 function extractRaw(pdfPath: string, profile: IngestProfileId, progress: boolean) {

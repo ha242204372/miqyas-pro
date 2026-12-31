@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { matchChapter, subjectSlugFromHeader } from "@/lib/chapter-match";
 import { profileForSubject } from "@/lib/ingest/profiles";
+import { applyReviewEdit } from "@/lib/ingest/review";
 import type { IngestParseResult, IngestQuestion } from "@/lib/ingest/types";
 import type { CatalogCurriculum } from "@/lib/types";
 import "@/app/(console)/import/import.css";
@@ -364,26 +365,54 @@ export function ImportStudio() {
     setStep(2);
   }
 
-  async function recheck(nextRows: ReviewRow[]) {
+  async function recheckRow(row: ReviewRow) {
+    const file = files.find((item) => item.id === row.fileId);
     const res = await fetch("/api/ingest/engine/gates", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ questions: nextRows }),
+      body: JSON.stringify({
+        questions: [row],
+        subjectId: file?.subjectId ?? "",
+        chapterId: file?.chapterId ?? "",
+      }),
     });
-    if (!res.ok) return nextRows;
+    if (!res.ok) return row;
     const data = await res.json();
-    return nextRows.map((row, index) => ({ ...row, ...data.questions[index], fileId: row.fileId, skipped: row.skipped, saved: row.saved }));
+    const next = data.questions?.[0] as IngestQuestion | undefined;
+    if (!next) return row;
+    return {
+      ...row,
+      ...next,
+      localId: row.localId,
+      fileId: row.fileId,
+      page: row.page,
+      bbox: row.bbox,
+      cropUrl: row.cropUrl,
+      skipped: row.skipped,
+      saved: row.saved,
+      duplicateAction: row.duplicateAction,
+      bucket: next.duplicateMatch || row.bucket === "already_in_bank" ? "already_in_bank" : next.bucket,
+    };
   }
 
   async function patchRow(id: string, patch: Partial<ReviewRow>) {
-    const next = rows.map((row) => (row.localId + row.fileId === id || row.localId === id ? { ...row, ...patch } : row));
-    setRows(await recheck(next));
+    const currentRow = rows.find((row) => row.localId + row.fileId === id || row.localId === id);
+    if (!currentRow) return;
+    const edited = applyReviewEdit(
+      [currentRow],
+      () => true,
+      patch,
+      [],
+      "",
+    )[0];
+    const checked = await recheckRow({ ...currentRow, ...edited, fileId: currentRow.fileId, skipped: currentRow.skipped, saved: currentRow.saved });
+    setRows((prev) => prev.map((row) => (row.localId === currentRow.localId && row.fileId === currentRow.fileId ? checked : row)));
   }
 
   function markReady(id: string) {
     setRows((prev) =>
       prev.map((row) =>
-        row.localId === id || row.localId + row.fileId === id
+        (row.localId === id || row.localId + row.fileId === id) && row.bucket !== "already_in_bank"
           ? { ...row, bucket: row.reasons.length ? row.bucket : "ready", skipped: false }
           : row,
       ),
@@ -1060,7 +1089,7 @@ export function ImportStudio() {
                       <option value="all">All files</option>
                       {files.map((file) => (
                         <option key={file.id} value={file.id}>
-                          {file.name}
+                          {file.subject ? `${file.subject} · ${file.name}` : file.name}
                         </option>
                       ))}
                     </select>
