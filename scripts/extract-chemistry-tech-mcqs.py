@@ -456,6 +456,8 @@ def extract_urdu_pdf(pdf: Path) -> dict:
                 reasons.append("doubtful urdu")
             if any(opt in stem for opt in options_ur if len(opt) >= 10):
                 reasons.append("stem leaked options")
+            stem = _restore_printed_urdu(stem)
+            options_ur = [_restore_printed_urdu(opt) for opt in options_ur]
             item = {
                 "number": number,
                 "stemEn": "",
@@ -538,7 +540,7 @@ def _doubtful(item: dict) -> list[str]:
         reasons.append("doubtful urdu")
     if any(re.search(r"[A-Z]ن$|ئ$|لت$|مت$", opt.strip()) or re.search(r"\d+\s+[A-D]\b", opt) for opt in options):
         reasons.append("doubtful urdu")
-    if re.search(r"%\s*\d+%", blob):
+    if re.search(r"%\s*\d+\s*%", blob):
         reasons.append("doubtful urdu")
     # A final نگ was split off رنگ, سراؤنڈنگ, or بیکنگ and glued onto the option.
     if any(re.search(r"ہےنگ|نگ$", opt.strip()) and not re.search(r"(رنگ|بیکنگ|سراؤنڈنگ)$", opt.strip()) for opt in options):
@@ -555,11 +557,57 @@ def _doubtful(item: dict) -> list[str]:
         reasons.append("doubtful formula")
     if re.search(r"ااِر|ڈیسی(?!ن)|کھونے کان", blob):
         reasons.append("doubtful urdu")
+    # Nastaleeq letters were dropped: علامت, الیکٹرانک, شناخت, افینٹی, کم.
+    if re.search(r"کی علا ہے|الیکٹرا(?!ن)|شنا کریں|الیکٹران ایی", blob) or any(opt.strip() == "کمن" for opt in options):
+        reasons.append("doubtful urdu")
+    # A leaked letter stayed on the option, as in "رہتی ہیںن".
+    if any(opt.strip().endswith("ہیںن") for opt in options):
+        reasons.append("doubtful urdu")
+    # The equation was scrambled onto the front of the stem, and ratio colons were lost.
+    if ": :" in stem or any(re.fullmatch(r"\d+(?:\s+\d+){2,}", opt.strip()) for opt in options):
+        reasons.append("doubtful formula")
+    # A Latin root kept a stray quote, as in روٹ ' -Non'.
+    if re.search(r"روٹ\s*'", stem):
+        reasons.append("doubtful urdu")
+    # Later clip rows dropped or doubled Nastaleeq letters, or leaked a fragment.
+    if re.search(
+        r"ڈیسٹی|قوتت|ہےقت|پرقت|نگقت|اس و |انرجیٹ|انریکس|ڈائی سوسی|طا کا|طا کی|اس یلیم|دیوارر|در ترتیب|والےحقیقی|نش Ni|ہائیڈرو سے|کی کا انرجی|نس -ene|والا س ہے|اب نہیں رہیں|ہیٹ آف C|نیویس|لبریکی(?!نٹ)|نیٹسنیٹس|کےن علاوہ",
+        blob,
+    ):
+        reasons.append("doubtful urdu")
+    if any(re.match(r"^\.\s*\d", opt.strip()) for opt in options):
+        reasons.append("doubtful urdu")
+    # An option fragment stayed glued after the stem's closing colon.
+    if re.search(r":\S", stem):
+        reasons.append("doubtful urdu")
+    # A state symbol lost its letter, وقت was split, or پیریڈ was dropped.
+    if re.search(r"\(\s*\)", blob):
+        reasons.append("doubtful formula")
+    if re.search(r"و قت|(^|\s)قت(\s|$)|کسی بھی و ", blob):
+        reasons.append("doubtful urdu")
+    if "پہلے کے سوا" in blob and "پہلے پیریڈ" not in blob:
+        reasons.append("doubtful urdu")
+    # A stacked fraction was read as a denominator, a 1, and a comma, as in "100 1 ,000".
+    if any(re.search(r"\d+\s+1\b|,\d{3}", opt) for opt in options):
+        reasons.append("doubtful formula")
+    # The page prints میٹلز and ارد گرد. A remaining میلز or اردگرد is still broken.
+    if re.search(r"میلز|اردگرد", blob):
+        reasons.append("doubtful urdu")
     seen = []
     for reason in reasons:
         if reason not in seen:
             seen.append(reason)
     return seen
+
+
+def _restore_printed_urdu(text: str) -> str:
+    """Restore Urdu spellings and spaces that the page prints and the reader dropped."""
+    value = text or ""
+    # The page prints میٹلز. The reader dropped the ٹ, as in میلز.
+    value = value.replace("میلز", "میٹلز")
+    # The page prints ارد گرد with a space.
+    value = value.replace("اردگرد", "ارد گرد")
+    return value
 
 
 def extract_pdf(pdf: Path) -> dict:
@@ -571,6 +619,8 @@ def extract_pdf(pdf: Path) -> dict:
         extracted = extract_urdu_pdf(pdf)
     problems = []
     for item in extracted["questions"]:
+        item["stemUr"] = _restore_printed_urdu(item.get("stemUr") or "")
+        item["optionsUr"] = [_restore_printed_urdu(str(opt)) for opt in (item.get("optionsUr") or [])]
         reasons = _doubtful(item)
         item["reasons"] = reasons
         item["valid"] = not reasons
