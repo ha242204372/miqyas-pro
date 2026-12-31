@@ -54,8 +54,14 @@ export function hasInvisible(value: string) {
   return INVISIBLE.test(value);
 }
 
+const SCRIPT_CHARS = /[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎]/;
+
 export function cleanPdfText(value: string) {
-  return stripInvisible(value).normalize("NFKC").replace(/\u00a0/g, " ").replace(/\u00ad/g, "-");
+  // NFKC flattens superscripts and subscripts into ordinary digits. Keep those glyphs.
+  const normalized = [...stripInvisible(value)]
+    .map((char) => (SCRIPT_CHARS.test(char) ? char : char.normalize("NFKC")))
+    .join("");
+  return normalized.replace(/\u00a0/g, " ").replace(/\u00ad/g, "-");
 }
 
 export function normalizeStem(value: string) {
@@ -180,6 +186,9 @@ export function validatePdfMcqRow(row: {
   if (lostMathFormatting(mathBlob)) {
     errors.row = "needs_human_review: a superscript or fraction looks lost.";
   }
+  if (lostInlineExpression(stemEn) || lostInlineExpression(stemUr)) {
+    errors.row = "needs_human_review: the stem lost an inline expression.";
+  }
 
   const index = row.correctOptionIndex;
   if (index !== 0 && index !== 1 && index !== 2 && index !== 3) {
@@ -206,6 +215,22 @@ export function lostMathFormatting(text: string) {
   if (/\b(?:ms|kg|cm|mm)\s*[-−]\s*\d/.test(text)) return true;
   if (/\b(?:sin|cos|tan|sec|cot|cosec)[2-9](?![0-9⁰¹²³⁴⁵⁶⁷⁸⁹])/.test(text)) return true;
   if (/×\s*10\s*N\b/.test(text) && !/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻-]/.test(text)) return true;
+  if (/\/\d+[⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(text)) return true;
+  if (/\d\/\d{2}\/\S/.test(text)) return true;
+  if (/\/d\d\/[⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(text)) return true;
+  if (/\bGmm|\/1\/d|F Gmm/.test(text)) return true;
+  if (/[⁰¹²³⁴⁵⁶⁷⁸⁹]\/\d{2}\b/.test(text)) return true;
+  if (/\/\(\d+\)\d\b/.test(text)) return true;
+  return false;
+}
+
+export function lostInlineExpression(stem: string) {
+  const text = stem.replace(/\s+/g, " ").trim();
+  if (!text) return false;
+  if (/solution of\s+is\s*:/i.test(text)) return true;
+  if (/\bof\s+is\s*:/i.test(text)) return true;
+  if (/\bof\s+=/.test(text)) return true;
+  if (/\bof\s+is\b/i.test(text) && !/\bof\s+\S+\s+is\b/i.test(text)) return true;
   return false;
 }
 

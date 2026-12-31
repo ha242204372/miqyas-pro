@@ -4,7 +4,7 @@ import { describe, it } from "node:test";
 import { isSeedOwnedQuestion } from "../src/lib/seed-ownership";
 import { ingestBankMetadata } from "../src/lib/ingest-bank-meta";
 import { subjectSlugFromHeader, matchChapter } from "../src/lib/chapter-match";
-import { lostMathFormatting, parseMcqText, validatePdfMcqRow } from "../src/lib/pdf-mcq";
+import { cleanPdfText, lostMathFormatting, parseMcqText, validatePdfMcqRow } from "../src/lib/pdf-mcq";
 import { PTB_CLASS9_EXTRA_SUBJECTS } from "../src/lib/ptb-class9-catalog";
 
 describe("seed purge ownership", () => {
@@ -82,12 +82,20 @@ describe("needs_human_review validation", () => {
   it("flags a lost superscript", () => {
     assert.equal(lostMathFormatting("acceleration is 2 ms-2"), true);
     assert.match(validatePdfMcqRow({ ...base, stemEn: "The unit ms-2 means:" }).row ?? "", /needs_human_review/);
+    assert.equal(cleanPdfText("2.5 ms⁻²"), "2.5 ms⁻²");
+  });
+
+  it("flags a stem that lost its inline expression", () => {
+    assert.match(validatePdfMcqRow({ ...base, stemEn: "Solution of is:" }).row ?? "", /needs_human_review/);
+    assert.match(validatePdfMcqRow({ ...base, stemEn: "The simplified form of is:" }).row ?? "", /needs_human_review/);
+    assert.match(validatePdfMcqRow({ ...base, stemEn: "The value of =" }).row ?? "", /needs_human_review/);
   });
 });
 
 describe("header and junk fallback", () => {
   it("maps Adnan subject headers, including Urdu presentation forms", () => {
     assert.equal(subjectSlugFromHeader("9 (Mathematics)"), "mathematics");
+    assert.equal(subjectSlugFromHeader("9 (Physics)\nA mathematical formula"), "physics");
     assert.equal(subjectSlugFromHeader("9 (Chemistry-Tech)"), "chemistry-tech");
     assert.equal(subjectSlugFromHeader("9 (General Science)"), "general-science");
     assert.equal(subjectSlugFromHeader("9 (English)"), "english");

@@ -52,8 +52,10 @@ const SUBJECT_ALIASES: { slug: string; patterns: RegExp[] }[] = [
 
 export function subjectSlugFromHeader(headerText: string): string | null {
   const header = headerText || "";
+  const labeled = header.match(/9\s*\(([^)]+)\)/);
+  const scope = labeled?.[1] ?? header;
   for (const item of SUBJECT_ALIASES) {
-    if (item.patterns.some((pattern) => pattern.test(header))) return item.slug;
+    if (item.patterns.some((pattern) => pattern.test(scope))) return item.slug;
   }
   return null;
 }

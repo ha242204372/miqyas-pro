@@ -186,19 +186,19 @@ def _join_math_line(items: list[dict]) -> str:
     for index, span in enumerate(ordered):
         if index in used:
             continue
-        text = span["text"].replace("\xa0", " ")
+        text = span["text"].replace("\xa0", " ").replace("−", "-")
         below = None
         above = None
         for other_index, other in enumerate(ordered):
             if other_index == index or other_index in used:
                 continue
-            if abs(other["x"] - span["x"]) <= 8 and 5 <= other["y"] - span["y"] <= 12:
-                if len(span["text"].strip()) <= 6 and len(other["text"].strip()) <= 6:
-                    below = other_index
-                    break
-            if abs(other["x"] - span["x"]) <= 8 and 5 <= span["y"] - other["y"] <= 12:
-                if len(span["text"].strip()) <= 6 and len(other["text"].strip()) <= 6:
-                    above = other_index
+            if not _fraction_token(span["text"]) or not _fraction_token(other["text"]):
+                continue
+            if _x_overlap(span, other) and 5 <= other["y"] - span["y"] <= 12:
+                below = other_index
+                break
+            if _x_overlap(span, other) and 5 <= span["y"] - other["y"] <= 12:
+                above = other_index
         if above is not None and below is None and span["size"] <= baseline_size + 0.4:
             numer = ordered[above]["text"].strip()
             denom = text.strip()
@@ -217,7 +217,8 @@ def _join_math_line(items: list[dict]) -> str:
                 used.add(below)
                 continue
         small = span["size"] <= baseline_size * 0.88
-        superscript = small and (bool(span["flags"] & 1) or span["y"] <= base_y - 1.0)
+        raised = span["y"] <= base_y - 1.0 or bool(span["flags"] & 1)
+        superscript = (not span.get("fraction_part")) and small and raised and span["y"] < base_y + 1.5
         subscript = (not superscript) and small and span["y"] >= base_y + 2.4
         if superscript:
             pieces.append((span["x"], text.strip().translate(SUPER)))
@@ -241,10 +242,26 @@ def _join_math_line(items: list[dict]) -> str:
         out += text
         prev_x = x + max(len(text), 1) * 4.0
     out = out.replace("−", "-")
+    out = re.sub(r"(\d)\.\s+(\d)", r"\1.\2", out)
     out = re.sub(r"\s+", " ", out).strip()
     out = re.sub(r"\s+([,.:;?!])", r"\1", out)
     out = re.sub(r"([,;:])(\S)", r"\1 \2", out)
+    out = re.sub(r"(\d)\s*-\s*([⁰¹²³⁴⁵⁶⁷⁸⁹]+)", r"\1⁻\2", out)
+    out = re.sub(r"(?:^|\s)[⁻-](?=\s|$)", " ", out)
     return sanitize_text(out)
+
+
+def _fraction_token(text: str) -> bool:
+    token = text.strip()
+    if not token or token in {"[", "]", "(", ")", "{", "}", ",", ".", ":", ";"}:
+        return False
+    return len(token) <= 6 and bool(re.fullmatch(r"[0-9A-Za-zπθαβγ+\-=()./]+", token.replace("−", "-")))
+
+
+def _x_overlap(left: dict, right: dict) -> bool:
+    if abs(left["x"] - right["x"]) <= 4:
+        return True
+    return min(left["x1"], right["x1"]) - max(left["x"], right["x"]) >= 1.5
 
 
 def join_latin_math(spans: list[dict]) -> str:
@@ -259,15 +276,8 @@ def join_latin_math(spans: list[dict]) -> str:
         host = None
         for line in lines:
             line_y = sum(item["y"] for item in line) / len(line)
-            if abs(span["y"] - line_y) <= 4.2:
-                host = line
-                break
-            # Stacked fraction glyphs sit about 8 pt apart and belong together.
-            if (
-                5 <= abs(span["y"] - line_y) <= 12
-                and len(span["text"].strip()) <= 4
-                and any(abs(span["x"] - item["x"]) <= 6 and len(item["text"].strip()) <= 4 for item in line)
-            ):
+            # Keep a denominator on its own line so it is not read as a subscript.
+            if abs(span["y"] - line_y) <= 3.4:
                 host = line
                 break
         if host is None:
@@ -275,7 +285,65 @@ def join_latin_math(spans: list[dict]) -> str:
         else:
             host.append(span)
     lines.sort(key=lambda line: sum(item["y"] for item in line) / len(line))
-    return sanitize_text(" ".join(part for part in (_join_math_line(line) for line in lines) if part))
+    for upper, lower in zip(lines, lines[1:]):
+        if not _is_denominator_line(upper, lower):
+            continue
+        for item in lower:
+            item["fraction_part"] = True
+        upper_base = sorted(item["y"] for item in upper)[len(upper) // 2]
+        for item in upper:
+            raised_script = bool(item["flags"] & 1) or (item["size"] <= 8.2 and item["y"] <= upper_base - 0.8)
+            if raised_script:
+                continue
+            if _fraction_token(item["text"]) and any(_x_overlap(item, low) or abs(item["x"] - low["x"]) <= 6 for low in lower):
+                item["fraction_part"] = True
+    parts: list[str] = []
+    index = 0
+    while index < len(lines):
+        current = lines[index]
+        nxt = lines[index + 1] if index + 1 < len(lines) else None
+        if nxt and _is_denominator_line(current, nxt):
+            parts.append(_fraction_from_lines(current, nxt))
+            index += 2
+            continue
+        parts.append(_join_math_line(current))
+        index += 1
+    return sanitize_text(" ".join(part for part in parts if part))
+
+
+def _line_y(line: list[dict]) -> float:
+    return sum(item["y"] for item in line) / len(line)
+
+
+def _math_only(line: list[dict]) -> bool:
+    return all(_fraction_token(item["text"]) or item["text"].strip() in {"=", "+", "-", "−", "×"} or not re.search(r"[A-Za-z]{4,}", item["text"]) for item in line)
+
+
+def _is_denominator_line(upper: list[dict], lower: list[dict]) -> bool:
+    gap = _line_y(lower) - _line_y(upper)
+    if not (4.5 <= gap <= 12):
+        return False
+    if not all(_fraction_token(item["text"]) or item["text"].strip() in {"(", ")"} for item in lower):
+        return False
+    return any(_x_overlap(low, high) or abs(low["x"] - high["x"]) <= 8 for low in lower for high in upper)
+
+
+def _fraction_from_lines(upper: list[dict], lower: list[dict]) -> str:
+    if _math_only(upper) and _math_only(lower):
+        return f"{_join_math_line(upper)}/{_join_math_line(lower)}"
+    numer = [item for item in upper if any(_x_overlap(item, low) or abs(item["x"] - low["x"]) <= 6 for low in lower) and _fraction_token(item["text"])]
+    if not numer:
+        return " ".join(part for part in (_join_math_line(upper), _join_math_line(lower)) if part)
+    fraction = f"{_join_math_line(numer)}/{_join_math_line(lower)}"
+    rest = [item for item in upper if item not in numer]
+    joined = _join_math_line(rest)
+    if not joined:
+        return fraction
+    # Put the fraction back where the numerator sat.
+    anchor = min(item["x"] for item in numer)
+    before = _join_math_line([item for item in rest if item["x"] < anchor])
+    after = _join_math_line([item for item in rest if item["x"] >= anchor])
+    return " ".join(part for part in (before, fraction, after) if part)
 
 
 def collect_answer_key(text: str, question_count: int) -> dict[int, str]:
