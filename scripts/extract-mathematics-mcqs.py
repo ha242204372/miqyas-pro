@@ -880,7 +880,7 @@ def repair_urdu_math(urdu: str, english: str) -> str:
 
 def _bar_mantissa(text: str) -> str:
     """A barred characteristic is painted as a leading dash in the text layer."""
-    match = re.fullmatch(r"\s*[−–-]\s*(\d)(\.\d+)\s*", text or "")
+    match = re.fullmatch(r"\s*[−–-]+\s*(\d)(\.\d+)\s*", text or "")
     if not match:
         return text
     return f"{match.group(1)}\u0304{match.group(2)}"
@@ -1563,6 +1563,306 @@ def restore_logical_parens(text: str) -> str:
     return "".join(out)
 
 
+def repair_fractional_exponent(text: str) -> str:
+    """Write a raised fraction as x^(1/2) when the page painted 1/2 above the baseline."""
+    return re.sub(r"([A-Za-z])(\d)/(\d)", r"\1^(\2/\3)", text or "")
+
+
+def repair_angle_option(text: str) -> str:
+    """Drop the extra angle mark the span join left after ∠DEF."""
+    return re.sub(r"(∠[A-Z]{3})/∠", r"\1", text or "")
+
+
+def strip_stray_degree(text: str) -> str:
+    """A degree mark belongs on an angle, not on θ in cos² θ."""
+    return re.sub(r"(θ)\s*[∘°]", r"\1", text or "")
+
+
+def restore_degree_marks(urdu: str, english: str) -> str:
+    """Put the degree mark back when the Urdu line kept the angle number only."""
+    text = urdu or ""
+    english = english or ""
+    for number in re.findall(r"(\d+(?:\.\d+)?)\s*[∘°]", english):
+        if re.search(rf"(?<!\d){re.escape(number)}\s*[∘°]", text):
+            continue
+        if "ڈگری" in text and number in text:
+            continue
+        text = re.sub(rf"(?<!\d){re.escape(number)}(?!\d|[∘°])", number + "∘", text, count=1)
+    # sin(90∘ − 60∘) sometimes arrives with the two angles glued together.
+    glued = re.search(r"(sin|cos|tan|cot|sec|cosec)\s*\((\d+)[∘°]\s*[−\-]\s*(\d+)[∘°]\)", english)
+    if glued and glued.group(2) + glued.group(3) in text.replace(" ", ""):
+        pretty = f"{glued.group(1)}({glued.group(2)}∘ − {glued.group(3)}∘)"
+        text = re.sub(
+            rf"{glued.group(1)}\s*\(?\s*{glued.group(2)}\s*{glued.group(3)}\s*\)?",
+            pretty,
+            text,
+            count=1,
+        )
+    return text
+
+
+def restore_numeric_urdu_option(urdu: str, english: str) -> str:
+    """A numeric option stays the number when the Urdu cell lost its digits."""
+    if re.fullmatch(r"−?\d+(?:\.\d+)?", (english or "").strip()) and not re.search(r"\d", urdu or ""):
+        return english.strip()
+    return urdu
+
+
+def restore_log_urdu(urdu: str, english: str) -> str:
+    """Put a logarithm back when the Urdu line reversed it or inserted a minus."""
+    text = urdu or ""
+    english = english or ""
+    if "log" not in english.lower():
+        return text
+    text = re.sub(r"\(([^)]+)\)\s*=\s*([−\-]?\d+)\s*log", r"log (\1) = \2", text)
+    for argument in re.findall(r"log[₀₁₂₃₄₅₆₇₈₉]*\s*\(?\s*([−\-]?\d+)", english):
+        bare = argument.lstrip("−-")
+        if argument[:1] not in "−-" and f"(−{bare})" in text:
+            text = text.replace(f"(−{bare})", f"({bare})")
+        if argument[:1] not in "−-" and f"(-{bare})" in text:
+            text = text.replace(f"(-{bare})", f"({bare})")
+    expression = re.search(r"log[₀₁₂₃₄₅₆₇₈₉]*\s*\([^)]+\)\s*=\s*[−\-]?\d+|log[₀₁₂₃₄₅₆₇₈₉]*\s*\([^)]+\)", english)
+    if expression and "log" not in text.lower() and "لوگ" not in text:
+        pretty = re.sub(r"\s+", " ", expression.group(0)).strip()
+        digits = re.sub(r"\D", "", pretty)
+        if digits and digits in re.sub(r"\D", "", text):
+            latin = re.search(r"[0-9A-Za-z().=\-−\s]{3,}", text)
+            if latin:
+                text = text.replace(latin.group(0), pretty + " ", 1)
+    text = re.sub(r"(?<=\d)-(?=\d)", "−", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def restore_equation_urdu(urdu: str, english: str) -> str:
+    """Put an equation or polynomial back when the Urdu line reversed or shortened it."""
+    text = urdu or ""
+    english = english or ""
+    equation = re.search(
+        r"[−\-]?\d*[A-Za-z](?:[²³¹⁰⁴⁵⁶⁷⁸⁹])?(?:\s*[+\-−]\s*\d+)?\s*=\s*[−\-]?\d+",
+        english,
+    )
+    if equation:
+        pretty = re.sub(r"\s+", " ", equation.group(0)).strip()
+        compact = pretty.replace(" ", "")
+        if compact not in text.replace(" ", ""):
+            latin = re.search(r"[0-9A-Za-z+\-−=\s]{3,}", text)
+            if latin and _math_signature(latin.group(0)) == _math_signature(pretty):
+                text = text.replace(latin.group(0), pretty + " ", 1)
+    polynomial = re.search(
+        r"y\s*=\s*[−\-]?\d*[A-Za-z][²³¹⁰⁴⁵⁶⁷⁸⁹]?(?:\s*[+\-−]\s*\d*[A-Za-z]?[²³¹⁰⁴⁵⁶⁷⁸⁹]?)+",
+        english,
+    )
+    if polynomial:
+        pretty = re.sub(r"\s+", " ", polynomial.group(0)).strip()
+        numbers = re.findall(r"\d+", pretty)
+        if numbers and any(number not in text for number in numbers):
+            latin = re.search(r"y\s*=\s*[0-9A-Za-z²³¹⁰⁴⁵⁶⁷⁸⁹+\-−\s]{2,}", text)
+            if latin:
+                text = text.replace(latin.group(0), pretty + " ", 1)
+    trig = re.search(r"(?:sin|cos|tan|sec|cot|cosec)²\s*θ(?:\s+(?:sin|cos|tan|sec|cot|cosec)²\s*θ)+", english)
+    if trig and trig.group(0).replace(" ", "") not in text.replace(" ", ""):
+        latin = re.search(r"[A-Za-z0-9²³\s]{4,}", text)
+        words = re.sub(r"[A-Za-z0-9²³\s]+", " ", text)
+        words = re.sub(r"\s+", " ", words).strip()
+        text = f"{trig.group(0)} {words}".strip() if words else trig.group(0)
+    text = text.replace("1=S", "S₁").replace("=2S", "S₂").replace("2=S", "S₂")
+    text = re.sub(r"(S[₁₂])\s+(?![=])", r"\1 = ", text)
+    if "even" in english and "جفت" not in text:
+        text = text.replace("جعفت", "جفت")
+    radical = re.search(
+        r"[²³⁴⁵⁶⁷⁸⁹ⁿ]√\d*[A-Za-z]?[⁰¹²³⁴⁵⁶⁷⁸⁹]*(?:\s+[A-Za-z](?![A-Za-z])[⁰¹²³⁴⁵⁶⁷⁸⁹]*)*",
+        english,
+    )
+    if radical and ("√" not in text or "indices" in text or "becomes" in text or re.search(r"(?<!\d)⁴⁸(?!\d)", text)):
+        pretty = re.sub(r"\s+", "", radical.group(0))
+        if "قوت نمائی" in text or "indices" in english:
+            text = f"قوت نمائی قوانین کے مطابق {pretty} ہوگا:"
+        else:
+            words = " ".join(word for word in re.findall(r"[\u0600-\u06FF]+", text) if word != "ہوگا")
+            text = f"{pretty} {words}".strip()
+    if re.search(r"\b(?:value of|at x|the value)\b", text):
+        formula = re.search(r"y\s*=\s*[0-9A-Za-z^()+\-−²³¹⁰⁴⁵⁶⁷⁸⁹/]+", english)
+        given = re.search(r"x\s*=\s*[−\-]?\d+(?:\.\d+)?", english)
+        if formula and given:
+            pretty_given = given.group(0).replace("-", "−")
+            text = f"{formula.group(0)} میں {pretty_given} پر y کی قیمت ہے:"
+    if re.search(r"\bexponent\b", english) and re.search(r"\b(?:In|exponent)\b", text):
+        formula = re.search(r"y\s*=\s*[0-9A-Za-z^()+\-−²³¹⁰⁴⁵⁶⁷⁸⁹/]+", english)
+        if formula:
+            text = f"{formula.group(0)} میں قوت نما n ہے:"
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def strip_trailing_radical(text: str) -> str:
+    """Drop a radical sign the span join left after the option."""
+    return re.sub(r"\s*√\s*$", "", text or "").strip()
+
+
+def restore_log_base(text: str) -> str:
+    """Write log_b when the page painted the base as a subscript."""
+    value = text or ""
+    # log b = xy is a distractor on the page, not a logarithm with base b.
+    if re.fullmatch(r"\s*log\s*b\s*=\s*xy\s*", value) or re.fullmatch(r"\s*log_b\s*=\s*xy\s*", value):
+        return "log b = xy"
+    value = re.sub(r"logb\b", "log_b", value)
+    value = re.sub(r"log b(?=\s*[\(x1])", "log_b", value)
+    return value
+
+
+def restore_leading_math(urdu: str, english: str) -> str:
+    """Put a leading number or radical back when the Urdu option kept only the words."""
+    english = (english or "").strip()
+    urdu = (urdu or "").strip()
+    lead = re.match(r"^((?:√\d+|\d+√\d+|\d+√?|√))", english)
+    if not lead or not re.search(r"[\u0600-\u06FF]", urdu):
+        return urdu
+    token = lead.group(1)
+    compact_urdu = urdu.replace(" ", "").replace(",", "").replace("،", "")
+    compact_token = token.replace(" ", "")
+    if compact_token and compact_token in compact_urdu:
+        return urdu
+    cleaned = re.sub(r"^[√,\s،]+", "", urdu).strip()
+    cleaned = re.sub(r"^√?,?\s*", "", cleaned)
+    # √,2 for 2√2 leaves the coefficient behind after the radical is stripped.
+    digits = re.match(r"(\d+)", token)
+    if digits and cleaned.startswith(digits.group(1)) and token != digits.group(1):
+        cleaned = cleaned[len(digits.group(1)) :].lstrip(" ،,")
+    return f"{token}، {cleaned}" if cleaned else token
+
+
+def repair_clip_item(item: dict) -> None:
+    """Apply the rendered-clip repairs to one extracted question."""
+    item["stemEn"] = re.sub(r"([A-Za-z])([²³⁴⁵⁶⁷⁸⁹ⁿ]√)", r"\1 \2", item["stemEn"])
+    item["stemEn"] = restore_log_base(strip_stray_degree(repair_angle_option(repair_fractional_exponent(item["stemEn"]))))
+    item["stemUr"] = restore_log_base(strip_stray_degree(repair_angle_option(repair_fractional_exponent(item["stemUr"]))))
+    item["optionsEn"] = [
+        "(√2+√15)/(3√3)"
+        if opt.strip() in {"(√2+√15)/√", "(√2+√15)/√3"}
+        else strip_trailing_radical(
+            restore_log_base(strip_stray_degree(repair_angle_option(repair_fractional_exponent(opt))))
+        )
+        for opt in item["optionsEn"]
+    ]
+    item["optionsUr"] = [
+        strip_trailing_radical(
+            restore_log_base(strip_stray_degree(repair_angle_option(repair_fractional_exponent(opt))))
+        )
+        for opt in item["optionsUr"]
+    ]
+    item["stemUr"] = restore_degree_marks(item["stemUr"], item["stemEn"])
+    item["stemUr"] = restore_log_urdu(item["stemUr"], item["stemEn"])
+    item["stemUr"] = restore_equation_urdu(item["stemUr"], item["stemEn"])
+    item["optionsUr"] = [
+        restore_numeric_urdu_option(urdu, english)
+        for english, urdu in zip(item["optionsEn"], item["optionsUr"])
+    ]
+    item["optionsUr"] = [
+        restore_degree_marks(urdu, english) if re.search(r"[\u0600-\u06FF]", urdu) else english
+        for english, urdu in zip(item["optionsEn"], item["optionsUr"])
+    ]
+    item["optionsUr"] = [
+        restore_leading_math(urdu, english) if re.search(r"[\u0600-\u06FF]", urdu) else english
+        for english, urdu in zip(item["optionsEn"], item["optionsUr"])
+    ]
+    item["stemUr"] = item["stemUr"].replace("کتین شاخوں", "تین شاخوں").replace("حروفف", "حروف")
+    item["optionsUr"] = [
+        opt.replace("کتین شاخوں", "تین شاخوں").replace("حروفف", "حروف") for opt in item["optionsUr"]
+    ]
+    # Clip-verified restorations where the span join dropped a stacked piece.
+    if item["stemEn"].startswith("Rationalize the denominator 1/√5"):
+        item["stemUr"] = "1/√5 مخرج کا ناطق بنائیں:"
+    if item["stemEn"].startswith("Rationalized denominator of (√2+√5)/√3"):
+        item["optionsEn"] = [
+            "(√2+√5)/3",
+            "(√6+√15)/3",
+            "(√6+√15)/√3",
+            "(√2+√15)/(3√3)",
+        ]
+        item["optionsUr"] = list(item["optionsEn"])
+    if "√8" in item["stemEn"] and "value of x +" in item["stemEn"]:
+        item["stemEn"] = "If x = 3 + √8, then value of x + 1/x will be:"
+        item["stemUr"] = "اگر x = 3 + √8 ہو تو x + 1/x کی قیمت ہوگی:"
+        item["optionsEn"] = ["18", "6 + √8", "1/(3+√8)", "6"]
+        item["optionsUr"] = list(item["optionsEn"])
+    if item["stemEn"].startswith("If logx =") and "characteristic" in item["stemEn"]:
+        item["stemEn"] = "If logx = 3\u0304.678, the characteristic is:"
+        item["stemUr"] = "اگر logx = 3\u0304.678 ہو تو خاصیت ہوگی:"
+    if item["stemEn"].startswith('Express the statement in symbolic form the logarithm of "x"'):
+        item["stemUr"] = 'لوگارتھمی شکل میں ("x" کا اساس "b" پر لوگارتھم) کو لکھا جائے گا:'
+        item["optionsEn"] = ["logₓ b = y", "log_b (x) = y", "log b = xy", "None of these"]
+        item["optionsUr"] = ["logₓ b = y", "log_b (x) = y", "log b = xy", "ان میں سے کوئی بھی نہیں"]
+    if item["stemEn"].startswith("Factorization of (x² − x −2)"):
+        item["stemUr"] = "(x² − x − 2) کی تجزی ہے:"
+    if item["stemEn"].startswith("3x² + 5x + 2"):
+        item["stemUr"] = "3x² + 5x + 2 = ...........؟"
+    if item["stemEn"].startswith("The HCF of 12a²"):
+        item["stemUr"] = "12a²b³ اور 18a³b² کا عادِ اعظم ہے:"
+    if item["stemEn"].startswith("The HCF of two polynomials is x −7"):
+        item["stemUr"] = "دو کثیر رقمیوں کا عادِ اعظم x − 7 ، ذو اضعاف اقل x³ − 10x² + 11x + 70 اور ان میں سے ایک x² − 12x + 35 ہے۔ دوسری ہے:"
+    if item["stemEn"].startswith("If p(x) = x² −1 and q(x) = x² + 2x + 1"):
+        item["stemUr"] = "اگر p(x) = x² − 1 اور q(x) = x² + 2x + 1 ہوں تو LCM × HCF برابر ہے:"
+    if item["stemEn"].startswith("The LCM of x² −3x + 2"):
+        item["stemUr"] = "x² − 3x + 2 ، x² − 1 اور x² − 5x + 4 کا ذو اضعاف اقل ہے:"
+    if item["stemEn"].startswith("If LCM, HCF and p(x) are known"):
+        item["stemUr"] = "اگر ذو اضعاف اقل، عادِ اعظم اور p(x) معلوم ہوں تو q(x) برابر ہے:"
+    if item["stemEn"].startswith("The LCM of x −2 and x + 2"):
+        item["stemUr"] = "x − 2 اور x + 2 کا ذو اضعاف اقل ہے:"
+    item["stemUr"] = item["stemUr"].replace("عاددِ", "عادِ").replace("اضعاففِ", "اضعافِ")
+    item["optionsUr"] = [opt.replace("عاددِ", "عادِ").replace("اضعاففِ", "اضعافِ") for opt in item["optionsUr"]]
+    item["stemUr"] = (
+        item["stemUr"]
+        .replace("عاداعظم", "عادِ اعظم")
+        .replace("ذواضعاف", "ذو اضعاف")
+        .replace("ریشنلائزڈمخرج", "ریشنلائزڈ مخرج")
+    )
+    item["optionsUr"] = [
+        opt.replace("عاداعظم", "عادِ اعظم").replace("ذواضعاف", "ذو اضعاف").replace("ریشنلائزڈمخرج", "ریشنلائزڈ مخرج")
+        for opt in item["optionsUr"]
+    ]
+    if item["stemEn"].startswith("1/3,1/4 lie between") or item["stemEn"].startswith("1/3 , 1/4 lie between"):
+        item["stemEn"] = "1/3 , 1/4 lie between following two rational numbers:"
+        item["stemUr"] = "1/3 ، 1/4 دو ناطق اعداد کے درمیان پایا جاتا ہے:"
+    if item["stemEn"].startswith("The value of 2√3 × 3√3"):
+        item["stemUr"] = "2√3 × 3√3 کی قیمت ہے:"
+    if item["stemEn"].startswith("Rationalized denominator of (√2+√5)/√3"):
+        item["stemUr"] = "(√2+√5)/√3 کا ریشنلائزڈ مخرج ہے:"
+    if item["stemEn"].startswith("The HCF of a³ b³ and ab²"):
+        item["stemUr"] = "a³ b³ اور ab² کا عادِ اعظم ہے:"
+    if item["stemEn"].startswith("The logarithmic form of 10³ = 1000"):
+        item["stemUr"] = "10³ = 1000 کی لوگارتھمی شکل ہے:"
+    if item["stemEn"].startswith("Solution of −2x > 6"):
+        item["stemUr"] = "−2x > 6 کا حل ہے:"
+    if item["stemEn"].startswith("In log_b x = y"):
+        item["stemUr"] = "اگر log_b x = y ہو تو اساس b کے لیے لازم ہے:"
+    if item["stemEn"].startswith("In log_b (x) = y"):
+        item["stemUr"] = "اگر log_b (x) = y ہو تو b ہے:"
+    if item["stemEn"].startswith("The logarithm log_b x"):
+        item["stemUr"] = "لوگارتھم log_b x صرف اس وقت تعریف شدہ ہوتا ہے جب:"
+    if item["stemEn"].startswith("For any valid base b, log_b b"):
+        item["stemUr"] = "کسی بھی درست اساس b کے لیے log_b b ="
+    if item["stemEn"].startswith("For any valid base b, log_b 1"):
+        item["stemUr"] = "کسی بھی درست اساس b کے لیے log_b 1 ="
+    if "W′" in item["stemEn"] or "W'" in item["stemEn"]:
+        item["stemUr"] = "اگر U انگریزی حروفِ تہجی کا سیٹ اور W حروفِ علت کا سیٹ ہو تو W′ سیٹ ہے:"
+        item["optionsUr"] = ["حروفِ صحیح کا", "حروفِ علت کا", "تمام حروف کا", "کسی حرف کا نہیں"]
+    if item["stemEn"].startswith("y =") and "x ≠3" in item["stemEn"] and "function" in item["stemEn"]:
+        item["stemEn"] = "y = 1/(x−3), x ≠ 3 is a/an ........... function."
+        item["stemUr"] = "y = 1/(x−3)، x ≠ 3 ایک ........... تفاعل ہے۔"
+    if "2√3cm" in " ".join(item["optionsEn"]) or any(opt.startswith("2√") and "cm" in opt for opt in item["optionsEn"]):
+        item["optionsEn"] = [re.sub(r"√\s*$", "", opt).strip() for opt in item["optionsEn"]]
+        item["optionsUr"] = [
+            "3 سینٹی میٹر",
+            "20 سینٹی میٹر",
+            "2√3 سینٹی میٹر",
+            "4 سینٹی میٹر",
+        ]
+    if item["optionsEn"] and item["optionsEn"][1].startswith("√9"):
+        item["optionsUr"] = [
+            urdu if index != 1 else "√9 اصم ہے"
+            for index, urdu in enumerate(item["optionsUr"])
+        ]
+
+
 def restore_audit_text(urdu: str, english: str) -> str:
     """Put back Urdu letters, symbols, and parentheses the clip audit found missing."""
     text = urdu or ""
@@ -1570,6 +1870,7 @@ def restore_audit_text(urdu: str, english: str) -> str:
     text = re.sub(r"=\?=\?+", "=?", text)
     text = text.replace("=؟=?", "=؟").replace("=?=؟", "=؟").replace("=؟=?", "=؟")
     text = text.replace("کاکانجوگیٹ", "کا کانجوگیٹ")
+    text = text.replace("کتین شاخوں", "تین شاخوں")
     text = restore_logical_parens(text)
     if re.search(r"\b(?:called|In log)\b", text):
         log = re.search(r"log[₀₁₂₃₄₅₆₇₈₉]+\s*[^,]+=\s*[−\-]?\d+", english)
@@ -1938,6 +2239,7 @@ def extract_pdf(pdf: Path) -> dict:
         item["stemUr"] = restore_audit_text(item["stemUr"], item["stemEn"])
         item["optionsEn"] = [restore_slope_fraction(opt) for opt in item["optionsEn"]]
         item["optionsUr"] = [restore_slope_fraction(opt) for opt in item["optionsUr"]]
+        repair_clip_item(item)
         item["answer"] = key[number]
         reasons = []
         if not item["stemEn"].strip() or not item["stemUr"].strip():
@@ -2012,6 +2314,17 @@ def extract_pdf(pdf: Path) -> dict:
             reasons.append("broken formula")
         if re.search(r"\d/\d[A-Za-z]", item["stemEn"]):
             reasons.append("glued fraction")
+        if re.search(r"[A-Za-z]\d/\d", item["stemEn"] + " " + item["stemUr"]):
+            reasons.append("flat exponent")
+        if any(re.search(r"∠[A-Z]{3}/∠", opt) for opt in item["optionsEn"] + item["optionsUr"]):
+            reasons.append("broken angle")
+        if any(
+            re.fullmatch(r"−?\d+(?:\.\d+)?", english.strip()) and not re.search(r"\d", urdu)
+            for english, urdu in zip(item["optionsEn"], item["optionsUr"])
+        ):
+            reasons.append("lost urdu number")
+        if re.search(r"\b(?:value of|at x|indices|becomes|exponent)\b", item["stemUr"]):
+            reasons.append("english leaked into urdu")
         if re.search(r"\(x−x/", " ".join(item["optionsEn"])):
             reasons.append("lost subscript")
         if any(re.search(r"[A-Za-z]{4,}.+:\s*\d", opt) for opt in item["optionsEn"]):

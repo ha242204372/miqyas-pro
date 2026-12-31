@@ -3,7 +3,7 @@
   "subject": "Mathematics",
   "grade": "9",
   "curriculum": "ptb",
-  "total": 1156,
+  "total": 1157,
   "chapters": [
     {
       "chapter": 1,
@@ -379,15 +379,15 @@
           "stemUr": "√2 × √2 حاصل ضرب ہے:",
           "optionsEn": [
             "2, a rational number",
-            "√4, an irrational number √",
-            "2√2, an irrational number √",
+            "√4, an irrational number",
+            "2√2, an irrational number",
             "4, an irrational number"
           ],
           "optionsUr": [
-            "، ایک ناطق عدد",
-            "√,، ایک غیر ناطق عدد",
-            "√,2، ایک غیر ناطق عدد",
-            "، ایک غیر ناطق عدد"
+            "2، ایک ناطق عدد",
+            "√4، ایک غیر ناطق عدد",
+            "2√2، ایک غیر ناطق عدد",
+            "4، ایک غیر ناطق عدد"
           ],
           "answer": "A",
           "page": 2
@@ -531,13 +531,13 @@
           "stemUr": "کون سا بیان درست ہے:",
           "optionsEn": [
             "Every irrational number is a surd",
-            "√9 is a surd √",
+            "√9 is a surd",
             "Every surd is a rational number",
             "Every surd is an irrational number"
           ],
           "optionsUr": [
             "ہر غیر ناطق عدد اصم ہوتا ہے",
-            "√ اصم ہے",
+            "√9 اصم ہے",
             "ہر اصم ناطق عدد ہوتا ہے",
             "ہر اصم غیر ناطق عدد ہوتا ہے"
           ],
@@ -1174,7 +1174,7 @@
         {
           "number": 62,
           "stemEn": "The value of 2√3 × 3√3 is:",
-          "stemUr": "2√3 × 3√3کی قیمت ہے:",
+          "stemUr": "2√3 × 3√3 کی قیمت ہے:",
           "optionsEn": [
             "6√3",
             "5√3",
@@ -1193,7 +1193,7 @@
         {
           "number": 63,
           "stemEn": "Rationalize the denominator 1/√5 :",
-          "stemUr": "1/√5 مخرج کا ناطق ہے:",
+          "stemUr": "1/√5 مخرج کا ناطق بنائیں:",
           "optionsEn": [
             "√5",
             "√5/5",
@@ -1554,18 +1554,18 @@
         {
           "number": 82,
           "stemEn": "Rationalized denominator of (√2+√5)/√3 is:",
-          "stemUr": "(√2+√5)/√3 کا ریشنلائزڈمخرج ہے:",
+          "stemUr": "(√2+√5)/√3 کا ریشنلائزڈ مخرج ہے:",
           "optionsEn": [
             "(√2+√5)/3",
             "(√6+√15)/3",
             "(√6+√15)/√3",
-            "(√2+√15)/√"
+            "(√2+√15)/(3√3)"
           ],
           "optionsUr": [
             "(√2+√5)/3",
             "(√6+√15)/3",
             "(√6+√15)/√3",
-            "(√2+√15)/√"
+            "(√2+√15)/(3√3)"
           ],
           "answer": "B",
           "page": 5
@@ -1591,17 +1591,17 @@
         },
         {
           "number": 84,
-          "stemEn": "1 If x = 3 + √8, then value of x + will be:",
-          "stemUr": "1 x = 3 + √8, x + اگر ہوتو کی قیمت ہوگی:",
+          "stemEn": "If x = 3 + √8, then value of x + 1/x will be:",
+          "stemUr": "اگر x = 3 + √8 ہو تو x + 1/x کی قیمت ہوگی:",
           "optionsEn": [
             "18",
-            "x 6 + √8",
+            "6 + √8",
             "1/(3+√8)",
             "6"
           ],
           "optionsUr": [
             "18",
-            "x 6 + √8",
+            "6 + √8",
             "1/(3+√8)",
             "6"
           ],
@@ -1762,8 +1762,8 @@
         },
         {
           "number": 93,
-          "stemEn": "According to law of indices⁴√16x⁴ y⁸ becomes:",
-          "stemUr": "indices⁴√16x⁴ y⁸ قوت نمائی قوانین کےمطابق ⁴⁸ ہوگا:",
+          "stemEn": "According to law of indices ⁴√16x⁴ y⁸ becomes:",
+          "stemUr": "قوت نمائی قوانین کے مطابق ⁴√16x⁴y⁸ ہوگا:",
           "optionsEn": [
             "2xy²",
             "2x² y",
@@ -1869,15 +1869,15 @@
             "17",
             "27",
             "60",
-            "ت"
+            "12"
           ],
           "answer": "B",
           "page": 6
         },
         {
           "number": 99,
-          "stemEn": "1/3,1/4 lie between following two rational numbers:",
-          "stemUr": "1/3,1/4دوناطق اعدادکےدرمیان پایاجاتاہے:",
+          "stemEn": "1/3 , 1/4 lie between following two rational numbers:",
+          "stemUr": "1/3 ، 1/4 دو ناطق اعداد کے درمیان پایا جاتا ہے:",
           "optionsEn": [
             "1/5 , 1/2",
             "8/3 , 9/4",
@@ -2152,7 +2152,7 @@
         {
           "number": 13,
           "stemEn": "The logarithmic form of 10³ = 1000 is:",
-          "stemUr": "10³=1000 کی لوگارتھمی شکل ہے:",
+          "stemUr": "10³ = 1000 کی لوگارتھمی شکل ہے:",
           "optionsEn": [
             "log₁₀ 3 = 1000",
             "log₃ 10 = 1000",
@@ -2342,7 +2342,7 @@
         {
           "number": 23,
           "stemEn": "antilog (0.2568) =",
-          "stemUr": "(0.2568) کی قیمت ہے:",
+          "stemUr": "log (0.2568) کی قیمت ہے:",
           "optionsEn": [
             "18.06",
             "0.1806",
@@ -2417,8 +2417,8 @@
         },
         {
           "number": 27,
-          "stemEn": "If logx = , the characteristic is:",
-          "stemUr": "اگر =3.678 ہوتو خاصیت ہوگی:",
+          "stemEn": "If logx = 3̄.678, the characteristic is:",
+          "stemUr": "اگر logx = 3̄.678 ہو تو خاصیت ہوگی:",
           "optionsEn": [
             "3",
             "−3",
@@ -2455,8 +2455,8 @@
         },
         {
           "number": 29,
-          "stemEn": "In logb x = y, the base b must satisfy:",
-          "stemUr": "y = x میں اساس b کے لیے لازم ہے:",
+          "stemEn": "In log_b x = y, the base b must satisfy:",
+          "stemUr": "اگر log_b x = y ہو تو اساس b کے لیے لازم ہے:",
           "optionsEn": [
             "b < 0",
             "b > 0 and b ≠ 1",
@@ -2512,8 +2512,8 @@
         },
         {
           "number": 32,
-          "stemEn": "In logb (x) = y, b is:",
-          "stemUr": "(x)=yمیںbہے:",
+          "stemEn": "In log_b (x) = y, b is:",
+          "stemUr": "اگر log_b (x) = y ہو تو b ہے:",
           "optionsEn": [
             "Base",
             "Result",
@@ -2626,8 +2626,8 @@
         },
         {
           "number": 38,
-          "stemEn": "The logarithm logb x is defined only when:",
-          "stemUr": "x صرف اس وقت تعریف شدہ ہوتا ہے جب:",
+          "stemEn": "The logarithm log_b x is defined only when:",
+          "stemUr": "لوگارتھم log_b x صرف اس وقت تعریف شدہ ہوتا ہے جب:",
           "optionsEn": [
             "x < 0",
             "x = 0",
@@ -2646,7 +2646,7 @@
         {
           "number": 39,
           "stemEn": "antilog (1) =",
-          "stemUr": "(−1) کی قیمت ہے:",
+          "stemUr": "log (1) کی قیمت ہے:",
           "optionsEn": [
             "10",
             "−10",
@@ -2741,18 +2741,18 @@
         {
           "number": 44,
           "stemEn": "Express the statement in symbolic form the logarithm of \"x\" to the base \"b\" is\"",
-          "stemUr": "لوگارتھمی شکل میں( \"x\"اساس ہے\"b\"کاlog)کولکھاجائےگا:",
+          "stemUr": "لوگارتھمی شکل میں (\"x\" کا اساس \"b\" پر لوگارتھم) کو لکھا جائے گا:",
           "optionsEn": [
             "logₓ b = y",
-            "logb (x) = y",
+            "log_b (x) = y",
             "log b = xy",
             "None of these"
           ],
           "optionsUr": [
             "logₓ b = y",
-            "logb (x) = y",
+            "log_b (x) = y",
             "log b = xy",
-            "ان میں سےکوئی بھی نہیں"
+            "ان میں سے کوئی بھی نہیں"
           ],
           "answer": "B",
           "page": 3
@@ -3006,8 +3006,8 @@
         },
         {
           "number": 59,
-          "stemEn": "For any valid base b, logb b =",
-          "stemUr": "کسی بھی درست اساس b کے لیے b =",
+          "stemEn": "For any valid base b, log_b b =",
+          "stemUr": "کسی بھی درست اساس b کے لیے log_b b =",
           "optionsEn": [
             "1",
             "0",
@@ -3292,7 +3292,7 @@
         {
           "number": 74,
           "stemEn": "For what value of x log₂ (1024) = x?",
-          "stemUr": "xکی کس قیمت کےلیےlog₂(−1024)=xہوگا؟",
+          "stemUr": "xکی کس قیمت کےلیےlog₂(1024)=xہوگا؟",
           "optionsEn": [
             "8",
             "10",
@@ -3482,7 +3482,7 @@
         {
           "number": 84,
           "stemEn": "antilog (2.1245) =",
-          "stemUr": "(2.1245) کی قیمت ہے:",
+          "stemUr": "log (2.1245) کی قیمت ہے:",
           "optionsEn": [
             "13.32",
             "1332",
@@ -3519,8 +3519,8 @@
         },
         {
           "number": 86,
-          "stemEn": "For any valid base b, logb 1 =",
-          "stemUr": "کسی بھی درست اساس b کے لیے 1 =",
+          "stemEn": "For any valid base b, log_b 1 =",
+          "stemUr": "کسی بھی درست اساس b کے لیے log_b 1 =",
           "optionsEn": [
             "1",
             "b",
@@ -3577,7 +3577,7 @@
         {
           "number": 89,
           "stemEn": "If log (5x-10) = 2, then value of x will be:",
-          "stemUr": "اگر(5x-10)=2 logہوتوxکی قیمت ہوگی:",
+          "stemUr": "اگرlog (5x-10) = 2ہوتوxکی قیمت ہوگی:",
           "optionsEn": [
             "20",
             "21",
@@ -3710,7 +3710,7 @@
         {
           "number": 96,
           "stemEn": "antilog (0) =",
-          "stemUr": "(−0) کی قیمت ہے:",
+          "stemUr": "log (0) کی قیمت ہے:",
           "optionsEn": [
             "0",
             "1",
@@ -4433,7 +4433,7 @@
             "128",
             "164",
             "156",
-            "تہجی"
+            "256"
           ],
           "answer": "D",
           "page": 2
@@ -4441,7 +4441,7 @@
         {
           "number": 37,
           "stemEn": "If U is the set of English alphabets and W is the set of vowels, then W′ is the set of:",
-          "stemUr": "اگر U انگریزی حروففِ تہجی کا سیٹ اور W حروففِ علت کا سیٹ ہو تو W سیٹ ہے:",
+          "stemUr": "اگر U انگریزی حروفِ تہجی کا سیٹ اور W حروفِ علت کا سیٹ ہو تو W′ سیٹ ہے:",
           "optionsEn": [
             "consonants",
             "vowels",
@@ -4449,8 +4449,8 @@
             "no letter"
           ],
           "optionsUr": [
-            "حروففِ صحیح کا",
-            "حروففِ علت کا",
+            "حروفِ صحیح کا",
+            "حروفِ علت کا",
             "تمام حروف کا",
             "کسی حرف کا نہیں"
           ],
@@ -5106,7 +5106,7 @@
         {
           "number": 83,
           "stemEn": "S₁ = set of odd number, S₂ = set of even number the intersection of both sets:",
-          "stemUr": "1=S طاق اعداد کا سیٹ, =2S جعفت اعداد کا سیٹ ہے تو دونوں کا تقاطع کیا ہوگا:",
+          "stemUr": "S₁ = طاق اعداد کا سیٹ, S₂ = جفت اعداد کا سیٹ ہے تو دونوں کا تقاطع کیا ہوگا:",
           "optionsEn": [
             "Universal set",
             "Empty set",
@@ -5457,7 +5457,7 @@
         {
           "number": 1,
           "stemEn": "The HCF of a³ b³ and ab² is:",
-          "stemUr": "a³ b³ اور ab² کا عاداعظم ہے:",
+          "stemUr": "a³ b³ اور ab² کا عادِ اعظم ہے:",
           "optionsEn": [
             "a³ b³",
             "ab²",
@@ -5476,7 +5476,7 @@
         {
           "number": 2,
           "stemEn": "The LCM of 16x² , 4x and 30xy is:",
-          "stemUr": "x²16، 4x اور 30xy کا ذواضعاف اقل ہے:",
+          "stemUr": "x²16، 4x اور 30xy کا ذو اضعاف اقل ہے:",
           "optionsEn": [
             "480x³ y",
             "240xy",
@@ -5514,7 +5514,7 @@
         {
           "number": 4,
           "stemEn": "The LCM of (a − b)² and (a − b)⁴ is:",
-          "stemUr": "(ab) اور (ab) کا ذواضعاف اقل ہے:",
+          "stemUr": "(ab) اور (ab) کا ذو اضعاف اقل ہے:",
           "optionsEn": [
             "(a − b)²",
             "(a − b)³",
@@ -5571,7 +5571,7 @@
         {
           "number": 7,
           "stemEn": "Product of LCM and HCF = ...... of two polynomials:",
-          "stemUr": "دو کثیر رقمی جملوں کا ...... = ذواضعاف اقل اور عاد اعظم کا حاصل ضرب:",
+          "stemUr": "دو کثیر رقمی جملوں کا ...... = ذو اضعاف اقل اور عاد اعظم کا حاصل ضرب:",
           "optionsEn": [
             "Sum",
             "Difference",
@@ -6388,7 +6388,7 @@
         {
           "number": 50,
           "stemEn": "Factorization of (x² − x −2) is:",
-          "stemUr": "x−2(x²)کی تجزی ہے:",
+          "stemUr": "(x² − x − 2) کی تجزی ہے:",
           "optionsEn": [
             "(x + 2)(x + 1)",
             "(x + 2)(x −1)",
@@ -6806,7 +6806,7 @@
         {
           "number": 72,
           "stemEn": "3x² + 5x + 2 =...........?",
-          "stemUr": "؟۔۔۔۔۔۔۔۔۔۔۔+5x+2x²=3",
+          "stemUr": "3x² + 5x + 2 = ...........؟",
           "optionsEn": [
             "(3x −1)(x + 2)",
             "(3x −2)(x + 1)",
@@ -6882,7 +6882,7 @@
         {
           "number": 76,
           "stemEn": "The HCF of x³ −1 and x² + x + 1 is:",
-          "stemUr": "−1x³اور +x+1x²کا عاداعظم ہے:",
+          "stemUr": "−1x³اور +x+1x²کا عادِ اعظم ہے:",
           "optionsEn": [
             "x −1",
             "x² + x + 1",
@@ -6920,7 +6920,7 @@
         {
           "number": 78,
           "stemEn": "The HCF of 12a² b³ and 18a³ b² is:",
-          "stemUr": "b²³12a اور b³²18a کا عاددِ اعظم ہے:",
+          "stemUr": "12a²b³ اور 18a³b² کا عادِ اعظم ہے:",
           "optionsEn": [
             "36a³ b³",
             "6ab",
@@ -6958,7 +6958,7 @@
         {
           "number": 80,
           "stemEn": "The HCF of two polynomials is x −7, their LCM is x³ −10x² + 11x + 70 and one of them is x² −12x + 35. The other is:",
-          "stemUr": "دو کثیر رقمیوں کا عاددِ اعظم x−7 ، ذو اضعاففِ اقل +11x+70x²10x³ اور ان میں سے ایک 12x+35x² ہے۔ دوسری ہے:",
+          "stemUr": "دو کثیر رقمیوں کا عادِ اعظم x − 7 ، ذو اضعاف اقل x³ − 10x² + 11x + 70 اور ان میں سے ایک x² − 12x + 35 ہے۔ دوسری ہے:",
           "optionsEn": [
             "x² −5x −14",
             "x² + 5x −14",
@@ -6996,7 +6996,7 @@
         {
           "number": 82,
           "stemEn": "If p(x) = x² −1 and q(x) = x² + 2x + 1, then LCM × HCF × is equal to:",
-          "stemUr": "اگر −1x²p(x)= اور +2x+1x²q(x)= ہوں تو LCM HCF برابر ہے:",
+          "stemUr": "اگر p(x) = x² − 1 اور q(x) = x² + 2x + 1 ہوں تو LCM × HCF برابر ہے:",
           "optionsEn": [
             "(x −1)(x + 1)²",
             "(x −1)(x + 1)³",
@@ -7072,7 +7072,7 @@
         {
           "number": 86,
           "stemEn": "The product of two polynomials equal to the:",
-          "stemUr": "دوکثیررقمیوں کاحاصل ضرب برابرہوتاہے: عاداعظم اورذواضعاف اقل",
+          "stemUr": "دوکثیررقمیوں کاحاصل ضرب برابرہوتاہے: عادِ اعظم اورذو اضعاف اقل",
           "optionsEn": [
             "Product of HCF and LCM",
             "Sum of HCF and LCM",
@@ -7082,7 +7082,7 @@
           "optionsUr": [
             "ضرب کے",
             "کے",
-            "عاداعظم اورذواضعاف اقل کی فریکشن کے",
+            "عادِ اعظم اورذو اضعاف اقل کی فریکشن کے",
             "ان میں سے کوئی بھی نہیں"
           ],
           "answer": "A",
@@ -7110,7 +7110,7 @@
         {
           "number": 88,
           "stemEn": "L. C. M = ..................",
-          "stemUr": "ذواضعاف اقل ......=",
+          "stemUr": "ذو اضعاف اقل ......=",
           "optionsEn": [
             "p(x)×q(x/H.C.F)",
             "H.C.F ×/(x)/q p(x)",
@@ -7148,7 +7148,7 @@
         {
           "number": 90,
           "stemEn": "What is the HCF of t² −3t −4 and 5t² + 4t −1?",
-          "stemUr": "−3t4t²اور+4t1t²5کاعاداعظم کیاہے؟",
+          "stemUr": "−3t4t²اور+4t1t²5کاعادِ اعظم کیاہے؟",
           "optionsEn": [
             "t −1",
             "t + 1",
@@ -7186,7 +7186,7 @@
         {
           "number": 92,
           "stemEn": "The product of HCF and LCM for two polynomials a² −4a + 4 and a² −2a is:",
-          "stemUr": "دوکثیررقمیوںa² −4a + 4 اور2aa²کےلیےعاداعظم اورذواضعاف اقل کاحاصل ضرب ہے:",
+          "stemUr": "دوکثیررقمیوںa² −4a + 4 اور2aa²کےلیےعادِ اعظم اورذو اضعاف اقل کاحاصل ضرب ہے:",
           "optionsEn": [
             "a⁴ −6a³ + 12a² −8a",
             "a⁴ + 6a³ + 12a² −8a",
@@ -7224,7 +7224,7 @@
         {
           "number": 94,
           "stemEn": "The LCM of x² −3x + 2, x² −1 and x² −5x + 4 is:",
-          "stemUr": "x² −3x + 2 ، 1x² اور 5x+4x² کا ذو اضعاففِ اقل ہے:",
+          "stemUr": "x² − 3x + 2 ، x² − 1 اور x² − 5x + 4 کا ذو اضعاف اقل ہے:",
           "optionsEn": [
             "(x −1)² (x −2)(x −4)",
             "(x + 1)(x −2)(x −4)",
@@ -7262,7 +7262,7 @@
         {
           "number": 96,
           "stemEn": "If LCM, HCF and p(x) are known, then q(x) is equal to:",
-          "stemUr": "اگر ذو اضعاففِ اقل، عاددِ اعظم اور p(x) معلوم ہوں تو q(x) برابر ہے:",
+          "stemUr": "اگر ذو اضعاف اقل، عادِ اعظم اور p(x) معلوم ہوں تو q(x) برابر ہے:",
           "optionsEn": [
             "LCM ÷ HCF",
             "(LCM + HCF) ÷p(x)",
@@ -7300,7 +7300,7 @@
         {
           "number": 98,
           "stemEn": "The LCM of x −2 and x + 2 is:",
-          "stemUr": "x + 2 اور x+2 کا ذو اضعاففِ اقل ہے:",
+          "stemUr": "x − 2 اور x + 2 کا ذو اضعاف اقل ہے:",
           "optionsEn": [
             "x² + 4",
             "x² −4",
@@ -7338,7 +7338,7 @@
         {
           "number": 100,
           "stemEn": "To find out HCF for polynomials x² + x and x³ + x² with LCM x² (x + 1), we will arrange it as:",
-          "stemUr": "کثیررقمیوں+xx²اورx/2/+x³کےلیےاگرذواضعاف اقلx² (x+1) ہوتوہم عاداعظم معلوم کرنےکےلیےترتیب ایسےدیں گے:",
+          "stemUr": "کثیررقمیوں+xx²اورx/2/+x³کےلیےاگرذو اضعاف اقلx² (x+1) ہوتوہم عادِ اعظم معلوم کرنےکےلیےترتیب ایسےدیں گے:",
           "optionsEn": [
             "(x²(+x+)/x²)(((x³+x²)/(x+1)))",
             "(x(2+1))/(x²+x)()(x/(x³+x²))",
@@ -7480,7 +7480,7 @@
         {
           "number": 7,
           "stemEn": "Solution of 5x − 10 = 10 is:",
-          "stemUr": "−10 = 10 5x کا حل ہے؟",
+          "stemUr": "5x − 10 = 10 کا حل ہے؟",
           "optionsEn": [
             "0",
             "50",
@@ -8202,7 +8202,7 @@
         {
           "number": 45,
           "stemEn": "The solution of the equation 3x − 7 = 2 is:",
-          "stemUr": "مساوات 2 = −7 3x کا حل ہے:",
+          "stemUr": "مساوات3x − 7 = 2 کا حل ہے:",
           "optionsEn": [
             "3",
             "−3",
@@ -8544,7 +8544,7 @@
         {
           "number": 64,
           "stemEn": "Solution of −2x > 6 is:",
-          "stemUr": "−2x>6 کا حل ہے:",
+          "stemUr": "−2x > 6 کا حل ہے:",
           "optionsEn": [
             "x > −3",
             "x > 3",
@@ -9161,7 +9161,7 @@
         {
           "number": 5,
           "stemEn": "In a right triangle, the hypotenuse is 13 units and one of the angles is θ = 30∘. The length of the opposite side is:",
-          "stemUr": "قائمۃ الزاویہ مثلث میں وتر 13 اکائیاں اور ایک زاویہ =30 ہے۔ مخالف ضلع کی لمبائی ہے:",
+          "stemUr": "قائمۃ الزاویہ مثلث میں وتر 13 اکائیاں اور ایک زاویہ =30∘ ہے۔ مخالف ضلع کی لمبائی ہے:",
           "optionsEn": [
             "6.5 units",
             "7.5 units",
@@ -9256,7 +9256,7 @@
         {
           "number": 10,
           "stemEn": "cosec 32∘ is equal to:",
-          "stemUr": "cosec32 برابر ہے:",
+          "stemUr": "cosec32∘ برابر ہے:",
           "optionsEn": [
             "cosec 58∘",
             "sec 58∘",
@@ -9294,7 +9294,7 @@
         {
           "number": 12,
           "stemEn": "sin 25∘ is equal to:",
-          "stemUr": "sin25 برابر ہے:",
+          "stemUr": "sin25∘ برابر ہے:",
           "optionsEn": [
             "sin 65∘",
             "cos 25∘",
@@ -9332,7 +9332,7 @@
         {
           "number": 14,
           "stemEn": "In right angled triangle ABC if m∠B = 90∘ then which statement is true:",
-          "stemUr": "قائمۃ الزاویہ مثلث ABC میں m∠B=90 ہوتو کون سا بیان درست ہوگا:",
+          "stemUr": "قائمۃ الزاویہ مثلث ABC میں m∠B=90∘ ہوتو کون سا بیان درست ہوگا:",
           "optionsEn": [
             "a² + b² = c² ∘",
             "a² − b² = c²",
@@ -9351,7 +9351,7 @@
         {
           "number": 15,
           "stemEn": "67.5∘ =.............?",
-          "stemUr": "۔۔۔۔۔۔۔۔۔۔۔۔۔67.5=",
+          "stemUr": "۔۔۔۔۔۔۔۔۔۔۔۔۔67.5∘=",
           "optionsEn": [
             "π/4",
             "3π/8",
@@ -9389,7 +9389,7 @@
         {
           "number": 18,
           "stemEn": "tan 40∘ × tan 50∘ is equal to:",
-          "stemUr": "tan40tan50 برابر ہے:",
+          "stemUr": "tan40∘tan50∘ برابر ہے:",
           "optionsEn": [
             "0",
             "2",
@@ -9503,7 +9503,7 @@
         {
           "number": 24,
           "stemEn": "In a right triangle ACB with m∠C = 90∘ and m∠A = θ, m∠ B is:",
-          "stemUr": "قائمۃ الزاویہ مثلث ACB میں Cm=90 اور m∠A= ہو تو m",
+          "stemUr": "قائمۃ الزاویہ مثلث ACB میں Cm=90∘ اور m∠A= ہو تو m",
           "optionsEn": [
             "180∘ − θ",
             "90∘ − θ",
@@ -9524,13 +9524,13 @@
           "stemEn": "................?",
           "stemUr": "؟۔۔۔۔۔۔۔۔۔۔۔۔۔۔1+1=",
           "optionsEn": [
-            "= ................? sin θ + sec θ ∘",
+            "= ................? sin θ + sec θ",
             "cos θ + cosec θ",
             "θ tan θ + sec θ",
             "θ cot θ + tan θ"
           ],
           "optionsUr": [
-            "= ................? sin θ + sec θ ∘",
+            "= ................? sin θ + sec θ",
             "cos θ + cosec θ",
             "θ tan θ + sec θ",
             "θ cot θ + tan θ"
@@ -9541,7 +9541,7 @@
         {
           "number": 26,
           "stemEn": "cosec 45∘ is equal to:",
-          "stemUr": "cosec45 برابر ہے:",
+          "stemUr": "cosec45∘ برابر ہے:",
           "optionsEn": [
             "1/√2",
             "√2",
@@ -9579,7 +9579,7 @@
         {
           "number": 28,
           "stemEn": "90.5678∘ = ..........?",
-          "stemUr": "؟۔۔۔۔۔۔۔۔۔۔۔۔۔90.5678=",
+          "stemUr": "؟۔۔۔۔۔۔۔۔۔۔۔۔۔90.5678∘=",
           "optionsEn": [
             "90∘56′ 78′′",
             "90∘34′ 4.08′′",
@@ -9636,7 +9636,7 @@
         {
           "number": 31,
           "stemEn": "cot 30∘ is equal to:",
-          "stemUr": "cot30 برابر ہے:",
+          "stemUr": "cot30∘ برابر ہے:",
           "optionsEn": [
             "1/√3",
             "1",
@@ -9809,13 +9809,13 @@
           "stemEn": "(tan θ + cot θ)² = ...............?",
           "stemUr": "؟۔۔۔۔۔۔۔۔۔۔۔۔۔۔(tan θ+cot)2=",
           "optionsEn": [
-            "sin² θ cos² θ ∘",
+            "sin² θ cos² θ",
             "sec² θ cosec² θ",
             "(sec θ −tan θ)²",
             "None of these"
           ],
           "optionsUr": [
-            "sin² θ cos² θ ∘",
+            "sin² θ cos² θ",
             "sec² θ cosec² θ",
             "(sec θ −tan θ)²",
             "ان میں سے کوئی بھی نہیں"
@@ -9826,7 +9826,7 @@
         {
           "number": 41,
           "stemEn": "sin 0∘ is equal to:",
-          "stemUr": "sin0 برابر ہے:",
+          "stemUr": "sin0∘ برابر ہے:",
           "optionsEn": [
             "1",
             "1/2∘",
@@ -9845,7 +9845,7 @@
         {
           "number": 42,
           "stemEn": "In a right triangle ABC with m∠B = 90∘, m∠A = 30∘ and b = 10cm, side a is:",
-          "stemUr": "قائمۃ الزاویہ مثلث ABC میں m∠B=90، m∠A=30 اور b=10cm ہو تو ضلع a ہے:",
+          "stemUr": "قائمۃ الزاویہ مثلث ABC میں m∠B=90∘، m∠A=30∘ اور b=10cm ہو تو ضلع a ہے:",
           "optionsEn": [
             "5cm",
             "10cm",
@@ -9864,7 +9864,7 @@
         {
           "number": 43,
           "stemEn": "What is the value of 1∘ in seconds?",
-          "stemUr": "1 کی سیکنڈ میں کیا قدر ہوگی؟",
+          "stemUr": "1∘ کی سیکنڈ میں کیا قدر ہوگی؟",
           "optionsEn": [
             "60′′",
             "360′′",
@@ -9921,7 +9921,7 @@
         {
           "number": 46,
           "stemEn": "sin 45∘ is equal to:",
-          "stemUr": "sin45 برابر ہے:",
+          "stemUr": "sin45∘ برابر ہے:",
           "optionsEn": [
             "1/2",
             "√3/2",
@@ -10016,7 +10016,7 @@
         {
           "number": 51,
           "stemEn": "tan 60∘ is equal to:",
-          "stemUr": "tan60 برابر ہے:",
+          "stemUr": "tan60∘ برابر ہے:",
           "optionsEn": [
             "√3",
             "1/√3",
@@ -10111,7 +10111,7 @@
         {
           "number": 56,
           "stemEn": "What is the value of cot 45∘:",
-          "stemUr": "45 cotکی قدر کیا ہوگی؟",
+          "stemUr": "45∘ cotکی قدر کیا ہوگی؟",
           "optionsEn": [
             "1",
             "√3/2",
@@ -10149,7 +10149,7 @@
         {
           "number": 58,
           "stemEn": "The angle −30∘ lies in the:",
-          "stemUr": "زاویہ −30 واقع ہوتا ہے:",
+          "stemUr": "زاویہ −30∘ واقع ہوتا ہے:",
           "optionsEn": [
             "first quadrant",
             "second quadrant",
@@ -10206,7 +10206,7 @@
         {
           "number": 61,
           "stemEn": "2 sin 30∘ cos 30∘ is equal to:",
-          "stemUr": "2sin30cos30 برابر ہے:",
+          "stemUr": "2sin30∘cos30 برابر ہے:",
           "optionsEn": [
             "1/2",
             "1",
@@ -10244,7 +10244,7 @@
         {
           "number": 63,
           "stemEn": "Which angle is co-terminal with 45∘?",
-          "stemUr": "کون سا زاویہ 45 کا ہم اختتامی ہے:",
+          "stemUr": "کون سا زاویہ 45∘ کا ہم اختتامی ہے:",
           "optionsEn": [
             "135∘",
             "405∘",
@@ -10358,7 +10358,7 @@
         {
           "number": 69,
           "stemEn": "sin(90∘ −60∘) = ................?",
-          "stemUr": "؟۔۔۔۔۔۔۔۔۔۔۔۔sin(9060)=",
+          "stemUr": "؟۔۔۔۔۔۔۔۔۔۔۔۔sin(90∘ − 60∘)=",
           "optionsEn": [
             "sin 30∘",
             "cos 60∘",
@@ -10396,7 +10396,7 @@
         {
           "number": 71,
           "stemEn": "2 sin 45∘ + 2 cos 45∘ = ..............?",
-          "stemUr": "؟۔۔۔۔۔۔۔۔۔۔۔۔۔۔2sin45+2cos45=",
+          "stemUr": "؟۔۔۔۔۔۔۔۔۔۔۔۔۔۔2sin45∘+2cos45=",
           "optionsEn": [
             "4√4",
             "2/√2",
@@ -10415,7 +10415,7 @@
         {
           "number": 72,
           "stemEn": "In a right-angled triangle, if one angle is 30∘ what is the other acute angle?",
-          "stemUr": "ایک قائمۃ الزاویہ مثلث میں اگر ایک زاویہ 30ہوتو حادہ زاویہ کیا ہوگا؟",
+          "stemUr": "ایک قائمۃ الزاویہ مثلث میں اگر ایک زاویہ 30∘ہوتو حادہ زاویہ کیا ہوگا؟",
           "optionsEn": [
             "60∘",
             "45∘",
@@ -10453,7 +10453,7 @@
         {
           "number": 74,
           "stemEn": "cos 70∘/sin 20∘ is equal to:",
-          "stemUr": "cos70/sin20 برابر ہے:",
+          "stemUr": "cos70∘/sin20∘ برابر ہے:",
           "optionsEn": [
             "1",
             "0",
@@ -10474,13 +10474,13 @@
           "stemEn": "1 −sin² θ is equal to:",
           "stemUr": "1 −sin² برابر ہے:",
           "optionsEn": [
-            "cos² θ ∘",
+            "cos² θ",
             "tan² θ",
             "sec² θ",
             "cosec² θ"
           ],
           "optionsUr": [
-            "cos² θ ∘",
+            "cos² θ",
             "tan² θ",
             "sec² θ",
             "cosec² θ"
@@ -10491,7 +10491,7 @@
         {
           "number": 76,
           "stemEn": "cos 30∘ is equal to:",
-          "stemUr": "cos30 برابر ہے:",
+          "stemUr": "cos30∘ برابر ہے:",
           "optionsEn": [
             "1/2",
             "√3/2",
@@ -10605,7 +10605,7 @@
         {
           "number": 82,
           "stemEn": "In a right triangle ABC with m∠B = 90∘, m∠A = 60∘ and c = 4cm, side a is:",
-          "stemUr": "قائمۃ الزاویہ مثلث ABC میں m∠B=90، m∠A=60 اور c=4cm ہو تو ضلع a ہے:",
+          "stemUr": "قائمۃ الزاویہ مثلث ABC میں m∠B=90∘، m∠A=60∘ اور c=4cm ہو تو ضلع a ہے:",
           "optionsEn": [
             "4√3cm",
             "4/√3 cm ∘",
@@ -10624,7 +10624,7 @@
         {
           "number": 83,
           "stemEn": "A positive angle co-terminal with −150∘ is:",
-          "stemUr": "−150 کا مثبت ہم اختتامی زاویہ ہے:",
+          "stemUr": "−150∘ کا مثبت ہم اختتامی زاویہ ہے:",
           "optionsEn": [
             "150∘",
             "30∘",
@@ -10681,7 +10681,7 @@
         {
           "number": 86,
           "stemEn": "sin 30∘ is equal to:",
-          "stemUr": "sin30 برابر ہے:",
+          "stemUr": "sin30∘ برابر ہے:",
           "optionsEn": [
             "1/2",
             "√3/2",
@@ -10704,13 +10704,13 @@
           "optionsEn": [
             "3cm",
             "20cm",
-            "2√3cm √",
+            "2√3cm",
             "4cm"
           ],
           "optionsUr": [
             "3 سینٹی میٹر",
             "20 سینٹی میٹر",
-            "2√cm سینٹی میٹر",
+            "2√3 سینٹی میٹر",
             "4 سینٹی میٹر"
           ],
           "answer": "C",
@@ -10757,16 +10757,16 @@
         {
           "number": 90,
           "stemEn": "sin² θ sec² θ is equal to:",
-          "stemUr": "c²sen²si برابر ہے:",
+          "stemUr": "sin² θ sec² θ برابر ہے:",
           "optionsEn": [
             "cot² θ",
-            "cos² θ∘",
+            "cos² θ",
             "tan² θ",
             "1"
           ],
           "optionsUr": [
             "cot² θ",
-            "cos² θ∘",
+            "cos² θ",
             "tan² θ",
             "1"
           ],
@@ -10776,7 +10776,7 @@
         {
           "number": 91,
           "stemEn": "The trigonometric ratios of 30∘ and 60∘ are found by using an equilateral triangle of side:",
-          "stemUr": "30 اور 60 کی مثلثی نسبتیں کس ضلع والی مساوی الاضلاع مثلث سے معلوم کی جاتی ہیں:",
+          "stemUr": "30∘ اور 60∘ کی مثلثی نسبتیں کس ضلع والی مساوی الاضلاع مثلث سے معلوم کی جاتی ہیں:",
           "optionsEn": [
             "2 units",
             "1 unit",
@@ -10854,13 +10854,13 @@
           "stemEn": "(sec θ + tan θ)(sec θ −tan θ) is equal to:",
           "stemUr": "(sec θ+tan)(sectan) برابر ہے:",
           "optionsEn": [
-            "2 sec θ∘",
+            "2 sec θ",
             "0",
             "θ sec² θ",
             "1"
           ],
           "optionsUr": [
-            "2 sec θ∘",
+            "2 sec θ",
             "0",
             "θ sec² θ",
             "1"
@@ -10871,7 +10871,7 @@
         {
           "number": 96,
           "stemEn": "The value of sin 60∘ sin 30∘ is:",
-          "stemUr": "sin60sin30کی قیمت ہے:",
+          "stemUr": "sin60∘sin30∘کی قیمت ہے:",
           "optionsEn": [
             "√3/4",
             "2√3",
@@ -10909,7 +10909,7 @@
         {
           "number": 98,
           "stemEn": "Convert 15∘ to radians.",
-          "stemUr": "15کو ریڈین میں تبدیل کریں۔",
+          "stemUr": "15∘کو ریڈین میں تبدیل کریں۔",
           "optionsEn": [
             "π/12",
             "π/6",
@@ -10928,7 +10928,7 @@
         {
           "number": 99,
           "stemEn": "tan(90∘ − θ) is equal to:",
-          "stemUr": "tan(90) برابر ہے:",
+          "stemUr": "tan(90∘) برابر ہے:",
           "optionsEn": [
             "tan θ",
             "sin θ",
@@ -11735,7 +11735,7 @@
         {
           "number": 42,
           "stemEn": "A line through (−8, 5) gives equation x = −8. The slop of the line is:",
-          "stemUr": "نقطہ(−8,5)سےبننےوالی لائن کی مساواتx=8ہے۔ لائن کی ڈھلوان ہے:",
+          "stemUr": "نقطہ(−8,5)سےبننےوالی لائن کی مساواتx = −8 ہے۔ لائن کی ڈھلوان ہے:",
           "optionsEn": [
             "100",
             "250",
@@ -12429,7 +12429,7 @@
           "optionsUr": [
             "10",
             "12",
-            "لکھیں",
+            "13",
             "15"
           ],
           "answer": "C",
@@ -13055,7 +13055,7 @@
         {
           "number": 11,
           "stemEn": "In a quadrilateral, three angles are 90°, 120° and 90°. The fourth angle is:",
-          "stemUr": "ایک چوکور کے تین زاویے 90، 120 اور 90 ہیں۔ چوتھا زاویہ ہے:",
+          "stemUr": "ایک چوکور کے تین زاویے 90∘، 120∘ اور 90 ہیں۔ چوتھا زاویہ ہے:",
           "optionsEn": [
             "60°",
             "90°",
@@ -14100,7 +14100,7 @@
         {
           "number": 67,
           "stemEn": "If in ΔABC and ΔDEF, m/m∠ ∠F is:∠A = m∠D = 40° and m∠B = ∠ E = 70°, then m",
-          "stemUr": "اگر ΔABC اور ΔDEF میں 40 = m∠D = m∠A اور = m∠B 70 = m∠E ہوں تو m∠F ہے:",
+          "stemUr": "اگر ΔABC اور ΔDEF میں 40∘ = m∠D = m∠A اور = m∠B 70∘ = m∠E ہوں تو m∠F ہے:",
           "optionsEn": [
             "40°",
             "60°",
@@ -14111,7 +14111,7 @@
             "40°",
             "60°",
             "110°",
-            "70 اور مثلثیں متشابہ ہیں"
+            "70∘ اور مثلثیں متشابہ ہیں"
           ],
           "answer": "D",
           "page": 5
@@ -14319,8 +14319,8 @@
           "optionsUr": [
             "12:25",
             "36:5",
-            "D ضلع AB پر اور E ضلع AC پر ہے۔ اگر",
-            "ABC میں BC DE ہے جبکہ"
+            "216، D ضلع AB پر اور E ضلع AC پر ہے۔ اگر",
+            "6، ABC میں BC DE ہے جبکہ"
           ],
           "answer": "C",
           "page": 6
@@ -14585,7 +14585,7 @@
           "optionsUr": [
             "ان کے رقبے برابر ہیں",
             "ان کے اضلاع ہمیشہ 1 cm ہوتے ہیں",
-            "تمام زاویے 90 ہیں اور اضلاع متناسب ہیں",
+            "تمام زاویے 90∘ ہیں اور اضلاع متناسب ہیں",
             "ان کے وتر غیر مساوی ہیں"
           ],
           "answer": "C",
@@ -14868,8 +14868,8 @@
         },
         {
           "number": 15,
-          "stemEn": "For y = x1/2, the value of y at x = 9 is:",
-          "stemUr": "y = x1/2, y at x = 9 میں پر کی قیمت ہے:",
+          "stemEn": "For y = x^(1/2), the value of y at x = 9 is:",
+          "stemUr": "y = x^(1/2) میں x = 9 پر y کی قیمت ہے:",
           "optionsEn": [
             "81",
             "3",
@@ -14899,7 +14899,7 @@
             "ایک خطِ مستقیم پر",
             "ایک قطع مکافی پر",
             "دو شاخوں پر",
-            "کتین شاخوں پر"
+            "تین شاخوں پر"
           ],
           "answer": "C",
           "page": 1
@@ -15097,7 +15097,7 @@
         {
           "number": 27,
           "stemEn": "The function y = 3x² + 2x − 1 has its minimum value at:",
-          "stemUr": "تفاعلy = 3x²+2x اپنی کم سے کم قدر کس نقطہ پر رکھتا ہے:",
+          "stemUr": "تفاعلy = 3x² + 2x − 1 اپنی کم سے کم قدر کس نقطہ پر رکھتا ہے:",
           "optionsEn": [
             "x = 0",
             "x = − 1/3",
@@ -15249,7 +15249,7 @@
         {
           "number": 35,
           "stemEn": "The graph of y = x³ + 2x² − 5x − 6 cuts the x-axis at:",
-          "stemUr": "y = x³+2x² کا گراف -xمحور کو قطع کرتا ہے:",
+          "stemUr": "y = x³ + 2x² − 5x − 6 کا گراف -xمحور کو قطع کرتا ہے:",
           "optionsEn": [
             "x = 3, 1, −2",
             "x = 0, 1, 2",
@@ -15268,7 +15268,7 @@
         {
           "number": 36,
           "stemEn": "The graph of y = 2x² − 7x − 9 intersects the y-axis at:",
-          "stemUr": "y = 2x²−7x کا گراف -yمحور کو قطع کرتا ہے:",
+          "stemUr": "y = 2x² − 7x − 9 کا گراف -yمحور کو قطع کرتا ہے:",
           "optionsEn": [
             "(0, −9)",
             "(0, 9)",
@@ -15305,8 +15305,8 @@
         },
         {
           "number": 38,
-          "stemEn": "For y = 2x1/5, the value of y at x = 32 is:",
-          "stemUr": "y = 2x1/5, y at x = 32 میں پر کی قیمت ہے:",
+          "stemEn": "For y = 2x^(1/5), the value of y at x = 32 is:",
+          "stemUr": "y = 2x^(1/5) میں x = 32 پر y کی قیمت ہے:",
           "optionsEn": [
             "4",
             "2",
@@ -15344,7 +15344,7 @@
         {
           "number": 40,
           "stemEn": "The graph of y = x² + x − 2 cuts the y-axis at:",
-          "stemUr": "y = x²+x کا گراف -yمحور کو قطع کرتا ہے:",
+          "stemUr": "y = x² + x − 2 کا گراف -yمحور کو قطع کرتا ہے:",
           "optionsEn": [
             "(0, 2)",
             "(0, −2)",
@@ -15401,7 +15401,7 @@
         {
           "number": 43,
           "stemEn": "The graph of y = 2x³ − x² − 5 is:",
-          "stemUr": "y = 2x³−x² کا گراف ہے:",
+          "stemUr": "y = 2x³ − x² − 5 کا گراف ہے:",
           "optionsEn": [
             "Linear",
             "Quadratic",
@@ -15438,8 +15438,8 @@
         },
         {
           "number": 45,
-          "stemEn": "y = , x ≠3 is a/an ........... function. x⁻³¹",
-          "stemUr": "y=1x3, x3ایک۔۔۔۔۔۔۔۔۔۔۔تفاعل ہے۔",
+          "stemEn": "y = 1/(x−3), x ≠ 3 is a/an ........... function.",
+          "stemUr": "y = 1/(x−3)، x ≠ 3 ایک ........... تفاعل ہے۔",
           "optionsEn": [
             "Exponential",
             "Reciprocal",
@@ -15496,7 +15496,7 @@
         {
           "number": 48,
           "stemEn": "Which type of equation is y=5x² +2x-3?",
-          "stemUr": "y = 5x²+2x کس قسم کی مساوات ہے؟",
+          "stemUr": "y=5x² +2x-3 کس قسم کی مساوات ہے؟",
           "optionsEn": [
             "Exponential equation",
             "Linear equation",
@@ -15515,7 +15515,7 @@
         {
           "number": 49,
           "stemEn": "The graph of y = 2x³ −3x² + x −5passes through which point?",
-          "stemUr": "y = 2x³−3x² کا گراف کس نقطے سے گزرتا ہے:",
+          "stemUr": "y = 2x³ −3x² + x −5p کا گراف کس نقطے سے گزرتا ہے:",
           "optionsEn": [
             "(0,-5)",
             "(0,0)",
@@ -15762,7 +15762,7 @@
         {
           "number": 62,
           "stemEn": "For y = x^(−1), the value of y at x = −0.1 is:",
-          "stemUr": "y = x^(−1), y at x = −0.1 میں پر کی قیمت ہے:",
+          "stemUr": "y = x^(−1) میں x = −0.1 پر y کی قیمت ہے:",
           "optionsEn": [
             "10",
             "−0.1",
@@ -15818,8 +15818,8 @@
         },
         {
           "number": 65,
-          "stemEn": "In y = 2x1/5, the exponent n is:",
-          "stemUr": "In y = 2x1/5, n میں قوت نما ہے:",
+          "stemEn": "In y = 2x^(1/5), the exponent n is:",
+          "stemUr": "y = 2x^(1/5) میں قوت نما n ہے:",
           "optionsEn": [
             "a positive integer",
             "a rational number",
@@ -15971,7 +15971,7 @@
         {
           "number": 73,
           "stemEn": "For the function y = x² + 2x + 1, what is the vertex of the parabola?",
-          "stemUr": "تفاعلy = x²+2x کےلیے پیرابولا کا بنیادی نقطہ کیا ہوگا؟",
+          "stemUr": "تفاعلy = x² + 2x + 1 کےلیے پیرابولا کا بنیادی نقطہ کیا ہوگا؟",
           "optionsEn": [
             "(0,0)",
             "(−1, 0)",
@@ -15989,8 +15989,8 @@
         },
         {
           "number": 74,
-          "stemEn": "For y = 2x1/5, the value of y at x = 1 is:",
-          "stemUr": "y = 2x1/5, y at x = 1 میں پر کی قیمت ہے:",
+          "stemEn": "For y = 2x^(1/5), the value of y at x = 1 is:",
+          "stemUr": "y = 2x^(1/5) میں x = 1 پر y کی قیمت ہے:",
           "optionsEn": [
             "1",
             "0.2",
@@ -16001,7 +16001,7 @@
             "1",
             "0.2",
             "2",
-            "ک"
+            "10"
           ],
           "answer": "C",
           "page": 4
@@ -16047,7 +16047,7 @@
         {
           "number": 77,
           "stemEn": "For y = 2x³ − 3x² + x − 5, the value of y at x = 0 is:",
-          "stemUr": "y = 2x³−3x² میں x = 0 پر y کی قیمت ہے:",
+          "stemUr": "y = 2x³ − 3x² + x − 5 میں x = 0 پر y کی قیمت ہے:",
           "optionsEn": [
             "5",
             "0",
@@ -16085,7 +16085,7 @@
         {
           "number": 79,
           "stemEn": "The y-intercept of y = x³ + 2x² − 5x − 6 is:",
-          "stemUr": "y = x³+2x² کا -yقطع ہے:",
+          "stemUr": "y = x³ + 2x² − 5x − 6 کا -yقطع ہے:",
           "optionsEn": [
             "6",
             "−6",
@@ -16142,7 +16142,7 @@
         {
           "number": 82,
           "stemEn": "The graph of y = x² + x − 2 represents:",
-          "stemUr": "y = x²+x کا گراف ظاہر کرتا ہے:",
+          "stemUr": "y = x² + x − 2 کا گراف ظاہر کرتا ہے:",
           "optionsEn": [
             "A straight line",
             "A hyperbola",
@@ -16351,7 +16351,7 @@
         {
           "number": 93,
           "stemEn": "In the function y = x² −3x −2, what is the value of y when x = 0?",
-          "stemUr": "تفاعلy = x²−3x میں y کی قدر کیا ہوگی جبکہ :x=0",
+          "stemUr": "تفاعلy = x² −3x −2 میں y کی قدر کیا ہوگی جبکہ :x=0",
           "optionsEn": [
             "−2",
             "0",
@@ -16484,7 +16484,7 @@
         {
           "number": 100,
           "stemEn": "If t = 0 represents the year 2010, then t = 30 represents the year:",
-          "stemUr": "اگر 0 = t سال 2010 کو ظاہر کرے تو 30 = t سال کو ظاہر کرتا ہے:",
+          "stemUr": "اگرt = 0 سال 2010 کو ظاہر کرے تو 30 = t سال کو ظاہر کرتا ہے:",
           "optionsEn": [
             "2040",
             "2030",
@@ -16626,7 +16626,7 @@
         {
           "number": 7,
           "stemEn": "If the sum of the measures of two angles is less than 90°, then the triangle is ......:",
-          "stemUr": "اگر دونوں زاویوں کا مجموعہ 90سے کم ہو، تو مثلث ...... ہوتی ہے:",
+          "stemUr": "اگر دونوں زاویوں کا مجموعہ 90∘سے کم ہو، تو مثلث ...... ہوتی ہے:",
           "optionsEn": [
             "Equilateral",
             "Acute angled",
@@ -16675,7 +16675,7 @@
             "متساوی الساقین ہو سکتی ہے",
             "قائمۃ الزاویہ ہو سکتی ہے",
             "منفرجہ زاویہ ہو سکتی ہے",
-            "اس کا ہر زاویہ 60 کا ہوتا ہے"
+            "اس کا ہر زاویہ 60∘ کا ہوتا ہے"
           ],
           "answer": "D",
           "page": 1
@@ -16769,8 +16769,8 @@
           "optionsUr": [
             "2.5 cm",
             "5 cm",
-            "ضلع",
-            "ئشیں"
+            "1، ضلع",
+            "7، ئشیں"
           ],
           "answer": "B",
           "page": 1
@@ -16854,7 +16854,7 @@
         {
           "number": 19,
           "stemEn": "In ΔDEF, mDE = 6 cm and m∠D = 30°. If mEF = 3.6 cm, the number of triangles possible is:",
-          "stemUr": "ΔDEF میں mDE = 6 cm اور 30 = m∠D ہے۔ اگر = mEF cm 3.6 ہو تو ممکنہ مثلثوں کی تعداد ہے:",
+          "stemUr": "ΔDEF میں mDE = 6 cm اور 30∘ = m∠D ہے۔ اگر = mEF cm 3.6 ہو تو ممکنہ مثلثوں کی تعداد ہے:",
           "optionsEn": [
             "0",
             "1",
@@ -16892,7 +16892,7 @@
         {
           "number": 21,
           "stemEn": "In ΔGHI, m∠G = 68° and m∠H = 50°. Then m∠I is:",
-          "stemUr": "ΔGHI میں 68 = m∠G اور 50 = m∠H ہے۔ تو m∠I ہے:",
+          "stemUr": "ΔGHI میں 68∘ = m∠G اور 50∘ = m∠H ہے۔ تو m∠I ہے:",
           "optionsEn": [
             "72°",
             "52°",
@@ -16914,7 +16914,7 @@
           "stemUr": "متساوی الساقین مثلث DEF میں جس کا راسی زاویہ E پر ہو، ED اور EF سے مساوی فاصلے پر واقع نقاط کا لوکس ہے:",
           "optionsEn": [
             "the circle with centre E",
-            "the bisector of ∠DEF/∠",
+            "the bisector of ∠DEF",
             "a line parallel to DF",
             "the side DF"
           ],
@@ -16991,7 +16991,7 @@
           "optionsEn": [
             "the perpendicular bisector of DE",
             "the median from D",
-            "the bisector of ∠DEF/∠",
+            "the bisector of ∠DEF",
             "the altitude from F"
           ],
           "optionsUr": [
@@ -17128,10 +17128,10 @@
             "equal to 180° °"
           ],
           "optionsUr": [
-            "90 کے برابر",
-            "90 سے بڑا",
-            "90 سے کم",
-            "180 کے برابر"
+            "90∘ کے برابر",
+            "90∘ سے بڑا",
+            "90∘ سے کم",
+            "180∘ کے برابر"
           ],
           "answer": "C",
           "page": 3
@@ -17272,7 +17272,7 @@
         {
           "number": 41,
           "stemEn": "If the measure of one angle in a triangle is greater than 90°, which type of triangle is formed?",
-          "stemUr": "اگر کسی مثلث کی پیمائش کا ایک زاویہ 90 سے زیادہ ہوتو کون سی مثلث بنے گی:",
+          "stemUr": "اگر کسی مثلث کی پیمائش کا ایک زاویہ 90∘ سے زیادہ ہوتو کون سی مثلث بنے گی:",
           "optionsEn": [
             "Acute triangle",
             "Right-angled triangle",
@@ -17337,8 +17337,8 @@
             "The sides are all different"
           ],
           "optionsUr": [
-            "یہ 90 کا ایک زاویہ رکھتی ہے",
-            "تمام زاویے 60 کے ہیں",
+            "یہ 90∘ کا ایک زاویہ رکھتی ہے",
+            "تمام زاویے 60∘ کے ہیں",
             "یہ دو مساوی اطراف رکھتی ہے",
             "تمام اطراف مختلف ہوتی ہیں"
           ],
@@ -17348,7 +17348,7 @@
         {
           "number": 45,
           "stemEn": "In ΔPQR, mPQ = 4 cm, m∠P = 120° and mQR = 7 cm. The number of triangles possible is:",
-          "stemUr": "ΔPQR میں 120 = m∠P ،mPQ = 4 cm اور mQR = 7 cm ہے۔ ممکنہ مثلثوں کی تعداد ہے:",
+          "stemUr": "ΔPQR میں 120∘ = m∠P ،mPQ = 4 cm اور mQR = 7 cm ہے۔ ممکنہ مثلثوں کی تعداد ہے:",
           "optionsEn": [
             "1",
             "0",
@@ -17386,7 +17386,7 @@
         {
           "number": 47,
           "stemEn": "While constructing ΔDEF with mDE = 6 cm, m∠D = 110° and mEF = 9 cm, the angle 110° is drawn using:",
-          "stemUr": "ΔDEF بناتے ہوئے جبکہ 110 = m∠D ،mDE = 6 cm اور mEF cm 9 = ہو، 110 کا زاویہ بنایا جاتا ہے:",
+          "stemUr": "ΔDEF بناتے ہوئے جبکہ 110∘ = m∠D ،mDE = 6 cm اور mEF cm 9 = ہو، 110 کا زاویہ بنایا جاتا ہے:",
           "optionsEn": [
             "a protractor",
             "a pair of compasses only",
@@ -17405,7 +17405,7 @@
         {
           "number": 48,
           "stemEn": "In ΔDEF with mDE = 6 cm, m∠D = 30° and mEF = 3 cm, the triangle formed is:",
-          "stemUr": "ΔDEF میں 30 = m∠D ،mDE = 6 cm اور mEF = 3 cm ہو تو بننے والی مثلث ہوتی ہے:",
+          "stemUr": "ΔDEF میں 30∘ = m∠D ،mDE = 6 cm اور mEF = 3 cm ہو تو بننے والی مثلث ہوتی ہے:",
           "optionsEn": [
             "obtuse angled",
             "right angled",
@@ -17443,7 +17443,7 @@
         {
           "number": 50,
           "stemEn": "The bisector of a 75° angle forms two angles each of measure:",
-          "stemUr": "75 کے زاویے کا ناصف دو زاویے بناتا ہے جن میں سے ہر ایک کی پیمائش ہے:",
+          "stemUr": "75∘ کے زاویے کا ناصف دو زاویے بناتا ہے جن میں سے ہر ایک کی پیمائش ہے:",
           "optionsEn": [
             "35°",
             "37.5°",
@@ -17462,7 +17462,7 @@
         {
           "number": 51,
           "stemEn": "The bisector of an angle of 120° divides it into two angles of:",
-          "stemUr": "120 کے زاویے کا ناصف اسے کن دو زاویوں میں تقسیم کرتا ہے:",
+          "stemUr": "120∘ کے زاویے کا ناصف اسے کن دو زاویوں میں تقسیم کرتا ہے:",
           "optionsEn": [
             "30° each",
             "40° each",
@@ -17842,7 +17842,7 @@
         {
           "number": 72,
           "stemEn": "In ΔCDE, m∠D = 30° and m∠E = 120°. Then m∠C is: ∠",
-          "stemUr": "ΔCDE میں 30 = m∠D اور 120 = m∠E ہے۔ تو Cm ہوگا:",
+          "stemUr": "ΔCDE میں 30∘ = m∠D اور 120∘ = m∠E ہے۔ تو Cm ہوگا:",
           "optionsEn": [
             "20°",
             "30°",
@@ -17880,7 +17880,7 @@
         {
           "number": 74,
           "stemEn": "In ΔBCD, mBC = 5 cm, m∠B = 62° and mCD = 4.7 cm. The number of triangles possible is:",
-          "stemUr": "ΔBCD میں 62 = m∠B ،mBC = 5 cm اور 4.7 = CmD cm ہے۔ ممکنہ مثلثوں کی تعداد ہے:",
+          "stemUr": "ΔBCD میں 62∘ = m∠B ،mBC = 5 cm اور 4.7 = CmD cm ہے۔ ممکنہ مثلثوں کی تعداد ہے:",
           "optionsEn": [
             "0",
             "2",
@@ -17899,7 +17899,7 @@
         {
           "number": 75,
           "stemEn": "In ΔDEF, mDE = 6 cm and m∠D = 30°. If mEF = 2.5 cm, the number of triangles possible is:",
-          "stemUr": "ΔDEF میں mDE = 6 cm اور 30 = m∠D ہے۔ اگر = mEF cm 2.5 ہو تو ممکنہ مثلثوں کی تعداد ہے:",
+          "stemUr": "ΔDEF میں mDE = 6 cm اور 30∘ = m∠D ہے۔ اگر = mEF cm 2.5 ہو تو ممکنہ مثلثوں کی تعداد ہے:",
           "optionsEn": [
             "0",
             "1",
@@ -18051,7 +18051,7 @@
         {
           "number": 83,
           "stemEn": "A triangle in which all angles are less than 90° is called:",
-          "stemUr": "وہ مثلث جس کے تمام زاویے 90 سے کم ہوں کہلاتی ہے:",
+          "stemUr": "وہ مثلث جس کے تمام زاویے 90∘ سے کم ہوں کہلاتی ہے:",
           "optionsEn": [
             "right angled triangle",
             "obtuse angled triangle",
@@ -18108,7 +18108,7 @@
         {
           "number": 86,
           "stemEn": "In ΔDEF, mDE = 6 cm and m∠D = 30°. If mEF = 3 cm, the number of triangles possible is:",
-          "stemUr": "ΔDEF میں mDE = 6 cm اور 30 = m∠D ہے۔ اگر mEF = 3 cm cm ہو تو ممکنہ مثلثوں کی تعداد ہے:",
+          "stemUr": "ΔDEF میں mDE = 6 cm اور 30∘ = m∠D ہے۔ اگر mEF = 3 cm cm ہو تو ممکنہ مثلثوں کی تعداد ہے:",
           "optionsEn": [
             "0",
             "2",
@@ -20211,7 +20211,7 @@
       "slug": "probability",
       "pdf": "Maths/ch13.pdf",
       "expected": 100,
-      "count": 98,
+      "count": 99,
       "questions": [
         {
           "number": 1,
@@ -20406,7 +20406,7 @@
         {
           "number": 11,
           "stemEn": "The probability of getting even sum when rolling two dice is:",
-          "stemUr": "جب دو ڈائسوں کو گھمایا جائے تو جعفت مجموعہ آنے کا احتمال کیا ہوگا؟",
+          "stemUr": "جب دو ڈائسوں کو گھمایا جائے تو جفت مجموعہ آنے کا احتمال کیا ہوگا؟",
           "optionsEn": [
             "5/36",
             "18/36",
@@ -20860,6 +20860,25 @@
           "page": 2
         },
         {
+          "number": 35,
+          "stemEn": "In the word \"Chinese\" the probability of not getting vowels is:",
+          "stemUr": "\"\"لفظ میں حروفِ ّعلّت آنےکاااِحتمال ہے:",
+          "optionsEn": [
+            "3/7",
+            "4/7",
+            "4/11",
+            "3/4"
+          ],
+          "optionsUr": [
+            "3/7",
+            "4/7",
+            "4، کھیل",
+            "3، کھیل"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
           "number": 36,
           "stemEn": "Out of 200 students, 45 do not play any game. The relative frequency of students who do not play any game is:",
           "stemUr": "200 طلبہ میں سے 45 کوئی کھیل نہیں کھیلتے۔ کوئی کھیل نہ کھیلنے والے طلبہ کا اضافی تعدد ہے:",
@@ -21158,7 +21177,7 @@
             "1/6",
             "1/4",
             "1/3",
-            "کُل"
+            "1، کُل"
           ],
           "answer": "C",
           "page": 3
@@ -21318,7 +21337,7 @@
         {
           "number": 60,
           "stemEn": "If f = 9 and N = 43, the relative frequency (to two decimal places) is:",
-          "stemUr": "اگر 9 = f اور 43 = N ہو تو اضافی تعدد (دو اعشاریہ تک) ہے:",
+          "stemUr": "اگرf = 9 اور 43 = N ہو تو اضافی تعدد (دو اعشاریہ تک) ہے:",
           "optionsEn": [
             "0.09",
             "0.21",
@@ -21576,7 +21595,7 @@
             "1/6",
             "1/4",
             "1/3",
-            "نسبتی"
+            "1، نسبتی"
           ],
           "answer": "D",
           "page": 4
@@ -21622,7 +21641,7 @@
         {
           "number": 76,
           "stemEn": "If f = 20 and N = 80, the relative frequency is:",
-          "stemUr": "اگر 20 = f اور 80 = N ہو تو اضافی تعدد ہے:",
+          "stemUr": "اگرf = 20 اور 80 = N ہو تو اضافی تعدد ہے:",
           "optionsEn": [
             "0.4",
             "0.25",
