@@ -164,18 +164,35 @@ export async function renderPaperPdfFallback(input: {
     }
   };
 
-  // Header
+  // Header — same 64px logo column, centered name/address, and right-side marks as PaperPreview.
+  const logoSize = 64;
+  const headerTop = y;
   if (logo) {
-    page.drawImage(logo, { x: MARGIN, y: y - 36, width: 36, height: 36 });
+    page.drawImage(logo, { x: MARGIN, y: headerTop - logoSize, width: logoSize, height: logoSize });
   }
-  draw(input.instituteName.toUpperCase(), logo ? MARGIN + 44 : MARGIN, 14, fonts.latin);
-  y -= 18;
-  draw(input.instituteAddress || input.paper.title, MARGIN, 9, fonts.latin, rgb(0.28, 0.33, 0.4));
+  const institute = input.instituteName.toUpperCase();
+  const address = input.instituteAddress || input.paper.title;
+  const nameWidth = fonts.latin.widthOfTextAtSize(institute, 14);
+  const addressWidth = fonts.latin.widthOfTextAtSize(address, 9);
+  page.drawText(institute, {
+    x: (PAGE.width - nameWidth) / 2,
+    y: headerTop - 26,
+    size: 14,
+    font: fonts.latin,
+    color: rgb(0.06, 0.09, 0.16),
+  });
+  page.drawText(address, {
+    x: (PAGE.width - addressWidth) / 2,
+    y: headerTop - 42,
+    size: 9,
+    font: fonts.latin,
+    color: rgb(0.28, 0.33, 0.4),
+  });
   const marks = `MARKS  ${input.paper.totalMarks}`;
   const time = `TIME  ${duration}`;
-  page.drawText(marks, { x: PAGE.width - MARGIN - fonts.latin.widthOfTextAtSize(marks, 10), y: PAGE.height - MARGIN - 12, size: 10, font: fonts.latin });
-  page.drawText(time, { x: PAGE.width - MARGIN - fonts.latin.widthOfTextAtSize(time, 10), y: PAGE.height - MARGIN - 26, size: 10, font: fonts.latin });
-  y -= 16;
+  page.drawText(marks, { x: PAGE.width - MARGIN - fonts.latin.widthOfTextAtSize(marks, 10), y: headerTop - 22, size: 10, font: fonts.latin });
+  page.drawText(time, { x: PAGE.width - MARGIN - fonts.latin.widthOfTextAtSize(time, 10), y: headerTop - 40, size: 10, font: fonts.latin });
+  y = headerTop - logoSize - 8;
   page.drawRectangle({ x: MARGIN, y: y - 18, width: PAGE.width - MARGIN * 2, height: 20, borderColor: rgb(0.12, 0.16, 0.23), borderWidth: 1 });
   page.drawText(classSubject, { x: MARGIN + 8, y: y - 14, size: 10, font: fonts.latin, color: rgb(0.06, 0.09, 0.16) });
   const date = new Date();

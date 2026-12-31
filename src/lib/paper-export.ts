@@ -19,6 +19,14 @@ export async function renderPaperPdfBytes(input: {
   const paper: PaperDTO = {
     ...input.paper,
     showOmrSheet: input.mode === "paper" && Boolean(input.paper.showOmrSheet),
+    headerJson: {
+      ...(input.paper.headerJson ?? {}),
+      institute: input.instituteName,
+      ...(input.instituteAddress || input.paper.headerJson?.address
+        ? { address: input.instituteAddress || input.paper.headerJson?.address || "" }
+        : {}),
+      logoData: input.logoData || input.paper.headerJson?.logoData || "/logo.svg",
+    },
   };
   let bytes: Buffer | null = null;
 
