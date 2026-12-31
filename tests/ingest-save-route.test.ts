@@ -1,12 +1,15 @@
 import assert from "node:assert/strict";
-import { after, describe, it } from "node:test";
+import { after, before, describe, it } from "node:test";
 import { contentGateReasons } from "../src/lib/ingest/content-validate";
 import { db } from "../src/db";
 import { chapters, grades, questionAnswers, questions, subjects } from "../src/db/schema";
 import { eq, inArray, like, or } from "drizzle-orm";
 
-const base = process.env.MIQYAS_TEST_ORIGIN ?? "http://localhost:3001";
+const base = process.env.MIQYAS_TEST_ORIGIN?.trim() ?? "";
 const marker = "QA urdu save route";
+let routeSkip = base
+  ? ""
+  : "Skipping save-batch route tests: set MIQYAS_TEST_ORIGIN to the Miqyas app origin before running them.";
 
 async function loginCookie() {
   const res = await fetch(`${base}/api/auth/demo`, { method: "POST" });
@@ -122,12 +125,40 @@ describe("shared content validator", () => {
   });
 });
 
+async function miqyasOriginReady() {
+  if (!base) return routeSkip;
+  try {
+    const cookie = await loginCookie();
+    const res = await fetch(`${base}/api/branding`, { headers: { cookie } });
+    if (res.status !== 200) {
+      return `Skipping save-batch route tests: ${base}/api/branding returned ${res.status}, not a Miqyas app.`;
+    }
+    const data = (await res.json()) as { branding?: { nameEn?: unknown; watermarkOpacity?: unknown; headerStyle?: unknown } };
+    const branding = data.branding;
+    if (!branding || typeof branding.nameEn !== "string" || typeof branding.watermarkOpacity !== "number" || typeof branding.headerStyle !== "string") {
+      return `Skipping save-batch route tests: ${base}/api/branding did not return the Miqyas branding shape.`;
+    }
+    return "";
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    return `Skipping save-batch route tests: ${base} is not a reachable Miqyas app (${message}).`;
+  }
+}
+
 describe("save-batch route handler", () => {
-  after(async () => {
-    await cleanup();
+  before(async () => {
+    routeSkip = await miqyasOriginReady();
   });
 
-  it("saves Urdu-only rows with blank English fields and a re-save inserts 0", async () => {
+  after(async () => {
+    if (!routeSkip) await cleanup();
+  });
+
+  it("saves Urdu-only rows with blank English fields and a re-save inserts 0", async (t) => {
+    if (routeSkip) {
+      t.skip(routeSkip);
+      return;
+    }
     await cleanup();
     const cookie = await loginCookie();
     const ids = await catalogIds();
@@ -152,7 +183,11 @@ describe("save-batch route handler", () => {
     assert.equal((await db.select({ id: questions.id }).from(questions)).length, beforeQ + 3);
   });
 
-  it("saves English-only and bilingual rows through the save route", async () => {
+  it("saves English-only and bilingual rows through the save route", async (t) => {
+    if (routeSkip) {
+      t.skip(routeSkip);
+      return;
+    }
     const cookie = await loginCookie();
     const ids = await catalogIds();
     const english = await save(cookie, ids, [
@@ -188,7 +223,11 @@ describe("save-batch route handler", () => {
     assert.equal(bilingual.data.total.inserted, 1);
   });
 
-  it("keeps a valid row saved when another row fails validation", async () => {
+  it("keeps a valid row saved when another row fails validation", async (t) => {
+    if (routeSkip) {
+      t.skip(routeSkip);
+      return;
+    }
     const cookie = await loginCookie();
     const ids = await catalogIds();
     const mixed = await save(cookie, ids, [
