@@ -509,7 +509,7 @@
         {
           "number": 27,
           "stemEn": "The components involved in the fetching stage are:",
-          "stemUr": "یچنگ کے مرحلے میں شامل اجزا ہیں:",
+          "stemUr": "فیچنگ کے مرحلے میں شامل اجزا ہیں:",
           "optionsEn": [
             "Memory, CPU, PC, IR",
             "ALU and output device",
@@ -1497,7 +1497,7 @@
         {
           "number": 79,
           "stemEn": "When calculating 2 + 2 on a calculator, the numerical values are handled by the:",
-          "stemUr": "یلکولیٹر پر 2 + 2 کا حساب کرتے وقت عددی قیمتوں کو سنبھالتا ہے:",
+          "stemUr": "کیلکولیٹر پر 2 + 2 کا حساب کرتے وقت عددی قیمتوں کو سنبھالتا ہے:",
           "optionsEn": [
             "Control Unit",
             "Address Bus",
@@ -2532,7 +2532,7 @@
         {
           "number": 33,
           "stemEn": "In ring topology, devices are connected in a:",
-          "stemUr": "ر ٹپالوجی میں ڈیوائسیز کس میں جڑی ہوتی ہیں:",
+          "stemUr": "رنگ ٹپالوجی میں ڈیوائسیز کس میں جڑی ہوتی ہیں:",
           "optionsEn": [
             "Straight line",
             "Circular path",
@@ -4431,7 +4431,7 @@
           ],
           "optionsUr": [
             "ڈیبگنگ",
-            "کمپیو تھنکنگ",
+            "کمپیوٹیشنل تھنکنگ",
             "ہارڈ وئیر ڈیزائن",
             "ڈیٹا سٹوریج"
           ],
@@ -4441,7 +4441,7 @@
         {
           "number": 33,
           "stemEn": "Time complexity shows how the running time of an algorithm changes as the:",
-          "stemUr": "ٹائم کمپلیکسٹی ظاہر کرتی ہے کہ الگورتھم کا رننگ ٹائم کیسے بدلتا ہے جب:ٹیشنل",
+          "stemUr": "ٹائم کمپلیکسٹی ظاہر کرتی ہے کہ الگورتھم کا رننگ ٹائم کیسے بدلتا ہے جب:",
           "optionsEn": [
             "Computer is restarted",
             "Screen size changes",
@@ -5400,7 +5400,7 @@
           ],
           "optionsUr": [
             "کمپیوٹر ٹیکنالوجی",
-            "کمپیو تھنکنگ",
+            "کمپیوٹیشنل تھنکنگ",
             "کریٹیکل ٹیسٹنگ",
             "کنٹرول ٹرانسفر"
           ],
@@ -5467,7 +5467,7 @@
         {
           "number": 87,
           "stemEn": "In the credentials pseudocode, if the username is correct but the password is wrong, the message printed is:",
-          "stemUr": "نٹیوزر نیم اور پاس ورڈ کے سوڈو کوڈ میں اگر یوزر نیم درست ہو مگر پاس ورڈ غلط ہو تو کون سا پیغام پر ہوتا ہے؟",
+          "stemUr": "یوزر نیم اور پاس ورڈ کے سوڈو کوڈ میں اگر یوزر نیم درست ہو مگر پاس ورڈ غلط ہو تو کون سا پیغام پرنٹ ہوتا ہے؟",
           "optionsEn": [
             "Login successful",
             "Invalid password",
@@ -5989,7 +5989,7 @@
         {
           "number": 14,
           "stemEn": "The user sends a request to the web server through ...... to access a webpage:",
-          "stemUr": "صارف ویب صفحہ تک رسائی کے لیے ...... کے ذریعے ویب سرور کو درخوا",
+          "stemUr": "صارف ویب صفحہ تک رسائی کے لیے ...... کے ذریعے ویب سرور کو درخواست بھیجتا ہے:",
           "optionsEn": [
             "Text editor",
             "Web browser",
@@ -9171,7 +9171,7 @@
         {
           "number": 82,
           "stemEn": "A histogram is a type of:",
-          "stemUr": "ٹوگرام ایک قسم ہے:",
+          "stemUr": "ہسٹوگرام ایک قسم ہے:",
           "optionsEn": [
             "Table",
             "Survey",
@@ -9570,7 +9570,7 @@
           "optionsUr": [
             "درستگی بہتر بنانا",
             "وضاحت پذیری بڑھانا",
-            "کمپیو پیچیدگی کم کرنا",
+            "کمپیوٹیشنل پیچیدگی کم کرنا",
             "مذکورہ بالا تمام"
           ],
           "answer": "A",
@@ -9579,7 +9579,7 @@
         {
           "number": 3,
           "stemEn": "Which of the following is an application of IoT in the transportation domain?",
-          "stemUr": "درج ذیل میں سے کون سا ٹرانسپورٹیشن کے شعبے میں IoT کا استعمال ہے؟ٹیشنل",
+          "stemUr": "درج ذیل میں سے کون سا ٹرانسپورٹیشن کے شعبے میں IoT کا استعمال ہے؟",
           "optionsEn": [
             "Smart traffic management",
             "Vehicle-to-Vehicle (V2V) communication",
@@ -9769,7 +9769,7 @@
         {
           "number": 13,
           "stemEn": "If an AI model provides an answer but cannot explain the reasoning behind it, it is likely a:",
-          "stemUr": "اگر کوئی AI ماڈل جواب فراہم کرتا ہے لیکن اس کے پیچھے استدلال کی وضاحت تو اس کا امکان ہے:",
+          "stemUr": "اگر کوئی AI ماڈل جواب فراہم کرتا ہے لیکن اس کے پیچھے استدلال کی وضاحت نہیں کر سکتا، تو اس کا امکان ہے:",
           "optionsEn": [
             "Whitebox model",
             "Blackbox model",
@@ -9788,7 +9788,7 @@
         {
           "number": 14,
           "stemEn": "Connected vehicles, smart traffic lights and real-time tracking systems are IoT applications in:",
-          "stemUr": "منسلک گاڑیاں، سمارٹ ٹریفک لائٹس اور ر ٹائم ٹریکنگ سسٹمز IoT کا کس شعبے میں استعمال ہیں؟",
+          "stemUr": "منسلک گاڑیاں، سمارٹ ٹریفک لائٹس اور ریئل ٹائم ٹریکنگ سسٹمز IoT کا کس شعبے میں استعمال ہیں؟",
           "optionsEn": [
             "Transportation",
             "Agriculture",
@@ -9959,7 +9959,7 @@
         {
           "number": 23,
           "stemEn": "A home with internet-connected appliances such as temperature control, lighting and surveillance cameras is called a:",
-          "stemUr": "ایسا گھر جس میں درجہ حرارت کنٹرول، روشنی اور نگرانی کے کیمروں جیسے انٹرنیٹ سے جڑےتتت آلات ہوں، کہلاتا ہے:",
+          "stemUr": "ایسا گھر جس میں درجہ حرارت کنٹرول، روشنی اور نگرانی کے کیمروں جیسے انٹرنیٹ سے جڑے آلات ہوں، کہلاتا ہے:",
           "optionsEn": [
             "Smart home",
             "Data centre",
@@ -10491,7 +10491,7 @@
         {
           "number": 51,
           "stemEn": "Devices that detect and measure physical properties like temperature, humidity, light and motion are called:",
-          "stemUr": "وہ ڈیوائسز جو درجہ حرارت، نمی، روشنی اور حرکت جیسی طبعی خصوصیات کا پتہ لگاتی اور ناپتیٹنٹن ہیں، کہلاتی ہیں:",
+          "stemUr": "وہ ڈیوائسز جو درجہ حرارت، نمی، روشنی اور حرکت جیسی طبعی خصوصیات کا پتہ لگاتی اور ناپتی ہیں، کہلاتی ہیں:",
           "optionsEn": [
             "Actuators",
             "Sensors",
@@ -10700,7 +10700,7 @@
         {
           "number": 62,
           "stemEn": "A type of AI in which computers learn from experience and improve over time without being explicitly programmed is:",
-          "stemUr": "AI کی وہ قسم جس میں کمپیوٹر تجربے سے سیکھتے ہیں اور واضح طور پر پروگرام کیے بغیر و کے ساتھ بہتر ہوتے ہیں، کہلاتی ہے:",
+          "stemUr": "AI کی وہ قسم جس میں کمپیوٹر تجربے سے سیکھتے ہیں اور واضح طور پر پروگرام کیے بغیر وقت کے ساتھ بہتر ہوتے ہیں، کہلاتی ہے:",
           "optionsEn": [
             "Robotics",
             "Machine learning",
@@ -12789,7 +12789,7 @@
         {
           "number": 24,
           "stemEn": "A Pakistani startup providing solar energy solutions to communities with limited electricity supports:",
-          "stemUr": "محدود بجلی والی آبادیوں کو شمسی توانائی کے حل فراہم کرنے والا پاکستانی اسٹارٹ اپ کس کی معاو کرتا ہے؟",
+          "stemUr": "محدود بجلی والی آبادیوں کو شمسی توانائی کے حل فراہم کرنے والا پاکستانی اسٹارٹ اپ کس کی معاونت کرتا ہے؟",
           "optionsEn": [
             "Affordable and Clean Energy",
             "Online shopping",
@@ -13929,7 +13929,7 @@
         {
           "number": 84,
           "stemEn": "Entrepreneurs take risks knowing that they might fail, because taking risks can lead to:",
-          "stemUr": "انٹرپرینیورز ناکامی کے امکان کے باوجود خطرہ مول لیتے ہیں کیونکہ خطرہ مول لینے سے حاصل ہو ہیں: سکتے",
+          "stemUr": "انٹرپرینیورز ناکامی کے امکان کے باوجود خطرہ مول لیتے ہیں کیونکہ خطرہ مول لینے سے حاصل ہو سکتے ہیں:",
           "optionsEn": [
             "Job security",
             "Great rewards",

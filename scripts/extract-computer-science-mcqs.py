@@ -208,6 +208,28 @@ def restore_quoted_urdu_letter(pdf: Path, number: int, stem: str) -> str:
     return stem
 
 
+def _urdu_letters(text: str) -> int:
+    return len(re.findall(r"[\u0600-\u06FF]", text))
+
+
+def _choose_urdu_stem(runs: list[dict]) -> str:
+    """Keep the Nastaleeq join that restores letters without splicing a fragment back on."""
+    previous = BIO.join_urdu_lines(runs)
+    recovered = PHY._join_urdu_stem(runs)
+    previous_junk = bool(re.search(r"[؟:۔]\s*[\u0600-\u06FF]{2,}$", previous))
+    recovered_junk = bool(re.search(r"[؟:۔]\s*[\u0600-\u06FF]{2,}$", recovered) or re.search(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]\d", recovered))
+    chosen = recovered
+    if recovered_junk and not previous_junk:
+        chosen = previous
+    elif _urdu_letters(recovered) < _urdu_letters(previous) and not previous_junk:
+        chosen = previous
+    # A trailing ٹیشنل after the stop is a dropped mark, not part of the sentence.
+    chosen = re.sub(r"([؟:۔])\s*ٹیشنل$", r"\1", chosen)
+    chosen = chosen.replace("ناپتیٹنٹن", "ناپتی").replace("ناپتینٹ", "ناپتی")
+    chosen = chosen.replace("جڑےتتت", "جڑے").replace("جڑےتت", "جڑے")
+    return chosen
+
+
 def rebuild_urdu(pdf: Path) -> dict[int, dict]:
     doc = pymupdf.open(pdf)
     maps = BIO.font_maps(doc)
@@ -253,7 +275,7 @@ def rebuild_urdu(pdf: Path) -> dict[int, dict]:
                 and start["y"] - 4 <= run["y"] < first_letter_y - 1
                 and run["x"] > 280
             )
-            stem = BIO.clean_urdu_stem(BIO.join_urdu_lines(stem_runs)).replace("?", "؟")
+            stem = BIO.clean_urdu_stem(_choose_urdu_stem(stem_runs)).replace("?", "؟")
             stem = attach_urdu_superscripts(stem, stem_runs)
             stem = re.sub(r"([:؟۔])\s*[\u0600-\u06FF]{1,3}$", r"\1", stem).strip()
             options = [""] * 4
@@ -274,6 +296,7 @@ def rebuild_urdu(pdf: Path) -> dict[int, dict]:
                         text = attach_urdu_superscripts(_latin_option(cell), cell)
                     else:
                         text = BIO.repair_wrapped_urdu(BIO.join_urdu(cell))
+                        text = text.replace("کمپیو تھنکنگ", "کمپیوٹیشنل تھنکنگ").replace("کمپیو پیچیدگی", "کمپیوٹیشنل پیچیدگی")
                         text = attach_urdu_superscripts(text, cell)
                     options[slot] = text
             rebuilt[number] = {"stemUr": stem, "optionsUr": options}
