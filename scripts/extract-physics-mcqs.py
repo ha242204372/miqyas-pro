@@ -193,10 +193,29 @@ def join_formula(spans: list[dict]) -> str:
         denominator = [
             other
             for other in below
-            if not _is_script_token(other) and other["x1"] >= script["x"] - 2 and other["x"] <= script["x1"] + 6
+            if not _is_script_token(other)
+            and not re.fullmatch(r"[A-Za-z]", other["text"].strip())
+            and other["x1"] >= script["x"] - 2
+            and other["x"] <= script["x1"] + 6
         ]
         prose_left = any(len(host["text"].strip()) > 3 for host in host_left)
-        if denominator and (not host_left or prose_left) and re.fullmatch(r"\d+", script["text"].strip()):
+        stacked_digit = any(
+            other is not script
+            and re.fullmatch(r"\d+", other["text"].strip())
+            and 4.5 <= abs(other["y"] - script["y"]) <= 12
+            and abs(other["x"] - script["x"]) <= 4
+            for other in items
+        )
+        letter_host = any(
+            other is not script
+            and re.search(r"[A-Za-z]$", other["text"].strip())
+            and -1 <= script["x"] - other["x1"] <= 3
+            and abs(other["y"] - script["y"]) <= 8
+            for other in items
+        )
+        if stacked_digit and not letter_host and re.fullmatch(r"\d+", script["text"].strip()):
+            promoted.append(script)
+        elif denominator and (not host_left or prose_left) and re.fullmatch(r"\d+", script["text"].strip()):
             promoted.append(script)
     for script in promoted:
         scripts.remove(script)
@@ -210,12 +229,45 @@ def join_formula(spans: list[dict]) -> str:
         return (prime, span["x"], span["y"])
 
     for script in sorted(scripts, key=_script_rank):
+        y_tol = 6.5 if re.fullmatch(r"[A-Za-z]", script["text"].strip()) else 9.2
         left = [
             span
             for span in bases
-            if -1.0 <= script["x"] - span["x1"] <= 6 and abs(span["y"] - script["y"]) <= 9.2
+            if -1.0 <= script["x"] - span["x1"] <= 6 and abs(span["y"] - script["y"]) <= y_tol
         ]
         host = max(left, key=lambda span: span["x1"]) if left else None
+        if host and "√" in host["text"] and re.fullmatch(r"\d+", script["text"].strip()):
+            stacked = any(
+                other is not script
+                and re.fullmatch(r"\d+", other["text"].strip())
+                and 4.5 <= other["y"] - script["y"] <= 12
+                and abs(other["x"] - script["x"]) <= 6
+                for other in items
+            )
+            if stacked:
+                host = None
+        if host is None:
+            # A square sits just right of a subscript, so the base can be farther left.
+            near_sub = [
+                span
+                for span in scripts
+                if id(span) in claimed
+                and 0 <= script["x"] - span["x1"] <= 8
+                and script["y"] < span["y"] - 1.2
+            ]
+            if near_sub and re.fullmatch(r"\d+", script["text"].strip()):
+                sub = max(near_sub, key=lambda span: span["x1"])
+                host = max(
+                    (
+                        span
+                        for span in bases
+                        if id(span) in attached
+                        and span["x1"] <= script["x"] + 1
+                        and abs(span["y"] - sub["y"]) <= 8
+                    ),
+                    key=lambda span: span["x1"],
+                    default=None,
+                )
         if host is None:
             bases.append(script)
             continue
@@ -393,17 +445,28 @@ def rebuild_english(pdf: Path) -> dict[int, dict]:
                 for span in spans
                 if y - 8 <= span["y"] < y1
                 and _english(span)
-                and span["x"] < 560
+                and span["x"] < 578
                 and not (span["text"].strip() in LETTERS and "Bold" in span["font"])
                 and not (re.fullmatch(r"\d{1,3}", span["text"].strip()) and "Bold" in span["font"])
-                # A minus or digit on the Urdu option line belongs to Urdu, not English.
+                # Operators and exponent digits on the Urdu option line belong to Urdu.
+                # Letter denominators such as mg can sit low and still belong to English.
                 and not (
-                    span["size"] <= 9
-                    and span["y"] >= letter_y + 2
+                    (
+                        span["text"].strip() in {"×", "x", "−", "-", "–"}
+                        or re.fullmatch(r"[−\-]?[\d]+", span["text"].strip())
+                    )
                     and any(
-                        abs(span["y"] - other["y"]) <= 2.2
-                        and abs(span["x"] - other["x"]) <= 16
+                        abs(span["y"] - other["y"]) <= 3.2
+                        and abs(span["x"] - other["x"]) <= 48
                         and _jameel(other)
+                        for other in spans
+                    )
+                    and (span["y"] >= letter_y + 2 or (span["x"] > 360 and span["y"] < letter_y - 8))
+                    and not any(
+                        other["size"] >= 7
+                        and _english(other)
+                        and 0 <= span["x"] - other["x1"] <= 16
+                        and abs(span["y"] - other["y"]) <= 8
                         for other in spans
                     )
                 )
@@ -412,12 +475,31 @@ def rebuild_english(pdf: Path) -> dict[int, dict]:
             stem_lines = []
             option_lines = []
             pending = []
+            stem_closed = False
+            last_stem_y = None
+            stem_text = ""
             for line in lines:
                 line_y = sum(span["y"] for span in line) / len(line)
-                # Stem lines start at the left margin. A wrapped option starts after its letter.
-                if min(span["x"] for span in line) < 30.2 and line_y < letter_y - 12:
-                    stem_lines.append(line)
-                elif line_y >= letter_y - 6 or (
+                line_text = " ".join(span["text"].replace("\xa0", " ") for span in sorted(line, key=lambda span: span["x"]))
+                left = min(span["x"] for span in line) < 30.2
+                # A wrapped option can start on the left margin above its letter.
+                # Keep a left-margin line in the stem only while the question is still open.
+                if not stem_closed and left and line_y < letter_y - 8:
+                    gap = None if last_stem_y is None else line_y - last_stem_y
+                    closed_already = bool(stem_text) and stem_text.rstrip().endswith((":", "?", "؟"))
+                    if closed_already and gap is not None and gap > 8:
+                        stem_closed = True
+                    else:
+                        stem_lines.append(line)
+                        last_stem_y = line_y
+                        stem_text = f"{stem_text} {line_text}".strip()
+                        if stem_text.rstrip().endswith((":", "?", "؟")):
+                            stem_closed = True
+                        continue
+                script_line = all(span["size"] <= 9.2 or _is_script_token(span) for span in line)
+                if script_line and line_y < letter_y - 6:
+                    pending.append(line)
+                elif stem_closed or line_y >= letter_y - 6 or (
                     line_y >= letter_y - 28 and any(span["size"] >= 9.5 for span in line)
                 ):
                     option_lines.append(line)
@@ -456,17 +538,20 @@ def rebuild_english(pdf: Path) -> dict[int, dict]:
                 for col, letter in enumerate(ordered):
                     slot = LETTERS.index(letter["text"].strip())
                     x0, x1 = bounds[col]
-                    top = row_y - 28 if row_index == 0 else (prev_row_y + row_y) / 2
+                    top = row_y - 42 if row_index == 0 else (prev_row_y + row_y) / 2
                     bottom = (row_y + next_row_y) / 2 if row_index + 1 < len(rows) else min(y1, answer_key_y) - 1
+                    stem_floor = max((span["y"] for span in stem_spans), default=y - 2)
                     cell = [
                         span
                         for span in option_spans
-                        if x0 <= span["x"] < x1 and top <= span["y"] < bottom
+                        if x0 <= span["x"] < x1 and top <= span["y"] < bottom and span["y"] >= stem_floor + 1.5
                     ]
                     cells[slot] = cell
                     options[slot] = join_option_math(cell)
             stem = join_stem_math(stem_spans)
             stem = re.sub(rf"^{number}\s*", "", stem).strip()
+            stem = tidy_formula(stem)
+            options = [tidy_formula(option) for option in options]
             rebuilt[number] = {"stemEn": stem, "optionsEn": options, "cells": cells, "letterY": letter_y, "y1": y1}
     return rebuilt
 
@@ -514,29 +599,39 @@ def lost_superscript(cells: list[list[dict]], options: list[str]) -> bool:
     return False
 
 
+def attach_raised_urdu_digits(runs: list[dict]) -> list[dict]:
+    """Move a raised Urdu-line digit onto the unit it sits above, as a superscript."""
+    items = [dict(run) for run in runs]
+    consumed: set[int] = set()
+    table = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
+    for run in items:
+        token = run["text"].strip().replace("−", "-")
+        if not re.fullmatch(r"-?\d+", token):
+            continue
+        hosts = [
+            host
+            for host in items
+            if host is not run
+            and re.search(r"[A-Za-z]", host["text"])
+            and 2.4 <= host["y"] - run["y"] <= 8.5
+            and host["x"] - 16 <= run["x"] <= host["x"] + max(18, 7 * len(host["text"].strip()))
+        ]
+        if not hosts:
+            continue
+        host = min(hosts, key=lambda item: abs(item["x"] - run["x"]))
+        host["text"] = host["text"].rstrip() + token.translate(table)
+        consumed.add(id(run))
+    return [run for run in items if id(run) not in consumed]
+
+
 def _join_urdu_stem(runs: list[dict]) -> str:
-    """Join an Urdu stem, keeping marks that sit below and to the right of the baseline."""
+    """Join an Urdu stem from every run on its lines, including wrapped continuations."""
     runs = [run for run in runs if run["text"].strip() or run["text"] == " "]
     if not runs:
         return ""
-    baseline_y = sorted(run["y"] for run in runs)[len(runs) // 2]
-    core = [run for run in runs if abs(run["y"] - baseline_y) <= 3.2 and len(run["text"].strip()) >= 1]
-    if not core:
-        return BIO.join_urdu_lines(runs)
-    right = max(run["x"] for run in core) + 36
-    left = min(run["x"] for run in core) - 20
-    kept = [run for run in runs if left <= run["x"] <= right and baseline_y - 8 <= run["y"] <= baseline_y + 22]
-    joined = BIO.join_urdu_lines(kept or runs)
-    # Marks to the right of the baseline are the start of the Urdu stem. Biology drops
-    # that cluster when it sits well below the line, so put it back in stream order.
-    lead = [run for run in kept if run["x"] > max(item["x"] for item in core) + 2 and run["y"] > baseline_y + 2]
-    if lead:
-        prefix = BIO.join_urdu(lead)
-        if prefix == "مکینیک" and joined.startswith("نیکل"):
-            # The painted stem is میکانیکل. The text layer drops the yeh and alef.
-            joined = "میکانیکل" + joined[len("نیکل"):]
-        elif prefix and prefix not in joined:
-            joined = (prefix + " " + joined).strip()
+    joined = BIO.join_urdu_lines(runs)
+    if joined.startswith("نیکل") and any(run["text"].strip() == "مکینیک" for run in runs):
+        joined = "میکانیکل" + joined[len("نیکل"):]
     return joined
 
 
@@ -580,8 +675,117 @@ def _join_urdu_option(runs: list[dict]) -> str:
     return BIO.repair_wrapped_urdu(text)
 
 
+_SUPERSCRIPT_DIGITS = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
+_POWER = re.compile(r"10(⁻?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)")
+_FLAT_POWER_UNIT = re.compile(r"(?<![\d.])10[1-9]\d{0,2}\s*(?:J|kJ|W|N|Pa)\b")
+_PREFIX_UNIT = re.compile(r"\b(?:MJ|kJ|kW|MW|GW)\b")
+
+
+def tidy_formula(text: str) -> str:
+    text = str(text).replace("\xa0", " ")
+    text = re.sub(r"(\d)\.\s+(\d)", r"\1.\2", text)
+    text = re.sub(r"\s*×\s*$", "", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def _flat_digits(text: str) -> str:
+    table = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻−", "0123456789--")
+    return re.sub(r"\D", "", str(text).translate(table))
+
+
+def _formula_cell(spans: list[dict]) -> bool:
+    text = " ".join(span["text"] for span in spans)
+    if not re.search(r"\d", text):
+        return False
+    urdu_letters = re.findall(r"[\u0600-\u06FF]", text)
+    if len(urdu_letters) > 14:
+        return False
+    return bool(re.search(r"[×xX]|10|\d", text))
+
+
+def merge_raised_minus(spans: list[dict]) -> list[dict]:
+    """Join a raised minus to the raised digits beside it so 10⁻³ stays one exponent."""
+    items = [dict(span) for span in spans]
+    used: set[int] = set()
+    merged = []
+    for span in items:
+        if id(span) in used:
+            continue
+        if span["text"].strip() in {"−", "-", "–"} and span["size"] <= 9.2:
+            partner = next(
+                (
+                    other
+                    for other in items
+                    if other is not span
+                    and re.fullmatch(r"\d+", other["text"].strip())
+                    and other["size"] <= 9.2
+                    and 0 <= other["x"] - span["x1"] <= 4
+                    and abs(other["y"] - span["y"]) <= 2.2
+                ),
+                None,
+            )
+            if partner:
+                used.add(id(partner))
+                span = dict(span)
+                span["text"] = "−" + partner["text"].strip()
+                span["x1"] = partner["x1"]
+                span["size"] = min(span["size"], partner["size"])
+        merged.append(span)
+    return merged
+
+
+def _clean_formula(text: str) -> str:
+    text = tidy_formula(text)
+    if not text or re.search(r"[\u0600-\u06FF]", text):
+        return ""
+    text = text.replace("−", "-")
+    # A reversed exponent painted before its base still belongs on the 10.
+    lead = re.match(r"^([⁻\-]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)\s*10\b(.*)$", text)
+    if lead:
+        mark = lead.group(1).replace("-", "⁻")
+        if not mark.startswith("⁻") and "⁻" not in mark:
+            mark = mark
+        text = f"10{mark}{lead.group(2)}"
+    text = re.sub(r"10\s*-\s*([⁰¹²³⁴⁵⁶⁷⁸⁹\d]+)", lambda m: "10⁻" + m.group(1).translate(str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")), text)
+    text = re.sub(r"10-([⁰¹²³⁴⁵⁶⁷⁸⁹]+)", r"10⁻\1", text)
+    # Put a leading unit after the quantity: "m 6 × 10⁻²⁵" → "6 × 10⁻²⁵ m".
+    unit = re.match(r"^(m|cm|mm|km|kg|g|s|N|Pa|J|W)\s+(\d.*)$", text)
+    if unit:
+        text = f"{unit.group(2)} {unit.group(1)}"
+    if not re.search(r"\d", text):
+        return ""
+    return tidy_formula(text)
+
+
+def repair_reversed_powers(urdu: str, english: str) -> str:
+    """Restore a power of ten whose Urdu digits were reversed or flattened."""
+    text = str(urdu)
+    for match in _POWER.finditer(english):
+        pretty = "10" + match.group(1)
+        exponent = match.group(1).translate(_SUPERSCRIPT_DIGITS)
+        if pretty in text:
+            continue
+        signed = match.group(1)
+        candidates = [
+            signed + "10",
+            exponent + "10",
+            "10" + exponent,
+            signed + " 10",
+            exponent + " 10",
+            "10 " + exponent,
+            signed + "10 ",
+            exponent + "10 ",
+        ]
+        for bad in candidates:
+            if bad and bad in text:
+                text = text.replace(bad, pretty, 1)
+                break
+    return text
+
+
 def rebuild_urdu_math(pdf: Path) -> dict[int, list[str]]:
-    """Rebuild numeric Urdu options from the lower option line, keeping their own exponents."""
+    """Rebuild numeric Urdu options from every glyph on the option line, keeping exponents."""
     doc = pymupdf.open(pdf)
     rebuilt: dict[int, list[str]] = {}
     for page in doc:
@@ -595,7 +799,8 @@ def rebuild_urdu_math(pdf: Path) -> dict[int, list[str]]:
             and span["x"] < 36
         )
         for index, (number, y) in enumerate(anchors):
-            y1 = anchors[index + 1][1] - 1.2 if index + 1 < len(anchors) else y + 78
+            next_y = anchors[index + 1][1] - 1.2 if index + 1 < len(anchors) else y + 78
+            y1 = next_y
             letters = [
                 span
                 for span in spans
@@ -603,23 +808,84 @@ def rebuild_urdu_math(pdf: Path) -> dict[int, list[str]]:
             ]
             if len(letters) < 4:
                 continue
-            letter_y = min(span["y"] for span in letters)
-            ordered = sorted(letters, key=lambda span: span["x"])[:4]
-            bounds = _option_columns(ordered)
-            options = []
-            for x0, x1 in bounds:
-                cell = [
-                    span
-                    for span in spans
-                    if x0 <= span["x"] < x1
-                    and letter_y + 3.5 <= span["y"] < y1
-                    and span["text"].strip() not in LETTERS
-                    and not (re.fullmatch(r"\d{1,3}", span["text"].strip()) and "Bold" in span["font"])
-                ]
-                has_urdu_words = any(_jameel(span) and re.search(r"[^\W\d_]", span["text"]) and not re.fullmatch(r"[\d\s./+\-−×=()]+", span["text"]) for span in cell)
-                text = "" if has_urdu_words or not cell else join_formula(cell)
-                options.append(text)
+            rows = _option_rows(letters)
+            options = [""] * 4
+            for row_index, row in enumerate(rows):
+                row_y = min(span["y"] for span in row)
+                ordered = sorted(row, key=lambda span: span["x"])
+                bounds = _option_columns(ordered) if len(ordered) == 4 else []
+                if len(ordered) != 4:
+                    bounds = []
+                    for col, letter in enumerate(ordered):
+                        x0 = letter["x"] - 4
+                        x1 = ordered[col + 1]["x"] - 4 if col + 1 < len(ordered) else 560
+                        bounds.append((x0, x1))
+                for col, letter in enumerate(ordered):
+                    slot = LETTERS.index(letter["text"].strip())
+                    x0, x1 = bounds[col]
+                    # Formula options sit on the letter row, with a Urdu copy just below.
+                    # Stop before the next question so its stem cannot enter the cell.
+                    top = row_y - 8
+                    bottom = min(y1, row_y + 16)
+                    cell = [
+                        span
+                        for span in spans
+                        if x0 <= span["x"] < x1
+                        and top <= span["y"] < bottom
+                        and span["text"].strip() not in LETTERS
+                        and not (re.fullmatch(r"\d{1,3}", span["text"].strip()) and "Bold" in span["font"])
+                        and not (_jameel(span) and re.search(r"[\u0600-\u06FF]{3,}", span["text"]))
+                    ]
+                    cell = merge_raised_minus(cell)
+                    urdu_cell = [span for span in cell if span["y"] >= row_y + 2.5]
+                    chosen = urdu_cell if _clean_formula(join_formula(urdu_cell)) else cell
+                    text = _clean_formula(join_formula(chosen))
+                    options[slot] = text
             rebuilt[number] = options
+    return rebuilt
+
+
+def rebuild_urdu_stem_powers(pdf: Path) -> dict[int, str]:
+    """Join raised Urdu-stem digits onto the 10 they belong to, left to right."""
+    doc = pymupdf.open(pdf)
+    rebuilt: dict[int, str] = {}
+    for page in doc:
+        spans = page_spans(page)
+        anchors = sorted(
+            (int(span["text"].strip()), span["y"])
+            for span in spans
+            if re.fullmatch(r"\d{1,3}", span["text"].strip())
+            and "Bold" in span["font"]
+            and "Calibri" not in span["font"]
+            and span["x"] > 540
+        )
+        for index, (number, y) in enumerate(anchors):
+            y1 = anchors[index + 1][1] - 1.2 if index + 1 < len(anchors) else y + 78
+            letters = [
+                span
+                for span in spans
+                if span["text"].strip() in LETTERS and "Bold" in span["font"] and y < span["y"] < y1
+            ]
+            letter_y = min((span["y"] for span in letters), default=y1)
+            stem_spans = [
+                span
+                for span in spans
+                if y - 6 <= span["y"] < letter_y - 4
+                and span["x"] > 300
+                and (
+                    _jameel(span)
+                    or "Type3" in span["font"]
+                    or re.search(r"[\d×xX+\-−=./]", span["text"])
+                )
+            ]
+            formula_spans = [
+                span
+                for span in stem_spans
+                if re.search(r"[\d×xX]|10", span["text"]) or _is_script_token(span) or span["size"] <= 8.8
+            ]
+            if not formula_spans:
+                continue
+            rebuilt[number] = tidy_formula(join_formula(formula_spans))
     return rebuilt
 
 
@@ -662,16 +928,18 @@ def rebuild_urdu(pdf: Path) -> dict[int, dict]:
             option_limit = next_y - 0.25
             urdu_options = [run for run in urdu if letter_y + 0.8 <= run["y"] < option_limit]
             option_top = min((run["y"] for run in urdu_options), default=letter_y + 8)
-            stem_runs = [
-                run
-                for run in urdu
-                if start["y"] - 3.2 <= run["y"] < option_top - 0.4 and run["x"] > 280
-            ]
+            stem_runs = attach_raised_urdu_digits(
+                [
+                    run
+                    for run in urdu
+                    if start["y"] - 3.2 <= run["y"] < option_top - 0.4 and run["x"] > 280
+                ]
+            )
             stem = BIO.clean_urdu_stem(_join_urdu_stem(stem_runs)).replace("?", "؟")
             stem = re.sub(r"([:؟۔])\s*ن$", r"\1", stem).strip()
             options = []
             for col in bounds:
-                cell = [run for run in urdu_options if BIO.in_column(run, col)]
+                cell = attach_raised_urdu_digits([run for run in urdu_options if BIO.in_column(run, col)])
                 text = _join_urdu_option(cell)
                 latin_cell = [
                     run
@@ -714,7 +982,82 @@ def repair_urdu_formula(stem_ur: str, stem_en: str) -> str:
         text = doubled.group(1) + text[2:]
         if "⁻" not in text:
             text = re.sub(r"\b(m s|km h|N m)\b", r"\1⁻²", text, count=1)
-    return text.replace("⁻1", "⁻¹").replace("⁻2", "⁻²").replace("⁻3", "⁻³")
+    text = text.replace("⁻1", "⁻¹").replace("⁻2", "⁻²").replace("⁻3", "⁻³")
+    text = repair_reversed_units(text)
+    text = restore_urdu_numbers(text, stem_en)
+    text = restore_glued_exponent(text, stem_en)
+    return align_urdu_units(text, stem_en)
+
+
+def align_urdu_units(urdu: str, english: str) -> str:
+    """Copy a unit exponent from the English stem when the Urdu line reversed or flattened it."""
+    if re.search(r"km\s*h⁻¹", english):
+        urdu = re.sub(r"h\s*km¹|km\s*h¹|h\s*km\s*⁻?1", "km h⁻¹", urdu)
+    if re.search(r"m\s*s⁻¹", english):
+        urdu = re.sub(r"s\s*m¹", "m s⁻¹", urdu)
+        urdu = re.sub(r"m\s*s¹", "m s⁻¹", urdu)
+    if re.search(r"m\s*s⁻²", english):
+        urdu = re.sub(r"m\s*s²", "m s⁻²", urdu)
+    if "kgm⁻³" in english or "kg m⁻³" in english:
+        urdu = urdu.replace("kgm³", "kgm⁻³").replace("kg m³", "kg m⁻³")
+        urdu = urdu.replace("g³", "g").replace("m kg", "kg m⁻³")
+    if re.search(r"m\s*s⁻²", english) and "s⁻²" not in urdu and re.search(r"\bs\b", urdu):
+        urdu = re.sub(r"\bs\b", "s⁻²", urdu, count=1)
+    return urdu
+
+
+def repair_reversed_units(text: str) -> str:
+    """Latin units inside an Urdu line are often stored right to left."""
+    text = re.sub(r"m([²³])c", r"cm\1", text)
+    text = re.sub(r"\bmc\b", "cm", text)
+    text = re.sub(r"gmk([⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]*)", r"kgm\1", text)
+    text = re.sub(r"\bmk\b", "km", text)
+    text = re.sub(r"mC([²³]?)", r"Cm\1", text)
+    text = re.sub(r"\bmk([⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)", r"km\1", text)
+    # A quantity painted after its unit belongs before it: "m³5" → "5 m³".
+    text = re.sub(r"\b(mm|cm|km|kgm|kg|m)([²³])\s*(\d+(?:\.\d+)?)", r"\3 \1\2", text)
+    return text
+
+
+def restore_glued_exponent(urdu: str, english: str) -> str:
+    """A raised unit digit that landed on the quantity, such as 80 becoming 802."""
+    for number, exponent in re.findall(r"(\d+)\b.*?([⁻]?[²³])", english):
+        glued = number + exponent.replace("⁻", "").replace("²", "2").replace("³", "3")
+        if glued in urdu and number in english:
+            urdu = urdu.replace(glued, number, 1)
+            if exponent not in urdu and "s" in urdu:
+                urdu = re.sub(r"\bs\b", "s" + exponent, urdu, count=1)
+    return urdu
+
+
+def align_urdu_option_units(urdu: str, english: str) -> str:
+    """Restore an area exponent, and a quantity digit, that the Urdu option dropped or glued on."""
+    if "4000" in english and "4002" in urdu:
+        urdu = urdu.replace("4002", "4000", 1)
+    if re.search(r"\b1\s*mm²", english) and "1" not in urdu and "mm²" in urdu:
+        urdu = urdu.replace("mm²", "1 mm²", 1)
+    for unit in ("mm", "cm", "m"):
+        if f"{unit}²" in english and f"{unit}²" not in urdu and re.search(rf"(?<![A-Za-z]){unit}(?![A-Za-z²³])", urdu):
+            urdu = re.sub(rf"(?<![A-Za-z]){unit}(?![A-Za-z²³])", unit + "²", urdu, count=1)
+    if "cm²" in english and "cm²" not in urdu and "سینٹی میٹر" in urdu and "²" not in urdu:
+        urdu = urdu.replace("سینٹی میٹر", "سینٹی میٹر²", 1)
+    return urdu
+
+
+def restore_urdu_numbers(urdu: str, english: str) -> str:
+    """Put an Urdu number back in English order when the Urdu digits were reversed."""
+    english_numbers = set(re.findall(r"\d+(?:\.\d+)?", english))
+
+    def repl(match: re.Match) -> str:
+        number = match.group(0)
+        if number in english_numbers:
+            return number
+        flipped = number[::-1]
+        if flipped in english_numbers and number not in english_numbers:
+            return flipped
+        return number
+
+    return re.sub(r"\d+(?:\.\d+)?", repl, urdu)
 
 
 def repair_urdu_option(urdu_opt: str, english_opt: str) -> str:
@@ -727,7 +1070,75 @@ def repair_urdu_option(urdu_opt: str, english_opt: str) -> str:
         .replace("حا صل", "حاصل")
         .replace("کائی نیٹک", "کائنیٹک")
     )
-    return re.sub(r"\s+", " ", text).strip()
+    text = repair_reversed_powers(text, english_opt)
+    text = restore_urdu_numbers(text, english_opt)
+    text = repair_reversed_units(text)
+    text = align_urdu_option_units(text, english_opt)
+    # A neighbouring question number can stick to the front of an Urdu option.
+    lead = re.match(r"^(\d+)(?=[\u0600-\u06FF])", text)
+    if lead and not english_opt.strip().startswith(lead.group(1)):
+        text = text[lead.end():].strip()
+    # English stem fragments do not belong in an Urdu option.
+    text = re.sub(r"\b(?:total distance and|distance and)\b", "", text, flags=re.I)
+    text = re.sub(r"^[A-Za-z]{1,12}\s+(?=\d)", "", text)
+    text = re.sub(r"\s+\d{2,}(?=[\u0600-\u06FF])", " ", text)
+    return tidy_formula(text)
+
+
+def trim_leaked_stem(stem: str, options: list[str]) -> str:
+    """Cut option text that the English rebuild appended after the question."""
+    for sep in (":", "?"):
+        if sep not in stem:
+            continue
+        head, tail = stem.split(sep, 1)
+        fragment = tail.strip()
+        if not fragment:
+            continue
+        leaked = False
+        for option in options:
+            token = option.strip()
+            if len(token) < 4:
+                continue
+            if token in fragment or fragment in token or (len(token) >= 8 and token[:10] in fragment):
+                leaked = True
+                break
+            if len(fragment) >= 8 and token.startswith(fragment[:12]):
+                leaked = True
+                break
+        if leaked:
+            return f"{head}{sep}".strip()
+    # A trailing option fragment can also sit after the question with no separator left.
+    stripped = stem.strip()
+    for option in options:
+        token = option.strip()
+        if len(token) < 8:
+            continue
+        if stripped.endswith(token) or (len(token) >= 12 and stripped.endswith(token[:12])):
+            return stripped[: -len(token)].strip() if stripped.endswith(token) else stem
+    return stem
+
+
+def stem_leaks_option(stem: str, options: list[str]) -> bool:
+    for sep in (":", "?"):
+        if sep not in stem:
+            continue
+        tail = stem.split(sep, 1)[1].strip()
+        if not tail:
+            continue
+        for option in options:
+            token = option.strip()
+            if len(token) < 4:
+                continue
+            if token in tail or tail in token or (len(tail) >= 8 and token.startswith(tail[:12])):
+                return True
+    return False
+
+
+def unrecoverable_flat_power(stem: str, options: list[str]) -> bool:
+    """A prefixed-unit conversion whose PDF painted 10^n as flat 10n cannot be recovered."""
+    if not _PREFIX_UNIT.search(stem):
+        return False
+    return any(_FLAT_POWER_UNIT.search(text) for text in [stem, *options])
 
 
 def _same_numeric(left: str, right: str) -> bool:
@@ -739,10 +1150,17 @@ def _same_numeric(left: str, right: str) -> bool:
 def extract_pdf(pdf: Path) -> dict:
     key = answer_key(pdf)
     expected = max(key)
-    BIO.answer_key = lambda _path, _expected: key
+
+    class _AnswerMap(dict):
+        def __missing__(self, number: int) -> str:
+            return "?"
+
+    BIO.answer_key = lambda _path, _expected: _AnswerMap(key)
     chapter = BIO.extract_chapter(0, pdf=pdf, expected=expected)
     english = rebuild_english(pdf)
     urdu = rebuild_urdu(pdf)
+    urdu_math = rebuild_urdu_math(pdf)
+    urdu_stem_powers = rebuild_urdu_stem_powers(pdf)
     questions = []
     problems = []
     for item in chapter["questions"]:
@@ -754,29 +1172,93 @@ def extract_pdf(pdf: Path) -> dict:
             item["stemEn"] = rebuilt["stemEn"]
         if rebuilt and all(rebuilt["optionsEn"]):
             item["optionsEn"] = rebuilt["optionsEn"]
+        item["stemEn"] = trim_leaked_stem(item["stemEn"], item["optionsEn"])
+        item["stemEn"] = tidy_formula(item["stemEn"])
+        item["optionsEn"] = [tidy_formula(opt) for opt in item["optionsEn"]]
         rebuilt_urdu = urdu.get(number)
         if rebuilt_urdu and rebuilt_urdu["stemUr"]:
             item["stemUr"] = rebuilt_urdu["stemUr"]
         if rebuilt_urdu and any(rebuilt_urdu["optionsUr"]):
             item["optionsUr"] = rebuilt_urdu["optionsUr"]
+        math_options = urdu_math.get(number) or ["", "", "", ""]
         if not any(str(opt).strip() for opt in item["optionsUr"]) and all(str(opt).strip() for opt in item["optionsEn"]):
             item["optionsUr"] = list(item["optionsEn"])
         else:
             repaired = []
-            for urdu_opt, english_opt in zip(item["optionsUr"], item["optionsEn"]):
+            for index, (urdu_opt, english_opt) in enumerate(zip(item["optionsUr"], item["optionsEn"])):
                 urdu_text = str(urdu_opt).strip()
                 english_text = str(english_opt).strip()
-                # Numeric options can differ between the English and Urdu lines.
-                # Keep a decoded Urdu number. Copy English only when Urdu is blank.
-                if urdu_text:
+                math_text = _clean_formula(str(math_options[index] if index < len(math_options) else "").strip())
+                formula_urdu = bool(re.search(r"\d", urdu_text)) and not re.search(r"[\u0600-\u06FF]{3,}", urdu_text)
+                math_ready = bool(math_text) and (
+                    not re.search(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]", english_text) or re.search(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]", math_text)
+                )
+                urdu_has_words = bool(re.search(r"[\u0600-\u06FF]", urdu_text))
+                urdu_incomplete = (not urdu_text) or (
+                    formula_urdu
+                    and (
+                        (re.search(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]", english_text) and not re.search(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]", urdu_text))
+                        or (re.search(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]", math_text) and not re.search(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]", urdu_text))
+                        or (_flat_digits(urdu_text) and _flat_digits(urdu_text) == _flat_digits(english_text)[::-1])
+                    )
+                )
+                if math_ready and not urdu_has_words and urdu_incomplete and not ("/" in urdu_text and "/" not in math_text):
+                    repaired.append(math_text)
+                elif urdu_text:
                     repaired.append(urdu_text)
+                elif math_text:
+                    repaired.append(math_text)
                 elif english_text:
                     repaired.append(english_text)
                 else:
                     repaired.append(urdu_text)
+            # A fraction such as 1/2 must keep its slash. A bare numerator is not the option.
+            repaired = [
+                english if ("/" in english or "√" in english) and "/" not in urdu and "√" not in urdu and not re.search(r"[\u0600-\u06FF]", urdu) else urdu
+                for urdu, english in zip(repaired, item["optionsEn"])
+            ]
+            # Formula-only Urdu options that lost digits or a superscript take the English formula.
+            repaired = [
+                english
+                if (
+                    not re.search(r"[\u0600-\u06FF]", urdu)
+                    and re.search(r"\d", english)
+                    and (
+                        _flat_digits(urdu) != _flat_digits(english)
+                        or (re.search(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]", english) and not re.search(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]", urdu))
+                    )
+                )
+                else urdu
+                for urdu, english in zip(repaired, item["optionsEn"])
+            ]
+            # A unit option painted in Latin on the Urdu line can decode as an unrelated Urdu word.
+            repaired = [
+                english
+                if re.search(r"[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]", english) and re.fullmatch(r"[A-Za-z0-9μ/.\s⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+", english) and not re.search(r"[A-Za-z0-9]", urdu)
+                else urdu
+                for urdu, english in zip(repaired, item["optionsEn"])
+            ]
+            # A wrapped English stem line is not an Urdu option.
+            repaired = [
+                english
+                if len(re.findall(r"[A-Za-z]{3,}", urdu)) >= 3 and len(re.findall(r"[A-Za-z]{3,}", english)) < 3
+                else urdu
+                for urdu, english in zip(repaired, item["optionsEn"])
+            ]
             item["optionsUr"] = repaired
         item["stemUr"] = re.sub(r"([:؟۔])\s*[\u0600-\u06FF]{1,4}$", r"\1", item["stemUr"]).strip()
         item["stemUr"] = repair_urdu_formula(item["stemUr"], item["stemEn"])
+        item["stemUr"] = repair_reversed_powers(item["stemUr"], item["stemEn"])
+        if "×" in item["stemEn"] and "×" not in item["stemUr"]:
+            item["stemUr"] = re.sub(r"(\d(?:\.\d+)?)\s+(10[⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)", r"\1 × \2", item["stemUr"])
+        # A bare 10 whose exponent was raised on the page still needs that exponent.
+        if re.search(r"10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]", item["stemEn"]) and not re.search(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]", item["stemUr"]):
+            pretty = re.search(r"10[⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+", item["stemEn"])
+            if pretty and re.search(r"(?<!\d)10(?!\d)", item["stemUr"]):
+                item["stemUr"] = re.sub(r"(?<!\d)10(?!\d)", pretty.group(0), item["stemUr"], count=1)
+        if re.fullmatch(r"\d+\s*ہے:?", item["stemUr"].strip()) and re.search(r"10[⁰¹²³⁴⁵⁶⁷⁸⁹]+", item["stemEn"]):
+            pretty = re.search(r"10[⁰¹²³⁴⁵⁶⁷⁸⁹]+", item["stemEn"]).group(0)
+            item["stemUr"] = f"{pretty} ہے:"
         item["stemUr"] = (
             item["stemUr"]
             .replace("مو مینٹم", "مومینٹم")
@@ -791,9 +1273,40 @@ def extract_pdf(pdf: Path) -> dict:
         item["optionsEn"] = [re.sub(r"\s*([∘°])(?:\s*\1)+", r"\1", opt) for opt in item["optionsEn"]]
         item["optionsUr"] = [re.sub(r"\s*([∘°])(?:\s*\1)+", r"\1", opt) for opt in item["optionsUr"]]
         item["optionsUr"] = [
-            urdu if urdu else english
+            tidy_formula(urdu if urdu else english)
             for urdu, english in zip(item["optionsUr"], item["optionsEn"])
         ]
+        # Formula-only Urdu options that still lack the English exponent take the recovered formula
+        # when the PDF painted the same digits.
+        fixed_urdu = []
+        for urdu_opt, english_opt, math_opt in zip(item["optionsUr"], item["optionsEn"], math_options):
+            urdu_text = str(urdu_opt).strip()
+            english_text = str(english_opt).strip()
+            math_text = _clean_formula(str(math_opt).strip())
+            if (
+                re.search(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]", english_text)
+                and not re.search(r"[\u0600-\u06FF]", urdu_text)
+                and "/" not in urdu_text
+                and "√" not in urdu_text
+                and (
+                    not re.search(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]", urdu_text)
+                    or _flat_digits(urdu_text) != _flat_digits(english_text)
+                )
+            ):
+                if math_text and re.search(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]", math_text) and _flat_digits(math_text) == _flat_digits(english_text):
+                    urdu_text = math_text
+                else:
+                    # The Urdu line reused the same formula glyphs, or reversed their digits.
+                    urdu_text = english_text
+            if (
+                not re.search(r"[\u0600-\u06FF]", urdu_text)
+                and re.search(r"[ᵢ]|vf", english_text)
+                and "ᵢ" not in urdu_text
+                and "f" not in urdu_text
+            ):
+                urdu_text = english_text
+            fixed_urdu.append(urdu_text or english_text)
+        item["optionsUr"] = fixed_urdu
         # The ch3 q81 option paints مومینٹم, but the embedded text layer decodes it as ایکسلریشن.
         if pdf.name == "ch3.pdf" and number == 81 and len(item["optionsUr"]) == 4:
             item["optionsUr"][3] = "قالین کی مومینٹم کی تبدیلی کی شرح"
@@ -814,6 +1327,26 @@ def extract_pdf(pdf: Path) -> dict:
             reasons.append("lost superscript")
         if rebuilt and lost_fraction(rebuilt["cells"], options):
             reasons.append("lost fraction")
+        if unrecoverable_flat_power(item["stemEn"], options) or unrecoverable_flat_power(item["stemUr"], options_ur):
+            reasons.append("lost superscript")
+        if re.search(r"10[⁰¹²³⁴⁵⁶⁷⁸⁹]", item["stemEn"]) and not re.search(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]", item["stemUr"]) and re.search(r"10|\d{2,}", item["stemUr"]):
+            reasons.append("lost superscript")
+        if any(
+            re.search(r"10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]", english)
+            and not re.search(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]", urdu_opt)
+            and not re.search(r"[\u0600-\u06FF]{3,}", urdu_opt)
+            for english, urdu_opt in zip(options, options_ur)
+        ):
+            reasons.append("lost superscript")
+        if stem_leaks_option(item["stemEn"], options):
+            reasons.append("stem leaked options")
+        if any(opt.count("(") != opt.count(")") for opt in options):
+            reasons.append("incomplete options")
+        if re.search(r"F\s*\)\s*[xy]\b", " ".join(options)):
+            reasons.append("lost fraction")
+        urdu_letters = re.findall(r"[\u0621-\u064A]", item["stemUr"])
+        if item["stemUr"].count("۔") >= 6 and len(urdu_letters) < 8:
+            reasons.append("empty stem")
         if item["answer"] not in LETTERS:
             reasons.append("missing answer")
         item["valid"] = not reasons

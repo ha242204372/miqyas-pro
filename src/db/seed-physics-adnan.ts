@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { and, eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import type { drizzle } from "drizzle-orm/node-postgres";
 import { chapters, curricula, grades, questionAnswers, questions, subjects } from "./schema";
 import { questionTypeId } from "../lib/catalog-refs";
@@ -200,9 +200,28 @@ export async function seedPhysicsAdnan(db: Db) {
     }
   }
 
+  const bankTags = new Set(
+    bank.chapters.flatMap((chapterBank) =>
+      chapterBank.questions.map((item) => questionTag(chapterBank.chapter, item.number)),
+    ),
+  );
+  const chapterIds = subjectChapters.map((row) => row.id);
+  const loaded = chapterIds.length
+    ? await db.select().from(questions).where(inArray(questions.chapterId, chapterIds))
+    : [];
+  let removed = 0;
+  for (const row of loaded) {
+    const tags = row.syllabusTags ?? [];
+    const stable = tags.find((tag) => /^adnan-physics9-ch\d+-q\d+$/.test(tag));
+    if (!stable || bankTags.has(stable) || !isPhysicsAdnan(tags)) continue;
+    await db.delete(questionAnswers).where(eq(questionAnswers.questionId, row.id));
+    await db.delete(questions).where(eq(questions.id, row.id));
+    removed += 1;
+  }
+
   console.log(
-    `Adnan Physics bank: inserted ${inserted}, already loaded ${alreadyLoaded}, skipped pre-existing duplicates ${duplicates.length}.`,
+    `Adnan Physics bank: inserted ${inserted}, updated ${alreadyLoaded}, removed ${removed}, skipped pre-existing duplicates ${duplicates.length}.`,
   );
   for (const line of duplicates) console.log(`  duplicate: ${line}`);
-  return { inserted, alreadyLoaded, duplicates };
+  return { inserted, alreadyLoaded, removed, duplicates };
 }

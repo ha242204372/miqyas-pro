@@ -3,15 +3,34 @@
   "subject": "Physics",
   "grade": "9",
   "curriculum": "ptb",
-  "total": 848,
+  "total": 871,
   "chapters": [
     {
       "chapter": 1,
       "slug": "physical-quantities-measurements",
       "pdf": "Physics/ch1.pdf",
       "expected": 100,
-      "count": 93,
+      "count": 99,
       "questions": [
+        {
+          "number": 1,
+          "stemEn": "One femtometre is equal to:",
+          "stemUr": "ایک فیمٹو میٹر برابر ہے:",
+          "optionsEn": [
+            "10⁻⁹ m",
+            "10⁻¹⁵ m",
+            "10⁹ m",
+            "10¹⁵ m"
+          ],
+          "optionsUr": [
+            "10⁻⁹ m",
+            "10⁻¹⁵ m",
+            "10⁹ m",
+            "10¹⁵ m"
+          ],
+          "answer": "B",
+          "page": 1
+        },
         {
           "number": 2,
           "stemEn": "The instrument that is most suitable for measuring the thickness of a few sheets of cardboard is a:",
@@ -74,16 +93,16 @@
           "stemEn": "Which of the following measures are likely to represent the thickness of a sheet of this book?",
           "stemUr": "درج ذیل دی گئی لمبائیوں میں کون سی پیمائش اس کتاب کے صفحے کی موٹائی ظاہر کرتی ہے؟",
           "optionsEn": [
-            "6 × 10⁻²⁵ m ×",
-            "1 × 10⁻⁴ m ×",
-            "1.2 × 10⁻¹⁵ m ×",
-            "4 × 10⁻² m ×"
+            "6 × 10⁻²⁵ m",
+            "1 × 10⁻⁴ m",
+            "1.2 × 10⁻¹⁵ m",
+            "4 × 10⁻² m"
           ],
           "optionsUr": [
-            "61025 m",
-            "1104 m",
-            "1.21015 m",
-            "4102 m"
+            "6 × 10⁻²⁵ m",
+            "1 × 10⁻⁴ m",
+            "1.2 × 10⁻¹⁵ m",
+            "4 × 10⁻² m"
           ],
           "answer": "B",
           "page": 1
@@ -110,7 +129,7 @@
         {
           "number": 7,
           "stemEn": "Four students measure the diameter of a cylinder with Vernier Callipers. Which of the following readings is correct?",
-          "stemUr": "ورنیئر کیلی پرز کی مدد سے چار طلبہ نے سلنڈر کا ڈایا میٹر ماپا۔ ان میں سے کون سی پیمائش درست ہے؟",
+          "stemUr": "ورنیئر کیلی پرز کی مدد سے چار طلبہ نے سلنڈر کا ڈایا میٹر ماپا۔ ان میں سے کون سی پیمائش در ہے؟",
           "optionsEn": [
             "3.4 cm",
             "3.475 cm",
@@ -184,6 +203,44 @@
           "page": 1
         },
         {
+          "number": 11,
+          "stemEn": "One femto is equal to:",
+          "stemUr": "ایک فیمٹو میٹر برابر ہے:",
+          "optionsEn": [
+            "10⁻¹²",
+            "10¹²",
+            "10⁻¹⁵",
+            "10¹⁵"
+          ],
+          "optionsUr": [
+            "10⁻¹²",
+            "10¹²",
+            "10⁻¹⁵",
+            "10¹⁵"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 12,
+          "stemEn": "The prefix 'centi' stands for:",
+          "stemUr": "سابقہ 'سینٹی' ظاہر کرتا ہے:",
+          "optionsEn": [
+            "10⁻¹",
+            "10⁻²",
+            "10⁻³",
+            "10²"
+          ],
+          "optionsUr": [
+            "10⁻¹",
+            "10⁻²",
+            "10⁻³",
+            "10²"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
           "number": 13,
           "stemEn": "1 mL is equal to:",
           "stemUr": "1 mL برابر ہے:",
@@ -197,7 +254,7 @@
             "1 cm³",
             "1 m³",
             "10 cm³",
-            "2"
+            "1 mm³"
           ],
           "answer": "A",
           "page": 1
@@ -205,18 +262,18 @@
         {
           "number": 14,
           "stemEn": "A number such as 5.0 × 10² cm can be expressed in scientific notation as:",
-          "stemUr": "ایک عدد 5.0 210 cm کو سائنسی نوٹیشن میں ظاہر کر سکتے ہیں۔",
+          "stemUr": "ایک عدد 5.0 10 cm² کو سائنسی نوٹیشن میں ظاہر کر سکتے ہیں۔",
           "optionsEn": [
-            "5. 0 × 10⁰ m",
-            "5. 0 × 10⁶ m",
-            "5. 0 × 10⁴ m",
-            "5. 0 × 10⁻² m"
+            "5.0 × 10⁰ m",
+            "5.0 × 10⁶ m",
+            "5.0 × 10⁴ m",
+            "5.0 × 10⁻² m"
           ],
           "optionsUr": [
-            "100m",
-            "106m",
-            "104m",
-            "10−2m"
+            "5.0 × 10⁰ m",
+            "5.0 × 10⁶ m",
+            "5.0 × 10⁴ m",
+            "5.0 × 10⁻² m"
           ],
           "answer": "A",
           "page": 1
@@ -378,16 +435,16 @@
           "stemEn": "Average distance from the Sun to the Earth is:",
           "stemUr": "سورج سے زمین تک کا اوسط فاصلہ ہے:",
           "optionsEn": [
-            "1. 38 × 10⁻⁸ km",
-            "1. 38 × 10⁸ km",
-            "1. 38 × 10⁻⁸ m",
-            "1. 38 × 10⁸ m"
+            "1.38 × 10⁻⁸ km",
+            "1.38 × 10⁸ km",
+            "1.38 × 10⁻⁸ m",
+            "1.38 × 10⁸ m"
           ],
           "optionsUr": [
-            "1. 38 × 10⁻⁸ km",
-            "1. 38 × 10⁸ km",
-            "1. 38 × 10⁻⁸ m",
-            "18"
+            "1.38 × 10⁻⁸ km",
+            "1.38 × 10⁸ km",
+            "1.38 × 10⁻⁸ m",
+            "1.38 × 10⁸ m"
           ],
           "answer": "B",
           "page": 2
@@ -395,7 +452,7 @@
         {
           "number": 25,
           "stemEn": "10¹⁸ is:",
-          "stemUr": "1810 ہے:",
+          "stemUr": "10¹⁸ ہے:",
           "optionsEn": [
             "Peta",
             "Kilo",
@@ -716,6 +773,25 @@
           "page": 3
         },
         {
+          "number": 42,
+          "stemEn": "The prefix 'deci' stands for:",
+          "stemUr": "سابقہ 'ڈیسی' ظاہر کرتا ہے:",
+          "optionsEn": [
+            "10⁻²",
+            "10¹",
+            "10⁻¹",
+            "10⁻³"
+          ],
+          "optionsUr": [
+            "10⁻²",
+            "10¹",
+            "10⁻¹",
+            "10⁻³"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
           "number": 43,
           "stemEn": "2000 μs is equal to:",
           "stemUr": "2000 μs برابر ہے:",
@@ -764,10 +840,10 @@
             "1m³"
           ],
           "optionsUr": [
-            "1mm3 1mm",
-            "1cm3 1cm",
-            "1dm3 1dm",
-            "1m3 1m"
+            "1mm³",
+            "1cm³",
+            "1dm³",
+            "1m³"
           ],
           "answer": "B",
           "page": 3
@@ -821,10 +897,10 @@
             "55 cm³"
           ],
           "optionsUr": [
-            "95 cm cm3",
-            "40 cm cm3",
-            "15 cm cm3",
-            "55 cm cm3"
+            "95 cm³",
+            "40 cm³",
+            "15 cm³",
+            "55 cm³"
           ],
           "answer": "C",
           "page": 3
@@ -880,8 +956,8 @@
           "optionsUr": [
             "10",
             "20",
-            "30",
-            "40"
+            "40",
+            "50"
           ],
           "answer": "A",
           "page": 4
@@ -900,7 +976,7 @@
             "ہر ایک 0.5 mm",
             "ہر ایک 0.1 mm",
             "ہر ایک 1 cm",
-            "4ہر ایک 0.01 mm"
+            "ہر ایک 0.01 mm"
           ],
           "answer": "A",
           "page": 4
@@ -908,18 +984,18 @@
         {
           "number": 53,
           "stemEn": "Round to 3 significant figures 3.4567 × 10⁴ kg is:",
-          "stemUr": "کو 3.4567 410 ہندوں تک محدود کریں۔",
+          "stemUr": "کو 3.4567 × 10⁴ ہندوں تک محدود کریں۔",
           "optionsEn": [
-            "3. 45 × 10⁴ kg",
-            "3. 457 × 10⁴ kg",
-            "3. 456 × 10⁴ kg",
-            "3. 46 × 10⁴ kg"
+            "3.45 × 10⁴ kg",
+            "3.457 × 10⁴ kg",
+            "3.456 × 10⁴ kg",
+            "3.46 × 10⁴ kg"
           ],
           "optionsUr": [
-            "3. 45 × 10⁴ kg",
-            "3. 457 × 10⁴ kg",
-            "3. 456 × 10⁴ kg",
-            "3. 46 × 10⁴ kg"
+            "3.45 × 10⁴ kg",
+            "3.457 × 10⁴ kg",
+            "3.456 × 10⁴ kg",
+            "3.46 × 10⁴ kg"
           ],
           "answer": "D",
           "page": 4
@@ -1191,6 +1267,25 @@
           "page": 4
         },
         {
+          "number": 68,
+          "stemEn": "The prefix 'giga' stands for:",
+          "stemUr": "سابقہ 'گیگا' ظاہر کرتا ہے:",
+          "optionsEn": [
+            "10⁹",
+            "10⁶",
+            "10¹²",
+            "10³"
+          ],
+          "optionsUr": [
+            "10⁹",
+            "10⁶",
+            "10¹²",
+            "10³"
+          ],
+          "answer": "A",
+          "page": 4
+        },
+        {
           "number": 69,
           "stemEn": "Significant figures in 12.5 cm are:",
           "stemUr": "12.5 cm میں نمایاں ہند سے ہیں۔",
@@ -1268,8 +1363,8 @@
         },
         {
           "number": 73,
-          "stemEn": "9. 483 × 10³ m is the standard form of:",
-          "stemUr": "103 9.483 کس کی سٹینڈرڈ فارم ہے:",
+          "stemEn": "9.483 × 10³ m is the standard form of:",
+          "stemUr": "10³ 9.483 کس کی سٹینڈرڈ فارم ہے:",
           "optionsEn": [
             "94.87 m",
             "9.483 m",
@@ -1290,15 +1385,15 @@
           "stemEn": "Diameter of hydrogen atom is:",
           "stemUr": "ہائڈروجن کا ڈایا میٹر ہوتا ہے:",
           "optionsEn": [
-            "5. 2 × 10⁻¹¹",
+            "5.2 × 10⁻¹¹",
             "100 cm",
-            "5. 2 × 10⁻¹⁵",
+            "5.2 × 10⁻¹⁵",
             "1 mm"
           ],
           "optionsUr": [
-            "5. 2 × 10⁻¹¹",
+            "5.2 × 10⁻¹¹",
             "100 سینٹی میٹر",
-            "5. 2 × 10⁻¹⁵",
+            "5.2 × 10⁻¹⁵",
             "1 ملی میٹر"
           ],
           "answer": "A",
@@ -1310,15 +1405,15 @@
           "stemUr": "6400kmکی سٹینڈرڈ فارم ہے:",
           "optionsEn": [
             "64 × 10² km",
-            "6. 4 × 10³ km",
-            "6. 4 × 10⁻³ km",
-            "6. 4 × 10⁻² km"
+            "6.4 × 10³ km",
+            "6.4 × 10⁻³ km",
+            "6.4 × 10⁻² km"
           ],
           "optionsUr": [
-            "64 102km",
-            "103km",
-            "10−3km",
-            "10−2km"
+            "64 × 10² km",
+            "6.4 × 10³ km",
+            "6.4 × 10⁻³ km",
+            "6.4 × 10⁻² km"
           ],
           "answer": "B",
           "page": 5
@@ -1467,10 +1562,10 @@
             "1.86 × 10⁻⁵ s"
           ],
           "optionsUr": [
-            "106 1.86 × 10 s",
-            "105 1.86 × 10 s",
-            "104 18.6 × 10 s",
-            "1.86 × 10 s"
+            "1.86 × 10⁶ s",
+            "1.86 × 10⁵ s",
+            "18.6 × 10⁴ s",
+            "1.86 × 10⁻⁵ s"
           ],
           "answer": "B",
           "page": 5
@@ -1524,10 +1619,10 @@
             "10⁻¹⁸"
           ],
           "optionsUr": [
-            "1018 10",
-            "1015 10",
-            "1012 10",
-            "10"
+            "10¹⁸",
+            "10¹⁵",
+            "10¹²",
+            "10⁻¹⁸"
           ],
           "answer": "A",
           "page": 5
@@ -1543,8 +1638,8 @@
             "All of above"
           ],
           "optionsUr": [
-            "3CmیاmL",
-            "2Cmیاm",
+            "Cm³یاmL",
+            "Cm²یاm",
             "CmیاmL",
             "یہ تمام"
           ],
@@ -1644,6 +1739,25 @@
             "انسانی غلطی"
           ],
           "answer": "B",
+          "page": 6
+        },
+        {
+          "number": 93,
+          "stemEn": "2574.32 kg in scientific notation is:",
+          "stemUr": "2574.32 kg سائنسی علامتی طریقے میں ہے:",
+          "optionsEn": [
+            "25.7432 × 10² kg",
+            "2.57432 × 10⁻³ kg",
+            "257432 × 10⁻² kg",
+            "2.57432 × 10³ kg"
+          ],
+          "optionsUr": [
+            "25.7432 × 10² kg",
+            "2.57432 × 10⁻³ kg",
+            "257432 × 10⁻² kg",
+            "2.57432 × 10³ kg"
+          ],
+          "answer": "D",
           "page": 6
         },
         {
@@ -1786,7 +1900,7 @@
       "slug": "kinematics",
       "pdf": "Physics/ch2.pdf",
       "expected": 100,
-      "count": 91,
+      "count": 99,
       "questions": [
         {
           "number": 1,
@@ -1867,7 +1981,7 @@
         {
           "number": 5,
           "stemEn": "A body accelerates from rest to a velocity of 144 km h⁻¹ in 20 seconds. The distance covered by it is:",
-          "stemUr": "سٹی پر پہنچ لت سٹی پر پہنچ جاتا ہے۔لت سے ایکسلر",
+          "stemUr": "ایک جسم ریسٹ کی حالت سے ایکسلریشن کے ساتھ حرکت کرتے ہوئے 20 سیکنڈ میں 144 km h⁻¹ کی ولاسٹی پر پہنچ جاتا ہے۔ تب اس کا طے کردہ فاصلہ ہوگا:",
           "optionsEn": [
             "100 m",
             "400 m",
@@ -2010,7 +2124,7 @@
           "optionsUr": [
             "v × t",
             "v/t",
-            "vt",
+            "1/2 v t",
             "t/v"
           ],
           "answer": "A",
@@ -2114,7 +2228,7 @@
         {
           "number": 19,
           "stemEn": "A person walks 4 m towards east and then 3 m towards north. The magnitude of his displacement is:",
-          "stemUr": "ایک شخص 4 m مشرق کی طرف اور پھر 3 m شمال کی طرف چلتا ہے۔ اس کے ڈسپلن کی مقدار ہے:",
+          "stemUr": "ایک شخص 4 m مشرق کی طرف اور پھر 3 m شمال کی طرف چلتا ہے۔ اس کے ڈسن کی مقدار ہے:",
           "optionsEn": [
             "7 m",
             "1 m",
@@ -2209,7 +2323,7 @@
         {
           "number": 24,
           "stemEn": "If a cyclist has acceleration of 2 m/s² for 5 seconds, the change in velocity of the cyclist is:",
-          "stemUr": "اگر ایک سائیکل سوار کا ایکسلریشن 5 سیکنڈ کے لیے 2 2m/s ہے تو سائیکلسٹ کی ولاسٹی میںن تبدیلی ہوگی:",
+          "stemUr": "اگر ایک سائیکل سوار کا ایکسلریشن 5 سیکنڈ کے لیے 2 /sm² ہے تو سائیکلسٹ کی ولاسٹی میںن تبدیلی ہوگی:",
           "optionsEn": [
             "2 m/s",
             "10 m/s",
@@ -2259,6 +2373,25 @@
             "وتر پر",
             "دونوں ایکسز پر",
             "-xایکسز پر"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 27,
+          "stemEn": "Speed of light is ......:",
+          "stemUr": "روشنی کی رفتار ...... ہے:",
+          "optionsEn": [
+            "3 × 10⁹ ms⁻¹",
+            "3 × 10⁵ ms⁻¹",
+            "2 × 10⁸ ms⁻¹",
+            "3 × 10⁸ ms⁻¹"
+          ],
+          "optionsUr": [
+            "3 × 10⁹ ms⁻¹",
+            "3 × 10⁵ ms⁻¹",
+            "2 × 10⁸ ms⁻¹",
+            "3 × 10⁸ ms⁻¹"
           ],
           "answer": "D",
           "page": 2
@@ -2323,7 +2456,7 @@
         {
           "number": 31,
           "stemEn": "A rider is training a horse. Horse moves 60 meters towards right in 3 seconds. Then it turns back and travels 30 meters in 2 seconds. Find its average velocity.",
-          "stemUr": "کرتا ہے۔ پھر وہ واپس مڑتا ہے اور 2 سکینڈ میں 30 میٹر سفر کرتا ہے۔اس کی مجموعی ولاسٹین معلوم کریں:",
+          "stemUr": "سکایک گھڑ سوار گھوڑے کو ٹرینگ دے رہا ہے،گھوڑا 3 سکینڈ میں دائیں طرف 60 میٹر حرکت کرتا ہے۔ پھر وہ واپس مڑتا ہے اور 2 یڈ میں 30 میٹر سفر کرتا ہے۔اس کی مجموعی ولاسٹی ن معلوم کریں:",
           "optionsEn": [
             "6 m/s",
             "18 m/s",
@@ -2440,13 +2573,13 @@
           "stemUr": "کسی عمارت سے گرائے گئے جسم کی کسی بھی وقت t' پر ولاسٹی درج ذیل سے دی جاتی ہے:",
           "optionsEn": [
             "1/2 gt²",
-            "vᵢ t +¹₂ gt²",
+            "vᵢ t + 1/2 gt²",
             "at",
             "gt"
           ],
           "optionsUr": [
             "1/2 gt²",
-            "vᵢ t +¹₂ gt²",
+            "vᵢ t + 1/2 gt²",
             "at",
             "gt"
           ],
@@ -2475,7 +2608,7 @@
         {
           "number": 39,
           "stemEn": "Displacement is a:",
-          "stemUr": "ڈسپلیسمنٹ ا",
+          "stemUr": "ڈسپلیسمنٹ ایک:",
           "optionsEn": [
             "scalar quantity",
             "non-physical quantity",
@@ -2563,6 +2696,25 @@
             "بولڈ حرف سے",
             "نقطے والے چھوٹے حرف سے",
             "صرف یونانی حرف سے"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 44,
+          "stemEn": "In 5s a car accelerates so that its velocity increases by 20 m/s. The acceleration is:",
+          "stemUr": "یکسل5 سکینڈ میں ایک کار اتنی تیز ہوتی ہے کہ اس کی رفتار 20 m/s بڑھ جاتی ہے۔اسکا اریشن ہوگا:",
+          "optionsEn": [
+            "0.25 m/s²",
+            "4 m/s²",
+            "25 m/s²",
+            "100 m/s²"
+          ],
+          "optionsUr": [
+            "0.25 m/s²",
+            "4 m/s²",
+            "25 m/s²",
+            "100 m/s²"
           ],
           "answer": "B",
           "page": 3
@@ -2682,6 +2834,44 @@
           "page": 3
         },
         {
+          "number": 51,
+          "stemEn": "In Sl, unit of speed is:",
+          "stemUr": "SI یونٹ میں سپیڈ کا یونٹ ہے:",
+          "optionsEn": [
+            "kmh⁻²",
+            "kmh",
+            "ms²",
+            "ms⁻¹"
+          ],
+          "optionsUr": [
+            "kmh⁻²",
+            "kmh",
+            "ms²",
+            "ms⁻¹"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 52,
+          "stemEn": "The speed of a body increases uniformly from 0 to v in time t. The distance covered is:",
+          "stemUr": "کسی جسم کی سپیڈ t وقت میں یکساں طور پر 0 سے v تک بڑھتی ہے۔ طے کردہ فاصلہ ہے:",
+          "optionsEn": [
+            "v t",
+            "1/2 v t",
+            "2 v t",
+            "v/t"
+          ],
+          "optionsUr": [
+            "vt",
+            "1/2 v t",
+            "2 v t",
+            "v/t"
+          ],
+          "answer": "B",
+          "page": 4
+        },
+        {
           "number": 53,
           "stemEn": "How many methods are to represent a vector?",
           "stemUr": "ایک ویکٹر کو ظاہر کرنے کے کتنے طریقے ہیں؟",
@@ -2702,7 +2892,7 @@
         },
         {
           "number": 54,
-          "stemEn": "The equation v = vᵢ + at can be used only when the acceleration is:f",
+          "stemEn": "The equation vf = vᵢ + at can be used only when the acceleration is:",
           "stemUr": "ایکویشن at + vi = vf صرف اس وقت استعمال ہو سکتی ہے جب ایکسلریشن:",
           "optionsEn": [
             "variable",
@@ -2749,10 +2939,10 @@
             "12 m s⁻¹"
           ],
           "optionsUr": [
-            "1.2 km h h−1",
-            "20 m s s−1",
-            "72 m s s−1",
-            "12 m s s−1"
+            "1.2 km h⁻¹",
+            "20 m s⁻¹",
+            "72 m s⁻¹",
+            "12 m s⁻¹"
           ],
           "answer": "B",
           "page": 4
@@ -2779,7 +2969,7 @@
         {
           "number": 58,
           "stemEn": "A car moving at 20 m s⁻¹ stops after covering 40 m with uniform deceleration. Its acceleration is:",
-          "stemUr": "یسل20 m s⁻¹ سے چلتی کار یکساں ڈیسلریشن سے 40 m طے کر کے رک جاتی ہے۔ اس کا اریشن ہے:",
+          "stemUr": "یکسل20 m s⁻¹ سے چلتی کار یکساں ڈیسلریشن سے 40 m طے کر کے رک جاتی ہے۔ اس کا اریشن ہے:",
           "optionsEn": [
             "−10 m s⁻²",
             "−5 m s⁻²",
@@ -2787,10 +2977,10 @@
             "−0.5 m s⁻²"
           ],
           "optionsUr": [
-            "−10 m s s−2",
-            "−5 m s s−2",
-            "−2 m s s−2",
-            "−0.5 m s s−2"
+            "-10 m s⁻²",
+            "-5 m s⁻²",
+            "−2 m s⁻²",
+            "−0.5 m s⁻²"
           ],
           "answer": "B",
           "page": 4
@@ -2798,7 +2988,7 @@
         {
           "number": 59,
           "stemEn": "A girl walks 3 km towards west and 4 km towards south. What is the magnitude of her total distance and displacement respectively?",
-          "stemUr": "یسمایک لڑکی مغرب کی طرف 3 کلومیٹر اور جنوب کی طرف 4 کلومیٹر چلتی ہے۔ بالترتیب اس کے کل فاصلے اور ڈس کی عددی قیمت کیا ہوگی؟",
+          "stemUr": "پلیسمنٹایک لڑکی مغرب کی طرف 3 کلومیٹر اور جنوب کی طرف 4 کلومیٹر چلتی ہے۔ بالترتیب اس کے کل فاصلے اور ڈس کی عددی قیمت کیا ہوگی؟",
           "optionsEn": [
             "7 km, 7 km",
             "1km, 7 km",
@@ -2806,10 +2996,10 @@
             "7km, 5km"
           ],
           "optionsUr": [
-            "What is the magnitude of h displacement respectively? 7 km, 7 km",
-            "er total distance and 1km, 7 km",
+            "7 km, 7 km",
+            "1km, 7 km",
             "7km, 1km",
-            "7km, 5km 5km"
+            "7km, 5km"
           ],
           "answer": "D",
           "page": 4
@@ -2853,6 +3043,25 @@
           "page": 4
         },
         {
+          "number": 62,
+          "stemEn": "When speed increases uniformly from 0 to v, the average speed is:",
+          "stemUr": "جب سپیڈ یکساں طور پر 0 سے v تک بڑھے تو اوسط سپیڈ ہوتی ہے:",
+          "optionsEn": [
+            "v",
+            "2v",
+            "v/2",
+            "v²"
+          ],
+          "optionsUr": [
+            "v",
+            "2v",
+            "v/2",
+            "v²"
+          ],
+          "answer": "C",
+          "page": 4
+        },
+        {
           "number": 63,
           "stemEn": "In the graphical representation of a vector, the length of the line represents its:",
           "stemUr": "ویکٹر کی گرافیکل نمائندگی میں لائن کی لمبائی ظاہر کرتی ہے:",
@@ -2893,7 +3102,7 @@
         {
           "number": 65,
           "stemEn": "The speed of a car increases as 0, 8, 16, 24, 32 and 40 m s⁻¹ after every one second. Its acceleration is:",
-          "stemUr": "یسلایک کار کی سپیڈ ہر ایک سیکنڈ بعد 0، 8، 16، 24، 32 اور 40 m s⁻¹ ہو جاتی ہے۔ اس کا اریشن ہے:",
+          "stemUr": "یکسلایک کار کی سپیڈ ہر ایک سیکنڈ بعد 0، 8، 16، 24، 32 اور 40 m s⁻¹ ہو جاتی ہے۔ اس کا اریشن ہے:",
           "optionsEn": [
             "40 m s⁻²",
             "4 m s⁻²",
@@ -2901,10 +3110,10 @@
             "8 m s⁻²"
           ],
           "optionsUr": [
-            "40 m s s−2",
-            "4 m s s−2",
-            "16 m s s−2",
-            "8 m s s−2"
+            "40 m s⁻²",
+            "4 m s⁻²",
+            "16 m s⁻²",
+            "8 m s⁻²"
           ],
           "answer": "D",
           "page": 4
@@ -2935,22 +3144,22 @@
           "optionsEn": [
             "vf = vᵢ + gt",
             "2as",
-            "S=vᵢ t+¹₂ at²",
-            "2as = vf² −vᵢ"
+            "S=vᵢ t+ 1/2 at²",
+            "2as = vf² −vᵢ²"
           ],
           "optionsUr": [
             "vf = vᵢ + gt",
             "2as",
-            "2",
-            "2as = vf² −vᵢ"
+            "S=vᵢ t+ 1/2 at²",
+            "2as = vf² -vᵢ²"
           ],
           "answer": "A",
           "page": 4
         },
         {
           "number": 68,
-          "stemEn": "In third equation of motion 2aS + vᵢ 2 =. . . . . . . . . . . . . . . :",
-          "stemUr": "حرکت کی تیسری مساوات میں 2aS+vi2=...............:",
+          "stemEn": "In third equation of motion 2aS + vᵢ² =. . . . . . . . . . . . . . . :",
+          "stemUr": "حرکت کی تیسری مساوات میں i=...............:v²2aS+",
           "optionsEn": [
             "v² f",
             "vf",
@@ -3026,7 +3235,7 @@
         {
           "number": 72,
           "stemEn": "A car moves with a constant speed of 20 m s⁻¹ for 5 s. The distance covered, found from the area under its speed-time graph, is:",
-          "stemUr": "ایک کار 5 s تک 20 m s⁻¹ کی مستقل سپیڈ سے حرکت کرتی ہے۔ اس کے سپیڈ-وقت گراف کے نیچے کے رقبے سے طے کردہ فاصلہ ہے:",
+          "stemUr": "ایک کار 5 s تک 20 m s⁻¹ کی مستقل سپیڈ سے حرکت کرتی ہے۔ اس کے سپیڈ-و گراف کے نیچے کے رقبے سے طے کردہ فاصلہ ہے:",
           "optionsEn": [
             "4 m",
             "25 m",
@@ -3138,6 +3347,25 @@
           "page": 5
         },
         {
+          "number": 78,
+          "stemEn": "The first equation of motion is:",
+          "stemUr": "حرکت کی پہلی ایکویشن ہے:",
+          "optionsEn": [
+            "vf = vᵢ + at",
+            "S = vᵢ t + 1/2 at²",
+            "2aS = vf² − vᵢ²",
+            "v = S/t"
+          ],
+          "optionsUr": [
+            "vf = vᵢ + at",
+            "S = vᵢ t + 1/2 at²",
+            "2aS = vf² - vᵢ²",
+            "v = S/t"
+          ],
+          "answer": "A",
+          "page": 5
+        },
+        {
           "number": 79,
           "stemEn": "Shortest distance between two points is called:",
           "stemUr": "دو نقاط کےدرمیان کم از کم فاصلہ کہلاتا ہے:",
@@ -3235,7 +3463,7 @@
         {
           "number": 84,
           "stemEn": "A plane starts from rest and attains a velocity of 252 km h⁻¹ in 20 s. Its average acceleration is:",
-          "stemUr": "یسلایک جہاز سکون سے چل کر 20 s میں 252 km h⁻¹ کی ولاسٹی حاصل کرتا ہے۔ اس کا اوسط اریشن ہے:",
+          "stemUr": "یکسلایک جہاز سکون سے چل کر 20 s میں 252 km h⁻¹ کی ولاسٹی حاصل کرتا ہے۔ اس کا اوسط اریشن ہے:",
           "optionsEn": [
             "3.5 m s⁻²",
             "12.6 m s⁻²",
@@ -3243,10 +3471,10 @@
             "35 m s⁻²"
           ],
           "optionsUr": [
-            "3.5 m s s−2",
-            "12.6 m s s−2",
-            "7 m s s−2",
-            "35 m s s−2"
+            "3.5 m s⁻²",
+            "12.6 m s⁻²",
+            "7 m s⁻²",
+            "35 m s⁻²"
           ],
           "answer": "A",
           "page": 5
@@ -3287,6 +3515,25 @@
             "ڈیسلریٹڈ"
           ],
           "answer": "B",
+          "page": 5
+        },
+        {
+          "number": 87,
+          "stemEn": "Which of the following is correct:",
+          "stemUr": "درج ذیل میں سے درست ہے:",
+          "optionsEn": [
+            "2gs = vf² + vᵢ²",
+            "2S= vf² - vᵢ²",
+            "2gs= vf² - vᵢ²",
+            "None of these"
+          ],
+          "optionsUr": [
+            "2gs = vf² + vᵢ²",
+            "2S= vf² - vᵢ²",
+            "2gs= vf² - vᵢ²",
+            "ان میں سےکوئی نہیں"
+          ],
+          "answer": "C",
           "page": 5
         },
         {
@@ -3342,6 +3589,25 @@
             "روٹیٹری موشن",
             "ریسٹ",
             "موشن"
+          ],
+          "answer": "C",
+          "page": 6
+        },
+        {
+          "number": 91,
+          "stemEn": "A sprinter completes its 125 metre race in 15s. What is average speed?",
+          "stemUr": "ایک سپرنٹر اپنی 125 میٹر کی دوڑ 15 سیکنڈ میں مکمل کرتا ہے۔ اوسط سپیڈ کیا ہوگی؟",
+          "optionsEn": [
+            "83.3 ms⁻¹",
+            "80.3 ms⁻¹",
+            "8.33 ms⁻¹",
+            "81.3 ms⁻¹"
+          ],
+          "optionsUr": [
+            "83.3 ms⁻¹",
+            "80.3 ms⁻¹",
+            "8.33 ms⁻¹",
+            "81.3 ms⁻¹"
           ],
           "answer": "C",
           "page": 6
@@ -3452,10 +3718,10 @@
             "7ms⁻²"
           ],
           "optionsUr": [
-            "10ms−2 10ms",
-            "9.8ms−2 9.8ms",
-            "8ms−2 8ms",
-            "7ms−2 7ms"
+            "10ms⁻²",
+            "9.8ms⁻²",
+            "8ms⁻²",
+            "7ms⁻²"
           ],
           "answer": "A",
           "page": 6
@@ -3524,7 +3790,7 @@
       "slug": "dynamics",
       "pdf": "Physics/ch3.pdf",
       "expected": 100,
-      "count": 96,
+      "count": 100,
       "questions": [
         {
           "number": 1,
@@ -3572,7 +3838,7 @@
             "the resultant force on it begins to decrease.",
             "the resultant force on it is zero.",
             "the resultant force on it begins to increase.",
-            "right angle to its tangential velocity."
+            "the resultant force is at right angle to its tangential velocity."
           ],
           "optionsUr": [
             "حاصل فورس کم ہونا شروع ہو جائے",
@@ -3586,7 +3852,7 @@
         {
           "number": 4,
           "stemEn": "A lubricant is usually introduced between two surfaces to decrease friction. The lubricant:",
-          "stemUr": "چکدو سطحوں کے درمیان فرکشن کم کرنے کے لیے عام طور پر ایک چکنا کرنے والا مادہ ڈالا جاتا ہے۔ یہ ا کرنے والا مادہ:",
+          "stemUr": "چکندو سطحوں کے درمیان فرکشن کم کرنے کے لیے عام طور پر ایک چکنا کرنے والا مادہ ڈالا جاتا ہے۔ یہ ا کرنے والا مادہ:",
           "optionsEn": [
             "decreases temperature",
             "acts as ball bearings",
@@ -3679,6 +3945,25 @@
           "page": 1
         },
         {
+          "number": 9,
+          "stemEn": "Weight \"w\" is equal to:",
+          "stemUr": "وزن \"w\" برابر ہے۔",
+          "optionsEn": [
+            "w = mg",
+            "w = m/g",
+            "w = g/m",
+            "w = 1/mg"
+          ],
+          "optionsUr": [
+            "w = mg",
+            "w = m/g",
+            "w = g/m",
+            "w = 1/mg"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
           "number": 10,
           "stemEn": "Condition for conservation of momentum is:",
           "stemUr": "مومینٹم کےکنزرویشن کےلیےشرط ہوتی ہے:",
@@ -3757,7 +4042,7 @@
         {
           "number": 14,
           "stemEn": "The space around a mass in which another mass experiences a force due to gravitational attraction is called:",
-          "stemUr": "کسی ماس کے گرد وہ جگہ جہاں دوسری ماس کششِ کی وجہ سے فورس محسوس کرتی ہے کہلاتی ہے:",
+          "stemUr": "کسی ماس کے گرد وہ جگہ جہاں دوسری ماس کششِ کی وجہ سے فورس محسوس کرتی ہےن کہلاتی ہے:",
           "optionsEn": [
             "magnetic field",
             "electric field",
@@ -3823,8 +4108,8 @@
           ],
           "optionsUr": [
             "P = m/v",
-            "mv2",
-            "(mv)2",
+            "p = mv²",
+            "P = (mv)²",
             "P = mv"
           ],
           "answer": "D",
@@ -3917,9 +4202,9 @@
             "v₂ = m₁ m₂ v₁"
           ],
           "optionsUr": [
-            "v2 −m1v1",
-            "v2 m2v1",
-            "v2 −m2v1 v2",
+            "v₂ = − m₁ v₁/m₂",
+            "v₂ = m₂ v₁/m₁",
+            "v₂ = − m₂ v₁/m₁",
             "m1m2v1"
           ],
           "answer": "A",
@@ -3958,7 +4243,7 @@
             "1 N",
             "10 N",
             "9.8 N",
-            "6.67 × 10 N"
+            "6.67 × 10⁻¹¹ N"
           ],
           "answer": "D",
           "page": 2
@@ -4213,7 +4498,7 @@
         {
           "number": 38,
           "stemEn": "The weight of a person of mass 80 kg on the Moon (g = 1.6 m s⁻² ) is:",
-          "stemUr": "80 kg ماس کے شخص کا چاند پر وزن s( m 1.6 = )2g ہے:",
+          "stemUr": "80 kg ماس کے شخص کا چاند پر وزن s⁻²( m 1.6 = g²) ہے:",
           "optionsEn": [
             "128 N",
             "800 N",
@@ -4364,7 +4649,7 @@
         },
         {
           "number": 46,
-          "stemEn": "In the equation₂ = − m₂¹1 for the recoil of a gun, the negative sign shows that the gun moves:",
+          "stemEn": "In the equation₂ = − m₂1 1 for the recoil of a gun, the negative sign shows that the gun moves:",
           "stemUr": "بندوق کی ریکائل کی ایکویشن v2=m1v1m2 میں منفی علامت ظاہر کرتی ہے کہ بندوق حرکت کرتی ہے:",
           "optionsEn": [
             "opposite to the bullet",
@@ -4392,12 +4677,31 @@
             "2.25 kg m s⁻¹"
           ],
           "optionsUr": [
-            "2250 kg m s s−1",
-            "10 kg m s s−1",
-            "22.5 kg m s s−1",
-            "2.25 kg m s s−1"
+            "2250 kg m s⁻¹",
+            "10 kg m s⁻¹",
+            "22.5 kg m s⁻¹",
+            "2.25 kg m s⁻¹"
           ],
           "answer": "D",
+          "page": 4
+        },
+        {
+          "number": 48,
+          "stemEn": "What is the formula of gravitational force?",
+          "stemUr": "گریوی ٹیشنل فورس کافارمولاکیاہے؟",
+          "optionsEn": [
+            "F = G m₁ m₂/d²",
+            "F = G m₁/d²",
+            "F = m₁ m/d²",
+            "F = G m₁ m₂/d"
+          ],
+          "optionsUr": [
+            "F = G m₁ m₂/d²",
+            "F = G m₁/d²",
+            "F = m₁ m/d²",
+            "F = G m₁ m₂/d"
+          ],
+          "answer": "A",
           "page": 4
         },
         {
@@ -4465,13 +4769,13 @@
             "v = −mv/M",
             "v = M/mv",
             "v = m/Mv",
-            "v − M"
+            "v − M/mv"
           ],
           "optionsUr": [
             "v = −mv/M",
             "v = M/mv",
             "v = m/Mv",
-            "v − M"
+            "v − M/mv"
           ],
           "answer": "A",
           "page": 4
@@ -4531,6 +4835,25 @@
             "فرکشن"
           ],
           "answer": "D",
+          "page": 4
+        },
+        {
+          "number": 56,
+          "stemEn": "The weight of a body is 147 N. Its mass will be when g = 10 ms² .",
+          "stemUr": "جسم کا وزن 147 نیوٹن ہے۔ اس کا ماس ہو گا اگر 10ms = g²",
+          "optionsEn": [
+            "1.47 kg",
+            "14.7 kg",
+            "0.147 kg",
+            "147 kg"
+          ],
+          "optionsUr": [
+            "1.47 kg",
+            "14.7 kg",
+            "0.147 kg",
+            "147"
+          ],
+          "answer": "B",
           "page": 4
         },
         {
@@ -4880,16 +5203,16 @@
           "stemEn": "The value of acceleration produced by a 20 N force in a mass of 8 kg is:",
           "stemUr": "ایک 8kg ماس والے جسم میں 20 نیوٹن فورس سے پیدا ہونے والے ایکسلریشن کی قیمتن ہے۔",
           "optionsEn": [
-            "2. 5 ms⁻²",
-            "3. 5 ms⁻²",
-            "5. 5 ms⁻²",
-            "7. 5 ms⁻²"
+            "2.5 ms⁻²",
+            "3.5 ms⁻²",
+            "5.5 ms⁻²",
+            "7.5 ms⁻²"
           ],
           "optionsUr": [
-            "2. 5 ms⁻²",
-            "3. 5 ms⁻²",
-            "5. 5 ms⁻²",
-            "1"
+            "2.5 ms⁻²",
+            "3.5 ms⁻²",
+            "5.5 ms⁻²",
+            "7.5 ms⁻²"
           ],
           "answer": "A",
           "page": 5
@@ -4905,10 +5228,10 @@
             "7.5 m s⁻¹"
           ],
           "optionsUr": [
-            "5 m s s−1",
-            "2 m s s−1",
-            "3 m s s−1",
-            "7.5 m s s−1"
+            "5 m s⁻¹",
+            "2 m s⁻¹",
+            "3 m s⁻¹",
+            "7.5 m s⁻¹"
           ],
           "answer": "C",
           "page": 5
@@ -5030,12 +5353,12 @@
         {
           "number": 83,
           "stemEn": "The product F × Δ t is called:",
-          "stemUr": "کا حاصل ضرب کہلاتا ہے۔ tF",
+          "stemUr": "کا حاصل ضرب کہلاتا ہے۔ tF ن",
           "optionsEn": [
             "Impulse",
             "Momentum",
             "Torque",
-            "× Δ Acceleration"
+            "Δ Acceleration"
           ],
           "optionsUr": [
             "امپلس",
@@ -5133,10 +5456,10 @@
             "0.015 m s⁻¹"
           ],
           "optionsUr": [
-            "1.5 m s s−1",
-            "0.15 m s s−1",
-            "15 m s s−1",
-            "0.015 m s s−1"
+            "1.5 m s⁻¹",
+            "0.15 m s⁻¹",
+            "15 m s⁻¹",
+            "0.015 m s⁻¹"
           ],
           "answer": "B",
           "page": 6
@@ -5158,6 +5481,25 @@
             "فورس فی یونٹ وقت کے"
           ],
           "answer": "A",
+          "page": 6
+        },
+        {
+          "number": 90,
+          "stemEn": "According to the Law of Gravitational \"F\" is equal to:",
+          "stemUr": "گریوی ٹیشن کے قانون کے مطابق \"F\" برابر ہے۔",
+          "optionsEn": [
+            "G m₁ m₂/d⁵",
+            "G m₁ m₂/d⁴",
+            "G m₁ m₂/d³",
+            "G m₁ m₂/d²"
+          ],
+          "optionsUr": [
+            "G m₁ m₂/d⁵",
+            "G m₁ m₂/d⁴",
+            "G m₁ m₂/d³",
+            "G m₁ m₂/d²"
+          ],
+          "answer": "D",
           "page": 6
         },
         {
@@ -5342,10 +5684,10 @@
             "m₁ v₁/m₂ v₂ = m₁ v₁′/m₂ v₂′"
           ],
           "optionsUr": [
-            "m₁ v₁ + m₂ v₂ = m₁ v₁′ + m₂ v₂′",
-            "m1v1 m2v2 m1v′ m2v′ m1v1 m2v2 m1v′ m2v′",
+            "1 1/v 2 2/v 1 1/v 2 2/v m m m m",
+            "1 1 2 2/m v 1/v¹′ 2 2 m",
             "m1v1",
-            "−m2v2 m1v′−m2v′ m1v1 m1v′"
+            "m₁ v₁/m₂ v₂ = m₁ v₁′/m₂ v₂′"
           ],
           "answer": "A",
           "page": 7
@@ -5372,8 +5714,8 @@
           "optionsUr": [
             "rF",
             "rFcos",
-            "mv2r",
-            "mv2r2"
+            "rv²m",
+            "v²m r²"
           ],
           "answer": "C",
           "page": 1
@@ -5656,7 +5998,7 @@
           ],
           "optionsUr": [
             "F = Fₓ + Fy",
-            "2x 2y",
+            "F = √Fₓ² + Fy²",
             "F = Fₓ − Fy",
             "F = Fₓ × Fy"
           ],
@@ -5951,7 +6293,7 @@
         {
           "number": 32,
           "stemEn": "A metre stick pinned at one end has a perpendicular force of 18 N at its free end (1 m). A perpendicular opposing force of 30 N must act from the pinned end at a distance of:",
-          "stemUr": "مخالف سمت میں 0ے سے پِن شدہ",
+          "stemUr": "ِپِنایک سرے سے ِپِن شدہ میٹر سٹک کے آزاد سرے 1( )m پر 18 N کی عمودی فورس لگی ہے۔ مخالف سمت میں 30 N کی عمودی فورس کو شدہ سرے سے کتنے فاصلے پر عمل کرنا چاہیے:",
           "optionsEn": [
             "0.3 m",
             "0.6 m",
@@ -6141,7 +6483,7 @@
         {
           "number": 42,
           "stemEn": "A metre rule is balanced at 50 cm mark. A 4 N weight hangs 30 cm from the centre on one side. To balance it, an unknown weight at 40 cm on the other side must be:",
-          "stemUr": "وزن لٹکا ہے۔ اسے متوازن کرنے کے لیے دوسری طرف 40 cm پر نامعلوم وزن ہونا چاہیے:",
+          "stemUr": "ایک میٹر رول 50 cm کے نشان پر متوازن ہے۔ مرکز سے ایک طرف 30 cm پر 4 N وزن لٹکا ہے۔ اسے متوازن کرنے کے لیے دوسری طرف 40 cm پر نامعلوم وزن ہونا چاہیے:",
           "optionsEn": [
             "4 N",
             "5.3 N",
@@ -6255,7 +6597,7 @@
         {
           "number": 49,
           "stemEn": "A parachutist of mass 80 kg descends with constant velocity. The air resistance on him is (g = 10 m s⁻² ):",
-          "stemUr": "802 kg ماس کا پیرا شوٹر مستقل ولاسٹی سے نیچے اترتا ہے۔ اس پر ہوا کی ریزسٹنس ہے =( g m s :)10",
+          "stemUr": "80 kg ماس کا پیرا شوٹر مستقل ولاسٹی سے نیچے اترتا ہے۔ اس پر ہوا کی ریزسٹنس ہے =( g m s⁻² :)10",
           "optionsEn": [
             "80 N",
             "0 N",
@@ -6263,8 +6605,8 @@
             "800 N"
           ],
           "optionsUr": [
-            "The air resistance on him is 80 N",
-            "s−2): (g = 10 m s ): 0 N",
+            "80 N",
+            "0 N",
             "8 N",
             "800 N"
           ],
@@ -6713,13 +7055,13 @@
           "stemEn": "sin 45° = ?",
           "stemUr": "45 sin = ؟",
           "optionsEn": [
-            "√₃ 2",
+            "√ 3/2",
             "1/2",
             "1/√2",
             "√3"
           ],
           "optionsUr": [
-            "√₃ 2",
+            "√ 3/2",
             "1/2",
             "1/√2",
             "√3"
@@ -6930,7 +7272,7 @@
           "optionsUr": [
             "71 N",
             "710 N",
-            "1",
+            "7.1 N",
             "7100 N"
           ],
           "answer": "B",
@@ -6981,7 +7323,7 @@
       "slug": "work-energy-and-power",
       "pdf": "Physics/ch5.pdf",
       "expected": 100,
-      "count": 100,
+      "count": 99,
       "questions": [
         {
           "number": 1,
@@ -7051,10 +7393,10 @@
             "90°/°"
           ],
           "optionsUr": [
-            "0",
-            "30",
-            "60",
-            "90"
+            "0°/°",
+            "30°/°",
+            "60°/°",
+            "90°/°"
           ],
           "answer": "A",
           "page": 1
@@ -7108,7 +7450,7 @@
             "1000 J"
           ],
           "optionsUr": [
-            "potential energy is (g = 10 m 10 J",
+            "10 J",
             "s ): 50 J",
             "100 J",
             "1000 J"
@@ -7166,9 +7508,9 @@
           ],
           "optionsUr": [
             "1 Js",
-            "Js−1",
-            "Js−2",
-            "J−1s2"
+            "1 Js⁻¹",
+            "1 Js⁻²",
+            "1 J⁻¹ s²"
           ],
           "answer": "B",
           "page": 1
@@ -7195,7 +7537,7 @@
         {
           "number": 12,
           "stemEn": "A body falls freely from height h. At a height x above the ground, its kinetic energy is (air resistance negligible):",
-          "stemUr": "ایک جسم بلندی h سے آزادانہ گرتا ہے۔ زمین سے x بلندی پر اس کی کائنیٹک انرجی ہے (ہوا کی ریزس نظرانداز:)",
+          "stemUr": "سایک جسم بلندی h سے آزادانہ گرتا ہے۔ زمین سے x بلندی پر اس کی کائنیٹک انرجی ہے (ہوا کی ریزس نظرانداز:) ٹن",
           "optionsEn": [
             "mg(h − x)",
             "mgx",
@@ -7423,7 +7765,7 @@
         {
           "number": 24,
           "stemEn": "A ball is thrown vertically upward with a speed of 20 m s⁻¹ . The maximum height it reaches is (g = 10 m s⁻² ):",
-          "stemUr": "ایک گیند 20 m s⁻¹ سپیڈ سے عمودااً اوپر پھینکی جاتی ہے۔ وہ زیادہ سے زیادہ کتنی بلندی تک پہنچے گی (g = 10 m s⁻²)",
+          "stemUr": "ایک گیند 20 m s⁻²⁻¹ سپیڈ سے عمودااً اوپر پھینکی جاتی ہے۔ وہ زیادہ سے زیادہ کتنی بلندی تک پہنچے گی s( m 10 = g²:)",
           "optionsEn": [
             "40 m",
             "10 m",
@@ -7431,9 +7773,9 @@
             "20 m"
           ],
           "optionsUr": [
-            "The maximum height it reac 40 m",
-            "hes is (g = 10 m s ): 10 m",
-            ":)−2g 2 m",
+            "40 m",
+            "10 m",
+            "2 m",
             "20 m"
           ],
           "answer": "D",
@@ -7556,7 +7898,7 @@
         {
           "number": 31,
           "stemEn": "A truck of mass 3000 kg moves with a velocity of 15 m s⁻¹ . Its kinetic energy is:",
-          "stemUr": "3000 kg ماس کا ٹرک 15 m s⁻¹ کی ولاسٹی سے حرکت کر رہا ہے۔ اس کی کائنیٹک انرجی ہے:",
+          "stemUr": "3000 kg ماس کا ٹرک 15 m s⁻¹ کی ولاسٹی سے حرکت کر رہا ہے۔ اس کی کا انرجی ہے:",
           "optionsEn": [
             "675 kJ",
             "45 kJ",
@@ -7570,25 +7912,6 @@
             "337.5 kJ"
           ],
           "answer": "D",
-          "page": 2
-        },
-        {
-          "number": 32,
-          "stemEn": "1 MJ is equal to:",
-          "stemUr": "1 MJ برابر ہوتا ہے:",
-          "optionsEn": [
-            "103 J",
-            "106 J",
-            "Both A and B",
-            "None of these"
-          ],
-          "optionsUr": [
-            "103 J",
-            "106 J",
-            "الف اور ب دونوں",
-            "ان میں سے کوئی نہیں"
-          ],
-          "answer": "B",
           "page": 2
         },
         {
@@ -7670,7 +7993,7 @@
         {
           "number": 37,
           "stemEn": "To find the kinetic energy of a moving body, an opposing force is applied to stop it. The kinetic energy equals:",
-          "stemUr": "متحرک جسم کی کائنیٹک انرجی معلوم کرنے کے لیے اسے روکنے کو مخالف فورس لگائی جاتی ہے۔ کا انرجی برابر ہوتی ہے:",
+          "stemUr": "ئنیٹکمتحرک جسم کی کائنیٹک انرجی معلوم کرنے کے لیے اسے روکنے کو مخالف فورس لگائی جاتی ہے۔ کا انرجی برابر ہوتی ہے:",
           "optionsEn": [
             "the opposing force only",
             "the work done by the opposing force",
@@ -7765,7 +8088,7 @@
         {
           "number": 42,
           "stemEn": "A body dropped from a height of 20 m hits the ground with a − speed of (g = 10 m s⁻² ):",
-          "stemUr": "20 m بلندی سے گرایا گیا جسم زمین سے کس سپیڈ سے ٹکراتا ہے s( m 10 = 2g :)",
+          "stemUr": "20 m بلندی سے گرایا گیا جسم زمین سے کس سپیڈ سے ٹکراتا ہے s⁻²( m 10 = g² :)",
           "optionsEn": [
             "10 m s⁻¹",
             "20 m s⁻¹",
@@ -7773,10 +8096,10 @@
             "200 m s⁻¹"
           ],
           "optionsUr": [
-            "speed of (g = 10 m s ): 10 m s",
-            "s−1 20 m s",
-            "s−1 40 m s",
-            "s−1 200 m s"
+            "10 m s⁻¹",
+            "20 m s⁻¹",
+            "40 m s⁻¹",
+            "200 m s⁻¹"
           ],
           "answer": "B",
           "page": 3
@@ -8069,7 +8392,7 @@
         {
           "number": 58,
           "stemEn": "James watt is...... engineer.",
-          "stemUr": "جیمز واٹ...... انجینئر ہے۔",
+          "stemUr": "یمز واٹ...... انجینئر ہے۔",
           "optionsEn": [
             "Scottish",
             "Arabic",
@@ -8468,7 +8791,7 @@
         {
           "number": 79,
           "stemEn": "A body of mass 50 kg is raised to a height of 3 m, its potential energy will be:",
-          "stemUr": "ایک 50 کلوگرام ماس والے جس کو 3 میٹرکی بلندی تک اٹھایا گیا ہے اس کی پوٹیشنل انرجی ہوگی۔",
+          "stemUr": "ایک 50 کلوگرام ماس والے جس کو 3 میٹرکی بلندی تک اٹھایا گیا ہے اس کی پوٹیشنل انرجین ہوگی۔",
           "optionsEn": [
             "1200 J",
             "1300 J",
@@ -8590,7 +8913,7 @@
             "120 J"
           ],
           "optionsUr": [
-            "will be: 6 J",
+            "6 J",
             "30 J",
             "60 J",
             "120 J"
@@ -8753,7 +9076,7 @@
         {
           "number": 94,
           "stemEn": "A weight lifter of power 1960 watt lifts a load of mass M from the ground to a height of 2m in 3 seconds. M is:",
-          "stemUr": "پاور 1960 واٹ کا وزن اٹھانے والا ماس M کا بوجھ زمین سے 3 سکینڈ میں 2 میٹر کی بلندی اٹھاتا ہے، M ہے:",
+          "stemUr": "تکپاور 1960 واٹ کا وزن اٹھانے والا ماس M کا بوجھ زمین سے 3 سکینڈ میں 2 میٹر کی بلندی اٹھاتا ہے، M ہے:",
           "optionsEn": [
             "100 kg",
             "200 kg",
@@ -8771,13 +9094,13 @@
         },
         {
           "number": 95,
-          "stemEn": "Percentage efficiency is given by: (total input energy/useful (useful output energy/",
+          "stemEn": "Percentage efficiency is given by:",
           "stemUr": "فیصد ایفیشینسی دی جاتی ہے:",
           "optionsEn": [
-            "output energy) × 100 ×",
-            "total input energy) × 100 ×",
-            "useful output energy × total input energy ×",
-            "(output − input) × 100 × −"
+            "(total input energy/useful output energy) × 100",
+            "(useful output energy/total input energy) × 100",
+            "useful output energy × total input energy",
+            "(output − input) × 100"
           ],
           "optionsUr": [
             "(100کل ان پٹ انرجی / مفید آؤٹ پٹ انرجی)",
@@ -8890,7 +9213,7 @@
       "slug": "mechanical-properties-of-matter",
       "pdf": "Physics/ch6.pdf",
       "expected": 100,
-      "count": 94,
+      "count": 100,
       "questions": [
         {
           "number": 1,
@@ -8923,7 +9246,7 @@
           ],
           "optionsUr": [
             "1 : 1",
-            "2:3",
+            "√2 : √3 √ √",
             "2 : 3",
             "4 : 9"
           ],
@@ -8952,7 +9275,7 @@
         {
           "number": 4,
           "stemEn": "A wire is stretched by a weight w. If the diameter of the wire is reduced to half of its previous value, the extension will become:",
-          "stemUr": "ایک تار کو وزن W لٹکا کر کھینچا گیا ہے۔ اگر تار کا ڈایا میٹر پہلے سے آدھا کر دیا جائے تو اس کی لمبائی میں اضافہ ہوگا:",
+          "stemUr": "ایک تار کو وزن W لٹکا کر کھینچا گیا ہے۔ اگر تار کا ڈایا میٹر پہلے سے آدھا کر دیا جائے تو اس کین لمبائی میں اضافہ ہوگا:",
           "optionsEn": [
             "one half",
             "double",
@@ -9039,7 +9362,7 @@
             "بحالی فورس",
             "فرکشن کی فورس",
             "بگاڑ پیدا کرنے والی فورس",
-            "سینٹری فورس 33پیٹل"
+            "سینٹری فورس پیٹل"
           ],
           "answer": "C",
           "page": 1
@@ -9047,7 +9370,7 @@
         {
           "number": 9,
           "stemEn": "What is mass of a liquid of density 50 kgm⁻³ in a container of volume 5m³ ?",
-          "stemUr": "35mکے کنٹینر میں 50 3kgmمائع کا ماس کیا ہے؟",
+          "stemUr": "5 m³کے کنٹینر میں 50 kgm⁻³مائع کا ماس کیا ہے؟",
           "optionsEn": [
             "200 kg",
             "225 kg",
@@ -9218,7 +9541,7 @@
         {
           "number": 18,
           "stemEn": "The water pressure at a depth of 10 m in water ρ (ρ = 1000 kg m⁻³ , g = 10 m s⁻² ) is:",
-          "stemUr": "پانی میں 10 m گہرائی پر پانی کا پریشر s( m 10 = g ،m3 kg 1000 = ) ہے:",
+          "stemUr": "پانی میں 10 m گہرائی پر پانی کا پریشر s⁻²( m 10 = g ،kg m⁻³ 1000 = ) ہے:",
           "optionsEn": [
             "1 × 10⁴ Pa",
             "1 × 10³ Pa",
@@ -9226,10 +9549,10 @@
             "1 × 10⁶ Pa"
           ],
           "optionsUr": [
-            "1 × 10 Pa 104",
-            "1 × 10 Pa 103",
-            "1 × 10 Pa 105",
-            "1 × 10 Pa"
+            "1 × 10⁴ Pa",
+            "1 × 10³ Pa",
+            "1 × 10⁵ Pa",
+            "1 × 10⁶ Pa"
           ],
           "answer": "C",
           "page": 2
@@ -9245,10 +9568,10 @@
             "2 × 10¹³ Pa"
           ],
           "optionsUr": [
-            "1016",
-            "1011",
-            "1015",
-            "1013"
+            "2 × 10¹⁶ Pa",
+            "2 × 10¹¹ Pa",
+            "2 × 10¹⁵ Pa",
+            "2 × 10¹³ Pa"
           ],
           "answer": "A",
           "page": 2
@@ -9277,16 +9600,16 @@
           "stemEn": "At sea level, the atmospheric pressure is about:",
           "stemUr": "سطح سمندر پر فضائی پریشر ہوتا ہے۔",
           "optionsEn": [
-            "1. 013 × 10³ Pa",
-            "1. 013 × 10⁵ Pa",
-            "1. 013 × 10⁻³ Pa",
-            "1. 013 × 10⁻⁵ Pa"
+            "1.013 × 10³ Pa",
+            "1.013 × 10⁵ Pa",
+            "1.013 × 10⁻³ Pa",
+            "1.013 × 10⁻⁵ Pa"
           ],
           "optionsUr": [
-            "013 103",
-            "013 105",
-            "013",
-            "1. 013 × 10⁻⁵ Pa"
+            "1.013 × 10³ Pa",
+            "1.013 × 10⁵ Pa",
+            "1.013 × 10⁻³ Pa",
+            "1.013 × 10⁻⁵ Pa"
           ],
           "answer": "B",
           "page": 2
@@ -9294,7 +9617,7 @@
         {
           "number": 22,
           "stemEn": "The property of a material due to which it restores its original size and shape after removal of the deforming force is:",
-          "stemUr": "مادے کی وہ خاصیت جس کی وجہ سے بگاڑ پیدا کرنے والی فورس ہٹانے پر وہ اپنی اصل جسامت اور شکل میں واپس آ جائے کہلاتی ہے:",
+          "stemUr": "مادے کی وہ خاصیت جس کی وجہ سے بگاڑ پیدا کرنے والی فورس ہٹانے پر وہ اپنی اصل جسا اور شکل میں واپس آ جائے کہلاتی ہے:",
           "optionsEn": [
             "elasticity",
             "density",
@@ -9321,10 +9644,10 @@
             "2 × 10¹¹ Pa"
           ],
           "optionsUr": [
-            "1016",
-            "1014",
-            "1012",
-            "1011"
+            "2 × 10¹⁶ Pa",
+            "2 × 10¹⁴ Pa",
+            "2 × 10¹² Pa",
+            "2 × 10¹¹ Pa"
           ],
           "answer": "D",
           "page": 2
@@ -9425,9 +9748,28 @@
           "page": 2
         },
         {
+          "number": 29,
+          "stemEn": "The SI unit of pressure is:",
+          "stemUr": "پریشر کا ایس آئی یونٹ ہے:",
+          "optionsEn": [
+            "Kg",
+            "N",
+            "Nm⁻²",
+            "Nm⁻¹"
+          ],
+          "optionsUr": [
+            "Kg",
+            "N",
+            "Nm⁻²",
+            "Nm⁻¹"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
           "number": 30,
           "stemEn": "A spring of spring constant 300 N m⁻¹ is stretched by 0.1 m. The applied force is:",
-          "stemUr": "300 N m⁻¹ اسپرنگ کانسٹنٹ والا اسپرنگ 0.1 m کھنچا ہوا ہے۔ لگائی گئی فورس ہے:",
+          "stemUr": "300 m N¹ اسپرنگ کانسٹنٹ والا اسپرنگ 0.1 m کھنچا ہوا ہے۔ لگائی گئی فورس ہے:",
           "optionsEn": [
             "3000 N",
             "3 N",
@@ -9503,7 +9845,7 @@
         {
           "number": 34,
           "stemEn": "A brick of weight 50 N rests on its face of area 0.02 m² . The pressure exerted is:",
-          "stemUr": "50 N وزن کی اینٹ 0.02 2m رقبے والی سطح پر رکھی ہے۔ اس کا پریشر ہے:",
+          "stemUr": "50 N وزن کی اینٹ 0.02 m² رقبے والی سطح پر رکھی ہے۔ اس کا پریشر ہے:",
           "optionsEn": [
             "1 Pa",
             "2500 Pa",
@@ -9560,7 +9902,7 @@
         {
           "number": 37,
           "stemEn": "According to Hooke's law, within the elastic limit, the extension of a spring is:",
-          "stemUr": "ہُک کے قانون کے مطابق حدِ ایلاسٹی سٹی کے اندر اسپرنگ کی ایکسٹینشن:",
+          "stemUr": "ک کے قانون کے مطابق حدِ ایلاسٹی سٹی کے اندر اسپرنگ کی ایکسٹینشن:",
           "optionsEn": [
             "inversely proportional to the applied force",
             "directly proportional to the applied force",
@@ -9577,9 +9919,28 @@
           "page": 3
         },
         {
+          "number": 38,
+          "stemEn": "Density of Osmium is:",
+          "stemUr": "اوسمیم کی ڈینسٹی ہے۔",
+          "optionsEn": [
+            "11400 kgm⁻³",
+            "19300 kgm⁻³",
+            "21600 kgm⁻³",
+            "22600 kgm⁻³"
+          ],
+          "optionsUr": [
+            "11400 kgm⁻³",
+            "19300 kgm⁻³",
+            "21600 kgm⁻³",
+            "22600 kgm⁻³"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
           "number": 39,
           "stemEn": "A force of 10 N stretches a spring of spring constant 500 N m −1 by:",
-          "stemUr": "10 N کی فورس 500 N m⁻¹ اسپرنگ کانسٹنٹ والے اسپرنگ کو کتنا کھینچے گی:",
+          "stemUr": "10 N کی فورس 500 m N¹ اسپرنگ کانسٹنٹ والے اسپرنگ کو کتنا کھینچے گی:",
           "optionsEn": [
             "2 cm",
             "5 cm",
@@ -9636,18 +9997,18 @@
         {
           "number": 42,
           "stemEn": "What is the spring constant of a spring that requires a force of 20N to extends by 0.1m?",
-          "stemUr": "درکار نگ سپرنگ کاسپرنگ کانسٹنٹ کیا ہے جس کو 0.1mتک پھیلانے کے لیے 20Nکی فورس درکار ہوتی ہے؟",
+          "stemUr": "سپر کاسپرنگ کانسٹنٹ کیا ہے جس کو 0.1mتک پھیلانے کے لیے 20Nکی فورس درکار ہوتی ہے؟",
           "optionsEn": [
             "200N/m",
             "100N/m",
             "50N/m",
-            "20N"
+            "20N/m"
           ],
           "optionsUr": [
-            "200N",
-            "100N",
-            "50N",
-            "20N"
+            "200N/m",
+            "100N/m",
+            "50N/m",
+            "20N/m"
           ],
           "answer": "A",
           "page": 3
@@ -9676,15 +10037,15 @@
           "stemEn": "Blood pressure is:",
           "stemUr": "خون کا پریشر ہے۔",
           "optionsEn": [
-            "1. 6 × 10⁴ Pa",
-            "1. 6 × 10⁻⁴ Pa",
+            "1.6 × 10⁴ Pa",
+            "1.6 × 10⁻⁴ Pa",
             "16 × 10⁴ Pa",
             "16 × 10⁻⁴ Pa"
           ],
           "optionsUr": [
-            "104",
-            "1. 6 × 10⁻⁴ Pa",
-            "16 104 16",
+            "1.6 × 10⁴ Pa",
+            "1.6 × 10⁻⁴ Pa",
+            "16 × 10⁴ Pa",
             "16 × 10⁻⁴ Pa"
           ],
           "answer": "A",
@@ -9768,8 +10129,8 @@
         },
         {
           "number": 49,
-          "stemEn": "What is the force applied to a spring that extends by 0.3m if its spring constant is 100N/m ?",
-          "stemUr": "/mنگ سپرنگ پر کیا فورس استعمال ہوتی ہے جو 0.3mتک پھیلی ہوتی ہے اگر اس کاسپرنگ کانسٹنٹ 100N/mہے؟",
+          "stemEn": "What is the force applied to a spring that extends by 0.3m if its spring constant is¹⁰⁰ N/m ?",
+          "stemUr": "سپر پر کیا فورس استعمال ہوتی ہے جو 0.3mتک پھیلی ہوتی ہے اگر اس کاسپرنگ کانسٹنٹ 100N/mہے؟",
           "optionsEn": [
             "10N",
             "20N",
@@ -9811,13 +10172,13 @@
           "optionsEn": [
             "3 g needle of tip area 1 mm²",
             "4000 kg elephant of total feed area 0.5 m²",
-            "wearing high heel shoes of cross-sectional area 0.5 cm²",
+            "A girl of mass 40 kg wearing high heel shoes of cross-sectional area 0.5 cm²",
             "None of these"
           ],
           "optionsUr": [
-            "3 گرام سوئی کی نوک کا ایریا 2mm",
-            "4002 کلوگرام ہاتھی کا کل فیڈ ایریا 0.5 m",
-            "کراس سل ایریا سینٹی میٹر سکیر کی اونچی ایڑھی والے جوتے پہنے ہوئے 40 کلو گرامسکشنئ کی ایک لڑکی",
+            "3 گرام سوئی کی نوک کا ایریا 1 mm²",
+            "4000 کلوگرام ہاتھی کا کل فیڈ ایریا 0.5 m²",
+            "کراس سل ایریا سینٹی میٹر² سکیر کی اونچی ایڑھی والے جوتے پہنے ہوئے 40 کلو گرامسکشنئ کی ایک لڑکی",
             "کوئی نہیں"
           ],
           "answer": "C",
@@ -9959,18 +10320,18 @@
         {
           "number": 59,
           "stemEn": "The mass of 200 cm³ of stone is 500 g.Its density will be:",
-          "stemUr": "ایک cm3 200 پتھر کا ماس 500 گرام ہے۔ اس کی ڈینسٹی ہوگی۔",
+          "stemUr": "ایک 200 cm³ پتھر کا ماس 500 گرام ہے۔ اس کی ڈینسٹی ہوگی۔",
           "optionsEn": [
-            "2. 5 gcm⁻³",
-            "2. 5 gm³",
-            "0. 4 gcm⁻³",
-            "0. 4 gcm³"
+            "2.5 gcm⁻³",
+            "2.5 gm³",
+            "0.4 gcm⁻³",
+            "0.4 gcm³"
           ],
           "optionsUr": [
-            "2. 5 gcm⁻³",
-            "2. 5 gm³",
-            "0. 4 gcm⁻³",
-            "ہُ"
+            "2.5 gcm⁻³",
+            "2.5 gm³",
+            "0.4 gcm⁻³",
+            "0.4 gcm³"
           ],
           "answer": "A",
           "page": 4
@@ -9978,7 +10339,7 @@
         {
           "number": 60,
           "stemEn": "Hooke's law also holds for a straight thin wire or a rubber band:",
-          "stemUr": "ہُک کا قانون سیدھے باریک تار یا ربڑ بینڈ پر بھی لاگو ہوتا ہے:",
+          "stemUr": "ک کا قانون سیدھے باریک تار یا ربڑ بینڈ پر بھی لاگو ہوتا ہے:",
           "optionsEn": [
             "at all forces",
             "within its elastic limit",
@@ -10252,10 +10613,10 @@
             "7800 kg m⁻³"
           ],
           "optionsUr": [
-            "m−3 1000 kg m",
-            "m−3 2700 kg m",
-            "m−3 19300 kg m",
-            "m−3 7800 kg m"
+            "1000 kg m⁻³",
+            "2700 kg m⁻³",
+            "19300 kg m⁻³",
+            "7800 kg m⁻³"
           ],
           "answer": "D",
           "page": 5
@@ -10293,7 +10654,7 @@
             "1 Nm⁻¹",
             "1 Nm⁻²",
             "1 Nm",
-            "ہُ"
+            "1 Nm²"
           ],
           "answer": "B",
           "page": 5
@@ -10301,7 +10662,7 @@
         {
           "number": 77,
           "stemEn": "The mathematical form of Hooke's law is:",
-          "stemUr": "ہُک کے قانون کی ریاضیاتی شکل ہے:",
+          "stemUr": "ک کے قانون کی ریاضیاتی شکل ہے:",
           "optionsEn": [
             "F = kx",
             "F = k/x",
@@ -10312,7 +10673,7 @@
             "F = kx",
             "F = k/x",
             "F = x/k",
-            "kx2 F = kx"
+            "F = kx²"
           ],
           "answer": "A",
           "page": 5
@@ -10334,6 +10695,25 @@
             "کمپریشن"
           ],
           "answer": "D",
+          "page": 5
+        },
+        {
+          "number": 79,
+          "stemEn": "SI unit of density is:",
+          "stemUr": "ڈینسٹی کا SI یونٹ ہے۔",
+          "optionsEn": [
+            "kgm⁻¹",
+            "kgm⁻²",
+            "kgm⁻³",
+            "kgm³"
+          ],
+          "optionsUr": [
+            "kgm⁻¹",
+            "kgm⁻²",
+            "kgm⁻³",
+            "kgm³"
+          ],
+          "answer": "C",
           "page": 5
         },
         {
@@ -10372,6 +10752,25 @@
             "-xمحور کے متوازی خط"
           ],
           "answer": "A",
+          "page": 6
+        },
+        {
+          "number": 82,
+          "stemEn": "Density of gold is:",
+          "stemUr": "گولڈ کی ڈینسٹی ہے۔",
+          "optionsEn": [
+            "7800 kgm⁻³",
+            "11400 kgm⁻³",
+            "19300 kgm⁻³",
+            "22600 kgm⁻³"
+          ],
+          "optionsUr": [
+            "7800 kgm⁻³",
+            "11400 kgm⁻³",
+            "19300 kgm⁻³",
+            "22600 kgm⁻³"
+          ],
+          "answer": "C",
           "page": 6
         },
         {
@@ -10565,6 +10964,44 @@
           "page": 6
         },
         {
+          "number": 93,
+          "stemEn": "Density of air is:",
+          "stemUr": "ہوا کی ڈینسٹی:",
+          "optionsEn": [
+            "1.2 kgm⁻³",
+            "1.3 kgm⁻³",
+            "1.4 kgm⁻³",
+            "1.5 kgm⁻³"
+          ],
+          "optionsUr": [
+            "1.2 kgm⁻³",
+            "1.3 kgm⁻³",
+            "1.4 kgm⁻³",
+            "1.5 kgm⁻³"
+          ],
+          "answer": "B",
+          "page": 6
+        },
+        {
+          "number": 94,
+          "stemEn": "A girl of mass 50 kg wears heel with an area of 2 cm² in contact with the ground. The pressure she exerts on ground is:",
+          "stemUr": "50 کلو گرام کی ایک لڑکی ہیل پہنتی ہے جس کا رقبہ زمین کے ساتھ 2 سینٹی میٹر سکئیر ہوتا ہے۔ وہ زمین پر جو پریشر ڈالتی ہے وہ یہ ہے:",
+          "optionsEn": [
+            "4 × 10⁻⁵ Pa",
+            "245 × 10⁴ Pa",
+            "4 × 10⁻⁴ Pa",
+            "4 × 10⁵ Pa"
+          ],
+          "optionsUr": [
+            "4 × 10⁻⁵ Pa",
+            "245 × 10⁴ Pa",
+            "4 × 10⁻⁴ Pa",
+            "4 × 10⁵ Pa"
+          ],
+          "answer": "B",
+          "page": 6
+        },
+        {
           "number": 95,
           "stemEn": "Which of the following materials do not return to their original shape after the removal of the deforming force:",
           "stemUr": "بگاڑ کی قوت ہٹانے کے بعد مندرجہ ذیل میں سے کون سا میٹریل اپنی اصل شکل میں واپس نہیں آتا ہے:",
@@ -10626,16 +11063,16 @@
           "stemEn": "Pressure on deepest ocean trench is:",
           "stemUr": "سمندری گہرے ترین گڑھے پر پریشر ہے۔",
           "optionsEn": [
-            "1. 1 × 10¹⁶ Pa",
-            "1. 1 × 10¹⁷ Pa",
-            "1. 1 × 10¹⁸ Pa",
-            "1. 1 × 10¹⁹ Pa"
+            "1.1 × 10¹⁶ Pa",
+            "1.1 × 10¹⁷ Pa",
+            "1.1 × 10¹⁸ Pa",
+            "1.1 × 10¹⁹ Pa"
           ],
           "optionsUr": [
-            "1016",
-            "1017",
-            "1018",
-            "1019"
+            "1.1 × 10¹⁶ Pa",
+            "1.1 × 10¹⁷ Pa",
+            "1.1 × 10¹⁸ Pa",
+            "1.1 × 10¹⁹ Pa"
           ],
           "answer": "C",
           "page": 6
@@ -10788,7 +11225,7 @@
           "stemUr": "شیشے میں مائع تھرمامیٹر کے اندر الکوحل استعمال کرنے کا ایک نقصان یہ ہے کہ:",
           "optionsEn": [
             "it has large expansivity",
-            "it has low freezing point (-112°C)/° −",
+            "it has low freezing point (-112°C)/°",
             "it wets the glass tube",
             "its expansion is linear"
           ],
@@ -11183,10 +11620,10 @@
         },
         {
           "number": 27,
-          "stemEn": "A thermocouple responds quickly to changes in temperature because: only a small mass of metal",
+          "stemEn": "A thermocouple responds quickly to changes in temperature because:",
           "stemUr": "تھرمو کپل ٹمپریچر کی تبدیلی پر جلد ردعمل دیتا ہے کیونکہ:",
           "optionsEn": [
-            "at the junction has to heat up",
+            "only a small mass of metal at the junction has to heat up",
             "it contains mercury",
             "it has a long glass stem",
             "it has a large bulb"
@@ -11260,7 +11697,7 @@
         {
           "number": 31,
           "stemEn": "The Celsius scale is also known as:",
-          "stemUr": "سیلسی سیس اسکیل کو یہ بھی کہا جاتا ہے:",
+          "stemUr": "س اسکیل کو یہ بھی کہا جاتا ہے:",
           "optionsEn": [
             "absolute scale",
             "centigrade scale",
@@ -11376,15 +11813,15 @@
           "stemEn": "The formula for converting Fahrenheit temperature into Celsius is:",
           "stemUr": "فارن ہائیٹ ٹمپریچر کو سیلسیس میں تبدیل کرنے کا فارمولا ہے:",
           "optionsEn": [
-            "TC =⁵₉ (TF −32)",
-            "TC =⁹₅ (TF −32)",
-            "TC =⁵₉ TF + 32",
+            "TC = 5/9 (TF −32)",
+            "TC = 9/5 (TF −32)",
+            "TC = 5/9 TF + 32",
             "TC = TF −273"
           ],
           "optionsUr": [
-            "TC =⁵₉ (TF −32)",
-            "TC =⁹₅ (TF −32)",
-            "32",
+            "TC = 5/9 (TF −32)",
+            "TC = 9/5 (TF −32)",
+            "TC = 5/9 TF + 32",
             "TC = TF −273"
           ],
           "answer": "A",
@@ -11640,7 +12077,7 @@
         {
           "number": 51,
           "stemEn": "On the Celsius scale, the space between the two fixed points is divided into:",
-          "stemUr": "سیلسی سیس اسکیل پر دونوں معین نقاط کے درمیانی فاصلے کو تقسیم کیا جاتا ہے:",
+          "stemUr": "س اسکیل پر دونوں معین نقاط کے درمیانی فاصلے کو تقسیم کیا جاتا ہے:",
           "optionsEn": [
             "100 equal parts",
             "180 equal parts",
@@ -11738,13 +12175,13 @@
           "stemUr": "کیلون اور سیلسیس ٹمپریچر کے درمیان تعلق ہے:",
           "optionsEn": [
             "TK = TC −273",
-            "TK =⁹₅ TC + 32",
+            "TK = 9/5 TC + 32",
             "TK = 273 − TC",
             "TK = TC + 273"
           ],
           "optionsUr": [
-            "TK = TC −273",
-            "32",
+            "TK = T -273",
+            "TK = 9/5 TC + 32",
             "273",
             "TK = TC + 273"
           ],
@@ -11811,7 +12248,7 @@
         {
           "number": 60,
           "stemEn": "In Celsius scale difference between two fixed point value is ......:",
-          "stemUr": "سیلسی سیس پیمانے میں دو فکسڈ پوائنٹ ویلیو کے درمیان فرق...... ہے۔",
+          "stemUr": "س پیمانے میں دو فکسڈ پوائنٹ ویلیو کے درمیان فرق...... ہے۔",
           "optionsEn": [
             "100",
             "10",
@@ -12020,7 +12457,7 @@
         {
           "number": 71,
           "stemEn": "In Celsius scale the fixed point divided hundred equal parts each part is known as......:",
-          "stemUr": "ہے:سیلسی س سکیل میں فکسڈ پوائنٹ کو 100 برابر حصوں میں تقسیم کیا جاتا ہے ہر حصے کو کہا جاتا ہے:",
+          "stemUr": "س سکیل میں فکسڈ پوائنٹ کو 100 برابر حصوں میں تقسیم کیا جاتا ہے ہر حصے کو کہا جاتا ہے:",
           "optionsEn": [
             "1 °K",
             "2°C",
@@ -12305,16 +12742,16 @@
         {
           "number": 86,
           "stemEn": "Conversion of Celsius to Fahrenheit Scale is done by formula:",
-          "stemUr": "سیلسی سیس کی فارن ہائیٹ سکیل میں تبدیلی کا فارمولا ہے:",
+          "stemUr": "س کی فارن ہائیٹ سکیل میں تبدیلی کا فارمولا ہے:",
           "optionsEn": [
-            "TF =⁹₅ TC + 32",
-            "TF =⁵₉ (TC −32)",
+            "TF = 9/5 TC + 32",
+            "TF = 5/9 (TC −32)",
             "TF = TC + 273",
             "TF = TC −273"
           ],
           "optionsUr": [
-            "TF =⁹₅ TC + 32",
-            "32",
+            "TF = 9/5 TC + 32",
+            "TF = 5/9 (TC −32)",
             "273",
             "TF = TC −273"
           ],
@@ -12542,7 +12979,7 @@
         {
           "number": 9,
           "stemEn": "How many types of magnets?",
-          "stemUr": "میگنیٹ کی کتنی اقسام ہیں:",
+          "stemUr": "نیٹ کی کتنی اقسام ہیں:",
           "optionsEn": [
             "One",
             "Two",
@@ -12675,7 +13112,7 @@
         {
           "number": 16,
           "stemEn": "The levitation electromagnets of a maglev train:",
-          "stemUr": "میگلیو ٹرین کے معلق کرنے والے الیکٹرو میگنیٹ:",
+          "stemUr": "یگلیو ٹرین کے معلق کرنے والے الیکٹرو میگنیٹ:",
           "optionsEn": [
             "push the train forward",
             "stop the train",
@@ -13017,7 +13454,7 @@
         {
           "number": 34,
           "stemEn": "To magnetise a steel bar with a solenoid, the current passed through the solenoid is:",
-          "stemUr": "فولاد کی سلاخ کو سولینائیڈ سے میگنیٹ بنانے کے لیے سولینائیڈ میں گزارا جانے والا کرنٹ ہوتا ہے:",
+          "stemUr": "فولاد کی سلاخ کو سولینائیڈ سے میگنیٹ بنانے کے لیے سولینائیڈ میں گزارا جانے والا کرنٹ ہوتان ہے:",
           "optionsEn": [
             "alternating current",
             "direct current",
@@ -13036,7 +13473,7 @@
         {
           "number": 35,
           "stemEn": "The real test to identify a magnet is:",
-          "stemUr": "میگنیٹ کی پہچان کا اصل امتحان ہے:",
+          "stemUr": "نیٹ کی پہچان کا اصل امتحان ہے:",
           "optionsEn": [
             "attraction",
             "repulsion",
@@ -13435,7 +13872,7 @@
         {
           "number": 56,
           "stemEn": "Maglev stands for:",
-          "stemUr": "میگلیو سے مراد ہے:",
+          "stemUr": "یگلیو سے مراد ہے:",
           "optionsEn": [
             "magnetic level",
             "magnetic lever",
@@ -13606,7 +14043,7 @@
         {
           "number": 65,
           "stemEn": "A chain of iron nails hanging from a magnet collapses when the top nail is pulled away because the magnetism in iron is:",
-          "stemUr": "یمیگنیٹ سے لٹکی لوہے کی کیلوں کی زنجیر اوپر والی کیل ہٹانے پر گر جاتی ہے کیونکہ لوہے میں زم:",
+          "stemUr": "ینیٹ سے لٹکی لوہے کی کیلوں کی زنجیر اوپر والی کیل ہٹانے پر گر جاتی ہے کیونکہ لوہے میں زم: ٹ ن",
           "optionsEn": [
             "permanent",
             "temporary",
@@ -13624,10 +14061,10 @@
         },
         {
           "number": 66,
-          "stemEn": "A magnet loses its magnetism on strong heating because: thermal vibrations disturb",
+          "stemEn": "A magnet loses its magnetism on strong heating because:",
           "stemUr": "شدید گرم کرنے پر میگنیٹ اپنی میگنیٹزم کھو دیتا ہے کیونکہ:",
           "optionsEn": [
-            "the order of the domains",
+            "thermal vibrations disturb the order of the domains",
             "the magnet melts",
             "electrons leave the magnet",
             "domains grow in size"
@@ -13758,7 +14195,7 @@
         {
           "number": 73,
           "stemEn": "Steel nails remain attached to each other for some time after removal from a magnet because the induced magnetism in steel is:",
-          "stemUr": "ینیٹ سے ہٹانے کے بعد فولاد کی کیلیں کچھ دیر ایک دوسرے سے چپکی رہتی ہیں کیونکہ فولاد میں امالی زم:",
+          "stemUr": "میگینیٹ سے ہٹانے کے بعد فولاد کی کیلیں کچھ دیر ایک دوسرے سے چپکی رہتی ہیں کیونکہ فولاد میں امالی زم: ٹ ن",
           "optionsEn": [
             "temporary",
             "zero",
@@ -13928,10 +14365,10 @@
         },
         {
           "number": 82,
-          "stemEn": "In the double-touch method, stroking is done: with the same pole of one",
+          "stemEn": "In the double-touch method, stroking is done:",
           "stemUr": "ڈبل ٹچ طریقے میں رگڑائی کی جاتی ہے:",
           "optionsEn": [
-            "magnet from end to end",
+            "with the same pole of one magnet from end to end",
             "inside a solenoid",
             "with like poles of two magnets",
             "from the centre outwards with unlike poles of two magnets at the same time"
@@ -14176,7 +14613,7 @@
         {
           "number": 95,
           "stemEn": "Magnetism is a force that acts:",
-          "stemUr": "میگنیٹ گنیٹزم ایک ایسی فورس ہے جو عمل کرتی ہے:",
+          "stemUr": "نیٹزم ایک ایسی فورس ہے جو عمل کرتی ہے:",
           "optionsEn": [
             "only by direct contact",
             "at a distance upon magnetic materials",
@@ -14491,9 +14928,9 @@
           "stemEn": "Which statement below correctly identifies the difference between laws and theories?",
           "stemUr": "ذیل میں کونسا بیان قوانین اور نظریات کے درمیان فرق کی صحیح نشاندہی کرتا ہے؟",
           "optionsEn": [
-            "phenomena, while theories explain why phenomena exist",
+            "Laws describe phenomena, while theories explain why phenomena exist",
             "Laws are a statement of fact, while theories are statement of opinion",
-            "phenomena exist while theories explain how",
+            "Laws explain why phenomena exist while theories explain how",
             "None of these"
           ],
           "optionsUr": [
@@ -14678,10 +15115,10 @@
         },
         {
           "number": 21,
-          "stemEn": "Physics strives to understand how the universe works: subatomic particles to the",
+          "stemEn": "Physics strives to understand how the universe works:",
           "stemUr": "طبیعیات یہ سمجھنے کی کوشش کرتی ہے کہ کائنات کیسے کام کرتی ہے:",
           "optionsEn": [
-            "largest stars and galaxies",
+            "from the smallest subatomic particles to the largest stars and galaxies",
             "only for living cells",
             "only for the Earth",
             "only for machines"
@@ -14926,7 +15363,7 @@
         {
           "number": 34,
           "stemEn": "The field which applies physical principles to develop techniques for health diagnosis and treatment is:",
-          "stemUr": "وہ شعبہ جو صحت کی سشیص اور علاج کی تکنیکیں تیار کرنے کے لیے طبعی اصولوں کا اطلاق کرتا ہے:",
+          "stemUr": "وہ شعبہ جو صحت کی تسشیص اور علاج کی تکنیکیں تیار کرنے کے لیے طبعی اصولوں کا اطلاق کرتا ہے:",
           "optionsEn": [
             "medical physics",
             "climate physics",
@@ -14947,8 +15384,8 @@
           "stemEn": "What is the best definition of the term theory as it us used in science?",
           "stemUr": "اصطلاح تھیوری کی بہترین تعریف کیا ہے جیسا کہ یہ سائنس میں استعمال ہوتی ہے:",
           "optionsEn": [
-            "hunch about something that has occurred in nature",
-            "comprehensive set of ideas explaining a phenomenon in nature",
+            "A theory is a guess or hunch about something that has occurred in nature",
+            "A theory is a comprehensive set of ideas explaining a phenomenon in nature",
             "A theory is based on verifiable laws and can be proven true",
             "None of these"
           ],
@@ -15249,7 +15686,7 @@
         {
           "number": 51,
           "stemEn": "In which century, Albert Einstein declared that mass and energy, the two concerns of physics, are forms of each other:",
-          "stemUr": "یکس صدی میں، البرٹ آئن سٹائن نے اعلان کیا کہ ماس اور انرجی،فزکس کے دو اصلاحات، ایک دوسرے کی ں ہیں:",
+          "stemUr": "سکلیکس صدی میں، البرٹ آئن سٹائن نے اعلان کیا کہ ماس اور انرجی،فزکس کے دو اصلاحات، ایک دوسرے کی ں ہیں:",
           "optionsEn": [
             "18th",
             "19th",
@@ -15572,7 +16009,7 @@
         {
           "number": 68,
           "stemEn": "Gears in a mechanical system are an example related to:",
-          "stemUr": "میکانیکل نظام میں گیئرز کی مثال تعلق رکھتی ہے:",
+          "stemUr": "نل نظام میں گیئرز کی مثال تعلق رکھتی ہے:",
           "optionsEn": [
             "optics",
             "nuclear physics",
@@ -15811,7 +16248,7 @@
             "10",
             "12",
             "13",
-            "1"
+            "11"
           ],
           "answer": "B",
           "page": 6
