@@ -520,6 +520,11 @@
   .mq-import .imagetext { grid-template-columns: minmax(0, 1fr); }
 }
 
+@media (max-width: 390px) {
+  .mq-import .wrap { padding-bottom: calc(144px + env(safe-area-inset-bottom) + 56px); }
+  .mq-import .actionbar { padding-bottom: calc(env(safe-area-inset-bottom) + 56px); }
+}
+
 @media (max-width: 700px) {
   .mq-import h1 { font-size: 27px; }
   .mq-import .dropcopy { text-align: center; }
