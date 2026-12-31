@@ -15,6 +15,7 @@
     "db:extract-computer-science": "node scripts/run-python.mjs scripts/extract-computer-science-mcqs.py",
     "db:extract-chemistry": "node scripts/run-python.mjs scripts/extract-chemistry-mcqs.py --write-bank",
     "db:extract-general-science": "node scripts/run-python.mjs scripts/extract-general-science-mcqs.py --write-bank",
+    "db:extract-chemistry-tech": "node scripts/run-python.mjs scripts/extract-chemistry-tech-mcqs.py --write-bank",
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
