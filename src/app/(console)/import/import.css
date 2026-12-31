@@ -266,8 +266,8 @@
 .mq-import .floatlabel {
   position: absolute;
   z-index: 8;
-  right: calc(50% - 177px);
-  bottom: 33px;
+  right: 8px;
+  bottom: 18px;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -278,20 +278,21 @@
   font-size: 11px;
   font-weight: 700;
   pointer-events: none;
+  white-space: nowrap;
 }
 .mq-import .floatlabel .tick { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; background: var(--soft); color: var(--deep); }
-.mq-import .drop.compact { min-height: 0; padding: 20px 28px; grid-template-columns: minmax(0, 1fr) 280px; border-radius: 16px; overflow: visible; }
+.mq-import .drop.compact { min-height: 0; padding: 20px 28px; grid-template-columns: minmax(0, 1fr) 300px; border-radius: 16px; overflow: visible; }
 .mq-import .compact .uploadicon,
 .mq-import .compact .privacy,
 .mq-import .compact .shadowfloor,
 .mq-import .compact .pedestal { display: none; }
 .mq-import .compact h3 { font-size: 20px; }
-.mq-import .compact .scene { height: 176px; overflow: visible; }
-.mq-import .compact .scene .tilt { top: -62px; bottom: auto; height: 300px; transform: scale(0.5); transform-origin: center center; }
+.mq-import .compact .scene { height: 188px; overflow: visible; }
+.mq-import .compact .scene .tilt { top: -56px; bottom: auto; height: 300px; transform: scale(0.48); transform-origin: center center; }
 .mq-import .compact .floatlabel {
   display: flex;
-  right: 4px;
-  bottom: 8px;
+  right: 0;
+  bottom: 4px;
   z-index: 8;
 }
 .mq-import .filesec { margin-top: 28px; }

@@ -737,13 +737,13 @@ export function ImportStudio() {
                       </div>
                       <div className="ur" style={{ fontSize: 11, marginTop: 8 }}>صحیح جواب کا انتخاب کریں</div>
                     </div>
-                    <div className="floatlabel">
-                      <span className="tick">
-                        <Check size={14} />
-                      </span>
-                      English + Urdu
-                    </div>
                   </div>
+                </div>
+                <div className="floatlabel">
+                  <span className="tick">
+                    <Check size={14} />
+                  </span>
+                  English + Urdu
                 </div>
               </div>
             </div>
