@@ -127,6 +127,7 @@ export async function writeSubjectiveRows(
           stemUr: values.stemUr,
           answerKeyEn: values.answerKeyEn,
           answerKeyUr: values.answerKeyUr,
+          updatedAt: new Date(),
         })
         .where(eq(questions.id, current.id));
       const answer = (

@@ -129,6 +129,7 @@ export function ImportStudio() {
   const [result, setResult] = useState<SaveResult | null>(null);
   const [history, setHistory] = useState<HistoryBatch[]>([]);
   const [confirmUndo, setConfirmUndo] = useState<{ batchIds: string[]; label: string } | null>(null);
+  const [confirmUpdate, setConfirmUpdate] = useState<number | null>(null);
   const [undoBusy, setUndoBusy] = useState(false);
   const [undoError, setUndoError] = useState("");
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
@@ -1320,22 +1321,23 @@ export function ImportStudio() {
                 ) : filter === "already_in_bank" ? (
                   <div className="switchlabel">
                     <button
-                      className="switch"
-                      role="switch"
-                      aria-checked={scoped.filter((row) => row.bucket === "already_in_bank").every((row) => row.duplicateAction === "update")}
-                      aria-label="Update existing"
+                      className="btn small"
                       type="button"
-                      onClick={() =>
-                        setRows((prev) =>
-                          prev.map((row) =>
-                            row.bucket === "already_in_bank"
-                              ? { ...row, duplicateAction: row.duplicateAction === "update" ? "skip" : "update" }
-                              : row,
-                          ),
-                        )
-                      }
-                    />
-                    <span>Update existing</span>
+                      onClick={() => {
+                        const existing = scoped.filter((row) => row.bucket === "already_in_bank");
+                        const allUpdating = existing.length > 0 && existing.every((row) => row.duplicateAction === "update");
+                        if (allUpdating) {
+                          const ids = new Set(existing.map((row) => row.localId));
+                          setRows((prev) => prev.map((row) => (ids.has(row.localId) ? { ...row, duplicateAction: "skip" } : row)));
+                          return;
+                        }
+                        setConfirmUpdate(existing.length);
+                      }}
+                    >
+                      {scoped.filter((row) => row.bucket === "already_in_bank").every((row) => row.duplicateAction === "update")
+                        ? "Stop updating these"
+                        : `Update ${scoped.filter((row) => row.bucket === "already_in_bank").length} existing`}
+                    </button>
                   </div>
                 ) : (
                   <span className="keys">Open a question to compare it with the original</span>
@@ -1405,9 +1407,29 @@ export function ImportStudio() {
                                 (row.skipped
                                   ? "Skipped"
                                   : row.bucket === "already_in_bank"
-                                    ? "Exact match in bank"
+                                    ? row.duplicateAction === "update"
+                                      ? "Will update"
+                                      : "Exact match in bank"
                                     : row.reasons[0] || "Ready")}
                             </span>
+                            {row.bucket === "already_in_bank" && !row.skipped ? (
+                              <button
+                                className="btn ghost small"
+                                type="button"
+                                onClick={(event) => {
+                                  event.stopPropagation();
+                                  setRows((prev) =>
+                                    prev.map((item) =>
+                                      item.localId === row.localId && item.fileId === row.fileId
+                                        ? { ...item, duplicateAction: item.duplicateAction === "update" ? "skip" : "update" }
+                                        : item,
+                                    ),
+                                  );
+                                }}
+                              >
+                                {row.duplicateAction === "update" ? "Keep existing" : "Update this"}
+                              </button>
+                            ) : null}
                           </td>
                         </tr>
                       ))}
@@ -1616,6 +1638,31 @@ export function ImportStudio() {
         </div>
       </div>
 
+      {confirmUpdate !== null && (
+        <div className="confirmdialog" role="dialog" aria-modal="true" aria-labelledby="update-title">
+          <div className="confirmcard">
+            <h2 id="update-title">Update {confirmUpdate} existing questions?</h2>
+            <p>This replaces the saved bank text for those questions. Other rows stay unchanged.</p>
+            <div className="successactions">
+              <button className="btn ghost" type="button" onClick={() => setConfirmUpdate(null)}>
+                Cancel
+              </button>
+              <button
+                className="btn primary"
+                type="button"
+                onClick={() => {
+                  const ids = new Set(scoped.filter((row) => row.bucket === "already_in_bank").map((row) => row.localId));
+                  setRows((prev) => prev.map((row) => (ids.has(row.localId) ? { ...row, duplicateAction: "update" } : row)));
+                  setConfirmUpdate(null);
+                }}
+              >
+                Update {confirmUpdate} existing questions
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {confirmUndo && (
         <div className="confirmdialog" role="dialog" aria-modal="true" aria-labelledby="undo-title">
           <div className="confirmcard">
@@ -1670,6 +1717,23 @@ export function ImportStudio() {
                       ? "This question is already in your bank."
                       : current.reasons[0] || (current.bucket === "ready" ? "Ready to save" : "This question still needs a fix."))}
                 </span>
+                {current.bucket === "already_in_bank" ? (
+                  <button
+                    className="btn small"
+                    type="button"
+                    onClick={() =>
+                      setRows((prev) =>
+                        prev.map((item) =>
+                          item.localId === current.localId && item.fileId === current.fileId
+                            ? { ...item, duplicateAction: item.duplicateAction === "update" ? "skip" : "update" }
+                            : item,
+                        ),
+                      )
+                    }
+                  >
+                    {current.duplicateAction === "update" ? "Keep existing" : "Update this question"}
+                  </button>
+                ) : null}
               </div>
               <div className="bilingual">
                 <label className="field">

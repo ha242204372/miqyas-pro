@@ -22,3 +22,6 @@ ALTER TABLE questions
   ADD COLUMN IF NOT EXISTS import_batch_id uuid REFERENCES import_batches(id) ON DELETE SET NULL;
 
 CREATE INDEX IF NOT EXISTS questions_import_batch_idx ON questions (import_batch_id);
+
+ALTER TABLE questions
+  ADD COLUMN IF NOT EXISTS updated_at timestamptz NOT NULL DEFAULT now();

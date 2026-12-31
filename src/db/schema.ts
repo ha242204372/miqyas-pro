@@ -271,6 +271,7 @@ export const questions = pgTable(
     smartSyllabus2027: boolean("smart_syllabus_2027").notNull().default(false),
     importBatchId: uuid("import_batch_id").references(() => importBatches.id, { onDelete: "set null" }),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
   },
   (t) => [
     index("questions_chapter_idx").on(t.chapterId),

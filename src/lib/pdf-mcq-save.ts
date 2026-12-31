@@ -180,6 +180,7 @@ export async function writeMcqRows(
           answerKeyEn: values.answerKeyEn,
           answerKeyUr: values.answerKeyUr,
           syllabusTags: [...new Set([...(current.syllabusTags ?? []), ...values.syllabusTags])],
+          updatedAt: new Date(),
         })
         .where(eq(questions.id, current.id));
       const answer = (

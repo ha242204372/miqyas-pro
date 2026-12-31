@@ -149,6 +149,39 @@ describe("import batch undo", () => {
     assert.equal((await db.select({ id: questions.id }).from(questions).where(eq(questions.id, keeper.id))).length, 1);
   });
 
+  it("sets questions.updated_at when an existing row is updated", async () => {
+    await cleanup();
+    const ids = await catalog();
+    const { batch } = await saveBatch(ids, [`${marker} update stamp`]);
+    const question = (await db.select().from(questions).where(eq(questions.importBatchId, batch.id)))[0];
+    assert.ok(question);
+    const before = question.updatedAt;
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    const { prepared } = await prepareMcqSave(ids.subjectId, ids.chapterId, [
+      {
+        localId: "q-1",
+        stemEn: `${marker} update stamp`,
+        stemUr: "",
+        optionsEn: ["alpha", "beta", "gamma", "delta"],
+        optionsUr: ["", "", "", ""],
+        correctOptionIndex: 1,
+        smartSyllabus: "ptb-alp-2026",
+        duplicateAction: "update",
+      },
+    ]);
+    await db.transaction(async (tx) => {
+      await writeMcqRows(tx, {
+        curriculumId: ids.curriculumId,
+        chapterId: ids.chapterId,
+        prepared,
+      });
+    });
+    const after = (await db.select().from(questions).where(eq(questions.id, question.id)))[0];
+    assert.ok(after?.updatedAt);
+    assert.ok(after.updatedAt.getTime() >= before.getTime());
+    assert.equal(after.correctOptionIndex, 1);
+  });
+
   it("blocks undo when a batch question is used in a mock exam", async () => {
     await cleanup();
     const ids = await catalog();
