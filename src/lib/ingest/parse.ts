@@ -105,8 +105,10 @@ export function reevaluateQuestions(
   questions: IngestQuestion[],
   existing: { id: string; chapterId: string; stemEn: string; stemUr: string | null }[] = [],
   chapterId = "",
+  options: { contentOnly?: boolean } = {},
 ) {
   return questions.map((row, index) => {
+    const contentOnly = Boolean(options.contentOnly);
     const next = evaluateQuestion(
       {
         number: row.number,
@@ -117,9 +119,9 @@ export function reevaluateQuestions(
         answer: row.answer || (row.correctOptionIndex === null ? "" : "ABCD"[row.correctOptionIndex] ?? ""),
         page: row.page,
         bbox: row.bbox,
-        glyphs: row.glyphs,
-        valid: row.extractorReasons.length ? false : true,
-        reasons: row.extractorReasons,
+        glyphs: contentOnly ? EMPTY_GLYPHS : row.glyphs,
+        valid: contentOnly ? true : row.extractorReasons.length ? false : true,
+        reasons: contentOnly ? [] : row.extractorReasons,
       },
       index,
       existing,
@@ -139,6 +141,8 @@ export function reevaluateQuestions(
       marks: row.marks,
       duplicateMatch,
       duplicateAction: (row.duplicateAction === "update" ? "update" : "skip") as DuplicateAction,
+      extractorReasons: contentOnly ? [] : next.extractorReasons,
+      glyphs: row.glyphs,
       bucket,
     };
   });

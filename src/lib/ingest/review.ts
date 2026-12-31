@@ -12,8 +12,8 @@ export function applyReviewEdit<T extends IngestQuestion>(
 ): T[] {
   return rows.map((row) => {
     if (!match(row)) return row;
-    const edited = { ...row, ...patch };
-    const [next] = reevaluateQuestions([edited], existing, chapterId);
+    const edited = { ...row, ...patch, extractorReasons: [] };
+    const [next] = reevaluateQuestions([edited], existing, chapterId, { contentOnly: true });
     return {
       ...row,
       ...next,
@@ -26,4 +26,23 @@ export function applyReviewEdit<T extends IngestQuestion>(
       duplicateAction: edited.duplicateAction === "update" ? "update" : "skip",
     } as T;
   });
+}
+
+export function markReviewReady<T extends IngestQuestion>(row: T): { row: T; blocked: string | null } {
+  if (row.bucket === "already_in_bank" && row.duplicateAction !== "update") {
+    return { row, blocked: "This question is already in your bank." };
+  }
+  if (row.reasons.length) {
+    return { row, blocked: row.reasons[0] ?? "This question still needs a fix." };
+  }
+  return { row: { ...row, bucket: "ready", skipped: false }, blocked: null };
+}
+
+export function readySaveRows<T extends IngestQuestion & { skipped?: boolean; saved?: boolean }>(rows: T[]) {
+  return rows.filter(
+    (row) =>
+      !row.skipped &&
+      !row.saved &&
+      (row.bucket === "ready" || (row.bucket === "already_in_bank" && row.duplicateAction === "update")),
+  );
 }

@@ -107,6 +107,7 @@ export function ImportStudio() {
   const [keyOpen, setKeyOpen] = useState(false);
   const [keyText, setKeyText] = useState("");
   const [message, setMessage] = useState("");
+  const [readyBlock, setReadyBlock] = useState("");
   const [result, setResult] = useState<SaveResult | null>(null);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const [imagePreview, setImagePreview] = useState<string | null>(null);
@@ -364,15 +365,16 @@ export function ImportStudio() {
     setStep(2);
   }
 
-  async function recheckRow(row: ReviewRow) {
+  async function recheckRow(row: ReviewRow, contentOnly = false) {
     const file = files.find((item) => item.id === row.fileId);
     const res = await fetch("/api/ingest/engine/gates", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        questions: [row],
+        questions: [contentOnly ? { ...row, extractorReasons: [] } : row],
         subjectId: file?.subjectId ?? "",
         chapterId: file?.chapterId ?? "",
+        contentOnly,
       }),
     });
     if (!res.ok) return row;
@@ -397,16 +399,37 @@ export function ImportStudio() {
   async function patchRow(id: string, patch: Partial<ReviewRow>) {
     const currentRow = rows.find((row) => row.localId + row.fileId === id || row.localId === id);
     if (!currentRow) return;
-    const checked = await recheckRow({ ...currentRow, ...patch, fileId: currentRow.fileId, skipped: currentRow.skipped, saved: currentRow.saved });
+    const contentEdit = ["stemEn", "stemUr", "optionsEn", "optionsUr", "correctOptionIndex", "answer"].some((key) => key in patch);
+    const checked = await recheckRow(
+      {
+        ...currentRow,
+        ...patch,
+        fileId: currentRow.fileId,
+        skipped: currentRow.skipped,
+        saved: currentRow.saved,
+        extractorReasons: contentEdit ? [] : currentRow.extractorReasons,
+      },
+      contentEdit,
+    );
+    setReadyBlock("");
     setRows((prev) => prev.map((row) => (row.localId === currentRow.localId && row.fileId === currentRow.fileId ? checked : row)));
   }
 
   function markReady(id: string) {
+    const row = rows.find((item) => item.localId === id || item.localId + item.fileId === id);
+    if (!row) return;
+    if (row.bucket === "already_in_bank" && row.duplicateAction !== "update") {
+      setReadyBlock("This question is already in your bank.");
+      return;
+    }
+    if (row.reasons.length) {
+      setReadyBlock(row.reasons[0] ?? "This question still needs a fix.");
+      return;
+    }
+    setReadyBlock("");
     setRows((prev) =>
-      prev.map((row) =>
-        (row.localId === id || row.localId + row.fileId === id) && row.bucket !== "already_in_bank"
-          ? { ...row, bucket: row.reasons.length ? row.bucket : "ready", skipped: false }
-          : row,
+      prev.map((item) =>
+        item.localId === row.localId && item.fileId === row.fileId ? { ...item, bucket: "ready", skipped: false } : item,
       ),
     );
   }
@@ -1443,14 +1466,24 @@ export function ImportStudio() {
                 </label>
               </div>
               {kind === "mcq" &&
-                [0, 1, 2, 3].map((index) => (
+                [0, 1, 2, 3].map((index) => {
+                  const file = files.find((item) => item.id === current.fileId);
+                  const englishPresent = Boolean(current.stemEn.trim() || current.optionsEn.some((option) => option.trim()));
+                  const urduPresent = Boolean(current.stemUr.trim() || current.optionsUr.some((option) => option.trim()));
+                  const urduOnly =
+                    file?.profile === "chemistry-tech-urdu" ||
+                    file?.profile === "urdu-only-rtl" ||
+                    (urduPresent && !englishPresent);
+                  const englishRequired = englishPresent || !urduOnly;
+                  const urduRequired = urduPresent || urduOnly;
+                  return (
                   <div className="optionrow" key={index}>
                     <label className="field">
                       <span className="optionlabel">
                         <span className="letter">{LETTERS[index]}</span> English option {LETTERS[index]}
                       </span>
                       <input
-                        className={`control ${current.optionsEn[index]?.trim() ? "" : "invalid"}`}
+                        className={`control ${!englishRequired || current.optionsEn[index]?.trim() ? "" : "invalid"}`}
                         value={current.optionsEn[index]}
                         onChange={(event) => {
                           const optionsEn = [...current.optionsEn] as ReviewRow["optionsEn"];
@@ -1464,7 +1497,7 @@ export function ImportStudio() {
                         <span className="letter">{LETTERS[index]}</span> Urdu option {LETTERS[index]}
                       </span>
                       <input
-                        className={`control ur ${current.optionsUr[index]?.trim() ? "" : "invalid"}`}
+                        className={`control ur ${!urduRequired || current.optionsUr[index]?.trim() ? "" : "invalid"}`}
                         dir="rtl"
                         lang="ur"
                         value={current.optionsUr[index]}
@@ -1476,7 +1509,8 @@ export function ImportStudio() {
                       />
                     </label>
                   </div>
-                ))}
+                  );
+                })}
               <div className="editmeta">
                 {kind === "mcq" && (
                   <div className="field">
@@ -1516,9 +1550,12 @@ export function ImportStudio() {
                 <kbd>J</kbd>
                 <kbd>K</kbd> navigate <kbd>1</kbd>–<kbd>4</kbd> answer <kbd>Enter</kbd> ready
               </div>
-              <button className="btn primary" type="button" onClick={() => markReady(current.localId)}>
-                <Check size={16} /> {current.bucket === "ready" ? "Keep ready" : "Mark ready"}
-              </button>
+              <div>
+                {readyBlock ? <p className="error">{readyBlock}</p> : null}
+                <button className="btn primary" type="button" onClick={() => markReady(current.localId)}>
+                  <Check size={16} /> {current.bucket === "ready" ? "Keep ready" : "Mark ready"}
+                </button>
+              </div>
             </div>
           </div>
         </div>

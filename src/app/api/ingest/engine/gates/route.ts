@@ -12,6 +12,7 @@ export async function POST(request: Request) {
     questions?: IngestQuestion[];
     subjectId?: string;
     chapterId?: string;
+    contentOnly?: boolean;
   }>(request);
   if (parsed.response) return parsed.response;
   const questions = Array.isArray(parsed.data.questions) ? parsed.data.questions : [];
@@ -28,6 +29,6 @@ export async function POST(request: Request) {
     }
   }
 
-  const next = reevaluateQuestions(questions, existing, chapterId);
+  const next = reevaluateQuestions(questions, existing, chapterId, { contentOnly: Boolean(parsed.data.contentOnly) });
   return json({ saved: false, summary: summarize(next), questions: next });
 }

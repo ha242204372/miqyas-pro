@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { applyReviewEdit } from "../src/lib/ingest/review";
+import { applyReviewEdit, markReviewReady, readySaveRows } from "../src/lib/ingest/review";
 import { evaluateQuestion } from "../src/lib/ingest/parse";
 import { prepareMcqSave } from "../src/lib/pdf-mcq-save";
 import type { IngestQuestion } from "../src/lib/ingest/types";
@@ -66,6 +66,40 @@ describe("import review reducer", () => {
     assert.equal(next[2]?.bucket, "needs_fix");
     assert.equal(next.filter((item) => item.bucket === "ready").length, 0);
     assert.equal(next.filter((item) => item.bucket === "already_in_bank").length, 2);
+  });
+
+  it("lets a corrected symbol-lost row become Ready and enter the save payload", () => {
+    const source = row({
+      localId: "chem-q-5",
+      number: 5,
+      stemEn: "",
+      stemUr: "ایٹمی کمیت",
+      optionsEn: ["", "", "", ""],
+      optionsUr: ["amu 1.000", "amu 1.007", "amu 12", "amu 0.5"],
+      correctOptionIndex: 1,
+      answer: "B",
+      bucket: "needs_fix",
+      reasons: ["symbol lost"],
+      extractorReasons: ["symbol lost"],
+      duplicateMatch: null,
+      confidence: 80,
+      glyphs: { superscript: true, subscript: false, times: false, sqrt: false, logBase: false },
+    });
+    const edited = applyReviewEdit([source], () => true, {
+      stemUr: "ایٹمی کمیت 1.007 amu ہے",
+      optionsUr: ["1.000 amu", "1.007 amu", "12 amu", "0.5 amu"],
+      correctOptionIndex: 1,
+      answer: "B",
+    });
+    assert.equal(edited[0]?.extractorReasons.length, 0);
+    assert.equal(edited[0]?.reasons.includes("symbol lost"), false);
+    const marked = markReviewReady(edited[0]!);
+    assert.equal(marked.blocked, null);
+    assert.equal(marked.row.bucket, "ready");
+    const payload = readySaveRows([marked.row]);
+    assert.equal(payload.length, 1);
+    assert.equal(payload[0]?.localId, "chem-q-5");
+    assert.equal(payload[0]?.answer, "B");
   });
 
   it("never marks a lost log base Ready", () => {
