@@ -1,4 +1,4 @@
-export const INGEST_ENGINE_VERSION = "2";
+export const INGEST_ENGINE_VERSION = "3";
 export const READY_CONFIDENCE = 95;
 
 export const INGEST_PROFILES = [

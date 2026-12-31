@@ -303,14 +303,16 @@ def attach_boxes(pdf: Path, questions: list[dict], progress: bool) -> list[dict]
             if number in anchor_map:
                 y, y1 = anchor_map[number]
                 next_ys = [anchor_map[n][0] for n in ordered if anchor_map[n][0] > y + 2]
-                bottom = (min(next_ys) - 4) if next_ys else cutoff
-                top = max(0, y - 18)
+                top = max(0, y - 3)
+                bottom = (min(next_ys) - 3) if next_ys else cutoff
+                if bottom <= top + 12:
+                    bottom = min(page.rect.height, y1 + 10)
                 question["page"] = page_index + 1
                 question["bbox"] = [
                     8.0,
                     round(top, 2),
                     round(page.rect.width - 8.0, 2),
-                    round(min(page.rect.height, max(bottom, y1 + 28)), 2),
+                    round(min(page.rect.height, bottom), 2),
                 ]
                 region = [
                     span
