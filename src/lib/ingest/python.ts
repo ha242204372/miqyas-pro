@@ -2,6 +2,20 @@ import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { pythonCandidates } from "@/lib/python-bin";
 
+export function ingestPythonEnv(): NodeJS.ProcessEnv {
+  return { ...process.env, PYTHONIOENCODING: "utf-8", PYTHONUTF8: "1" };
+}
+
+export function publicExtractorError(raw: string, fallback = "The PDF could not be read.") {
+  const text = raw.trim();
+  if (!text) return fallback;
+  if (/Traceback \(most recent call last\)|UnicodeEncodeError|File ".+\.py", line \d+/i.test(text)) {
+    return fallback;
+  }
+  const first = text.split(/\r?\n/).map((line) => line.trim()).find(Boolean) ?? fallback;
+  return first.length > 180 ? fallback : first;
+}
+
 export function runIngestPython(args: string[], timeout = 120000) {
   const script = join(process.cwd(), "scripts", "ingest-engine-extract.py");
   let lastError = "Python extractor did not run.";
@@ -11,6 +25,7 @@ export function runIngestPython(args: string[], timeout = 120000) {
       encoding: "utf8",
       timeout,
       maxBuffer: 30 * 1024 * 1024,
+      env: ingestPythonEnv(),
     });
     if (result.error && "code" in result.error && result.error.code === "ENOENT") {
       if (lastError === "Python extractor did not run.") {
@@ -18,10 +33,14 @@ export function runIngestPython(args: string[], timeout = 120000) {
       }
       continue;
     }
-    if (result.status === 0 && result.stdout.trim()) {
-      return { stdout: result.stdout, stderr: result.stderr ?? "" };
+    const stdout = typeof result.stdout === "string" ? result.stdout : String(result.stdout ?? "");
+    const stderr = typeof result.stderr === "string" ? result.stderr : String(result.stderr ?? "");
+    if (result.status === 0 && stdout.trim()) {
+      return { stdout, stderr };
     }
-    lastError = (result.stderr || result.stdout || result.error?.message || `Extractor exited ${result.status}`).trim();
+    const details = (stderr || stdout || result.error?.message || `Extractor exited ${result.status}`).trim();
+    console.error("[ingest python]", details);
+    lastError = publicExtractorError(details);
   }
   throw new Error(lastError);
 }

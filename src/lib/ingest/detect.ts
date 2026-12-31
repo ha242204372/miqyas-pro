@@ -26,7 +26,13 @@ export function detectPdf(bytes: Buffer, filename: string): IngestDetect {
   try {
     writeFileSync(pdfPath, bytes);
     const { stdout } = runIngestPython(["--detect", "--pdf", pdfPath], 30000);
-    const parsed = JSON.parse(stdout) as IngestDetect;
+    let parsed: IngestDetect;
+    try {
+      parsed = JSON.parse(stdout) as IngestDetect;
+    } catch (err) {
+      console.error("[ingest detect] invalid extractor output", err, stdout.slice(0, 400));
+      throw new Error("The PDF could not be read.");
+    }
     const fromHeader = detectFromHeader(parsed.headerText || "", filename);
     const profile = isProfileId(parsed.profile) ? parsed.profile : fromHeader.profile;
     return {

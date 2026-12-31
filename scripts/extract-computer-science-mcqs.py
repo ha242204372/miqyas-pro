@@ -17,6 +17,11 @@ from pathlib import Path
 
 import pymupdf
 
+for _stream in (sys.stdout, sys.stderr):
+    _reconfigure = getattr(_stream, "reconfigure", None)
+    if callable(_reconfigure):
+        _reconfigure(encoding="utf-8")
+
 LETTERS = "ABCD"
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PDF_DIR = Path("/cursor/stores/bot/miqyas-ingest-fixtures-2026-12-31/batch2/Computer")

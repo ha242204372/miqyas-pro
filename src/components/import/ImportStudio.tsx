@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { matchChapter, subjectSlugFromHeader } from "@/lib/chapter-match";
+import { profileForSubject } from "@/lib/ingest/profiles";
 import type { IngestParseResult, IngestQuestion } from "@/lib/ingest/types";
 import type { CatalogCurriculum } from "@/lib/types";
 import "@/app/(console)/import/import.css";
@@ -256,6 +257,7 @@ export function ImportStudio() {
           classLabel: grade?.slug ?? "",
           subject: subject?.nameEn ?? "",
           chapter: String(chapter?.sortOrder ?? ""),
+          profile: profileForSubject(subject?.slug) ?? file.profile,
         };
       }),
     );
@@ -272,7 +274,12 @@ export function ImportStudio() {
         if (kind === "mcq") {
           const form = new FormData();
           form.set("file", item.file);
-          if (item.profile) form.set("profile", item.profile);
+          const subject = catalog
+            .flatMap((curriculum) => curriculum.grades)
+            .flatMap((grade) => grade.subjects)
+            .find((entry) => entry.id === item.subjectId);
+          const profile = item.profile || profileForSubject(subject?.slug);
+          if (profile) form.set("profile", profile);
           form.set("subjectId", item.subjectId);
           form.set("chapterId", item.chapterId);
           if (answerKey) form.set("answerKey", answerKey);

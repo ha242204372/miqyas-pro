@@ -22,6 +22,11 @@ from pathlib import Path
 
 import pymupdf
 
+for _stream in (sys.stdout, sys.stderr):
+    _reconfigure = getattr(_stream, "reconfigure", None)
+    if callable(_reconfigure):
+        _reconfigure(encoding="utf-8")
+
 INVISIBLE = dict.fromkeys(map(ord, "\u0000\u200b\ufeff"), None)
 OMR_MARKERS = ("omr", "bubble sheet", "shade the correct circle", "answer sheet")
 

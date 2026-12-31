@@ -1,5 +1,6 @@
 import { error, json, withUser } from "@/lib/http";
 import { detectPdf } from "@/lib/ingest/detect";
+import { publicIngestError } from "@/lib/ingest/errors";
 import { validatePdfUpload } from "@/lib/pdf-mcq";
 
 export const runtime = "nodejs";
@@ -17,6 +18,6 @@ export async function POST(request: Request) {
     const detect = detectPdf(Buffer.from(bytes), file.name);
     return json({ ...detect, saved: false });
   } catch (err) {
-    return error(err instanceof Error ? err.message : "The PDF could not be read.");
+    return error(publicIngestError(err, "The PDF could not be read."));
   }
 }

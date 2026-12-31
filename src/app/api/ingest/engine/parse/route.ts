@@ -1,5 +1,6 @@
 import { error, json, withUser } from "@/lib/http";
 import { readCachedParse } from "@/lib/ingest/cache";
+import { publicIngestError } from "@/lib/ingest/errors";
 import { parseIngestPdf } from "@/lib/ingest/parse";
 import { findSubjectDuplicates } from "@/lib/pdf-mcq-duplicates";
 import { validatePdfUpload } from "@/lib/pdf-mcq";
@@ -79,7 +80,7 @@ export async function POST(request: Request) {
           });
           send({ type: "result", result });
         } catch (err) {
-          send({ type: "error", error: err instanceof Error ? err.message : "Parse failed." });
+          send({ type: "error", error: publicIngestError(err, "The PDF could not be read.") });
         } finally {
           controller.close();
         }
@@ -89,6 +90,6 @@ export async function POST(request: Request) {
       headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store" },
     });
   } catch (err) {
-    return error(err instanceof Error ? err.message : "The PDF is corrupt or could not be opened.");
+    return error(publicIngestError(err, "The PDF is corrupt or could not be opened."));
   }
 }

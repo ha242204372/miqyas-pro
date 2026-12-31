@@ -1,10 +1,13 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { join } from "node:path";
 import { describe, it } from "node:test";
 import { bidiOrderDiffers, repairUrduBidi } from "../src/lib/ingest/bidi-repair";
 import { confidenceFromReasons, isReadyScore } from "../src/lib/ingest/confidence";
 import { runRowGates } from "../src/lib/ingest/gates";
 import { evaluateQuestion } from "../src/lib/ingest/parse";
 import { listProfiles, profileForSubject } from "../src/lib/ingest/profiles";
+import { publicExtractorError, runIngestPython } from "../src/lib/ingest/python";
 
 describe("ingest engine profiles", () => {
   it("registers the reviewed subject extractors", () => {
@@ -116,5 +119,47 @@ describe("evaluateQuestion buckets", () => {
     );
     assert.equal(row.bucket, "ready");
     assert.equal(row.confidence, 100);
+  });
+});
+
+describe("ingest python UTF-8 stdout", () => {
+  const pdf = join(process.cwd(), "tests/fixtures/gold/pdfs/maths-ch2.pdf");
+
+  it("keeps extractor JSON as UTF-8 when PYTHONIOENCODING is cp1252", () => {
+    const env = { ...process.env, PYTHONIOENCODING: "cp1252", PYTHONUTF8: "0" };
+    const result = spawnSync("python3", ["scripts/ingest-engine-extract.py", "--detect", "--pdf", pdf], {
+      encoding: "buffer",
+      env,
+      timeout: 30000,
+    });
+    const stderr = result.stderr.toString("utf8");
+    assert.equal(result.status, 0, stderr);
+    assert.doesNotMatch(stderr, /UnicodeEncodeError/);
+    const stdout = result.stdout.toString("utf8");
+    const parsed = JSON.parse(stdout) as { headerText?: string; fingerprint?: { urduChars?: number } };
+    assert.ok((parsed.headerText ?? "").length > 0);
+    assert.ok((parsed.fingerprint?.urduChars ?? 0) > 0);
+    assert.equal(Buffer.from(stdout, "utf8").toString("utf8"), stdout);
+  });
+
+  it("runIngestPython overrides a cp1252 process env and hides raw tracebacks", () => {
+    const previousEncoding = process.env.PYTHONIOENCODING;
+    const previousUtf8 = process.env.PYTHONUTF8;
+    process.env.PYTHONIOENCODING = "cp1252";
+    process.env.PYTHONUTF8 = "0";
+    try {
+      const { stdout } = runIngestPython(["--detect", "--pdf", pdf], 30000);
+      const parsed = JSON.parse(stdout) as { headerText?: string };
+      assert.ok((parsed.headerText ?? "").length > 0);
+    } finally {
+      if (previousEncoding === undefined) delete process.env.PYTHONIOENCODING;
+      else process.env.PYTHONIOENCODING = previousEncoding;
+      if (previousUtf8 === undefined) delete process.env.PYTHONUTF8;
+      else process.env.PYTHONUTF8 = previousUtf8;
+    }
+    assert.equal(
+      publicExtractorError("Traceback (most recent call last):\nUnicodeEncodeError: 'charmap' codec can't encode"),
+      "The PDF could not be read.",
+    );
   });
 });

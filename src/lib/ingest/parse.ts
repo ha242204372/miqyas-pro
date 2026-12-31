@@ -6,6 +6,7 @@ import { repairQuestionUrdu } from "@/lib/ingest/bidi-repair";
 import { fileHash, readCachedParse, writeCachedParse } from "@/lib/ingest/cache";
 import { confidenceFromReasons, isReadyScore } from "@/lib/ingest/confidence";
 import { writeCropsForResult } from "@/lib/ingest/crop";
+import { chapterNumberFromFilename } from "@/lib/chapter-match";
 import { detectPdf } from "@/lib/ingest/detect";
 import { letterIndex, runRowGates } from "@/lib/ingest/gates";
 import { isProfileId } from "@/lib/ingest/profiles";
@@ -128,7 +129,7 @@ function extractRaw(pdfPath: string, profile: IngestProfileId, progress: boolean
   const args = ["--pdf", pdfPath, "--profile", profile];
   if (progress) args.push("--progress");
   const { stdout, stderr } = runIngestPython(args);
-  const parsed = JSON.parse(stdout) as {
+  let parsed: {
     profile: string;
     engine: string;
     pageCount: number;
@@ -136,6 +137,12 @@ function extractRaw(pdfPath: string, profile: IngestProfileId, progress: boolean
     detect: IngestDetect;
     questions: RawExtractQuestion[];
   };
+  try {
+    parsed = JSON.parse(stdout) as typeof parsed;
+  } catch (err) {
+    console.error("[ingest parse] invalid extractor output", err, stdout.slice(0, 400));
+    throw new Error("The PDF could not be read.");
+  }
   const events = stderr
     .split("\n")
     .map((line) => line.trim())
@@ -161,12 +168,41 @@ export type ParsePdfInput = {
   onProgress?: (event: Record<string, unknown>) => void;
 };
 
+function emptyDetect(fileName: string): IngestDetect {
+  return {
+    pageCount: 0,
+    headerText: "",
+    profile: null,
+    chapterNumber: chapterNumberFromFilename(fileName),
+    classLabel: null,
+    board: null,
+    fingerprint: {
+      urduChars: 0,
+      latinChars: 0,
+      bilingual: false,
+      urduOnly: false,
+      englishOnly: false,
+      adnanHeader: false,
+    },
+  };
+}
+
+function detectOrEmpty(bytes: Buffer, fileName: string): IngestDetect {
+  try {
+    return detectPdf(bytes, fileName);
+  } catch (err) {
+    console.error("[ingest detect]", err);
+    return emptyDetect(fileName);
+  }
+}
+
 export async function parseIngestPdf(input: ParsePdfInput): Promise<IngestParseResult> {
   const hash = fileHash(input.bytes);
-  const detect = detectPdf(input.bytes, input.fileName);
-  const profile = isProfileId(input.profile) ? input.profile : detect.profile;
+  const requested = isProfileId(input.profile) ? input.profile : null;
+  const detect = detectOrEmpty(input.bytes, input.fileName);
+  const profile = requested ?? detect.profile;
   if (!profile) {
-    throw new Error("Could not detect a parser profile. Choose a profile and parse again.");
+    throw new Error("Choose the class, subject and chapter, then read this PDF again.");
   }
 
   if (!input.skipCache) {
