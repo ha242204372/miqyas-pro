@@ -38,6 +38,7 @@ export async function POST(request: Request) {
     chapterId: string;
     prepared: Awaited<ReturnType<typeof prepareMcqSave>>["prepared"];
   }[] = [];
+  const failedRows: { fileName: string; localId: string; error: string }[] = [];
 
   for (const [index, file] of files.entries()) {
     const fileName = String(file.fileName ?? `file-${index + 1}`);
@@ -48,10 +49,15 @@ export async function POST(request: Request) {
     const node = await resolveCatalogNode({ curriculumId, gradeId, subjectId, chapterId });
     if (!node) return error(`${fileName}: the selected chapter does not belong to that curriculum, class, and subject.`);
     const { prepared, rowErrors } = await prepareMcqSave(subjectId, chapterId, rows);
-    if (rowErrors.length) {
-      return json({ error: `${fileName}: fix or delete every invalid row before saving.`, fileName, rowErrors }, 400);
+    const invalid = new Set(rowErrors.map((item) => item.localId));
+    for (const item of rowErrors) {
+      failedRows.push({ fileName, localId: item.localId, error: Object.values(item.errors)[0] || "This question still needs a fix." });
     }
-    preparedFiles.push({ fileName, chapterId, prepared });
+    preparedFiles.push({
+      fileName,
+      chapterId,
+      prepared: prepared.filter((row) => row.skip || !invalid.has(row.localId)),
+    });
   }
 
   try {
@@ -86,7 +92,13 @@ export async function POST(request: Request) {
       }
       return { perFile, total };
     });
-    return json(result);
+    return json({
+      ...result,
+      rowErrors: failedRows,
+      saved: result.total.inserted + result.total.updated,
+      needAttention: failedRows.length,
+      summary: `Saved ${result.total.inserted + result.total.updated} · ${failedRows.length} need attention`,
+    });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Save failed and the transaction was rolled back.";
     return error(message, 400);

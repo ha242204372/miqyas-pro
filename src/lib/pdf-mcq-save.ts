@@ -2,12 +2,11 @@ import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { questionAnswers, questions } from "@/db/schema";
 import { questionTypeId } from "@/lib/catalog-refs";
+import { contentGateReasons, normalizeContentRow } from "@/lib/ingest/content-validate";
 import { findSubjectDuplicates, matchDuplicate } from "@/lib/pdf-mcq-duplicates";
 import {
   OPTION_LETTERS,
-  rowIsInvalid,
   stripInvisible,
-  validatePdfMcqRow,
   type DuplicateAction,
   type PdfMcqDifficulty,
 } from "@/lib/pdf-mcq";
@@ -40,28 +39,41 @@ export async function prepareMcqSave(subjectId: string, chapterId: string, rows:
   const rowErrors: { index: number; localId: string; errors: Record<string, string> }[] = [];
   const prepared = rows.map((row, index) => {
     const localId = String(row.localId ?? `row-${index + 1}`);
-    const optionsEn = [0, 1, 2, 3].map((optionIndex) => cleaned(String(row.optionsEn?.[optionIndex] ?? "")));
-    const optionsUr = [0, 1, 2, 3].map((optionIndex) => cleaned(String(row.optionsUr?.[optionIndex] ?? "")));
-    const stemUr = cleaned(String(row.stemUr ?? ""));
-    const stemEn = cleaned(String(row.stemEn ?? "")) || stemUr;
-    const draft = {
-      stemEn,
-      stemUr,
-      optionsEn,
-      optionsUr,
+    const normalized = normalizeContentRow({
+      stemEn: row.stemEn,
+      stemUr: row.stemUr,
+      optionsEn: row.optionsEn,
+      optionsUr: row.optionsUr,
       correctOptionIndex: row.correctOptionIndex ?? null,
+    });
+    const draft = {
+      stemEn: normalized.stemEn,
+      stemUr: normalized.stemUr,
+      optionsEn: normalized.optionsEn,
+      optionsUr: normalized.optionsUr,
+      correctOptionIndex: normalized.correctOptionIndex,
       difficulty: row.difficulty ?? "medium",
       marks: Number(row.marks ?? 1),
       smartSyllabus: cleaned(String(row.smartSyllabus ?? "")),
     };
-    const duplicateMatch = matchDuplicate(draft, existing, chapterId);
+    const duplicateMatch = matchDuplicate(
+      { stemEn: draft.stemEn || draft.stemUr, stemUr: draft.stemUr },
+      existing,
+      chapterId,
+    );
     const duplicateAction: DuplicateAction = row.duplicateAction === "update" ? "update" : "skip";
     if (duplicateMatch && duplicateAction === "skip") {
       return { localId, draft, duplicateMatch, duplicateAction, skip: true };
     }
-    const errors = validatePdfMcqRow({ ...draft, needsReview: row.needsReview, reviewReasons: row.reviewReasons });
-    if (rowIsInvalid(errors)) {
-      rowErrors.push({ index, localId, errors: errors as Record<string, string> });
+    const reasons = contentGateReasons(draft);
+    if (reasons.length) {
+      rowErrors.push({ index, localId, errors: { row: reasons[0] ?? "This question still needs a fix." } });
+    }
+    if (!draft.smartSyllabus) {
+      rowErrors.push({ index, localId, errors: { smartSyllabus: "Smart Syllabus tag is required." } });
+    }
+    if (row.difficulty && row.difficulty !== "easy" && row.difficulty !== "medium" && row.difficulty !== "hard") {
+      rowErrors.push({ index, localId, errors: { difficulty: "Difficulty must be easy, medium, or hard." } });
     }
     if (duplicateAction === "update" && !duplicateMatch) {
       rowErrors.push({
@@ -112,7 +124,7 @@ export async function writeMcqRows(
       questionTypeId: typeId,
       difficulty: row.draft.difficulty,
       marks: row.draft.marks,
-      stemEn: row.draft.stemEn,
+      stemEn: row.draft.stemEn || row.draft.stemUr,
       stemUr: row.draft.stemUr || null,
       optionsEn: row.draft.optionsEn.some((item) => item) ? row.draft.optionsEn : row.draft.optionsUr,
       optionsUr: urduOptions,
@@ -176,7 +188,7 @@ export async function writeMcqRows(
       await tx
         .select({ id: questions.id })
         .from(questions)
-        .where(and(eq(questions.chapterId, input.chapterId), eq(questions.stemEn, row.draft.stemEn)))
+        .where(and(eq(questions.chapterId, input.chapterId), eq(questions.stemEn, row.draft.stemEn || row.draft.stemUr)))
         .limit(1)
     )[0];
     if (clash) {
