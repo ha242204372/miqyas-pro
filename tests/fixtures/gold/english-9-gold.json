@@ -1,0 +1,286 @@
+{
+  "subject": "english",
+  "grade": "9",
+  "rows": [
+    {
+      "chapter": 1,
+      "number": 12,
+      "stemEn": "",
+      "stemUr": null,
+      "optionsEn": [
+        "Soliteud",
+        "Salitude",
+        "Soletude",
+        "Solitude"
+      ],
+      "optionsUr": null,
+      "answer": "D"
+    },
+    {
+      "chapter": 1,
+      "number": 16,
+      "stemEn": "",
+      "stemUr": null,
+      "optionsEn": [
+        "Uneversally",
+        "Universally",
+        "Univirsally",
+        "Univarsally"
+      ],
+      "optionsUr": null,
+      "answer": "B"
+    },
+    {
+      "chapter": 1,
+      "number": 66,
+      "stemEn": "Every year a fair.......... for poetical competitions at Ukaz.",
+      "stemUr": null,
+      "optionsEn": [
+        "was held",
+        "held",
+        "was holding",
+        "hold"
+      ],
+      "optionsUr": null,
+      "answer": "A"
+    },
+    {
+      "chapter": 2,
+      "number": 49,
+      "stemEn": "The word patriot comes from the Latin word 'patriota':",
+      "stemUr": null,
+      "optionsEn": [
+        "Soldier",
+        "Leader",
+        "Stranger",
+        "Countryman"
+      ],
+      "optionsUr": null,
+      "answer": "D"
+    },
+    {
+      "chapter": 2,
+      "number": 56,
+      "stemEn": "The spirit of patriotism makes us stay alert in case of foreign invasion:",
+      "stemUr": null,
+      "optionsEn": [
+        "Watchful",
+        "Sleepy",
+        "Careless",
+        "Afraid"
+      ],
+      "optionsUr": null,
+      "answer": "A"
+    },
+    {
+      "chapter": 3,
+      "number": 30,
+      "stemEn": "Tick Correct Spelling",
+      "stemUr": null,
+      "optionsEn": [
+        "Spreghtly",
+        "Sprightle",
+        "Sprightly",
+        "Spritly"
+      ],
+      "optionsUr": null,
+      "answer": "C"
+    },
+    {
+      "chapter": 3,
+      "number": 84,
+      "stemEn": "In 'The keys are on the table', the prepositional phrase shows:",
+      "stemUr": null,
+      "optionsEn": [
+        "time",
+        "location",
+        "condition",
+        "cause"
+      ],
+      "optionsUr": null,
+      "answer": "B"
+    },
+    {
+      "chapter": 3,
+      "number": 101,
+      "stemEn": "In 'The game was postponed because of the rain', the prepositional phrase shows:",
+      "stemUr": null,
+      "optionsEn": [
+        "manner",
+        "location",
+        "cause",
+        "direction"
+      ],
+      "optionsUr": null,
+      "answer": "C"
+    },
+    {
+      "chapter": 4,
+      "number": 1,
+      "stemEn": "Hazrat Asma's (R.A) response to Abu Jehl's demand showed her:",
+      "stemUr": null,
+      "optionsEn": [
+        "fear",
+        "self-discipline",
+        "anger",
+        "indifference"
+      ],
+      "optionsUr": null,
+      "answer": "B"
+    },
+    {
+      "chapter": 4,
+      "number": 8,
+      "stemEn": "Tick Correct Spelling",
+      "stemUr": null,
+      "optionsEn": [
+        "Mountains",
+        "Mountians",
+        "Mountanes",
+        "Mauntains"
+      ],
+      "optionsUr": null,
+      "answer": "A"
+    },
+    {
+      "chapter": 4,
+      "number": 10,
+      "stemEn": "Tick Correct Spelling",
+      "stemUr": null,
+      "optionsEn": [
+        "Integrity",
+        "Integraty",
+        "Intigrity",
+        "Integritty"
+      ],
+      "optionsUr": null,
+      "answer": "A"
+    },
+    {
+      "chapter": 4,
+      "number": 46,
+      "stemEn": "Nobody ever returned empty-handed from her doorstep:",
+      "stemUr": null,
+      "optionsEn": [
+        "Satisfied",
+        "Without getting anything",
+        "Angry",
+        "Late"
+      ],
+      "optionsUr": null,
+      "answer": "B"
+    },
+    {
+      "chapter": 4,
+      "number": 59,
+      "stemEn": "Nobody ever.......... empty-handed from her doorstep.",
+      "stemUr": null,
+      "optionsEn": [
+        "return",
+        "returning",
+        "returns",
+        "returned"
+      ],
+      "optionsUr": null,
+      "answer": "D"
+    },
+    {
+      "chapter": 6,
+      "number": 14,
+      "stemEn": "Tick Correct Spelling",
+      "stemUr": null,
+      "optionsEn": [
+        "Heufound",
+        "Newfaund",
+        "Newfuond",
+        "Newfound"
+      ],
+      "optionsUr": null,
+      "answer": "D"
+    },
+    {
+      "chapter": 7,
+      "number": 12,
+      "stemEn": "Tick Correct Spelling",
+      "stemUr": null,
+      "optionsEn": [
+        "Risck",
+        "Risk",
+        "Resk",
+        "Rike"
+      ],
+      "optionsUr": null,
+      "answer": "B"
+    },
+    {
+      "chapter": 7,
+      "number": 70,
+      "stemEn": "What type of transition is used in the sentence: \"On the other hand, some people prefer coffee over tea\"?",
+      "stemUr": null,
+      "optionsEn": [
+        "Contrast",
+        "Cause and effect",
+        "Addition",
+        "Conclusion"
+      ],
+      "optionsUr": null,
+      "answer": "A"
+    },
+    {
+      "chapter": 7,
+      "number": 83,
+      "stemEn": "Identify the figure of speech in this sentence: \"Her eyes were like shining diamonds.\"",
+      "stemUr": null,
+      "optionsEn": [
+        "Simile",
+        "Metaphor",
+        "Personification",
+        "Imagery"
+      ],
+      "optionsUr": null,
+      "answer": "A"
+    },
+    {
+      "chapter": 9,
+      "number": 61,
+      "stemEn": "Every child should have the opportunity ___ a quality education.",
+      "stemUr": null,
+      "optionsEn": [
+        "receiving",
+        "to receive",
+        "receives",
+        "received"
+      ],
+      "optionsUr": null,
+      "answer": "B"
+    },
+    {
+      "chapter": 9,
+      "number": 66,
+      "stemEn": "In the quiet village of Greenfield, a decent girl with bright blue eyes ___ with her grandmother.",
+      "stemUr": null,
+      "optionsEn": [
+        "live",
+        "living",
+        "lived",
+        "to live"
+      ],
+      "optionsUr": null,
+      "answer": "C"
+    },
+    {
+      "chapter": 11,
+      "number": 49,
+      "stemEn": "(Disconcerted) I couldn't just now. I don't feel equal to it.",
+      "stemUr": null,
+      "optionsEn": [
+        "Delighted",
+        "Bored",
+        "Upset and confused",
+        "Proud"
+      ],
+      "optionsUr": null,
+      "answer": "C"
+    }
+  ]
+}
