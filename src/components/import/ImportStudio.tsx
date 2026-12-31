@@ -18,7 +18,6 @@ import {
 } from "lucide-react";
 import { matchChapter, subjectSlugFromHeader } from "@/lib/chapter-match";
 import { profileForSubject } from "@/lib/ingest/profiles";
-import { applyReviewEdit } from "@/lib/ingest/review";
 import type { IngestParseResult, IngestQuestion } from "@/lib/ingest/types";
 import type { CatalogCurriculum } from "@/lib/types";
 import "@/app/(console)/import/import.css";
@@ -398,14 +397,7 @@ export function ImportStudio() {
   async function patchRow(id: string, patch: Partial<ReviewRow>) {
     const currentRow = rows.find((row) => row.localId + row.fileId === id || row.localId === id);
     if (!currentRow) return;
-    const edited = applyReviewEdit(
-      [currentRow],
-      () => true,
-      patch,
-      [],
-      "",
-    )[0];
-    const checked = await recheckRow({ ...currentRow, ...edited, fileId: currentRow.fileId, skipped: currentRow.skipped, saved: currentRow.saved });
+    const checked = await recheckRow({ ...currentRow, ...patch, fileId: currentRow.fileId, skipped: currentRow.skipped, saved: currentRow.saved });
     setRows((prev) => prev.map((row) => (row.localId === currentRow.localId && row.fileId === currentRow.fileId ? checked : row)));
   }
 
