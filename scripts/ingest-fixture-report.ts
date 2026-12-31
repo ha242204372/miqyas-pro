@@ -55,7 +55,7 @@ function independentFailures(pdfPath: string, rows: PdfMcqRow[]) {
 
 async function main() {
   const files = walk(root);
-  console.log(["file", "parsed", "valid", "flagged", "valid_failed_independent", "chapter", "reasons"].join("\t"));
+  console.log(["file", "parsed", "valid", "flagged", "valid_failed_independent", "chapter", "reason_breakdown"].join("\t"));
   for (const file of files) {
     const buffer = readFileSync(file);
     let rows: PdfMcqRow[] = [];
@@ -88,14 +88,23 @@ async function main() {
         ? [{ id: `ch-${number}`, slug: `chapter-${number}`, nameEn: `Chapter ${number}`, sortOrder: number }]
         : [],
     });
-    const reasons = [
-      ...new Set([
-        ...invalid.flatMap((item) => item.reasons),
-        ...validFailed.map((row) => `Q${questionNumber(row)} failed independent check`),
-      ]),
-    ]
-      .slice(0, 6)
-      .join(" | ");
+    const reasonCounts = new Map<string, number>();
+    for (const item of invalid) {
+      const text = item.reasons.join(" ");
+      const bucket = /Urdu text could not be paired|Urdu stem is not paired|Urdu options are not paired/.test(text)
+        ? "UR unpaired"
+        : /independent check failed \(English/.test(text)
+          ? "EN not in region"
+          : /must be unique/.test(text)
+            ? "identical options"
+            : /incomplete|partly filled|empty/.test(text)
+              ? "incomplete"
+              : /superscript or fraction|inline expression/.test(text)
+                ? "lost math"
+                : "other";
+      reasonCounts.set(bucket, (reasonCounts.get(bucket) ?? 0) + 1);
+    }
+    const reasons = [...reasonCounts.entries()].map(([name, count]) => `${name} ${count}`).join(" | ");
     console.log(
       [
         path.relative(root, file),

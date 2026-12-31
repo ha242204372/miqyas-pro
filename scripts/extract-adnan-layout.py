@@ -219,7 +219,7 @@ def _join_math_line(items: list[dict]) -> str:
         small = span["size"] <= baseline_size * 0.88
         raised = span["y"] <= base_y - 1.0 or bool(span["flags"] & 1)
         superscript = (not span.get("fraction_part")) and small and raised and span["y"] < base_y + 1.5
-        subscript = (not superscript) and small and span["y"] >= base_y + 2.4
+        subscript = span.get("script") == "sub" or ((not superscript) and small and span["y"] >= base_y + 2.4)
         if superscript:
             pieces.append((span["x"], text.strip().translate(SUPER)))
             used.add(index)
@@ -280,6 +280,19 @@ def join_latin_math(spans: list[dict]) -> str:
             line_y = sum(item["y"] for item in line) / len(line)
             # Keep a denominator on its own line so it is not read as a subscript.
             if abs(span["y"] - line_y) <= 3.4:
+                host = line
+                break
+            # A log base sits just below and just after "log".
+            host_span = max((item for item in line if item["x1"] <= span["x"] + 1), key=lambda item: item["x1"], default=None)
+            if (
+                host_span is not None
+                and re.fullmatch(r"\d{1,2}", span["text"].strip())
+                and span["size"] <= 8.5
+                and 3.2 < span["y"] - line_y <= 8
+                and 0 <= span["x"] - host_span["x1"] <= 8
+                and host_span["text"].strip().endswith("log")
+            ):
+                span = {**span, "script": "sub"}
                 host = line
                 break
         if host is None:
@@ -571,6 +584,88 @@ def _wide_urdu_line(runs: list[dict], y0: float, y1: float) -> float | None:
     return min(wide) if wide else None
 
 
+def content_question_starts(runs: list[dict]) -> list[dict]:
+    # Maths papers paint question numbers in F17; Biology uses F16.
+    digits = [
+        run
+        for run in runs
+        if not run.get("urdu")
+        and run.get("font") in {"F16", "F17", "F18"}
+        and re.fullmatch(r"\d", run["text"].strip())
+    ]
+    starts = []
+    for side_x, other_min in ((46, 700),):
+        pass
+    left = [run for run in digits if run["x"] < 46]
+    right = [run for run in digits if run["x"] > 700]
+    def groups(items: list[dict]) -> list[tuple[int, float]]:
+        items = sorted(items, key=lambda run: (run["y"], run["x"]))
+        found = []
+        index = 0
+        while index < len(items):
+            group = [items[index]]
+            cursor = index + 1
+            while cursor < len(items) and abs(items[cursor]["y"] - group[0]["y"]) < 2 and items[cursor]["x"] - group[-1]["x"] < 16:
+                group.append(items[cursor])
+                cursor += 1
+            label = "".join(run["text"].strip() for run in group)
+            if label.isdigit():
+                found.append((int(label), group[0]["y"]))
+            index = cursor
+        return found
+    right_map = {}
+    for number, y in groups(right):
+        right_map.setdefault(number, y)
+    for number, y in groups(left):
+        other = right_map.get(number)
+        if other is not None and abs(other - y) <= 4:
+            starts.append({"n": number, "y": y})
+    starts.sort(key=lambda item: item["y"])
+    return starts
+
+
+def pair_urdu_from_content(runs: list[dict], start: dict, next_y: float | None) -> dict:
+    """Pair Urdu in the PDF content-stream coordinates, the same band Biology uses."""
+    urdu_runs = [run for run in runs if run.get("urdu")]
+    latin_runs = [run for run in runs if not run.get("urdu")]
+    y0 = start["y"] - 4
+    y1 = (next_y - 2) if next_y is not None else start["y"] + 78
+    band_latin = [run for run in latin_runs if y0 <= run["y"] < y1]
+    letter_runs = [
+        run
+        for run in band_latin
+        if run["text"] in LETTERS and run["font"] in {"F16", "F17", "F18"} and run["y"] > start["y"] + 6
+    ]
+    if len(letter_runs) < 4:
+        return {"status": "unpaired", "stem": "", "options": ["", "", "", ""]}
+    letter_y = min(run["y"] for run in letter_runs)
+    bounds = BIO.column_bounds(letter_runs)
+    option_top = letter_y
+    stem_runs = [
+        run
+        for run in urdu_runs
+        if start["y"] - 8 <= run["y"] < option_top - 1 and run["x"] > 280
+    ]
+    stem = sanitize_text(BIO.join_urdu_lines(stem_runs))
+    stem = URDU_HEADER_RE.sub("", stem).strip()
+    options = ["", "", "", ""]
+    option_bottom = min((next_y + 12) if next_y is not None else letter_y + 38, letter_y + 38)
+    for index, col in enumerate(bounds):
+        chosen = [
+            run
+            for run in urdu_runs
+            if letter_y + 1 <= run["y"] <= option_bottom
+            and BIO.in_column(run, col)
+            and not (next_y is not None and run["x"] > 390 and run["y"] >= next_y - 2)
+        ]
+        options[index] = sanitize_text(BIO.join_urdu_option(chosen)) if chosen else ""
+    if not stem:
+        return {"status": "unpaired", "stem": "", "options": ["", "", "", ""]}
+    if any(options) and any(not value for value in options):
+        return {"status": "unpaired", "stem": "", "options": ["", "", "", ""]}
+    return {"status": "ok", "stem": stem, "options": options}
+
+
 def pair_urdu_row(
     runs: list[dict],
     left: dict,
@@ -638,11 +733,16 @@ def extract_layout_pdf(pdf: Path) -> dict:
     pages_urdu: list[list[dict]] = []
     page_rights: list[dict[int, dict]] = []
     page_dict_urdu: list[list[dict]] = []
+    page_runs: list[list[dict]] = []
+    page_starts: list[list[dict]] = []
     for page_index, page in enumerate(doc):
         spans = page_spans(page)
         pages_spans.append(spans)
         pages_urdu.append(urdu_runs_for_page(doc, page, maps)[0])
         page_dict_urdu.append(dict_urdu_spans(page))
+        runs = BIO.extract_runs(doc, page, maps)
+        page_runs.append(runs)
+        page_starts.append(content_question_starts(runs))
         left_map, right_map = question_number_anchors(spans, page.rect.height)
         page_rights.append(right_map)
         for anchor in left_map.values():
@@ -711,34 +811,27 @@ def extract_layout_pdf(pdf: Path) -> dict:
         stem_ur = ""
         paired_options_ur = ["", "", "", ""]
         if page_has_urdu:
-            prev_same = next((item for item in reversed(ordered[:index]) if item["page"] == page_index), None)
-            next_letters = option_letters(spans, next_same["y"] - 3, y1 + 40) if next_same else []
-            prev_letters = option_letters(spans, prev_same["y"] - 3, anchor["y"] - 1) if prev_same else []
-            paired = pair_urdu_row(
-                urdu,
-                anchor,
-                right_anchor,
-                letter_y,
-                min((span["y"] for span in prev_letters), default=None),
-                min((span["y"] for span in next_letters), default=None),
-                next_same["y"] if next_same else None,
-                bounds,
-                letters,
-            )
+            starts = page_starts[page_index]
+            start = next((item for item in starts if item["n"] == anchor["n"]), None)
+            next_start = None
+            if start is not None:
+                later = [item for item in starts if item["y"] > start["y"] + 2]
+                next_start = min(later, key=lambda item: item["y"]) if later else None
+            if start is None or right_anchor is None or abs(right_anchor["y"] - anchor["y"]) > 4:
+                paired = {"status": "unpaired", "stem": "", "options": ["", "", "", ""]}
+            else:
+                paired = pair_urdu_from_content(page_runs[page_index], start, next_start["y"] if next_start else None)
+                # Options can continue on the next page before that page's first question.
+                if paired["status"] != "ok" and page_index + 1 < len(page_runs) and not any(paired["options"]):
+                    follow = page_runs[page_index + 1]
+                    follow_starts = page_starts[page_index + 1]
+                    follow_limit = follow_starts[0]["y"] - 2 if follow_starts else 180
+                    carried = [run for run in follow if run["y"] < follow_limit]
+                    if start is not None and carried:
+                        paired = pair_urdu_from_content([*page_runs[page_index], *carried], start, follow_limit)
             urdu_pairing = paired["status"]
             stem_ur = paired["stem"]
             paired_options_ur = paired["options"]
-            prev_anchor = next((item for item in reversed(ordered[:index]) if item["page"] == page_index), None)
-            if urdu_pairing == "ok" and not urdu_matches_dict(
-                page_dict_urdu[page_index],
-                stem_ur,
-                anchor["y"],
-                y1,
-                prev_anchor["y"] if prev_anchor else None,
-            ):
-                urdu_pairing = "unpaired"
-                stem_ur = ""
-                paired_options_ur = ["", "", "", ""]
 
         options_en = ["", "", "", ""]
         options_ur = paired_options_ur
@@ -755,11 +848,9 @@ def extract_layout_pdf(pdf: Path) -> dict:
             options_en[option_index] = join_latin_math(option_spans)
 
         # English-only papers have no Urdu. Drop copied Latin from the Urdu slots.
-        if not any(is_arabic(value) for value in [stem_ur, *options_ur]):
+        if urdu_pairing != "ok" and not any(is_arabic(value) for value in [stem_ur, *options_ur]):
             stem_ur = ""
             options_ur = ["", "", "", ""]
-            if page_has_urdu and urdu_pairing == "ok":
-                urdu_pairing = "unpaired"
         # A partial Urdu option set is usually a leaked stem. Drop the Urdu side.
         if any(options_ur) and (any(not value for value in options_ur) or len(set(options_ur)) < 4):
             stem_ur = ""
