@@ -1,4 +1,5 @@
 import { reevaluateQuestions } from "@/lib/ingest/parse";
+import type { BankDuplicateRow, IngestSourceContext } from "@/lib/ingest-source-tag";
 import type { IngestQuestion } from "@/lib/ingest/types";
 
 export type ReviewEdit<T extends IngestQuestion = IngestQuestion> = Partial<T>;
@@ -7,13 +8,14 @@ export function applyReviewEdit<T extends IngestQuestion>(
   rows: T[],
   match: (row: T) => boolean,
   patch: ReviewEdit<T>,
-  existing: { id: string; chapterId: string; stemEn: string; stemUr: string | null }[] = [],
+  existing: BankDuplicateRow[] = [],
   chapterId = "",
+  source: IngestSourceContext | null = null,
 ): T[] {
   return rows.map((row) => {
     if (!match(row)) return row;
     const edited = { ...row, ...patch, extractorReasons: [] };
-    const [next] = reevaluateQuestions([edited], existing, chapterId, { contentOnly: true });
+    const [next] = reevaluateQuestions([edited], existing, chapterId, { contentOnly: true, source });
     return {
       ...row,
       ...next,

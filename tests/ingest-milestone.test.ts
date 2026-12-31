@@ -50,9 +50,25 @@ describe("PTB ingest metadata", () => {
     assert.deepEqual(meta.syllabusTags, [
       "ptb-alp-2026",
       "ptb-pairing-2026",
-      "adnan-mathematics9",
-      "adnan-mathematics9-ch5",
+      "adnan-maths9",
+      "adnan-maths9-ch5",
     ]);
+  });
+
+  it("uses the Chemistry-Tech seed prefix instead of the subject slug", () => {
+    const meta = ingestBankMetadata({
+      curriculumSlug: "ptb",
+      subjectSlug: "chemistry-tech",
+      gradeSlug: "9",
+      chapterNumber: 2,
+    });
+    assert.deepEqual(meta.syllabusTags, [
+      "ptb-alp-2026",
+      "ptb-pairing-2026",
+      "adnan-chemtech9",
+      "adnan-chemtech9-ch2",
+    ]);
+    assert.equal(meta.sourcePrefix, "adnan-chemtech9");
   });
 
   it("keeps the board tag overridable and does not rewrite other boards", () => {

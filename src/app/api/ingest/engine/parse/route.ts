@@ -1,8 +1,10 @@
 import { error, json, withUser } from "@/lib/http";
 import { readCachedParse } from "@/lib/ingest/cache";
 import { publicIngestError } from "@/lib/ingest/errors";
+import { loadIngestSourceContext } from "@/lib/ingest-catalog";
 import { parseIngestPdf } from "@/lib/ingest/parse";
 import { findSubjectDuplicates } from "@/lib/pdf-mcq-duplicates";
+import type { BankDuplicateRow } from "@/lib/ingest-source-tag";
 import { validatePdfUpload } from "@/lib/pdf-mcq";
 
 export const runtime = "nodejs";
@@ -42,7 +44,7 @@ export async function POST(request: Request) {
   const skipCache = String(form.get("skipCache") ?? "") === "1";
   const stream = (request.headers.get("accept") ?? "").includes("application/x-ndjson");
 
-  let existing: { id: string; chapterId: string; stemEn: string; stemUr: string | null }[] = [];
+  let existing: BankDuplicateRow[] = [];
   if (subjectId) {
     try {
       existing = await findSubjectDuplicates(subjectId);
@@ -50,6 +52,7 @@ export async function POST(request: Request) {
       existing = [];
     }
   }
+  const source = chapterId ? await loadIngestSourceContext(chapterId, profile) : null;
 
   try {
     if (!stream) {
@@ -60,6 +63,7 @@ export async function POST(request: Request) {
         skipCache,
         existing,
         chapterId,
+        source,
       });
       return json(result);
     }
@@ -76,6 +80,7 @@ export async function POST(request: Request) {
             skipCache,
             existing,
             chapterId,
+            source,
             onProgress: (event) => send(event),
           });
           send({ type: "result", result });

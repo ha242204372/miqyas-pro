@@ -48,7 +48,17 @@ export async function POST(request: Request) {
     if (!rows.length) return error(`${fileName}: add at least one MCQ row before saving.`);
     const node = await resolveCatalogNode({ curriculumId, gradeId, subjectId, chapterId });
     if (!node) return error(`${fileName}: the selected chapter does not belong to that curriculum, class, and subject.`);
-    const { prepared, rowErrors } = await prepareMcqSave(subjectId, chapterId, rows);
+    const meta = ingestBankMetadata({
+      curriculumSlug: node.curriculumSlug,
+      subjectSlug: node.subjectSlug,
+      gradeSlug: node.gradeSlug,
+      chapterNumber: node.chapterNumber,
+      boardTag: parsed.data.boardTag,
+    });
+    const { prepared, rowErrors } = await prepareMcqSave(subjectId, chapterId, rows, {
+      prefix: meta.sourcePrefix,
+      chapterNumber: meta.chapterNumber,
+    });
     const invalid = new Set(rowErrors.map((item) => item.localId));
     for (const item of rowErrors) {
       failedRows.push({ fileName, localId: item.localId, error: Object.values(item.errors)[0] || "This question still needs a fix." });
@@ -84,6 +94,7 @@ export async function POST(request: Request) {
           chapterId: file.chapterId,
           prepared: file.prepared,
           ...meta,
+          meta,
         });
         perFile.push({ fileName: file.fileName, ...counts });
         total.inserted += counts.inserted;

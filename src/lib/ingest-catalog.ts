@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { chapters, curricula, grades, subjects } from "@/db/schema";
+import { seedTagPrefixForProfile, seedTagPrefixForSubject } from "@/lib/ingest-source-tag";
 
 export async function resolveCatalogNode(input: {
   curriculumId: string;
@@ -36,6 +37,34 @@ export async function resolveCatalogNode(input: {
     return null;
   }
   return node;
+}
+
+export async function loadIngestSourceContext(chapterId: string, profile?: string | null) {
+  if (!chapterId) {
+    return { prefix: null as string | null, chapterNumber: 0 };
+  }
+  const node = (
+    await db
+      .select({
+        curriculumSlug: curricula.slug,
+        gradeSlug: grades.slug,
+        subjectSlug: subjects.slug,
+        chapterNumber: chapters.sortOrder,
+      })
+      .from(chapters)
+      .innerJoin(subjects, eq(chapters.subjectId, subjects.id))
+      .innerJoin(grades, eq(subjects.gradeId, grades.id))
+      .innerJoin(curricula, eq(grades.curriculumId, curricula.id))
+      .where(eq(chapters.id, chapterId))
+      .limit(1)
+  )[0];
+  if (!node || node.curriculumSlug !== "ptb" || node.gradeSlug !== "9") {
+    return { prefix: null as string | null, chapterNumber: node?.chapterNumber ?? 0 };
+  }
+  return {
+    prefix: seedTagPrefixForSubject(node.subjectSlug) ?? seedTagPrefixForProfile(profile),
+    chapterNumber: node.chapterNumber,
+  };
 }
 
 export function headerTextFromExtracted(text: string, limit = 40) {

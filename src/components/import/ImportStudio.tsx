@@ -466,6 +466,7 @@ export function ImportStudio() {
               .filter((row) => row.bucket === "ready" || (row.bucket === "already_in_bank" && row.duplicateAction === "update"))
               .map((row) => ({
                 localId: row.localId,
+                number: row.number,
                 stemEn: row.stemEn,
                 stemUr: row.stemUr,
                 optionsEn: row.optionsEn,

@@ -1,9 +1,15 @@
-import { and, eq } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { questionAnswers, questions } from "@/db/schema";
 import { questionTypeId } from "@/lib/catalog-refs";
 import { contentGateReasons, normalizeContentRow } from "@/lib/ingest/content-validate";
-import { findSubjectDuplicates, matchDuplicate } from "@/lib/pdf-mcq-duplicates";
+import { ingestRowSyllabusTags, type IngestBankMeta } from "@/lib/ingest-bank-meta";
+import {
+  matchBankDuplicate,
+  questionNumberFromSaveRow,
+  type IngestSourceContext,
+} from "@/lib/ingest-source-tag";
+import { findSubjectDuplicates } from "@/lib/pdf-mcq-duplicates";
 import {
   OPTION_LETTERS,
   stripInvisible,
@@ -13,6 +19,7 @@ import {
 
 export type McqSaveRow = {
   localId?: string;
+  number?: number;
   stemEn?: string;
   stemUr?: string;
   optionsEn?: string[];
@@ -34,11 +41,17 @@ function cleaned(value: string) {
 
 type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
 
-export async function prepareMcqSave(subjectId: string, chapterId: string, rows: McqSaveRow[]) {
+export async function prepareMcqSave(
+  subjectId: string,
+  chapterId: string,
+  rows: McqSaveRow[],
+  source: IngestSourceContext | null = null,
+) {
   const existing = await findSubjectDuplicates(subjectId);
   const rowErrors: { index: number; localId: string; errors: Record<string, string> }[] = [];
   const prepared = rows.map((row, index) => {
     const localId = String(row.localId ?? `row-${index + 1}`);
+    const number = questionNumberFromSaveRow(row);
     const normalized = normalizeContentRow({
       stemEn: row.stemEn,
       stemUr: row.stemUr,
@@ -55,11 +68,13 @@ export async function prepareMcqSave(subjectId: string, chapterId: string, rows:
       difficulty: row.difficulty ?? "medium",
       marks: Number(row.marks ?? 1),
       smartSyllabus: cleaned(String(row.smartSyllabus ?? "")),
+      number,
     };
-    const duplicateMatch = matchDuplicate(
-      { stemEn: draft.stemEn || draft.stemUr, stemUr: draft.stemUr },
+    const duplicateMatch = matchBankDuplicate(
+      { stemEn: draft.stemEn || draft.stemUr, stemUr: draft.stemUr, number },
       existing,
       chapterId,
+      source,
     );
     const duplicateAction: DuplicateAction = row.duplicateAction === "update" ? "update" : "skip";
     if (duplicateMatch && duplicateAction === "skip") {
@@ -96,6 +111,7 @@ export async function writeMcqRows(
     boardTag?: string;
     isCustom?: boolean;
     syllabusTags?: string[];
+    meta?: IngestBankMeta;
   },
 ): Promise<SaveCounts> {
   const typeId = await questionTypeId("mcq");
@@ -131,7 +147,9 @@ export async function writeMcqRows(
       correctOptionIndex: index,
       answerKeyEn,
       answerKeyUr,
-      syllabusTags: input.syllabusTags ?? [row.draft.smartSyllabus],
+      syllabusTags: input.meta
+        ? ingestRowSyllabusTags(input.meta, row.draft.number)
+        : (input.syllabusTags ?? [row.draft.smartSyllabus]),
       smartSyllabusStatus: "included" as const,
       boardTag: input.boardTag ?? "PDF-MCQ",
       isCustom: input.isCustom ?? true,
@@ -140,7 +158,7 @@ export async function writeMcqRows(
     if (row.duplicateAction === "update" && row.duplicateMatch) {
       const current = (
         await tx
-          .select({ id: questions.id, chapterId: questions.chapterId })
+          .select({ id: questions.id, chapterId: questions.chapterId, syllabusTags: questions.syllabusTags })
           .from(questions)
           .where(eq(questions.id, row.duplicateMatch.id))
           .limit(1)
@@ -158,6 +176,7 @@ export async function writeMcqRows(
           correctOptionIndex: values.correctOptionIndex,
           answerKeyEn: values.answerKeyEn,
           answerKeyUr: values.answerKeyUr,
+          syllabusTags: [...new Set([...(current.syllabusTags ?? []), ...values.syllabusTags])],
         })
         .where(eq(questions.id, current.id));
       const answer = (
@@ -184,13 +203,15 @@ export async function writeMcqRows(
       continue;
     }
 
-    const clash = (
-      await tx
-        .select({ id: questions.id })
-        .from(questions)
-        .where(and(eq(questions.chapterId, input.chapterId), eq(questions.stemEn, row.draft.stemEn || row.draft.stemUr)))
-        .limit(1)
-    )[0];
+    const stemEn = row.draft.stemEn || row.draft.stemUr;
+    const sourceTag = values.syllabusTags.find((tag) => /-q\d+$/.test(tag));
+    const chapterRows = await tx
+      .select({ id: questions.id, stemEn: questions.stemEn, syllabusTags: questions.syllabusTags })
+      .from(questions)
+      .where(eq(questions.chapterId, input.chapterId));
+    const clash = chapterRows.find(
+      (item) => item.stemEn === stemEn || Boolean(sourceTag && (item.syllabusTags ?? []).includes(sourceTag)),
+    );
     if (clash) {
       skipped += 1;
       continue;

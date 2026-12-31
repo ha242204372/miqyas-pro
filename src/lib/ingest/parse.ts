@@ -1,7 +1,7 @@
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { matchDuplicate } from "@/lib/pdf-mcq";
+import { matchBankDuplicate, type BankDuplicateRow, type IngestSourceContext } from "@/lib/ingest-source-tag";
 import { repairQuestionUrdu } from "@/lib/ingest/bidi-repair";
 import { fileHash, readCachedParse, writeCachedParse } from "@/lib/ingest/cache";
 import { confidenceFromReasons, isReadyScore } from "@/lib/ingest/confidence";
@@ -49,8 +49,9 @@ export function summarize(questions: IngestQuestion[]): IngestSummary {
 export function evaluateQuestion(
   raw: RawExtractQuestion,
   index: number,
-  existing: { id: string; chapterId: string; stemEn: string; stemUr: string | null }[] = [],
+  existing: BankDuplicateRow[] = [],
   chapterId = "",
+  source: IngestSourceContext | null = null,
 ): IngestQuestion {
   const repaired = repairQuestionUrdu({
     stemEn: String(raw.stemEn ?? "").trim(),
@@ -72,7 +73,12 @@ export function evaluateQuestion(
   const reasons = runRowGates(draft);
   const confidence = confidenceFromReasons(reasons);
   const duplicateMatch: IngestDuplicateMatch | null = existing.length
-    ? matchDuplicate({ stemEn: repaired.stemEn, stemUr: repaired.stemUr }, existing, chapterId)
+    ? matchBankDuplicate(
+        { stemEn: repaired.stemEn, stemUr: repaired.stemUr, number: Number(raw.number || index + 1) },
+        existing,
+        chapterId,
+        source,
+      )
     : null;
   const ready = isReadyScore(confidence, reasons);
   const bucket = duplicateMatch ? "already_in_bank" : ready ? "ready" : "needs_fix";
@@ -103,9 +109,9 @@ export function evaluateQuestion(
 
 export function reevaluateQuestions(
   questions: IngestQuestion[],
-  existing: { id: string; chapterId: string; stemEn: string; stemUr: string | null }[] = [],
+  existing: BankDuplicateRow[] = [],
   chapterId = "",
-  options: { contentOnly?: boolean } = {},
+  options: { contentOnly?: boolean; source?: IngestSourceContext | null } = {},
 ) {
   return questions.map((row, index) => {
     const contentOnly = Boolean(options.contentOnly);
@@ -126,6 +132,7 @@ export function reevaluateQuestions(
       index,
       existing,
       chapterId,
+      options.source ?? null,
     );
     const duplicateMatch =
       next.duplicateMatch ??
@@ -186,8 +193,9 @@ export type ParsePdfInput = {
   profile?: string | null;
   skipCache?: boolean;
   renderCrops?: boolean;
-  existing?: { id: string; chapterId: string; stemEn: string; stemUr: string | null }[];
+  existing?: BankDuplicateRow[];
   chapterId?: string;
+  source?: IngestSourceContext | null;
   onProgress?: (event: Record<string, unknown>) => void;
 };
 
@@ -232,7 +240,7 @@ export async function parseIngestPdf(input: ParsePdfInput): Promise<IngestParseR
     const cached = readCachedParse(hash, profile);
     if (cached) {
       const questions = input.existing?.length
-        ? reevaluateQuestions(cached.questions, input.existing, input.chapterId ?? "")
+        ? reevaluateQuestions(cached.questions, input.existing, input.chapterId ?? "", { source: input.source ?? null })
         : cached.questions;
       if (input.renderCrops !== false && questions.some((row) => row.bbox && !row.cropUrl)) {
         const dir = mkdtempSync(join(tmpdir(), "miqyas-ingest-crop-"));
@@ -259,7 +267,7 @@ export async function parseIngestPdf(input: ParsePdfInput): Promise<IngestParseR
     const { parsed, events } = extractRaw(pdfPath, profile, Boolean(input.onProgress));
     for (const event of events) input.onProgress?.(event);
     const questions = (parsed.questions ?? []).map((row, index) =>
-      evaluateQuestion(row, index, input.existing ?? [], input.chapterId ?? ""),
+      evaluateQuestion(row, index, input.existing ?? [], input.chapterId ?? "", input.source ?? null),
     );
     const result: IngestParseResult = {
       saved: false,

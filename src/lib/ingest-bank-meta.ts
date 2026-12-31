@@ -1,7 +1,11 @@
+import { seedTagPrefixForSubject, sourceSyllabusTags } from "@/lib/ingest-source-tag";
+
 export type IngestBankMeta = {
   boardTag: string;
   isCustom: boolean;
   syllabusTags: string[];
+  sourcePrefix: string | null;
+  chapterNumber: number;
 };
 
 const BOARD_BY_CURRICULUM: Record<string, string> = {
@@ -28,23 +32,32 @@ export function ingestBankMetadata(input: {
 }): IngestBankMeta {
   const boardTag = boardTagForCurriculum(input.curriculumSlug, input.boardTag);
   const ptbClass9 = input.curriculumSlug === "ptb" && input.gradeSlug === "9";
+  const chapter = Number.isInteger(input.chapterNumber) && input.chapterNumber > 0 ? input.chapterNumber : 0;
   if (!ptbClass9) {
     return {
       boardTag,
       isCustom: true,
       syllabusTags: [input.smartSyllabus?.trim() || "ptb-alp-2026"],
+      sourcePrefix: null,
+      chapterNumber: chapter,
     };
   }
-  const subjectTag = `adnan-${input.subjectSlug}${input.gradeSlug}`;
-  const chapter = Number.isInteger(input.chapterNumber) && input.chapterNumber > 0 ? input.chapterNumber : 0;
+  const sourcePrefix = seedTagPrefixForSubject(input.subjectSlug);
+  const subjectTag = sourcePrefix ?? `adnan-${input.subjectSlug}${input.gradeSlug}`;
   return {
     boardTag,
     isCustom: false,
     syllabusTags: [
       "ptb-alp-2026",
       "ptb-pairing-2026",
-      subjectTag,
-      ...(chapter ? [`${subjectTag}-ch${chapter}`] : []),
+      ...sourceSyllabusTags(subjectTag, chapter),
     ],
+    sourcePrefix,
+    chapterNumber: chapter,
   };
+}
+
+export function ingestRowSyllabusTags(meta: IngestBankMeta, questionNumber: number) {
+  if (!meta.sourcePrefix || meta.chapterNumber <= 0 || questionNumber <= 0) return meta.syllabusTags;
+  return [...new Set([...meta.syllabusTags, ...sourceSyllabusTags(meta.sourcePrefix, meta.chapterNumber, questionNumber)])];
 }

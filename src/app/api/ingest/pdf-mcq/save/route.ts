@@ -35,21 +35,24 @@ export async function POST(request: Request) {
     return error("The selected chapter does not belong to that curriculum, class, and subject.");
   }
 
-  const { prepared, rowErrors } = await prepareMcqSave(subjectId, chapterId, rows);
+  const meta = ingestBankMetadata({
+    curriculumSlug: node.curriculumSlug,
+    subjectSlug: node.subjectSlug,
+    gradeSlug: node.gradeSlug,
+    chapterNumber: node.chapterNumber,
+    boardTag: body.boardTag,
+  });
+  const { prepared, rowErrors } = await prepareMcqSave(subjectId, chapterId, rows, {
+    prefix: meta.sourcePrefix,
+    chapterNumber: meta.chapterNumber,
+  });
   if (rowErrors.length) {
     return json({ error: "Fix or delete every invalid row before saving.", rowErrors }, 400);
   }
 
   try {
-    const meta = ingestBankMetadata({
-      curriculumSlug: node.curriculumSlug,
-      subjectSlug: node.subjectSlug,
-      gradeSlug: node.gradeSlug,
-      chapterNumber: node.chapterNumber,
-      boardTag: body.boardTag,
-    });
     const counts = await db.transaction(async (tx) =>
-      writeMcqRows(tx, { curriculumId, chapterId, prepared, ...meta }),
+      writeMcqRows(tx, { curriculumId, chapterId, prepared, ...meta, meta }),
     );
     return json(counts);
   } catch (err) {

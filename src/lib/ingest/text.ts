@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { evaluateQuestion, summarize } from "@/lib/ingest/parse";
 import { isProfileId, profileForSubject } from "@/lib/ingest/profiles";
 import type { IngestDetect, IngestParseResult, IngestProfileId } from "@/lib/ingest/types";
+import type { BankDuplicateRow, IngestSourceContext } from "@/lib/ingest-source-tag";
 import { parseMcqText } from "@/lib/pdf-mcq";
 
 function textDetect(profile: IngestProfileId): IngestDetect {
@@ -28,8 +29,9 @@ export function parseIngestText(input: {
   fileName?: string;
   profile?: string | null;
   subjectSlug?: string | null;
-  existing?: { id: string; chapterId: string; stemEn: string; stemUr: string | null }[];
+  existing?: BankDuplicateRow[];
   chapterId?: string;
+  source?: IngestSourceContext | null;
 }): IngestParseResult {
   const profile: IngestProfileId =
     (isProfileId(input.profile) ? input.profile : null) ?? profileForSubject(input.subjectSlug) ?? "maths";
@@ -51,6 +53,7 @@ export function parseIngestText(input: {
       index,
       input.existing ?? [],
       input.chapterId ?? "",
+      input.source ?? null,
     );
   });
   return {

@@ -103,6 +103,50 @@ describe("shared Urdu bidi repair", () => {
   });
 });
 
+describe("source fingerprint buckets", () => {
+  it("maps each ingest profile onto the seed tag prefix", async () => {
+    const { PROFILE_SEED_TAG_PREFIX, seedTagPrefixForSubject, sourceQuestionTag } = await import(
+      "../src/lib/ingest-source-tag"
+    );
+    assert.equal(PROFILE_SEED_TAG_PREFIX["chemistry-tech-urdu"], "adnan-chemtech9");
+    assert.equal(seedTagPrefixForSubject("chemistry-tech"), "adnan-chemtech9");
+    assert.equal(seedTagPrefixForSubject("mathematics"), "adnan-maths9");
+    assert.equal(seedTagPrefixForSubject("biology"), "adnan-bio9");
+    assert.equal(seedTagPrefixForSubject("general-science"), "adnan-gensci9");
+    assert.equal(sourceQuestionTag("adnan-chemtech9", 2, 42), "adnan-chemtech9-ch2-q42");
+  });
+
+  it("marks a row Already in bank when the chapter source tag exists even if the stem changed", () => {
+    const row = evaluateQuestion(
+      {
+        number: 42,
+        stemEn: "",
+        stemUr: "تیسرے شیل 3( = n ) میں سب شیلز ہوتے ہیں:",
+        optionsEn: ["", "", "", ""],
+        optionsUr: ["s", "p", "s, p and d", "d"],
+        answer: "C",
+        page: 1,
+        valid: false,
+        reasons: ["symbol lost"],
+      },
+      41,
+      [
+        {
+          id: "saved-q42",
+          chapterId: "ch-2",
+          stemEn: "تیسرے شیل (n = 3) میں سب شیلز ہوتے ہیں:",
+          stemUr: "تیسرے شیل (n = 3) میں سب شیلز ہوتے ہیں:",
+          syllabusTags: ["adnan-chemtech9", "adnan-chemtech9-ch2", "adnan-chemtech9-ch2-q42"],
+        },
+      ],
+      "ch-2",
+      { prefix: "adnan-chemtech9", chapterNumber: 2 },
+    );
+    assert.equal(row.bucket, "already_in_bank");
+    assert.equal(row.duplicateMatch?.id, "saved-q42");
+  });
+});
+
 describe("evaluateQuestion buckets", () => {
   it("never marks a parse as saved and scores a clean row Ready", () => {
     const row = evaluateQuestion(
