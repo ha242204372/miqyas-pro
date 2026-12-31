@@ -144,6 +144,10 @@ def _formula_token(text: str) -> bool:
 
 _SUP = str.maketrans("0123456789+−-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻")
 _SUB = str.maketrans("0123456789+−-", "₀₁₂₃₄₅₆₇₈₉₊₋₋")
+_SUP_LETTER = str.maketrans(
+    "abcdefghijklmnoprstuvwxyz",
+    "ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ",
+)
 _MATH_BIT = re.compile(r"[\d√πθa-zA-Z+\-−]")
 
 
@@ -198,6 +202,52 @@ def _join_line(spans: list[dict]) -> str:
         if host:
             used.add(index)
             host["text"] = token.translate(_SUP) + host["text"].lstrip()
+
+    # A lowered digit beside a letter is a subscript, even when a denominator sits farther below.
+    for index, span in enumerate(items):
+        if index in used or span["size"] > 6.6:
+            continue
+        token = span["text"].strip()
+        if not re.fullmatch(r"\d+", token):
+            continue
+        host = next(
+            (
+                other
+                for other in items
+                if other is not span
+                and re.search(r"[A-Za-zα-ω]", other["text"])
+                and 1.4 <= span["y"] - other["y"] <= 5.4
+                and -0.8 <= span["x"] - other["x1"] <= 4.4
+            ),
+            None,
+        )
+        if host:
+            host["text"] = host["text"].rstrip() + token.translate(_SUB)
+            used.add(index)
+
+    # A small letter sitting on the shoulder of a base is a power, as in cᵃ = b.
+    for index, span in enumerate(items):
+        if index in used or span["size"] > 8.4:
+            continue
+        token = span["text"].strip()
+        if not re.fullmatch(r"[A-Za-z]", token):
+            continue
+        host = next(
+            (
+                other
+                for other in items
+                if other is not span
+                and re.search(r"[A-Za-z0-9]$", other["text"].strip())
+                and other["size"] >= 9
+                and -0.8 <= span["x"] - other["x1"] <= 3.8
+                and -2.6 <= span["y"] - other["y"] <= 0.5
+            ),
+            None,
+        )
+        if host:
+            pretty = token.translate(_SUP_LETTER)
+            host["text"] = host["text"].rstrip() + (pretty if pretty != token else "^" + token)
+            used.add(index)
 
     # Claim scripts before fractions so a log base is not read as a denominator.
     script_ids: set[int] = set()
@@ -373,6 +423,7 @@ def _join_line(spans: list[dict]) -> str:
                 if ("/" in piece[2] or piece[2].startswith("("))
                 and span["x"] >= piece[0] - 1
                 and span["x"] <= piece[0] + 36
+                and span["y"] <= piece[1] + 1.6
             ),
             None,
         )
@@ -478,15 +529,36 @@ def _first_bands(pdf: Path) -> list[dict]:
 
 def _option_spans(pdf: Path, number: int, index: int) -> list[dict]:
     spans = _question_spans(pdf, number)
-    letters = [span for span in spans if span["text"].strip() in LETTERS and span["size"] >= 8]
-    if len(letters) < 4:
+    letters = [
+        span
+        for span in spans
+        if span["text"].strip() in LETTERS
+        and 8 <= span["size"] <= 10.6
+        and span["x"] < 520
+        and "Jameel" not in span.get("font", "")
+    ]
+    by_letter = {}
+    for span in sorted(letters, key=lambda item: (item["y"], item["x"])):
+        token = span["text"].strip()
+        if token not in by_letter:
+            by_letter[token] = span
+    if len(by_letter) < 4:
         return []
-    ordered = sorted(letters, key=lambda span: span["x"])[:4]
+    ordered = [by_letter[token] for token in LETTERS]
     letter = ordered[index]
+    row = [span for span in ordered if abs(span["y"] - letter["y"]) <= 6]
+    row.sort(key=lambda span: span["x"])
+    position = row.index(letter)
     x0 = letter["x"]
-    x1 = ordered[index + 1]["x"] - 2 if index + 1 < len(ordered) else 590
-    letter_y = min(span["y"] for span in ordered)
-    return [span for span in spans if x0 <= span["x"] < x1 and span["y"] >= letter_y - 2]
+    x1 = row[position + 1]["x"] - 2 if position + 1 < len(row) else 590
+    return [
+        span
+        for span in spans
+        if x0 <= span["x"] < x1
+        and letter["y"] - 12 <= span["y"] <= letter["y"] + 7
+        and span["text"].strip() not in LETTERS
+        and not re.search(r"[\u0600-\u06FF]", span["text"])
+    ]
 
 
 def rebuild_formulas(pdf: Path) -> dict[int, dict]:
@@ -604,7 +676,8 @@ def stacked_fractions(spans: list[dict]) -> list[tuple[str, str]]:
             for other in ordered
             if other is not span
             and 4.0 <= other["y"] - span["y"] <= 14.0
-            and abs(((other["x"] + other["x1"]) / 2) - ((span["x"] + span["x1"]) / 2)) <= 8
+            and other["x"] <= span["x1"] + 0.8
+            and abs(((other["x"] + other["x1"]) / 2) - ((span["x"] + span["x1"]) / 2)) <= 5
             and re.fullmatch(r"[\d√×xX+\-−().]+", other["text"].strip())
         ]
         if not below:
@@ -630,6 +703,9 @@ def repair_stacked(text: str, pairs: list[tuple[str, str]]) -> str:
             numerator.translate(super_map) + denominator.translate(sub_map),
             compact,
         ]
+        subscripted = numerator + denominator.translate(sub_map)
+        if subscripted in text or (numerator + denominator) in text and denominator.translate(sub_map) in text:
+            continue
         for candidate in candidates:
             if candidate and candidate in text:
                 text = text.replace(candidate, fraction, 1)
@@ -697,6 +773,289 @@ def _formula_only(text: str) -> bool:
     return bool(re.search(r"\d", text)) and not re.search(r"[A-Za-z]{3,}|[\u0600-\u06FF]", text)
 
 
+def close_radical_scope(text: str) -> str:
+    """Keep a radical bar over a following sum, as in √(a² + b²)."""
+    value = text or ""
+
+    def _wrap(match: re.Match) -> str:
+        body = match.group(1).strip()
+        if body.startswith("(") or not re.search(r"[+\-−]", body):
+            return match.group(0)
+        return f"√({body})"
+
+    return re.sub(r"√\s*([A-Za-z0-9²³¹⁰⁴⁵⁶⁷⁸⁹α-ω+\-−\s]{2,40}?)(?=\s*(?:$|[,.?:=]|then|is|ہے|ہو))", _wrap, value)
+
+
+def repair_urdu_side(urdu: str, english: str) -> str:
+    """Restore Urdu formulas, minus signs, and letters the mixed line reversed or dropped."""
+    text = urdu or ""
+    english = english or ""
+    if not text:
+        return english
+    text = text.replace("mc²", "cm²").replace("mc³", "cm³").replace("} {", "{ }").replace("}{", "{ }")
+    text = re.sub(r"([A-Za-z])\)\s*([A-Za-z0-9]+)\s*\(", r"\1(\2)", text)
+    text = re.sub(r"\)\s*([A-Za-z][^()]{0,28})\s*\(", r"(\1)", text)
+    text = text.replace("[ ]", " ").replace("[]", " ")
+    for number in re.findall(r"(\d+)\s*cm²", english):
+        text = re.sub(rf"{number}\s*cm(?!²)", f"{number} cm²", text)
+    for number in re.findall(r"[−-](\d+)", english):
+        text = re.sub(rf"(?<![\d.]){number}\s*[−-]", f"−{number}", text)
+    if "∈" in english and "∈" not in text:
+        text = re.sub(r"([A-Za-z])([NZQR])", r"\1 ∈ \2", text, count=1)
+    if "θ" in english:
+        text = re.sub(r"(?<![A-Za-z])(sin|cos|tan|cot|sec|csc)(?=\s*[=+\-−/]|$|ہو|کی|اور)", r"\1 θ", text)
+        text = re.sub(r"(sin|cos|tan|cot|sec|csc)(?=θ)", r"\1 ", text)
+    if "∠" in english and "∠" not in text:
+        text = re.sub(r"\bm\s*([A-Z])\b", r"m∠\1", text)
+    text = re.sub(r"([−-]?\d+(?:\.\d+)?)\s*=\s*x\s+log\b", r"log x = \1", text)
+    text = re.sub(r"(?<![A-Za-z])(\d+)\s+log\b", r"log \1", text)
+    for raw, pretty in (("x1", "x₁"), ("y1", "y₁"), ("z1", "z₁"), ("x2", "x₂"), ("y2", "y₂"), ("z2", "z₂")):
+        if pretty in english and raw in text and pretty not in text:
+            text = text.replace(raw, pretty)
+    # Put a short Latin formula back when the Urdu line reversed its letters.
+    skip = {"of", "is", "the", "and", "with", "for", "sin", "cos", "tan", "cot", "sec", "log", "then"}
+    for formula in re.findall(r"[A-Za-z][A-Za-z⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉]{1,10}", english):
+        if formula.lower() in skip or not re.search(r"[⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉]", formula):
+            continue
+        units = re.findall(r"[A-Za-z][⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉]*", formula)
+        if len(units) < 2:
+            continue
+        reversed_formula = "".join(reversed(units))
+        text = re.sub(rf"(?<![A-Za-z]){re.escape(reversed_formula)}(?![A-Za-z])", formula, text)
+    if "a³" in english and "b³" in english and "a³" not in text:
+        text = re.sub(r"b[³3]{1,2}a", "a³ b³", text, count=1)
+    if "ab²" in english.replace(" ", "") and "ab²" not in text.replace(" ", ""):
+        text = text.replace("b²a", "ab²")
+    equation = re.search(r"y\s*=\s*[−\-0-9A-Za-z²³]+(?:\s*[−+\-−]\s*[0-9A-Za-z²³]+)?", english)
+    if equation and "y" in text and "=" in text:
+        pretty = re.sub(r"\s+", "", equation.group(0))
+        pretty = pretty.replace("=", " = ", 1)
+        latin = re.search(r"[−\-0-9A-Za-z²³+\-−= ]{3,}", text)
+        if latin and pretty.replace(" ", "") not in text.replace(" ", ""):
+            chunk = latin.group(0)
+            if "y" in chunk and "=" in chunk:
+                text = text.replace(chunk, pretty + " ", 1)
+    if "√(" in english and "√(" not in text and "√" in text:
+        radical = re.search(r"√\([^)]+\)", english)
+        if radical:
+            text = re.sub(r"√[A-Za-z0-9²³+\-−\s]{1,20}", radical.group(0), text, count=1)
+            text = text.replace("b²+a²", "").replace("a²+b²", "")
+            text = text.replace(radical.group(0) + "اگر", radical.group(0) + " اگر")
+    text = text.replace("s²co", "cos²").replace("n²is", "sin²").replace("c²es", "sec²")
+    if "cos² θ" in english and "cos² θ" not in text:
+        text = text.replace("cos²", "cos² θ", 1)
+    text = re.sub(r"=\s*(cos² θ|sin² θ|cos²|sin²)", r"\1 =", text)
+    if "sin² θ" in english and "sin² θ" not in text:
+        text = text.replace("sin²", "sin² θ", 1)
+    if "θ" in english:
+        text = re.sub(r"=\s*([0-9./]+)\s*(sin|cos|tan|cot|sec|csc)\b", r"\2 θ = \1", text)
+    if "∈" in english:
+        membership = re.search(r"[A-Za-z]\s*,\s*[A-Za-z]\s*∈\s*[A-Z]", english)
+        if membership and "∈" not in text:
+            text = re.sub(r"[A-Z]\s+[a-z]\s+[a-z]\s*,", membership.group(0) + ",", text, count=1)
+        for left, sign, right in re.findall(r"([A-Za-z])\s*([=<>])\s*([A-Za-z])", english):
+            forward = f"{left} {sign} {right}"
+            backward = f"{right} {sign} {left}"
+            if backward in text and forward not in text:
+                text = text.replace(backward, forward)
+    if re.search(r"[\u0600-\u06FF]", text):
+        for word in re.findall(r"[A-Za-z]{4,}", english):
+            if word.lower() in {"then", "with", "from", "that", "this", "when"} or word.lower() in text.lower():
+                text = re.sub(rf"\b{re.escape(word)}\b", " ", text)
+        stripped = re.sub(
+            r"\b(?:of|is|the|and|with|form|written|can|also|be|as|by|on|to|an|if|for)\b",
+            " ",
+            text,
+            flags=re.I,
+        )
+        stripped = re.sub(r"\s+", " ", stripped).strip(" ,")
+        if re.search(r"[\u0600-\u06FF]", stripped):
+            text = stripped
+    text = re.sub(r"(−\d+)(?=[\u0600-\u06FF])", r"\1 ", text)
+    text = re.sub(r"\b(sin|cos|tan|cot|sec|csc)(?=[A-Zθ])", r"\1 ", text)
+    text = restore_page_math(text, english)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _flat_scripts(text: str) -> str:
+    table = str.maketrans("₀₁₂₃₄₅₆₇₈₉ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ", "0123456789aehijklmnoprstuvx")
+    return text.translate(table)
+
+
+def restore_page_math(urdu: str, english: str) -> str:
+    """Put log bases, pi, sets, and reversed formulas back on the Urdu line."""
+    text = urdu or ""
+    english = english or ""
+    if not text:
+        return english
+
+    for match in re.finditer(r"log\s*([₀₁₂₃₄₅₆₇₈₉ₐ-ₜ]+)", english):
+        pretty = "log" + match.group(1)
+        flat = "log" + _flat_scripts(match.group(1))
+        text = re.sub(re.escape(flat), pretty, text, flags=re.I)
+        text = re.sub(re.escape(flat.replace("log", "log ")), pretty, text, flags=re.I)
+
+    if "π" in english and "π" not in text:
+        for left, right in re.findall(r"(\d+)\s*π\s*/\s*(\d+)", english):
+            text = text.replace(f"{left}/{right}", f"{left}π/{right}")
+        for fn, den in re.findall(r"(sin|cos|tan|cot|sec|csc)\s*π\s*/\s*(\d+)", english):
+            text = re.sub(rf"{fn}\s*{den}", f"{fn} π/{den}", text)
+        for number in re.findall(r"(\d+)\s*π", english):
+            glued = number[::-1] + number
+            text = re.sub(rf"(?<!\d){glued}(?!\d)", f"{number}π", text)
+            # A reversed pi can land as a leading 2, so 36π becomes 236.
+            text = re.sub(rf"(?<!\d)2{number}(?!\d)", f"{number}π", text)
+            if f"{number}π" not in text:
+                text = re.sub(rf"(?<!\d){number}(?!\d)", f"{number}π", text, count=1)
+        if re.search(r"π\s*/\s*4", english) and "π" not in text:
+            text = re.sub(r"=\s*4\b", "= π/4", text)
+            text = text.replace("=4", "= π/4")
+        if "θ" in english and re.search(r"اگر\s*=", text):
+            text = re.sub(r"اگر\s*=", "اگر θ = ", text, count=1)
+
+    if "{" in text or "}" in text:
+        pending = []
+        for raw in re.findall(r"\{[^{}]+\}", english):
+            members = re.findall(r"[A-Za-z0-9|/=]+", raw.replace(" ", ""))
+            members = re.findall(r"[A-Za-z0-9]+", raw)
+            if len(members) >= 2 and raw.replace(" ", "") not in text.replace(" ", ""):
+                pending.append((raw, members))
+        fragments = []
+        for match in re.finditer(r"[0-9A-Za-z|/=,.\s]*[}{][0-9A-Za-z|/=,.\s}{]*", text):
+            chunk = match.group(0)
+            if re.fullmatch(r"\s*\{[^{}]+\}\s*", chunk):
+                continue
+            fragments.append(chunk)
+        for raw, members in pending:
+            for chunk in list(fragments):
+                tokens = [token for token in re.findall(r"[A-Za-z0-9]+", chunk) if token in members]
+                if sorted(tokens) == sorted(members):
+                    text = text.replace(chunk, " " + raw + " ", 1)
+                    fragments.remove(chunk)
+                    break
+        text = re.sub(r"(\{[^{}]+\})\s*[A-Z]?\s*\d*\}", r"\1", text)
+        text = text.replace("} }", "}").replace("{ {", "{")
+
+    if "∪" in english and "∪" not in text:
+        text = text.replace("A B = B A", "A ∪ B = B ∪ A")
+        text = text.replace("B A", "B ∪ A")
+        text = re.sub(r"\bPQ\b", "P ∪ Q", text)
+        if "n(A ∪ B)" in english.replace(" ", "") or "n (A ∪ B)" in english:
+            text = text.replace("n(AB)", "n(A ∪ B)")
+        if "A ∪ B" in english:
+            text = text.replace("B( n)A", "n(A ∪ B)")
+            text = text.replace("B(n)A", "n(A ∪ B)")
+    if "∩" in english and "∩" not in text:
+        text = text.replace("U(AB)", "U − (A ∩ B)")
+        text = text.replace("C B A", "A ∩ B ∩ C")
+        text = text.replace("C B", "B ∩ C")
+        if "n(A ∩ B)" in english.replace(" ", "") or "n (A ∩ B)" in english or "A ∩ B" in english:
+            text = text.replace("n(AB)", "n(A ∩ B)")
+            text = text.replace("AB)", "A ∩ B)")
+            text = text.replace("{1,2,3}=AB", "A ∩ B = {1,2,3}")
+
+    text = re.sub(r"\)\s*(\d+)\s*\(", r"(−\1)", text)
+    if re.search(r"6\s*\+\s*\(−6\)", english) and text.startswith("−6 +"):
+        text = "6 +" + text[len("−6 +") :]
+    if "(√" in english and "√" in text and not text.lstrip().startswith("(") and text.count("(") < english.count("("):
+        text = "(" + text.lstrip()
+
+    inequality = re.search(r"\d+x\s*[+\-−]\s*\d+\s*[<>≤≥]\s*\d+x\s*[+\-−]\s*\d+", english)
+    if inequality:
+        pretty = re.sub(r"\s+", " ", inequality.group(0)).strip()
+        latin = re.search(r"\d+\s*\+\s*\d+x\s*[<>≤≥]\s*\d+\s*\+\s*\d+x|\d+x\s*[+\-−]\s*\d+\s*[<>≤≥]\s*\d+x\s*[+\-−]\s*\d+", text)
+        if latin and pretty.replace(" ", "") not in text.replace(" ", ""):
+            text = text.replace(latin.group(0), pretty, 1)
+
+    if ("−∞" in english or "-∞" in english or "∞" in english) and "∞" not in text:
+        interval = re.search(r"[\(\[][^\)\]]*∞[^\)\]]*[\)\]]", english)
+        if interval:
+            broken = re.search(r"[\(\[][^\)\]]*[\)\]]", text)
+            if broken:
+                text = text.replace(broken.group(0), interval.group(0), 1)
+            else:
+                text = f"{interval.group(0)} {text}".strip()
+            text = text.replace("),1]", "").replace(") ,1]", "")
+
+    if re.search(r"\d/\d", english) and re.search(r"x", text) and (
+        not re.search(r"\d\s*/\s*\d", text) or re.search(r"x¹|/21", text)
+    ):
+        formula = re.sub(r"\b[A-Za-z]{2,}\b", " ", english)
+        formula = re.sub(r"\s+", " ", formula).strip(" :?.")
+        if formula and "/" in formula:
+            latin = re.search(r"[0-9xX+\-−/=≤≥().¹]{6,}", text)
+            if latin:
+                text = text.replace(latin.group(0), formula, 1)
+    equation = re.search(r"\([^)]+\)\s*/\s*\d+\s*[−\-]\s*[^ ]+\s*=\s*\d+\s*/\s*\d+", english)
+    if equation and equation.group(0).replace(" ", "") not in text.replace(" ", ""):
+        latin = re.search(r"[0-9xX+\-−/=()]{6,}", text)
+        if latin:
+            text = text.replace(latin.group(0), equation.group(0), 1)
+
+    product = re.search(r"\d*√\d+\s*×\s*\d*√\d+", english)
+    if product and product.group(0).replace(" ", "") not in text.replace(" ", ""):
+        latin = re.search(r"√?\d[\d√\s]{1,12}", text)
+        if latin and "√" in text:
+            text = text.replace(latin.group(0), product.group(0), 1)
+
+    radical_sum = re.search(r"√[a-z]\s*[+\-−]\s*√[a-z]", english)
+    if radical_sum and text.count("√") < english.count("√"):
+        latin = re.search(r"√[A-Za-z0-9+\-−\s]{1,16}", text)
+        if latin:
+            text = text.replace(latin.group(0), radical_sum.group(0), 1)
+
+    fraction = re.search(r"1/\([^)]+\)", english)
+    if fraction and ("√x)" in text or "1a+b" in text or fraction.group(0) not in text):
+        text = text.replace("√x), 1a+b", fraction.group(0))
+        text = text.replace("1a+b", "")
+        if fraction.group(0) not in text:
+            latin = re.search(r"[√0-9A-Za-z+,\-−/()]{3,24}", text)
+            if latin:
+                text = text.replace(latin.group(0), fraction.group(0), 1)
+
+    sides = re.findall(r"\(√\d+\s*[+\-−]\s*1\)", english)
+    if len(sides) >= 2 and text.count("√") < 2:
+        latin = re.search(r"√\([^)]*\)[^,]{0,24}", text)
+        if latin:
+            text = text.replace(latin.group(0), " اور ".join(sides), 1)
+
+    if "P∪Q" in english.replace(" ", "") or "P ∪ Q" in english:
+        builder = re.search(r"P\s*=\s*\{.*\}\s*and\s*Q\s*=\s*\{.*\}", english)
+        if builder and ("P∪Q" not in text and "P ∪ Q" not in text):
+            words = re.sub(r"[A-Za-z0-9√^=+\-−/().,πθ∠{}:<>≤≥∧|]+", " ", text)
+            words = re.sub(r"\s+", " ", words).strip()
+            text = f"{builder.group(0).replace(' and ', ' اور ')} {words}".strip()
+            text = text.replace("P∪Q", "P ∪ Q")
+            if "P ∪ Q" not in text and "∪" in english:
+                text = text.replace("PQ", "P ∪ Q")
+
+    roots = re.findall(r"√\d+", english)
+    if len(roots) >= 2 and any(root not in text for root in roots):
+        latin = re.search(r"a=√[^ ]*", text)
+        if latin:
+            text = re.sub(r"a=√[^,]*,\s*cm,\s*c=\d+cm", f"a = {roots[0]}cm, c = {roots[1]}cm", text)
+
+    return text
+
+
+def clean_option(option: str, stem: str) -> str:
+    """Drop stem words and stray marks that landed inside an option."""
+    text = re.sub(r"\s+", " ", option or "").strip()
+    if ":" in text:
+        left, right = text.split(":", 1)
+        if left.strip() and left.strip() in (stem or "") and right.strip():
+            text = right.strip()
+    text = re.sub(r"^π\s+(?=\d)", "", text)
+    text = re.sub(r"^[∩∪]\s+(?=\{)", "", text)
+    text = re.sub(r"^√\s+(?=√)", "", text)
+    text = re.sub(r"^√\s+(?=√?[A-Za-z])", "", text) if text.startswith("√ √") else text
+    text = re.sub(r"(\d(?:\.\d+)?)\s+[a-z]$", r"\1", text)
+    # A separator dash painted under the option row is not part of the answer.
+    if text not in {"-", "−", "–"}:
+        text = re.sub(r"\s+[–−-]$", "", text)
+    return text.strip()
+
+
 def restore_urdu_formula(urdu: str, english: str) -> str:
     """Put a lost radical, fraction, or inequality back when the Urdu line dropped it."""
     text = urdu
@@ -755,9 +1114,13 @@ def _prefer_rebuild(rebuilt: str, current: str) -> bool:
         return False
     if _broken_math(current) and not _broken_math(text):
         return True
-    marks = len(re.findall(r"[/√^()]|[⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉⁻]", text))
-    old_marks = len(re.findall(r"[/√^()]|[⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉⁻]", current))
+    marks = len(re.findall(r"[/√^()]|[⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉⁻ᵃᵇᶜᵈᵉⁿˣ]", text))
+    old_marks = len(re.findall(r"[/√^()]|[⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉⁻ᵃᵇᶜᵈᵉⁿˣ]", current))
     letters_ok = (not current_letters) or current_letters in rebuilt_letters or rebuilt_letters in current_letters
+    if re.search(r"[ᵃᵇᶜᵈᵉⁿˣ]", text) and not re.search(r"[ᵃᵇᶜᵈᵉⁿˣ]", current):
+        flat = text.translate(str.maketrans("ᵃᵇᶜᵈᵉⁿˣ", "abcdenx"))
+        if sorted(_letters(flat)) == sorted(_letters(current)):
+            return True
     if "/" in text and "/" not in current and letters_ok and len(text) <= len(current) + 24:
         return True
     if marks > old_marks and letters_ok and len(text) <= len(current) + 24:
@@ -781,6 +1144,193 @@ def lost_math(english: str, urdu: str) -> bool:
     return False
 
 
+def _math_signature(text: str) -> str:
+    flat = (text or "").translate(str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻−", "0123456789--"))
+    return "".join(sorted(re.findall(r"[0-9A-Za-z]", flat)))
+
+
+def restore_letter_powers(text: str, english: str) -> str:
+    """Put a raised letter back when the line kept the base and the letter apart."""
+    value = text or ""
+    flat_letters = str.maketrans("ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ", "abcdefghijklmnoprstuvwxyz")
+    for base, letter in re.findall(r"([0-9A-Za-z])([ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ])", english or ""):
+        pretty = base + letter
+        flat = letter.translate(flat_letters)
+        if pretty in value:
+            continue
+        for bad in (base + flat, flat + base, base + " " + flat):
+            if bad in value:
+                value = value.replace(bad, pretty, 1)
+                break
+        if pretty not in value and re.search(rf"(?<![0-9A-Za-z]){re.escape(base)}(?![0-9A-Za-zˣ])", value):
+            value = re.sub(rf"(?<![0-9A-Za-z]){re.escape(base)}(?![0-9A-Za-z])", pretty, value, count=1)
+    return value
+
+
+def restore_urdu_inequalities(urdu: str, english: str) -> str:
+    """Put a comparison back when the Urdu line reversed its two sides."""
+    text = urdu or ""
+    for left, sign, right in re.findall(r"([A-Za-z0-9]+)\s*([<>≤≥])\s*([A-Za-z0-9]+)", english or ""):
+        forward = f"{left} {sign} {right}"
+        backward = f"{right} {sign} {left}"
+        if forward.replace(" ", "") in text.replace(" ", ""):
+            continue
+        if backward in text:
+            text = text.replace(backward, forward, 1)
+        elif backward.replace(" ", "") in text.replace(" ", ""):
+            text = text.replace(backward.replace(" ", ""), forward, 1)
+    return text
+
+
+def restore_scientific_urdu(urdu: str, english: str) -> str:
+    """Replace a scrambled scientific-notation cluster with the English form."""
+    text = urdu or ""
+    forms = re.findall(r"\d+(?:\.\d+)?\s*×\s*10[⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+|10[⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+", english or "")
+    if not forms or not text:
+        return text
+    cluster_re = re.compile(r"[0-9]+(?:\.[0-9]+)?(?:[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+[0-9.]*)*")
+    clusters = list(cluster_re.finditer(text))
+    used: set[int] = set()
+    restored: list[str] = []
+    for form in forms:
+        pretty = re.sub(r"\s+", " ", form).strip()
+        if pretty.replace(" ", "") in text.replace(" ", ""):
+            restored.append(pretty)
+            continue
+        want = _math_signature(pretty)
+        best = None
+        best_score = 0
+        for index, cluster in enumerate(clusters):
+            if index in used:
+                continue
+            got = _math_signature(cluster.group(0))
+            score = sum(min(want.count(char), got.count(char)) for char in set(want))
+            if score > best_score:
+                best = index
+                best_score = score
+        if best is None or best_score < max(2, len(want) - 2):
+            continue
+        used.add(best)
+        text = text.replace(clusters[best].group(0), pretty, 1)
+        restored.append(pretty)
+        clusters = list(cluster_re.finditer(text))
+        used.clear()
+    # Drop a leftover digit run that only repeats a restored power of ten.
+    for pretty in restored:
+        exponent = re.search(r"10([⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)", pretty)
+        if not exponent:
+            continue
+        tail = exponent.group(1).translate(str.maketrans("⁻⁰¹²³⁴⁵⁶⁷⁸⁹", "-0123456789")).lstrip("-")
+        text = re.sub(rf"({re.escape(pretty)})\s*{re.escape(tail)}(?!\d)", r"\1", text)
+        scrambled = "".join(sorted("10" + tail))
+        for cluster in list(cluster_re.finditer(text)):
+            token = cluster.group(0)
+            if token in pretty or "." in token:
+                continue
+            if "".join(sorted(re.sub(r"\D", "", token))) == scrambled and pretty in text:
+                text = text.replace(token, " ", 1)
+    text = re.sub(r"\s+", " ", text).strip()
+    for form in forms:
+        pretty = re.sub(r"\s+", "", form)
+        if (english or "").replace(" ", "").count(pretty) > text.replace(" ", "").count(pretty):
+            text = text.replace(pretty, pretty + " اور " + pretty, 1) if pretty in text.replace(" ", "") else f"{pretty} {text}"
+            # The replace above used a compacted form. Put the spaced English form back.
+            text = text.replace(pretty, re.sub(r"\s+", " ", form).strip())
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def restore_reversed_algebra(urdu: str, english: str) -> str:
+    """Put an algebra expression back when the Urdu line reversed its tokens."""
+    text = urdu or ""
+    expressions = re.findall(
+        r"[−\-]?[0-9A-Za-z²³¹⁰⁴⁵⁶⁷⁸⁹]+(?:\s*[+\-−]\s*[0-9A-Za-z²³¹⁰⁴⁵⁶⁷⁸⁹]+)+",
+        english or "",
+    )
+    if not expressions:
+        return text
+    chunk = re.search(r"[0-9A-Za-z²³¹⁰⁴⁵⁶⁷⁸⁹+\-−\s]{3,}", text)
+    if not chunk:
+        return text
+    current = chunk.group(0).strip()
+    target = max(expressions, key=len)
+    if _math_signature(current) == _math_signature(target) and current.replace(" ", "") != re.sub(r"\s+", "", target):
+        text = text.replace(chunk.group(0), target + " ", 1)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def restore_set_labels(urdu: str, english: str) -> str:
+    """Put A =, B =, and C = back when the Urdu line kept only the braces."""
+    text = urdu or ""
+    for letter, body in re.findall(r"\b([A-Z])\s*=\s*(\{[^{}]+\})", english or ""):
+        compact = body.replace(" ", "")
+        if re.search(rf"{letter}\s*=\s*\{{", text):
+            continue
+        match = re.search(r"\{[^{}]+\}", text)
+        while match:
+            if match.group(0).replace(" ", "") == compact:
+                text = text[: match.start()] + f"{letter} = {body}" + text[match.end() :]
+                break
+            match = re.search(r"\{[^{}]+\}", text[match.end() :])
+            if match:
+                # The search above is relative; restart from the full string.
+                break
+        if not re.search(rf"{letter}\s*=\s*\{{", text):
+            for found in re.finditer(r"\{[^{}]+\}", text):
+                if found.group(0).replace(" ", "") == compact:
+                    text = text[: found.start()] + f"{letter} = {body}" + text[found.end() :]
+                    break
+    return text
+
+
+def rebuild_urdu_options(pdf: Path) -> dict[int, list[str]]:
+    """Read Urdu options from the four printed columns, ignoring letters inside words."""
+    doc = pymupdf.open(pdf)
+    maps = BIO.font_maps(doc)
+    rebuilt: dict[int, list[str]] = {}
+    anchors = (("A", 0, 40), ("B", 180, 250), ("C", 370, 450), ("D", 560, 640))
+    for page in doc:
+        runs = BIO.extract_runs(doc, page, maps)
+        latin = [run for run in runs if not run["urdu"]]
+        starts = BIO.question_starts(BIO.latin_lines(latin))
+        urdu = [run for run in runs if run["urdu"]]
+        for index, start in enumerate(starts):
+            number = start["n"]
+            next_y = starts[index + 1]["y"] if index + 1 < len(starts) else start["y"] + 92
+            letters = [
+                run
+                for run in latin
+                if run["text"] in LETTERS
+                and run["font"] == "F16"
+                and start["y"] + 6 < run["y"] < next_y - 1
+            ]
+            picked = []
+            for letter, low, high in anchors:
+                match = next(
+                    (run for run in letters if run["text"] == letter and low <= run["x"] <= high),
+                    None,
+                )
+                if match:
+                    picked.append(match)
+            if len(picked) != 4:
+                continue
+            letter_y = min(run["y"] for run in picked)
+            edges = [picked[0]["x"] - 8]
+            for right in picked[1:]:
+                edges.append(right["x"] - 8)
+            edges.append(picked[-1]["x"] + 220)
+            bounds = list(zip(edges, edges[1:]))
+            options = []
+            for bound in bounds:
+                cell = [
+                    run
+                    for run in urdu
+                    if bound[0] <= run["x"] < bound[1] and letter_y + 0.6 <= run["y"] < next_y - 0.25
+                ]
+                options.append(PHY._join_urdu_option(cell).strip())
+            rebuilt[number] = options
+    return rebuilt
+
+
 def extract_pdf(pdf: Path) -> dict:
     key = answer_key(pdf)
     expected = max(key)
@@ -794,6 +1344,7 @@ def extract_pdf(pdf: Path) -> dict:
     chapter = BIO.extract_chapter(0, pdf=pdf, expected=expected)
     english = PHY.rebuild_english(pdf)
     urdu = PHY.rebuild_urdu(pdf)
+    urdu_options = rebuild_urdu_options(pdf)
     formulas = rebuild_formulas(pdf)
     questions = []
     problems = []
@@ -809,7 +1360,10 @@ def extract_pdf(pdf: Path) -> dict:
         rebuilt_urdu = urdu.get(number)
         if rebuilt_urdu and rebuilt_urdu.get("stemUr") and re.search(r"[\u0600-\u06FF]", rebuilt_urdu["stemUr"]):
             item["stemUr"] = rebuilt_urdu["stemUr"]
-        if rebuilt_urdu and any(rebuilt_urdu.get("optionsUr") or []):
+        column_urdu = urdu_options.get(number) or []
+        if len(column_urdu) == 4 and sum(1 for opt in column_urdu if opt.strip()) >= 3:
+            item["optionsUr"] = column_urdu
+        elif rebuilt_urdu and any(rebuilt_urdu.get("optionsUr") or []):
             merged_urdu = []
             for index, current in enumerate(item.get("optionsUr") or ["", "", "", ""]):
                 candidate = rebuilt_urdu["optionsUr"][index] if index < len(rebuilt_urdu["optionsUr"]) else ""
@@ -827,7 +1381,17 @@ def extract_pdf(pdf: Path) -> dict:
             item["stemEn"] = formula["stemEn"]
         if formula.get("optionsEn") and len(formula["optionsEn"]) == 4 and all(formula["optionsEn"]):
             item["optionsEn"] = [
-                rebuilt if (_prefer_rebuild(rebuilt, current) or _broken_math(current)) and not _broken_math(rebuilt) else current
+                rebuilt
+                if (
+                    (_prefer_rebuild(rebuilt, current) or _broken_math(current))
+                    and not _broken_math(rebuilt)
+                )
+                or (
+                    rebuilt.strip()
+                    and current.strip().startswith(rebuilt.strip())
+                    and len(current.strip()) <= len(rebuilt.strip()) + 2
+                )
+                else current
                 for rebuilt, current in zip(formula["optionsEn"], item["optionsEn"])
             ]
         stem_pairs = stacked_fractions(
@@ -885,7 +1449,11 @@ def extract_pdf(pdf: Path) -> dict:
                     options_ur[index] = options_en[index]
         item["optionsEn"] = [PHY.tidy_formula(opt) for opt in options_en]
         item["optionsUr"] = [PHY.tidy_formula(opt) if opt else options_en[i] for i, opt in enumerate(options_ur)]
-        item["stemEn"] = PHY.tidy_formula(item["stemEn"])
+        item["stemEn"] = close_radical_scope(PHY.tidy_formula(item["stemEn"]))
+        item["stemEn"] = re.sub(r"\b(of|is)(?=[²³¹⁰⁴⁵⁶⁷⁸⁹]*√)", r"\1 ", item["stemEn"])
+        item["optionsEn"] = [close_radical_scope(opt) for opt in item["optionsEn"]]
+        item["optionsEn"] = [clean_option(opt, item["stemEn"]) for opt in item["optionsEn"]]
+        item["optionsUr"] = [clean_option(opt, item["stemEn"]) for opt in item["optionsUr"]]
         item["stemUr"] = PHY.repair_urdu_formula(item["stemUr"], item["stemEn"])
         item["stemUr"] = PHY.restore_urdu_numbers(item["stemUr"], item["stemEn"])
         item["stemUr"] = PHY.repair_reversed_powers(item["stemUr"], item["stemEn"])
@@ -912,6 +1480,21 @@ def extract_pdf(pdf: Path) -> dict:
             re.sub(r"^∠\s*", "", re.sub(r"\)\s*(\d)/(\d)\b", r")^(\1/\2)", opt)).strip()
             for opt in item["optionsEn"]
         ]
+        item["optionsEn"] = [re.sub(r"(?:\s*∘){2,}", "∘", opt).strip() for opt in item["optionsEn"]]
+        item["optionsUr"] = [re.sub(r"(?:\s*∘){2,}", "∘", opt).strip() for opt in item["optionsUr"]]
+        if re.search(r"x", item["stemEn"]):
+            item["optionsEn"] = [
+                re.sub(r"\s+x$", "", opt) if re.fullmatch(r"[A-Z][A-Za-z]+\s+x", opt) else opt
+                for opt in item["optionsEn"]
+            ]
+        item["optionsEn"] = [clean_option(opt, item["stemEn"]) for opt in item["optionsEn"]]
+        item["optionsUr"] = [clean_option(opt, item["stemEn"]) for opt in item["optionsUr"]]
+        item["stemUr"] = repair_urdu_side(item["stemUr"], item["stemEn"])
+        item["optionsUr"] = [
+            repair_urdu_side(urdu, english) if re.search(r"[\u0600-\u06FF]", urdu) else english
+            for english, urdu in zip(item["optionsEn"], item["optionsUr"])
+        ]
+        item["stemUr"] = close_radical_scope(item["stemUr"])
         if re.search(r"\d/\d|√", item["stemUr"]):
             item["stemUr"] = re.sub(r"\s+[⁰¹²³⁴⁵⁶⁷⁸⁹]\s+", " ", item["stemUr"])
         item["optionsUr"] = [
@@ -920,6 +1503,51 @@ def extract_pdf(pdf: Path) -> dict:
         ]
         if "×" in item["stemEn"] and "×" not in item["stemUr"] and re.search(r"\d", item["stemUr"]):
             item["stemUr"] = item["stemUr"].replace(" 10", " × 10", 1) if " 10" in item["stemUr"] else item["stemUr"]
+        item["stemEn"] = restore_letter_powers(item["stemEn"], item["stemEn"])
+        item["stemUr"] = restore_letter_powers(item["stemUr"], item["stemEn"])
+        item["stemUr"] = restore_scientific_urdu(item["stemUr"], item["stemEn"])
+        item["stemUr"] = restore_reversed_algebra(item["stemUr"], item["stemEn"])
+        item["stemUr"] = restore_set_labels(item["stemUr"], item["stemEn"])
+        item["stemUr"] = restore_urdu_inequalities(item["stemUr"], item["stemEn"])
+        item["stemUr"] = re.sub(r"(?<![A-Za-z0-9])x,\s*(?=\d|x)", "", item["stemUr"])
+        item["optionsEn"] = [
+            opt.replace("(x−x₁)/1", "(x−x₁)/l").replace("(z−z₁)/1", "(z−z₁)/n")
+            if "symmetric" in item["stemEn"] or "/m=" in opt.replace(" ", "")
+            else opt
+            for opt in item["optionsEn"]
+        ]
+        item["optionsUr"] = [
+            opt.replace("(x−x₁)/1", "(x−x₁)/l").replace("(z−z₁)/1", "(z−z₁)/n")
+            if "/m=" in opt.replace(" ", "")
+            else opt
+            for opt in item["optionsUr"]
+        ]
+        equation = re.search(r"y\s*=\s*[0-9]+(?:\s*[·.]\s*[0-9]+)?[ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ]?", item["stemEn"])
+        if equation and "·" in item["stemEn"]:
+            equation = re.search(r"y\s*=\s*[0-9]+\s*·\s*[0-9]+[ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ]", item["stemEn"]) or equation
+        power_eq = re.search(r"[0-9]+[ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ]\s*=\s*[0-9]+", item["stemEn"])
+        if power_eq and power_eq.group(0).replace(" ", "") not in item["stemUr"].replace(" ", ""):
+            latin = re.search(r"[0-9ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ=]+", item["stemUr"])
+            if latin:
+                item["stemUr"] = item["stemUr"].replace(latin.group(0), power_eq.group(0), 1)
+        if equation and equation.group(0).replace(" ", "") not in item["stemUr"].replace(" ", ""):
+            latin = re.search(r"[0-9A-Za-zᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ=.\s]{3,}", item["stemUr"])
+            if latin and "y" in latin.group(0):
+                blank = " ......" if "......" in item["stemEn"] or "......" in item["stemUr"] else ""
+                item["stemUr"] = item["stemUr"].replace(latin.group(0), equation.group(0) + blank + " ", 1)
+        for value in re.findall(r"x\s*=\s*([0-9]+)", item["stemEn"]):
+            item["stemUr"] = re.sub(rf"[0-9]+[ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ]\s*=\s*x", f"x = {value}", item["stemUr"])
+            item["stemUr"] = re.sub(rf"{value}\s*=\s*x\b", f"x = {value}", item["stemUr"])
+        rebuilt_options = (formulas.get(number) or {}).get("optionsEn") or []
+        if len(rebuilt_options) == 4:
+            item["optionsEn"] = [
+                rebuilt.strip()
+                if current.strip() != rebuilt.strip()
+                and current.strip().startswith(rebuilt.strip())
+                and re.fullmatch(r"\s*[A-Za-zᵃ-ᶻ]", current.strip()[len(rebuilt.strip()) :])
+                else current
+                for current, rebuilt in zip(item["optionsEn"], rebuilt_options)
+            ]
         item["answer"] = key[number]
         reasons = []
         if not item["stemEn"].strip() or not item["stemUr"].strip():
@@ -941,6 +1569,69 @@ def extract_pdf(pdf: Path) -> dict:
             if lost_math(english_opt, urdu_opt) and not re.search(r"[\u0600-\u06FF]", urdu_opt):
                 reasons.append("lost formula")
                 break
+        if re.search(r"/1¹|/m¹|\(x−x\)|\(y−y\)|\(z−z\)|/for:", " ".join([item["stemEn"], item["stemUr"], *item["optionsEn"]])):
+            reasons.append("lost subscript")
+        if re.search(r"\b(?:of|is|the|with)\b", item["stemUr"]) and re.search(r"[\u0600-\u06FF]", item["stemUr"]):
+            # Chapter pages print the set-builder itself in English on the Urdu side.
+            if not re.search(r"\{x\s*:", item["stemUr"]):
+                reasons.append("english leaked into urdu")
+        if "mc²" in item["stemUr"] or re.search(r"(?<![\d)])\d+[−-](?![\d(])", item["stemUr"]):
+            reasons.append("reversed urdu formula")
+        if re.search(r"\bisn\b|\bs²co\b", item["stemUr"]):
+            reasons.append("reversed urdu formula")
+        if "π" in item["stemEn"] and "π" not in item["stemUr"] and re.search(r"\d", item["stemUr"]):
+            reasons.append("lost pi")
+        if re.search(r"log[₀₁₂₃₄₅₆₇₈₉ₐ]", item["stemEn"]) and not re.search(r"log[₀₁₂₃₄₅₆₇₈₉ₐ]", item["stemUr"]):
+            reasons.append("lost log subscript")
+        if ("∪" in item["stemEn"] or "∩" in item["stemEn"]) and "∪" not in item["stemUr"] and "∩" not in item["stemUr"]:
+            reasons.append("lost set operator")
+        depth = 0
+        reversed_set = False
+        for char in item["stemUr"]:
+            if char == "{":
+                depth += 1
+            elif char == "}":
+                if depth == 0:
+                    reversed_set = True
+                    break
+                depth -= 1
+        if reversed_set or depth != 0:
+            reasons.append("reversed set")
+        if re.search(r"√\(\s*[+)]", item["stemUr"]) or re.search(r"√\(\s*\)", item["stemUr"]):
+            reasons.append("broken radical")
+        if item["stemUr"].count("(") != item["stemUr"].count(")") and re.search(r"√|/", item["stemUr"]):
+            reasons.append("broken radical")
+        if ("∞" in item["stemEn"]) and "∞" not in item["stemUr"]:
+            reasons.append("lost infinity")
+        if re.search(r"\d/\d", item["stemEn"]) and re.search(r"x¹|/21|1/21", item["stemUr"]):
+            reasons.append("lost fraction")
+        if re.search(r"\(x−x/", " ".join(item["optionsEn"])):
+            reasons.append("lost subscript")
+        if any(re.search(r"[A-Za-z]{4,}.+:\s*\d", opt) for opt in item["optionsEn"]):
+            reasons.append("option leaked stem")
+        if any(re.fullmatch(r"\d+(?:\.\d+)?\s+[a-z]", opt.strip()) for opt in item["optionsEn"]):
+            reasons.append("option leaked letter")
+        if any(re.fullmatch(r"[a-z]{2}\s*=", opt.strip()) for opt in item["optionsEn"]):
+            reasons.append("lost superscript")
+        if re.search(r"[0-9][ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ]", item["stemEn"]) and not re.search(
+            r"[0-9][ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ]", item["stemUr"]
+        ):
+            reasons.append("lost superscript")
+        if re.search(r"×\s*10[⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]", item["stemEn"]) and not re.search(
+            r"10[⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]", item["stemUr"]
+        ):
+            reasons.append("lost scientific notation")
+        if any(re.search(r"\s[–−-]$", opt) and opt.strip() not in {"-", "−", "–"} for opt in item["optionsEn"]):
+            reasons.append("trailing dash")
+        painted_urdu = urdu_options.get(number) or []
+        if any(
+            re.search(r"[A-Za-z]{4,}", english)
+            and opt.strip() == english.strip()
+            and index < len(painted_urdu)
+            and re.search(r"[\u0600-\u06FF]", painted_urdu[index])
+            for index, (english, opt) in enumerate(zip(item["optionsEn"], item["optionsUr"]))
+        ):
+            reasons.append("urdu option stayed english")
         if item["answer"] not in LETTERS:
             reasons.append("missing answer")
         item["valid"] = not reasons

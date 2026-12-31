@@ -101,7 +101,7 @@
       "chapter": 3,
       "number": 1,
       "stemEn": "If A = { } , then P(A) is:",
-      "stemUr": "اگر A = } { ہو تو P)A( برابر ہے:",
+      "stemUr": "اگر A = { } ہو تو P(A) برابر ہے:",
       "optionsEn": [
         "{ }",
         "{1}",
@@ -120,7 +120,7 @@
       "chapter": 4,
       "number": 1,
       "stemEn": "The HCF of a³ b³ and ab² is:",
-      "stemUr": "b³³a اور b²a کا عاداعظم ہے:",
+      "stemUr": "a³ b³ اور ab² کا عاداعظم ہے:",
       "optionsEn": [
         "a³ b³",
         "ab²",
@@ -180,14 +180,14 @@
       "stemUr": "سمیٹرک شکل میں خط کی مساوات ہے:",
       "optionsEn": [
         "x/a + y/b = 1",
-        "(x−x)/1¹+(y−y)/m¹=(z−z)/1¹",
-        "(x−x)/cos α₁=(y−y)/sin α₁= r",
+        "(x−x₁)/l+(y−y₁)/m=(z−z₁)/n",
+        "(x−x₁)/cos α=(y−y₁)/sin α= r",
         "y − y₁ = m(x − x₁ )"
       ],
       "optionsUr": [
         "x/a + y/b = 1",
-        "(x−x)/1¹+(y−y)/m¹=(z−z)/1¹",
-        "(x−x)/cos α₁=(y−y)/sin α₁= r",
+        "(x−x₁)/l+(y−y₁)/m=(z−z₁)/n",
+        "(x−x₁)/cos α=(y−y₁)/sin α= r",
         "y − y₁ = m(x − x₁ )"
       ],
       "answer": "C"
@@ -196,7 +196,7 @@
       "chapter": 9,
       "number": 1,
       "stemEn": "A parallelogram has an area of 64 cm² and a similar parallelogram has an area of 144 cm² , If a side of the smaller parallelogram is 8 cm, the corresponding side of the larger parallelogram is:",
-      "stemUr": "ایک متوازی اضلاع کا رقبہ 64 mc²ہے اور اس کے متشابہ متوازی اضلاع کا رقبہ 144 cm ہے۔ اگر چھوٹی متوازی الاضلاع کی لمبائی 8 سینٹی میٹر ہوتو بڑی متوازی الاضلاع کے متناظرہ ضلع کی لمبائی ہے:",
+      "stemUr": "ایک متوازی اضلاع کا رقبہ 64 cm²ہے اور اس کے متشابہ متوازی اضلاع کا رقبہ 144 cm² ہے۔ اگر چھوٹی متوازی الاضلاع کی لمبائی 8 سینٹی میٹر ہوتو بڑی متوازی الاضلاع کے متناظرہ ضلع کی لمبائی ہے:",
       "optionsEn": [
         "10 cm",
         "12 cm",
@@ -214,10 +214,10 @@
     {
       "chapter": 10,
       "number": 1,
-      "stemEn": "y=5x is ...... function:",
-      "stemUr": "......5x=y تفاعل ہے:",
+      "stemEn": "y=5ˣ is ...... function:",
+      "stemUr": "......y = 5ˣ تفاعل ہے:",
       "optionsEn": [
-        "Linear x",
+        "Linear",
         "Quadratic",
         "Cubic",
         "Exponential"
@@ -284,25 +284,6 @@
         "6³",
         "6⁴",
         "6⁶"
-      ],
-      "answer": "C"
-    },
-    {
-      "chapter": 1,
-      "number": 1,
-      "stemEn": "3.36788542... is a non-terminating, non-recurring decimal, so it is:",
-      "stemUr": "...3.36788542 ایک غیر مختتم غیر متواتر اعشاریہ ہے، اس لیے یہ ہے:",
-      "optionsEn": [
-        "a rational number",
-        "an integer",
-        "an irrational number",
-        "a terminating decimal"
-      ],
-      "optionsUr": [
-        "ناطق عدد",
-        "صحیح عدد",
-        "غیر ناطق عدد",
-        "مختتم اعشاریہ"
       ],
       "answer": "C"
     },
@@ -381,6 +362,25 @@
         "1/36"
       ],
       "answer": "D"
+    },
+    {
+      "chapter": 1,
+      "number": 3,
+      "stemEn": "If 2 < 3, then by the reciprocal property:",
+      "stemUr": "اگر 2 < 3 ہو تو معکوسی خاصیت کے مطابق:",
+      "optionsEn": [
+        "1/2 < 1/3",
+        "1/2 > 1/3",
+        "1/2 = 1/3",
+        "2/1 > 3/1"
+      ],
+      "optionsUr": [
+        "1/2 < 1/3",
+        "1/2 > 1/3",
+        "1/2 = 1/3",
+        "2/1 > 3/1"
+      ],
+      "answer": "B"
     }
   ]
 }
