@@ -3,7 +3,25 @@ import { evaluateQuestion, summarize } from "@/lib/ingest/parse";
 import { isProfileId, profileForSubject } from "@/lib/ingest/profiles";
 import type { IngestDetect, IngestParseResult, IngestProfileId } from "@/lib/ingest/types";
 import type { BankDuplicateRow, IngestSourceContext } from "@/lib/ingest-source-tag";
-import { parseMcqText } from "@/lib/pdf-mcq";
+import { parseMcqText, type PdfMcqRow } from "@/lib/pdf-mcq";
+
+function stemIsArabic(text: string) {
+  return /[\u0600-\u06FF]/.test(text);
+}
+
+export function assignOptionsByStemLanguage(row: PdfMcqRow): PdfMcqRow {
+  const urduStem = stemIsArabic(row.stemUr);
+  const englishStem = Boolean(row.stemEn.trim()) && !stemIsArabic(row.stemEn);
+  if (!urduStem || englishStem) return row;
+  const urduEmpty = row.optionsUr.every((item) => !item.trim());
+  const englishFilled = row.optionsEn.some((item) => item.trim());
+  if (!urduEmpty || !englishFilled) return row;
+  return {
+    ...row,
+    optionsUr: [...row.optionsEn] as PdfMcqRow["optionsUr"],
+    optionsEn: ["", "", "", ""],
+  };
+}
 
 function textDetect(profile: IngestProfileId): IngestDetect {
   return {
@@ -35,7 +53,7 @@ export function parseIngestText(input: {
 }): IngestParseResult {
   const profile: IngestProfileId =
     (isProfileId(input.profile) ? input.profile : null) ?? profileForSubject(input.subjectSlug) ?? "maths";
-  const parsed = parseMcqText(input.text);
+  const parsed = parseMcqText(input.text).map(assignOptionsByStemLanguage);
   const questions = parsed.map((row, index) => {
     const number = Number(row.localId.match(/^pdf-(\d+)/)?.[1] ?? index + 1);
     return evaluateQuestion(

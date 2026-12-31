@@ -230,6 +230,26 @@ describe("ingest python UTF-8 stdout", () => {
 });
 
 describe("ingest text parser", () => {
+  it("writes numeric options to Urdu when the stem is Arabic script", async () => {
+    const { parseIngestText } = await import("../src/lib/ingest/text");
+    const result = parseIngestText({
+      text: `1. اٹامک ماس اسکیل پر سلفر-32 کے ایک ایٹم کا ماس ہے:
+A. 32.000 amu
+B. 16.000 amu
+C. 31.972 amu
+D. 30.972 amu
+Answer: C`,
+      profile: "chemistry-tech-urdu",
+      subjectSlug: "chemistry-tech",
+    });
+    assert.equal(result.questions.length, 1);
+    assert.equal(result.questions[0]?.stemEn, "");
+    assert.match(result.questions[0]?.stemUr ?? "", /سلفر/);
+    assert.deepEqual(result.questions[0]?.optionsUr, ["32.000 amu", "16.000 amu", "31.972 amu", "30.972 amu"]);
+    assert.deepEqual(result.questions[0]?.optionsEn, ["", "", "", ""]);
+    assert.equal(result.questions[0]?.bucket, "ready");
+  });
+
   it("parses pasted MCQs through the same gates", () => {
     const result = parseIngestText({
       text: `1. What is the value of 3^2 + 2?
