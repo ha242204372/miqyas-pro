@@ -75,6 +75,7 @@ export async function writeSubjectiveRows(
     chapterId: string;
     questionType: SubjectiveQuestionType;
     prepared: Awaited<ReturnType<typeof prepareSubjectiveSave>>["prepared"];
+    importBatchId?: string;
   },
 ): Promise<SaveCounts> {
   const typeId = await questionTypeId(input.questionType);
@@ -105,6 +106,7 @@ export async function writeSubjectiveRows(
       smartSyllabusStatus: "included" as const,
       boardTag,
       isCustom: true,
+      importBatchId: input.importBatchId ?? null,
     };
 
     if (row.duplicateAction === "update" && row.duplicateMatch) {

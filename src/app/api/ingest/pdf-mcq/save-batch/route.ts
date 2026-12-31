@@ -2,6 +2,7 @@ import { db } from "@/db";
 import { error, json, readJson, withUser } from "@/lib/http";
 import { resolveCatalogNode } from "@/lib/ingest-catalog";
 import { ingestBankMetadata } from "@/lib/ingest-bank-meta";
+import { canImportQuestions, createImportBatch, finishImportBatch } from "@/lib/import-batch";
 import { prepareMcqSave, writeMcqRows, type McqSaveRow, type SaveCounts } from "@/lib/pdf-mcq-save";
 
 export const runtime = "nodejs";
@@ -15,6 +16,7 @@ type BatchFile = {
 export async function POST(request: Request) {
   const auth = await withUser();
   if (auth.response) return auth.response;
+  if (!canImportQuestions(auth.user.role)) return error("Only staff can import questions.", 403);
   const parsed = await readJson<{
     curriculumId?: string;
     gradeId?: string;
@@ -72,7 +74,7 @@ export async function POST(request: Request) {
 
   try {
     const result = await db.transaction(async (tx) => {
-      const perFile: ({ fileName: string } & SaveCounts)[] = [];
+      const perFile: ({ fileName: string; batchId: string } & SaveCounts)[] = [];
       const total: SaveCounts = { inserted: 0, updated: 0, skipped: 0 };
       for (const file of preparedFiles) {
         const node = await resolveCatalogNode({
@@ -89,14 +91,23 @@ export async function POST(request: Request) {
           chapterNumber: node.chapterNumber,
           boardTag: parsed.data.boardTag,
         });
+        const batch = await createImportBatch(tx, {
+          fileName: file.fileName,
+          subjectId,
+          chapterId: file.chapterId,
+          kind: "mcq",
+          createdBy: auth.user.id,
+        });
         const counts = await writeMcqRows(tx, {
           curriculumId,
           chapterId: file.chapterId,
           prepared: file.prepared,
           ...meta,
           meta,
+          importBatchId: batch.id,
         });
-        perFile.push({ fileName: file.fileName, ...counts });
+        await finishImportBatch(tx, batch.id, counts.inserted);
+        perFile.push({ fileName: file.fileName, batchId: batch.id, ...counts });
         total.inserted += counts.inserted;
         total.updated += counts.updated;
         total.skipped += counts.skipped;
@@ -109,6 +120,7 @@ export async function POST(request: Request) {
       saved: result.total.inserted + result.total.updated,
       needAttention: failedRows.length,
       summary: `Saved ${result.total.inserted + result.total.updated} · ${failedRows.length} need attention`,
+      batchIds: result.perFile.map((file) => file.batchId),
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Save failed and the transaction was rolled back.";

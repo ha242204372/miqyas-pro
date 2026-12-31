@@ -2,6 +2,7 @@ import { db } from "@/db";
 import { error, json, readJson, withUser } from "@/lib/http";
 import { resolveCatalogNode } from "@/lib/ingest-catalog";
 import type { SaveCounts } from "@/lib/pdf-mcq-save";
+import { canImportQuestions, createImportBatch, finishImportBatch } from "@/lib/import-batch";
 import { prepareSubjectiveSave, writeSubjectiveRows, type SubjectiveSaveRow } from "@/lib/pdf-subjective-save";
 import type { SubjectiveQuestionType } from "@/lib/pdf-subjective";
 
@@ -16,6 +17,7 @@ type BatchFile = {
 export async function POST(request: Request) {
   const auth = await withUser();
   if (auth.response) return auth.response;
+  if (!canImportQuestions(auth.user.role)) return error("Only staff can import questions.", 403);
   const parsed = await readJson<{
     curriculumId?: string;
     gradeId?: string;
@@ -60,16 +62,25 @@ export async function POST(request: Request) {
 
   try {
     const result = await db.transaction(async (tx) => {
-      const perFile: ({ fileName: string } & SaveCounts)[] = [];
+      const perFile: ({ fileName: string; batchId: string } & SaveCounts)[] = [];
       const total: SaveCounts = { inserted: 0, updated: 0, skipped: 0 };
       for (const file of preparedFiles) {
+        const batch = await createImportBatch(tx, {
+          fileName: file.fileName,
+          subjectId,
+          chapterId: file.chapterId,
+          kind: questionType,
+          createdBy: auth.user.id,
+        });
         const counts = await writeSubjectiveRows(tx, {
           curriculumId,
           chapterId: file.chapterId,
           questionType,
           prepared: file.prepared,
+          importBatchId: batch.id,
         });
-        perFile.push({ fileName: file.fileName, ...counts });
+        await finishImportBatch(tx, batch.id, counts.inserted);
+        perFile.push({ fileName: file.fileName, batchId: batch.id, ...counts });
         total.inserted += counts.inserted;
         total.updated += counts.updated;
         total.skipped += counts.skipped;

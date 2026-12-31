@@ -2,6 +2,7 @@ import { db } from "@/db";
 import { error, json, readJson, withUser } from "@/lib/http";
 import { resolveCatalogNode } from "@/lib/ingest-catalog";
 import { ingestBankMetadata } from "@/lib/ingest-bank-meta";
+import { canImportQuestions, createImportBatch, finishImportBatch } from "@/lib/import-batch";
 import { prepareMcqSave, writeMcqRows, type McqSaveRow } from "@/lib/pdf-mcq-save";
 
 export const runtime = "nodejs";
@@ -9,6 +10,7 @@ export const runtime = "nodejs";
 export async function POST(request: Request) {
   const auth = await withUser();
   if (auth.response) return auth.response;
+  if (!canImportQuestions(auth.user.role)) return error("Only staff can import questions.", 403);
   const parsed = await readJson<{
     curriculumId?: string;
     gradeId?: string;
@@ -51,9 +53,25 @@ export async function POST(request: Request) {
   }
 
   try {
-    const counts = await db.transaction(async (tx) =>
-      writeMcqRows(tx, { curriculumId, chapterId, prepared, ...meta, meta }),
-    );
+    const counts = await db.transaction(async (tx) => {
+      const batch = await createImportBatch(tx, {
+        fileName: "import.pdf",
+        subjectId,
+        chapterId,
+        kind: "mcq",
+        createdBy: auth.user.id,
+      });
+      const saved = await writeMcqRows(tx, {
+        curriculumId,
+        chapterId,
+        prepared,
+        ...meta,
+        meta,
+        importBatchId: batch.id,
+      });
+      await finishImportBatch(tx, batch.id, saved.inserted);
+      return { ...saved, batchId: batch.id };
+    });
     return json(counts);
   } catch (err) {
     const message = err instanceof Error ? err.message : "Save failed and the transaction was rolled back.";

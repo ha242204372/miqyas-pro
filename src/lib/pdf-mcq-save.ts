@@ -112,6 +112,7 @@ export async function writeMcqRows(
     isCustom?: boolean;
     syllabusTags?: string[];
     meta?: IngestBankMeta;
+    importBatchId?: string;
   },
 ): Promise<SaveCounts> {
   const typeId = await questionTypeId("mcq");
@@ -154,6 +155,7 @@ export async function writeMcqRows(
       smartSyllabusStatus: "included" as const,
       boardTag: input.boardTag ?? "PDF-MCQ",
       isCustom: input.isCustom ?? true,
+      importBatchId: input.importBatchId ?? null,
     };
 
     if (row.duplicateAction === "update" && row.duplicateMatch) {
