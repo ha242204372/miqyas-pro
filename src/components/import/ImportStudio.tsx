@@ -56,7 +56,22 @@ type ReviewRow = IngestQuestion & {
 
 type SaveResult = {
   total: number;
+  batchIds: string[];
   rows: { fileId: string; fileName: string; inserted: number; updated: number; skipped: number }[];
+};
+
+type HistoryBatch = {
+  id: string;
+  fileName: string;
+  rowCount: number;
+  createdAt: string;
+  removedAt: string | null;
+  subjectName: string;
+  chapterName: string;
+  chapterNumber: number;
+  createdByName: string;
+  status: string;
+  blockedReason: string | null;
 };
 
 const LETTERS = ["A", "B", "C", "D"] as const;
@@ -111,6 +126,10 @@ export function ImportStudio() {
   const [readyBlock, setReadyBlock] = useState("");
   const [saveSummary, setSaveSummary] = useState("");
   const [result, setResult] = useState<SaveResult | null>(null);
+  const [history, setHistory] = useState<HistoryBatch[]>([]);
+  const [confirmUndo, setConfirmUndo] = useState<{ batchIds: string[]; label: string } | null>(null);
+  const [undoBusy, setUndoBusy] = useState(false);
+  const [undoError, setUndoError] = useState("");
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [imageFile, setImageFile] = useState<File | null>(null);
@@ -122,6 +141,17 @@ export function ImportStudio() {
   const inputRef = useRef<HTMLInputElement>(null);
   const keyRef = useRef<HTMLInputElement>(null);
   const imageRef = useRef<HTMLInputElement>(null);
+
+  async function loadHistory() {
+    const res = await fetch("/api/ingest/import-batches");
+    if (!res.ok) return;
+    const data = await res.json();
+    setHistory(Array.isArray(data.batches) ? data.batches : []);
+  }
+
+  useEffect(() => {
+    void loadHistory();
+  }, []);
 
   useEffect(() => {
     fetch("/api/catalog")
@@ -445,6 +475,7 @@ export function ImportStudio() {
       groups.set(key, [...(groups.get(key) ?? []), file]);
     }
     const saveRows: SaveResult["rows"] = [];
+    const batchIds: string[] = [];
     const failed: { localId: string; error: string }[] = [];
     setSaveSummary("");
     try {
@@ -494,6 +525,7 @@ export function ImportStudio() {
         }
         for (const item of data.perFile ?? []) {
           const file = group.find((entry) => entry.name === item.fileName);
+          if (item.batchId) batchIds.push(String(item.batchId));
           saveRows.push({
             fileId: file?.id ?? item.fileName,
             fileName: item.fileName,
@@ -515,10 +547,12 @@ export function ImportStudio() {
           return row;
         }),
       );
-      setSaveSummary(`Saved ${savedCount} · ${failed.length} need attention`);
+      setSaveSummary(failed.length ? `Saved ${savedCount} · ${failed.length} need attention` : `Saved ${savedCount} · Undo`);
+      void loadHistory();
       if (!failed.length) {
         setResult({
           total: savedCount,
+          batchIds,
           rows: saveRows,
         });
       } else {
@@ -531,6 +565,26 @@ export function ImportStudio() {
       setSaveSummary(text);
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function undoBatches(batchIds: string[]) {
+    setUndoBusy(true);
+    setUndoError("");
+    try {
+      for (const batchId of batchIds) {
+        const res = await fetch(`/api/ingest/import-batches/${batchId}/undo`, { method: "POST" });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "The import could not be undone.");
+      }
+      setConfirmUndo(null);
+      setResult(null);
+      setSaveSummary("Import removed");
+      await loadHistory();
+    } catch (error) {
+      setUndoError(error instanceof Error ? error.message : "The import could not be undone.");
+    } finally {
+      setUndoBusy(false);
     }
   }
 
@@ -665,7 +719,7 @@ export function ImportStudio() {
   const parsed = rows.length > 0;
 
   return (
-    <div className="mq-import">
+    <div className="mq-import" data-dev={process.env.NODE_ENV === "development" ? "true" : undefined}>
       <div className="wrap">
         <div className="heading">
           <div>
@@ -701,6 +755,63 @@ export function ImportStudio() {
           })}
         </ol>
         </div>
+
+        <section className="history" aria-label="Import history">
+          <div className="sectionhead">
+            <div>
+              <h2>Import history</h2>
+              <p className="sub">Each save is a batch. Remove takes back only the questions that batch inserted.</p>
+            </div>
+          </div>
+          {history.length ? (
+            <div className="surface">
+              <table className="historytable">
+                <thead>
+                  <tr>
+                    <th>File</th>
+                    <th>Subject · Chapter</th>
+                    <th>Rows</th>
+                    <th>Who</th>
+                    <th>When</th>
+                    <th>Status</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {history.map((batch) => (
+                    <tr key={batch.id}>
+                      <td>{batch.fileName}</td>
+                      <td>
+                        {batch.subjectName} · Ch {batch.chapterNumber || batch.chapterName}
+                      </td>
+                      <td>{batch.rowCount}</td>
+                      <td>{batch.createdByName}</td>
+                      <td>{new Date(batch.createdAt).toLocaleString()}</td>
+                      <td>
+                        {batch.status}
+                        {batch.blockedReason ? <small className="historyreason">{batch.blockedReason}</small> : null}
+                      </td>
+                      <td>
+                        {batch.removedAt ? null : (
+                          <button
+                            className="btn ghost small"
+                            type="button"
+                            disabled={Boolean(batch.blockedReason) || undoBusy}
+                            onClick={() => setConfirmUndo({ batchIds: [batch.id], label: batch.fileName })}
+                          >
+                            Remove
+                          </button>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <p className="sub">No imports saved yet.</p>
+          )}
+        </section>
 
         <input
           ref={inputRef}
@@ -1321,6 +1432,18 @@ export function ImportStudio() {
                     {result.total} {result.total === 1 ? "question" : "questions"} saved to your bank
                   </h2>
                   <p>Only the questions you approved were written.</p>
+                  {result.batchIds.length ? (
+                    <p className="undosummary">
+                      Saved {result.total} ·{" "}
+                      <button
+                        className="btn ghost small"
+                        type="button"
+                        onClick={() => setConfirmUndo({ batchIds: result.batchIds, label: "this import" })}
+                      >
+                        Undo
+                      </button>
+                    </p>
+                  ) : null}
                   <div className="successactions">
                     <Link className="btn primary" href="/bank">
                       View in bank
@@ -1439,6 +1562,15 @@ export function ImportStudio() {
                 <span>
                   {saveSummary || `${totalFix} need fix · ${totalSkipped} skipped`}
                 </span>
+                {result?.batchIds.length ? (
+                  <button
+                    className="btn ghost small"
+                    type="button"
+                    onClick={() => setConfirmUndo({ batchIds: result.batchIds, label: "this import" })}
+                  >
+                    Undo
+                  </button>
+                ) : null}
               </>
             )}
           </div>
@@ -1463,6 +1595,26 @@ export function ImportStudio() {
           )}
         </div>
       </div>
+
+      {confirmUndo && (
+        <div className="confirmdialog" role="dialog" aria-modal="true" aria-labelledby="undo-title">
+          <div className="confirmcard">
+            <h2 id="undo-title">Remove this import?</h2>
+            <p>
+              This removes the questions inserted from {confirmUndo.label}. Updated questions stay in the bank.
+            </p>
+            {undoError ? <p className="error">{undoError}</p> : null}
+            <div className="successactions">
+              <button className="btn ghost" type="button" disabled={undoBusy} onClick={() => setConfirmUndo(null)}>
+                Cancel
+              </button>
+              <button className="btn primary" type="button" disabled={undoBusy} onClick={() => void undoBatches(confirmUndo.batchIds)}>
+                {undoBusy ? "Removing…" : "Remove"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {current && (
         <div className="overlay" onMouseDown={(event) => event.target === event.currentTarget && setOpenId(null)}>
