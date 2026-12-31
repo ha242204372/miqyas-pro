@@ -53,6 +53,8 @@ describe("scanned PDF ingest", () => {
           return true;
         },
       );
+      const sampleBytes = readFileSync(join(process.cwd(), "tests/fixtures/gap-scanned-image-only.pdf"));
+      assert.throws(() => detectPdf(sampleBytes, "gap-scanned-image-only.pdf"), ScannedPdfError);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
