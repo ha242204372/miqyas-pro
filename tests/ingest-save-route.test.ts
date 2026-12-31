@@ -176,6 +176,15 @@ describe("save-batch route handler", () => {
     const afterA = (await db.select({ id: questionAnswers.id }).from(questionAnswers)).length;
     assert.equal(afterQ, beforeQ + 3);
     assert.equal(afterA, beforeA + 3);
+    const savedUrdu = await db
+      .select({ optionsEn: questions.optionsEn, stemEn: questions.stemEn, stemUr: questions.stemUr })
+      .from(questions)
+      .where(like(questions.stemUr, `${marker}%`));
+    assert.equal(savedUrdu.length, 3);
+    for (const row of savedUrdu) {
+      assert.equal(row.optionsEn, null);
+      assert.equal(row.stemEn, row.stemUr);
+    }
 
     const second = await save(cookie, ids, rows);
     assert.equal(second.status, 200, JSON.stringify(second.data));

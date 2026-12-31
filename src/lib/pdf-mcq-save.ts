@@ -134,6 +134,7 @@ export async function writeMcqRows(
       throw new Error("Answer key does not match the selected Urdu option.");
     }
     const urduOptions = row.draft.optionsUr.some((item) => item) ? row.draft.optionsUr : null;
+    const englishEmpty = !row.draft.stemEn && !row.draft.optionsEn.some((item) => item);
     const values = {
       chapterId: input.chapterId,
       curriculumId: input.curriculumId,
@@ -142,7 +143,7 @@ export async function writeMcqRows(
       marks: row.draft.marks,
       stemEn: row.draft.stemEn || row.draft.stemUr,
       stemUr: row.draft.stemUr || null,
-      optionsEn: row.draft.optionsEn.some((item) => item) ? row.draft.optionsEn : row.draft.optionsUr,
+      optionsEn: englishEmpty ? null : row.draft.optionsEn.some((item) => item) ? row.draft.optionsEn : row.draft.optionsUr,
       optionsUr: urduOptions,
       correctOptionIndex: index,
       answerKeyEn,
