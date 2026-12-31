@@ -270,22 +270,22 @@
     },
     {
       "chapter": 6,
-      "number": 2,
-      "stemEn": "About ...... percent population of Pakistan is dependent upon agriculture.",
-      "stemUr": "تقریباً ......... فی صد پاکستان کی آبادی زراعت پر منحصر ہے۔",
+      "number": 3,
+      "stemEn": "Thickness of atmosphere is:",
+      "stemUr": "ایٹماسفیئر کی موٹائی کتنی ہے؟",
       "optionsEn": [
-        "90%",
-        "80%",
-        "60%",
-        "50%"
+        "200 km",
+        "1000 km",
+        "1200 km",
+        "1600 km"
       ],
       "optionsUr": [
-        "90%",
-        "80%",
-        "60%",
-        "50%"
+        "200 کلومیٹر",
+        "1000 کلومیٹر",
+        "1200 کلومیٹر",
+        "1600 کلومیٹر"
       ],
-      "answer": "C"
+      "answer": "A"
     },
     {
       "chapter": 6,

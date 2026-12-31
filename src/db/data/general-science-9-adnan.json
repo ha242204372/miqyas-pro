@@ -3,7 +3,7 @@
   "subject": "General Science",
   "grade": "9",
   "curriculum": "ptb",
-  "total": 332,
+  "total": 290,
   "expected": 378,
   "chapters": [
     {
@@ -11,7 +11,7 @@
       "slug": "chapter-1",
       "pdf": "General-Science/ch1.pdf",
       "expected": 63,
-      "count": 57,
+      "count": 49,
       "questions": [
         {
           "number": 1,
@@ -128,25 +128,6 @@
           "page": 1
         },
         {
-          "number": 7,
-          "stemEn": "The description of the Earth's internal structure and other terrestrial phenomena by the laws of physics is called:",
-          "stemUr": "زمین کی اندرونی سا اور دوسرے ز مظاہر کی فزکس کے قوانین کے تحت وضاحت کہلاتی ہے:ختمینی",
-          "optionsEn": [
-            "Astrophysics",
-            "Geophysics",
-            "Biochemistry",
-            "Biophysics"
-          ],
-          "optionsUr": [
-            "آسٹروفزکس",
-            "جیوفزکس",
-            "بائیوکیمسٹری",
-            "بائیوفزکس"
-          ],
-          "answer": "B",
-          "page": 1
-        },
-        {
           "number": 8,
           "stemEn": "When did Pakistan make a nuclear explosion?",
           "stemUr": "پاکستان نے ایٹمی دھماکہ کب کیا؟",
@@ -220,25 +201,6 @@
             "1983 ء میں"
           ],
           "answer": "B",
-          "page": 1
-        },
-        {
-          "number": 13,
-          "stemEn": "Astrophysics is concerned with:",
-          "stemUr": "آسٹرو فزکس کا تعلق ہے:",
-          "optionsEn": [
-            "Heat",
-            "Sound",
-            "Electricity",
-            "Astronomical Phenomena"
-          ],
-          "optionsUr": [
-            "حرارت",
-            "آواز",
-            "الیکٹریسٹی",
-            "اجراممِ فلکی"
-          ],
-          "answer": "D",
           "page": 1
         },
         {
@@ -337,44 +299,6 @@
           "page": 2
         },
         {
-          "number": 21,
-          "stemEn": "The period of Islamic alchemy is:",
-          "stemUr": "اسلامی کیمیا گری کا دور ہے:",
-          "optionsEn": [
-            "600 to 1400 AD",
-            "400 to 1200 AD",
-            "800 to 1300 AD",
-            "1400 to 2000 AD"
-          ],
-          "optionsUr": [
-            "600 سے 1400 سن عیسوی",
-            "400 سے 1200 سب عیسوی",
-            "800 سے 1300 سن عیسوی",
-            "1400 سے 2000 سن عیسوی"
-          ],
-          "answer": "A",
-          "page": 2
-        },
-        {
-          "number": 22,
-          "stemEn": "A modern scientists is named:",
-          "stemUr": "دوررِ جدید کے سائنسدان کا نام ہے:",
-          "optionsEn": [
-            "Glacio",
-            "Isaac Newton",
-            "Einstein",
-            "All of these"
-          ],
-          "optionsUr": [
-            "گلیکیو",
-            "آئزک نیوٹن",
-            "آئن سٹائن",
-            "یہ تمام"
-          ],
-          "answer": "D",
-          "page": 2
-        },
-        {
           "number": 23,
           "stemEn": "The science of plants is called:",
           "stemUr": "پودوں کے متعلق علم کو کہتے ہیں:",
@@ -448,25 +372,6 @@
             "الفارابی"
           ],
           "answer": "C",
-          "page": 2
-        },
-        {
-          "number": 27,
-          "stemEn": "It is obligatory upon every Muslim man and woman to obtain ......:",
-          "stemUr": "ہرمسلمان مردو عورت پر حاصل کرنا فرض ہے۔",
-          "optionsEn": [
-            "Knowledge",
-            "The process",
-            "Wealth",
-            "World"
-          ],
-          "optionsUr": [
-            "علم",
-            "عمل",
-            "دولت",
-            "دنیا"
-          ],
-          "answer": "A",
           "page": 2
         },
         {
@@ -679,25 +584,6 @@
           "page": 3
         },
         {
-          "number": 41,
-          "stemEn": "Islam is based on the derivation of ...... .",
-          "stemUr": "اسلام کی بنیاد کے اخذ ہونے پر ہے۔",
-          "optionsEn": [
-            "Arguments",
-            "Observations",
-            "Experiments and results",
-            "All of these"
-          ],
-          "optionsUr": [
-            "دلائل",
-            "مشاہدات",
-            "تجربات اور نتائج",
-            "یہ تمام"
-          ],
-          "answer": "D",
-          "page": 3
-        },
-        {
           "number": 42,
           "stemEn": "Astronomy plays a major role in:",
           "stemUr": "علم فلکیات میں بہت بڑا حصہ ہے:",
@@ -831,25 +717,6 @@
           "page": 3
         },
         {
-          "number": 49,
-          "stemEn": "In which century the world of Islam was destroyed by Changez Khan and Halaku Khan:",
-          "stemUr": "کس صدی میں چنگیز خان اور ہلاکو خان کے ہاتھوں عالمِ اسلام پر تباہی آئی:",
-          "optionsEn": [
-            "Eleventh",
-            "Twelfth",
-            "Thirteenth",
-            "Fourteenth"
-          ],
-          "optionsUr": [
-            "گیارھویں",
-            "بارھویں",
-            "تیرھویں",
-            "چودھویں"
-          ],
-          "answer": "C",
-          "page": 3
-        },
-        {
           "number": 50,
           "stemEn": "Scientist credited with making Shaheen Missile...... .",
           "stemUr": "شاہین میزائل بنانے کا سہرا سائنس دان ۔۔۔۔۔ کے سر ہے۔",
@@ -864,25 +731,6 @@
             "ڈاکٹر عطاالرٰحمٰن",
             "ڈاکٹر عبدالقدیر خان",
             "ڈاکٹر ثمرمبارک مند"
-          ],
-          "answer": "D",
-          "page": 3
-        },
-        {
-          "number": 51,
-          "stemEn": "Al-Razi classified various chemical compounds into ……… groups.",
-          "stemUr": "الرازی نے مختلف کیمیائی مرکبات کو گروپوں میں تقسیم کیا۔",
-          "optionsEn": [
-            "One",
-            "Two",
-            "Three",
-            "Four"
-          ],
-          "optionsUr": [
-            "ایک",
-            "دو",
-            "تین",
-            "چار"
           ],
           "answer": "D",
           "page": 3
@@ -1103,7 +951,7 @@
       "slug": "chapter-2",
       "pdf": "General-Science/ch2.pdf",
       "expected": 63,
-      "count": 50,
+      "count": 41,
       "questions": [
         {
           "number": 1,
@@ -1182,25 +1030,6 @@
           "page": 1
         },
         {
-          "number": 5,
-          "stemEn": "The deficiency of Iodine in human body cause:",
-          "stemUr": "آئیوڈین کی کمی انسانوں میں جس بیماری کا باعث بنتی ہے۔",
-          "optionsEn": [
-            "Goiter",
-            "Cancer",
-            "Tuberculosis",
-            "Cholera"
-          ],
-          "optionsUr": [
-            "گلہڑ",
-            "کینسر",
-            "ٹیوبرکلاسز",
-            "ہیضہ"
-          ],
-          "answer": "A",
-          "page": 1
-        },
-        {
           "number": 6,
           "stemEn": "Oxygen and nitrogen react to form:",
           "stemUr": "آکسیجن اور نائٹروجن کے کیمیائی عمل سے بنتا ہے۔",
@@ -1215,63 +1044,6 @@
             "نائٹروجن آکسائڈ",
             "نائٹروجن پر آکسائڈ",
             "نائٹریٹس"
-          ],
-          "answer": "B",
-          "page": 1
-        },
-        {
-          "number": 7,
-          "stemEn": "Coal is heated to obtain coke:",
-          "stemUr": "کوک حاصل کرنے کے لیے کول کو گرم کیا جاتا ہے:",
-          "optionsEn": [
-            "20000C",
-            "13000C",
-            "15000C",
-            "18000C"
-          ],
-          "optionsUr": [
-            "20000C",
-            "13000C",
-            "15000C",
-            "18000C"
-          ],
-          "answer": "B",
-          "page": 1
-        },
-        {
-          "number": 8,
-          "stemEn": "The freezing point of water is:",
-          "stemUr": "پانی کا فریزنگ پوائنٹ ہے:",
-          "optionsEn": [
-            "1000C",
-            "-1000C",
-            "⁰⁰C",
-            "-¹¹⁰C"
-          ],
-          "optionsUr": [
-            "1000C",
-            "-1000C",
-            "⁰⁰C",
-            "-¹¹⁰C"
-          ],
-          "answer": "C",
-          "page": 1
-        },
-        {
-          "number": 10,
-          "stemEn": "Which element is present in the burning sun?",
-          "stemUr": "دہکتے ہوئے سورج میں کو ن سا ایلیمنٹ موجود ہے؟",
-          "optionsEn": [
-            "Oxygen",
-            "Hydrogen",
-            "Nitrogen",
-            "Carbon"
-          ],
-          "optionsUr": [
-            "آکسیجن",
-            "ہائیڈروجن",
-            "نائٹروجن",
-            "کاربن"
           ],
           "answer": "B",
           "page": 1
@@ -1327,29 +1099,10 @@
           "optionsUr": [
             "کول",
             "ہیرا",
-            "گریفائیٹ",
+            "گریفائٹ",
             "بکی بالز"
           ],
           "answer": "A",
-          "page": 1
-        },
-        {
-          "number": 14,
-          "stemEn": "At what temperature does water have maximum density?",
-          "stemUr": "پانی کی زیادہ سے زیادہ ڈیسٹی کس ٹمپریچر پر ہوتی ہے؟",
-          "optionsEn": [
-            "1000C",
-            "⁰⁰C",
-            "⁴⁰⁰C",
-            "⁴⁰C"
-          ],
-          "optionsUr": [
-            "1000C",
-            "⁰⁰C",
-            "⁴⁰⁰C",
-            "⁴⁰C"
-          ],
-          "answer": "D",
           "page": 1
         },
         {
@@ -1459,7 +1212,7 @@
           ],
           "optionsUr": [
             "پانی",
-            "گریفائیٹ",
+            "گریفائٹ",
             "بکی بالز",
             "کاجل"
           ],
@@ -1518,28 +1271,9 @@
             "ہیرا",
             "بکی بالز",
             "چارکول",
-            "گریفائیٹ"
+            "گریفائٹ"
           ],
           "answer": "C",
-          "page": 2
-        },
-        {
-          "number": 26,
-          "stemEn": "The percentage of water in an apple by weight is:",
-          "stemUr": "سیب میں پانی کی فیصد مقدار بلحاظ وزن ہے:",
-          "optionsEn": [
-            "56%",
-            "84%",
-            "76%",
-            "95%"
-          ],
-          "optionsUr": [
-            "56%",
-            "84%",
-            "76%",
-            "95%"
-          ],
-          "answer": "B",
           "page": 2
         },
         {
@@ -1635,25 +1369,6 @@
             "کول"
           ],
           "answer": "B",
-          "page": 2
-        },
-        {
-          "number": 32,
-          "stemEn": "The boiling point of water is:",
-          "stemUr": "پانی کا بوائلنگ پوائنٹ ہے:",
-          "optionsEn": [
-            "1200C",
-            "10000C",
-            "1000C",
-            "⁸²⁰C"
-          ],
-          "optionsUr": [
-            "1200C",
-            "10000C",
-            "1000C",
-            "⁸²⁰C"
-          ],
-          "answer": "C",
           "page": 2
         },
         {
@@ -1828,25 +1543,6 @@
           "page": 3
         },
         {
-          "number": 44,
-          "stemEn": "Density of water at 0oC is:",
-          "stemUr": "0⁰0C پرپانی کی ڈینسٹی ہوتی ہے:",
-          "optionsEn": [
-            "0.8880 g/cm₃",
-            "0.9990 g/cm₃",
-            "0.7770 g/cm₃",
-            "0.6660 g/cm₃"
-          ],
-          "optionsUr": [
-            "0.8880 g/cm₃",
-            "0.9990 g/cm₃",
-            "0.7770 g/cm₃",
-            "0.6660 g/cm₃"
-          ],
-          "answer": "B",
-          "page": 3
-        },
-        {
           "number": 45,
           "stemEn": "A self-made organic compound of man is:",
           "stemUr": "انسان کا خود کا بنایا ہوا آرگینک کمپاؤنڈ ہے:",
@@ -1915,7 +1611,7 @@
           ],
           "optionsUr": [
             "ہیرا",
-            "گریفائیٹ",
+            "گریفائٹ",
             "سلیکون",
             "لوہا"
           ],
@@ -1937,25 +1633,6 @@
             "87%",
             "60%",
             "70%"
-          ],
-          "answer": "B",
-          "page": 3
-        },
-        {
-          "number": 53,
-          "stemEn": "Petroleum, coal and peat are:",
-          "stemUr": "پٹرولیم، کول اور ِپِیٹ ہیں:",
-          "optionsEn": [
-            "Gases",
-            "Fossil fuels",
-            "Both A and B",
-            "None of these"
-          ],
-          "optionsUr": [
-            "گیسز",
-            "فوسل فیولز",
-            "A اور B دونوں",
-            "ان میں کوئی نہیں"
           ],
           "answer": "B",
           "page": 3
@@ -2062,7 +1739,7 @@
       "slug": "chapter-3",
       "pdf": "General-Science/ch3.pdf",
       "expected": 59,
-      "count": 49,
+      "count": 45,
       "questions": [
         {
           "number": 1,
@@ -2252,25 +1929,6 @@
             "چھ"
           ],
           "answer": "C",
-          "page": 1
-        },
-        {
-          "number": 11,
-          "stemEn": "In which province the wheat crop was badly damaged by aphid attack in the year 2002-2003?",
-          "stemUr": "کس صوبے میں سال 2003-2002 میں ایفڈ کے حملے سے گندم کی فصل ُبُری طرح تباہ ہو گئی؟",
-          "optionsEn": [
-            "Punjab",
-            "KPK",
-            "Balochistan",
-            "Sindh"
-          ],
-          "optionsUr": [
-            "پنجاب",
-            "سرحد",
-            "بلوچستان",
-            "سندھ"
-          ],
-          "answer": "D",
           "page": 1
         },
         {
@@ -2464,25 +2122,6 @@
           "page": 2
         },
         {
-          "number": 22,
-          "stemEn": "Compounds that kill or inhibit the growth of bacteria are called:",
-          "stemUr": "ایسے مرکبات جو بیکٹیریا کو مار دیں یا ان کی نشوونما روک دیں، کہلاتے ہیں:",
-          "optionsEn": [
-            "Antibiotics",
-            "Drugs",
-            "Painkillers",
-            "All of these"
-          ],
-          "optionsUr": [
-            "اینٹی بائیوٹکس",
-            "ڈرگز",
-            "پین ِکِلرز",
-            "یہ تمام"
-          ],
-          "answer": "A",
-          "page": 2
-        },
-        {
           "number": 24,
           "stemEn": "If the blood cells are separated from the blood, what remains is:",
           "stemUr": "خون سے اگر بلڈ سیلز الگ کر لیے جائیں تو باقی رہ جاتا ہے:",
@@ -2521,25 +2160,6 @@
           "page": 2
         },
         {
-          "number": 26,
-          "stemEn": "In which year the wheat crop was severely destroyed by aphid attack in Sindh province?",
-          "stemUr": "کس سال میں صوبہ سندھ میں ایفڈ کے حملے سے گندم کی فصل ُبُری طرح تباہ ہو گئی؟",
-          "optionsEn": [
-            "2001",
-            "2002",
-            "2002-2003",
-            "2003-2004"
-          ],
-          "optionsUr": [
-            "2001",
-            "2002",
-            "2002-2003",
-            "2003-2004"
-          ],
-          "answer": "C",
-          "page": 2
-        },
-        {
           "number": 27,
           "stemEn": "Examples of antibiotics are:",
           "stemUr": "اینٹی بائیوٹکس کی مثال ہے:",
@@ -2556,25 +2176,6 @@
             "یہ تمام"
           ],
           "answer": "D",
-          "page": 2
-        },
-        {
-          "number": 29,
-          "stemEn": "Blood groups discovered:",
-          "stemUr": "خون کے گروپ دریافت کیے گئے:",
-          "optionsEn": [
-            "1900",
-            "1901",
-            "1902",
-            "1903"
-          ],
-          "optionsUr": [
-            "1900 ءمیں",
-            "1901 ء میں",
-            "1902 ء میں",
-            "1903 ء میں"
-          ],
-          "answer": "C",
           "page": 2
         },
         {
@@ -2635,25 +2236,6 @@
           "page": 2
         },
         {
-          "number": 33,
-          "stemEn": "How many components does metabolism consist of?",
-          "stemUr": "میٹابولزم کتنےاجزا پر مشتمل ہوتا ہے؟",
-          "optionsEn": [
-            "Five",
-            "Four",
-            "Two",
-            "One"
-          ],
-          "optionsUr": [
-            "پانچ",
-            "چار",
-            "دو",
-            "ایک"
-          ],
-          "answer": "C",
-          "page": 2
-        },
-        {
           "number": 34,
           "stemEn": "Blood clotting proteins in plasma are:",
           "stemUr": "پلازما میں خون جمانے والی پروٹین ہے:",
@@ -2689,6 +2271,25 @@
             "5.2 بلین"
           ],
           "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 36,
+          "stemEn": "Blood groups discovered:",
+          "stemUr": "خون کے گروپ دریافت کیے:",
+          "optionsEn": [
+            "Landstainers",
+            "Thomas",
+            "Mogan",
+            "Fleming"
+          ],
+          "optionsUr": [
+            "لینڈ سٹینرز نے",
+            "تھامس",
+            "موگن نے",
+            "فلیمنگ نے"
+          ],
+          "answer": "A",
           "page": 3
         },
         {
@@ -3002,7 +2603,7 @@
       "slug": "chapter-4",
       "pdf": "General-Science/ch4.pdf",
       "expected": 75,
-      "count": 64,
+      "count": 55,
       "questions": [
         {
           "number": 1,
@@ -3040,25 +2641,6 @@
             "انسولین"
           ],
           "answer": "B",
-          "page": 1
-        },
-        {
-          "number": 3,
-          "stemEn": "The amount of energy gained from one gram of fats is:",
-          "stemUr": "ایک گرام فیٹس سے انرجی کی جو مقدار حاصل ہوتی ہے۔",
-          "optionsEn": [
-            "9.3 Kcal",
-            "18 Kcal",
-            "27 Kcal",
-            "36 Kcal"
-          ],
-          "optionsUr": [
-            "9 کلوکیلوریز",
-            "18 کلوکیلوریز",
-            "27 کلوکیلوریز",
-            "36 کلوکیلوریز"
-          ],
-          "answer": "A",
           "page": 1
         },
         {
@@ -3119,25 +2701,6 @@
           "page": 1
         },
         {
-          "number": 7,
-          "stemEn": "An increase in the size of the thyroid gland is called:",
-          "stemUr": "تھائی رائڈ گلینڈ کے جسامت میں بڑھنے کو کہتے ہیں:",
-          "optionsEn": [
-            "Goiter",
-            "Rickets",
-            "Diabetic",
-            "Ostomalacia"
-          ],
-          "optionsUr": [
-            "گلہڑ",
-            "رکٹس",
-            "ذیا بیطس",
-            "اوسٹوملیشیا"
-          ],
-          "answer": "A",
-          "page": 1
-        },
-        {
           "number": 8,
           "stemEn": "Who does the aging process profoundly affect?",
           "stemUr": "بڑھاپے کا عمل کس پر گہرا اثر ڈالتا ہے؟",
@@ -3154,25 +2717,6 @@
             "B اور C دونوں"
           ],
           "answer": "D",
-          "page": 1
-        },
-        {
-          "number": 9,
-          "stemEn": "14kcal per 100g is available in:",
-          "stemUr": "14 کلو کیلوری کی مقدار فی 100 گرام موجود ہوتی ہے:",
-          "optionsEn": [
-            "In eggs",
-            "In peas",
-            "In cucumber",
-            "In potatoes"
-          ],
-          "optionsUr": [
-            "انڈہ میں",
-            "مٹر میں",
-            "کھیرا میں",
-            "آلو میں"
-          ],
-          "answer": "C",
           "page": 1
         },
         {
@@ -3195,25 +2739,6 @@
           "page": 1
         },
         {
-          "number": 11,
-          "stemEn": "A hormone that increases the amount of glucose in the blood:",
-          "stemUr": "وہ ہارمون جو خون میں گلو کوز کی مقدار کو بڑھاتا ہے:",
-          "optionsEn": [
-            "Adrenal hormone",
-            "Insulin",
-            "Thyroid",
-            "Glucagon"
-          ],
-          "optionsUr": [
-            "ایڈرینل ہارمون",
-            "انسولین",
-            "تھائی رائڈ",
-            "گلوکوگون"
-          ],
-          "answer": "D",
-          "page": 1
-        },
-        {
           "number": 12,
           "stemEn": "In what period do baby teeth come out?",
           "stemUr": "بچے کے دانت کس عرصہ میں نکلتے ہیں؟",
@@ -3230,25 +2755,6 @@
             "جوانی اور بڑھاپا"
           ],
           "answer": "A",
-          "page": 1
-        },
-        {
-          "number": 13,
-          "stemEn": "One gram of carbohydrate provides energy from:",
-          "stemUr": "ایک گرام کاربوہائیڈریٹ کی تکسید سے انرجی حاصل ہوتی ہے:",
-          "optionsEn": [
-            "6.2 kcal or 6200 calories",
-            "3.8 kcal or 3800 calories",
-            "5.7 kcal or 5700 calories",
-            "9.3 kcal or 9300 calories"
-          ],
-          "optionsUr": [
-            "ٍ6.2 کلو کیلوری یا 6200 کیلوری",
-            "3.8 کلو کیلوری یا 3800 کیلوری",
-            "5.7 کلو کیلوری یا 5700 کیلوری",
-            "9.3 کلو کیلوری یا 9300 کیلوری"
-          ],
-          "answer": "B",
           "page": 1
         },
         {
@@ -3442,25 +2948,6 @@
           "page": 2
         },
         {
-          "number": 25,
-          "stemEn": "Egg provide us with energy ...... in kilocalories per 100 grams:",
-          "stemUr": "انڈہ ہمیں انرجی مہیا کرتا ہے ...... کلو کیلوریز فی 100 گرام میں:",
-          "optionsEn": [
-            "65",
-            "106",
-            "348",
-            "180"
-          ],
-          "optionsUr": [
-            "65",
-            "106",
-            "348",
-            "180"
-          ],
-          "answer": "D",
-          "page": 2
-        },
-        {
           "number": 26,
           "stemEn": "The major sources of energy for the cell are:",
           "stemUr": "سیل کے لیے انرجی کا سب سے بڑا ذریعہ ہیں:",
@@ -3632,25 +3119,6 @@
           "page": 3
         },
         {
-          "number": 36,
-          "stemEn": "The period in which the signs of puberty appear in a child is commonly called:",
-          "stemUr": "جس عرصے میں بچے میں بلوغت کے آثار نمودار ہوتے ہیں، عرففِ عام میں اسے کہتے ہیں:",
-          "optionsEn": [
-            "Puberty",
-            "old age",
-            "Bridge",
-            "Childhood"
-          ],
-          "optionsUr": [
-            "پیوبرٹی",
-            "بڑھاپا",
-            "پُل",
-            "بچپن"
-          ],
-          "answer": "A",
-          "page": 3
-        },
-        {
           "number": 37,
           "stemEn": "100 grams of rice provides energy:",
           "stemUr": "100 گرام چاول سے انرجی حاصل ہوتی ہے:",
@@ -3741,25 +3209,6 @@
             "آئرن",
             "آئیوڈین",
             "فلارائیڈ"
-          ],
-          "answer": "C",
-          "page": 3
-        },
-        {
-          "number": 44,
-          "stemEn": "The age of reasoning, social intelligence and self-awareness is:",
-          "stemUr": "دلائل پیش کرنے کی صلاحیت، سماجی سوجھ ُبُوجھ اور خود آگاہی کی عمر ہے:",
-          "optionsEn": [
-            "Two to five years",
-            "Three to six years",
-            "Six to twelve years",
-            "Ten to fifteen years"
-          ],
-          "optionsUr": [
-            "دو سے پانچ سال",
-            "تین سے چھ سال",
-            "چھ سے بارہ سال",
-            "دس سے پندرہ سال"
           ],
           "answer": "C",
           "page": 3
@@ -3971,25 +3420,6 @@
             "وٹامن D"
           ],
           "answer": "C",
-          "page": 4
-        },
-        {
-          "number": 60,
-          "stemEn": "From what sources are fats usually obtained?",
-          "stemUr": "فیٹس عموماَماََ کن ذرائع سے حاصل ہوتے ہیں؟",
-          "optionsEn": [
-            "Botany",
-            "Animal",
-            "Chemical",
-            "Derived compounds"
-          ],
-          "optionsUr": [
-            "نباتاتی",
-            "حیواناتی",
-            "کیمیائی",
-            "ماخوز مرکبات"
-          ],
-          "answer": "B",
           "page": 4
         },
         {
@@ -4227,7 +3657,7 @@
       "slug": "chapter-5",
       "pdf": "General-Science/ch5.pdf",
       "expected": 80,
-      "count": 74,
+      "count": 68,
       "questions": [
         {
           "number": 2,
@@ -4382,25 +3812,6 @@
           "page": 1
         },
         {
-          "number": 11,
-          "stemEn": "The germs of the disease from the feces of the patient that enter the body through water and food, this mode of spread of the disease is called:",
-          "stemUr": "مریض کے پاخانے سے کلنے والی بیماری کے جراثیم جو پانی اور خوراک کے ذریعے جسم میں داخل ہوتے ہیں، بیماری کے پھیلنے کا یہ طریقہ کہلاتا ہے:",
-          "optionsEn": [
-            "Oropheical root",
-            "Touch",
-            "Air sickness",
-            "Bacterial disease"
-          ],
-          "optionsUr": [
-            "اوروفیکل روٹ",
-            "ٹچ",
-            "ہوائی بیماری",
-            "بیکٹیریل بیماری"
-          ],
-          "answer": "A",
-          "page": 1
-        },
-        {
           "number": 12,
           "stemEn": "Diseases of the respiratory tract and lungs:",
           "stemUr": "سانس کی نالیوں اور پھیپھڑوں کی بیماری ہے:",
@@ -4417,25 +3828,6 @@
             "ایڈز"
           ],
           "answer": "B",
-          "page": 1
-        },
-        {
-          "number": 14,
-          "stemEn": "At least ...... percent of children should be vaccinated.",
-          "stemUr": "کم از کم ...... فیصد بچوں کو حفاظتی اجیکشن لگائے جائیں۔",
-          "optionsEn": [
-            "50",
-            "60",
-            "70",
-            "80"
-          ],
-          "optionsUr": [
-            "50",
-            "60",
-            "70",
-            "80"
-          ],
-          "answer": "D",
           "page": 1
         },
         {
@@ -4553,25 +3945,6 @@
           "page": 2
         },
         {
-          "number": 21,
-          "stemEn": "A disease transmitted by the oropharyngeal route is:",
-          "stemUr": "اوروفیکل روٹ کے طریقہ سے پھیلنے والی بیماری ہے:",
-          "optionsEn": [
-            "Polio",
-            "Jaundice",
-            "Both A and B",
-            "None of these"
-          ],
-          "optionsUr": [
-            "پولیو",
-            "یرقان",
-            "A اور B دونوں",
-            "ان میں کوئی نہیں"
-          ],
-          "answer": "C",
-          "page": 2
-        },
-        {
           "number": 22,
           "stemEn": "Symptoms of emphysema are the blood......:",
           "stemUr": "ایمفی سیما بیماری کی علامات ہیں خون میں ......",
@@ -4683,44 +4056,6 @@
             "کاربن مونو آکسائیڈ"
           ],
           "answer": "B",
-          "page": 2
-        },
-        {
-          "number": 28,
-          "stemEn": "Diseases spread by female anopheles are:",
-          "stemUr": "مادہ اینوفلیزسے پھیلنے والی بیماری ہے:",
-          "optionsEn": [
-            "Tuberculosis",
-            "Whoopbug Cuff",
-            "Diphtheria",
-            "Malaria"
-          ],
-          "optionsUr": [
-            "ٹیوبر کلوسز",
-            "وہوپبگ کف",
-            "ڈفتھیریا",
-            "ملیریا"
-          ],
-          "answer": "D",
-          "page": 2
-        },
-        {
-          "number": 29,
-          "stemEn": "To what temperature are foods heated in sterilization?",
-          "stemUr": "سٹرلائزیشن میں کھانے کی چیزوں کو کس درجہ حرارت تک گرم کیا جاتا ہے؟",
-          "optionsEn": [
-            "148.9oC",
-            "200oC",
-            "1180.80oC",
-            "109.30C"
-          ],
-          "optionsUr": [
-            "148.9oC",
-            "200oC",
-            "1180.80oC",
-            "109.30C"
-          ],
-          "answer": "A",
           "page": 2
         },
         {
@@ -4911,25 +4246,6 @@
             "پولیو"
           ],
           "answer": "B",
-          "page": 3
-        },
-        {
-          "number": 41,
-          "stemEn": "Sterilized food can be stored at room temperature without refrigeration for several ......:",
-          "stemUr": "سٹرلائزڈ ُفُوڈ کو فریج کے بغیر عام ٹمپریچر پر کئی ...... تک سٹور کیا جا سکتا ہے۔",
-          "optionsEn": [
-            "Minutes",
-            "Hours",
-            "Weeks",
-            "Months"
-          ],
-          "optionsUr": [
-            "منٹوں",
-            "گھنٹوں",
-            "ہفتوں",
-            "مہینوں"
-          ],
-          "answer": "D",
           "page": 3
         },
         {
@@ -5642,7 +4958,7 @@
       "slug": "chapter-6",
       "pdf": "General-Science/ch6.pdf",
       "expected": 38,
-      "count": 38,
+      "count": 32,
       "questions": [
         {
           "number": 1,
@@ -5659,25 +4975,6 @@
             "0.4 فی صد",
             "0.04 فی صد",
             "0.004 فی صد"
-          ],
-          "answer": "C",
-          "page": 1
-        },
-        {
-          "number": 2,
-          "stemEn": "About ...... percent population of Pakistan is dependent upon agriculture.",
-          "stemUr": "تقریباً ......... فی صد پاکستان کی آبادی زراعت پر منحصر ہے۔",
-          "optionsEn": [
-            "90%",
-            "80%",
-            "60%",
-            "50%"
-          ],
-          "optionsUr": [
-            "90%",
-            "80%",
-            "60%",
-            "50%"
           ],
           "answer": "C",
           "page": 1
@@ -5794,25 +5091,6 @@
             "ان میں کوئی نہیں"
           ],
           "answer": "C",
-          "page": 1
-        },
-        {
-          "number": 9,
-          "stemEn": "Fishing is called:",
-          "stemUr": "ماہی پروری کو کہتے ہیں:",
-          "optionsEn": [
-            "Agri-culture techniques",
-            "Aquaculture techniques",
-            "Biological techniques",
-            "Medical techniques"
-          ],
-          "optionsUr": [
-            "ایگری کلچر یکیکس",
-            "ایکوا کلچر یکیکس",
-            "بوئیولوجیکل یکیکس",
-            "میڈیکل یکیکس"
-          ],
-          "answer": "B",
           "page": 1
         },
         {
@@ -6063,25 +5341,6 @@
           "page": 2
         },
         {
-          "number": 23,
-          "stemEn": "The temperature of the thermosphere is:",
-          "stemUr": "تھرموسفیئر کا ٹمپریچر ہے:",
-          "optionsEn": [
-            "1000C",
-            "20000C",
-            "30000C",
-            "50000C"
-          ],
-          "optionsUr": [
-            "1000C",
-            "20000C",
-            "30000C",
-            "50000C"
-          ],
-          "answer": "B",
-          "page": 2
-        },
-        {
           "number": 24,
           "stemEn": "Global warming is caused by:",
           "stemUr": "گلوبل وارمنگ کی وجہ ہے:",
@@ -6196,25 +5455,6 @@
           "page": 2
         },
         {
-          "number": 30,
-          "stemEn": "The temperature of the mesosphere is:",
-          "stemUr": "میزو سفیئر کا درجہ حرارت ہے:",
-          "optionsEn": [
-            "-10oC",
-            "-100oC",
-            "-60oC",
-            "-80oC"
-          ],
-          "optionsUr": [
-            "-10oC",
-            "-100oC",
-            "-60oC",
-            "-80oC"
-          ],
-          "answer": "B",
-          "page": 2
-        },
-        {
           "number": 31,
           "stemEn": "The fourth layer of the atmosphere is:",
           "stemUr": "ایٹماسفیئر کی چوتھی تہہ ہے:",
@@ -6253,25 +5493,6 @@
           "page": 2
         },
         {
-          "number": 33,
-          "stemEn": "Percentage of nitrogen in the atmosphere is:",
-          "stemUr": "ایٹماسفیئر میں نائٹروجن کی فیصد مقدار ہے:",
-          "optionsEn": [
-            "56%",
-            "58%",
-            "78%",
-            "34%"
-          ],
-          "optionsUr": [
-            "56%",
-            "58%",
-            "78%",
-            "34%"
-          ],
-          "answer": "C",
-          "page": 2
-        },
-        {
           "number": 34,
           "stemEn": "The warmest layer of the atmosphere is called:",
           "stemUr": "ایٹماسفیئر کی گرم ترین تہہ کا نام ہے:",
@@ -6288,25 +5509,6 @@
             "سٹریٹوسفیئر"
           ],
           "answer": "C",
-          "page": 2
-        },
-        {
-          "number": 35,
-          "stemEn": "A room made of glass is called:",
-          "stemUr": "شیشے کے بنے ہوئے کمرے کو کہتے ہیں:",
-          "optionsEn": [
-            "Pollution",
-            "Greenhouse",
-            "Global Warming",
-            "Smog"
-          ],
-          "optionsUr": [
-            "پولیوشن",
-            "گرین ہاؤس",
-            "گلوبل وارمنگ",
-            "کسیجنسموگ"
-          ],
-          "answer": "B",
           "page": 2
         },
         {

@@ -136,6 +136,46 @@ def _doubtful(item: dict) -> list[str]:
     # A final yeh was split off the word, as in "پذیر ی".
     if re.search(r"پذیر ی", blob):
         reasons.append("doubtful urdu")
+    # The degree sign was read as a trailing zero, as in "1000C" for 100°C.
+    if re.search(r"\d+0C|[⁰¹²³⁴⁵⁶⁷⁸⁹]", blob):
+        reasons.append("doubtful superscript")
+    # A space was lost, or a word was split, as in کتنےاجزا, ءمیں, or ذیا بیطس.
+    if re.search(r"کتنے[\u0600-\u06FF]|ءمیں|ذیا بیطس|ڈیسٹی", blob):
+        reasons.append("doubtful urdu")
+    # A stray harakat landed in front of an option, as in "ٍ6.2".
+    if any(re.match(r"^[\u064B-\u0652]", opt.strip()) for opt in options_ur):
+        reasons.append("doubtful urdu")
+    # A Nastaleeq cluster was dropped or split, as in اوروفیکل, کو ن سا, or ٹیوبرکلاسز.
+    if re.search(r"کو ن سا|ٹیوبرکلاسز|اینوفلیزسے|وہوپبگ", blob):
+        reasons.append("doubtful urdu")
+    # The page says اوروفیرنجل روٹ, but the reader kept the shorter اوروفیکل روٹ.
+    if "اوروفیکل" in blob and re.search(r"روٹ|root", blob, re.I):
+        reasons.append("doubtful urdu")
+    # The degree sign was read as the letter o, as in "-10oC".
+    if re.search(r"\doC", blob):
+        reasons.append("doubtful superscript")
+    # A stray pesh, kasra, or fatha was inserted, as in ُبُری or عالمِ.
+    if re.search(r"[\u064E-\u0652]", blob):
+        reasons.append("doubtful urdu")
+    # A word from the next line leaked onto the stem, as in "ہے:ختمینی".
+    if re.search(r":[\u0600-\u06FF]", stem_ur) or "اندرونی سا" in stem_ur:
+        reasons.append("doubtful urdu")
+    # The Urdu option lost a decimal that the English option kept, as in 9.3.
+    if any(
+        any(num not in ur for num in re.findall(r"\d+\.\d+", en))
+        for en, ur in zip(options, options_ur)
+    ):
+        reasons.append("doubtful urdu")
+    # A plural or oblique ending was dropped, as in انڈہ میں or کھیرا میں.
+    if re.search(r"انڈہ میں|کھیرا میں", blob):
+        reasons.append("doubtful urdu")
+    # A space split گلوکوز, or ٹیکنیکس lost its opening letters.
+    if re.search(r"گلو کوز|یکیکس|کسیجنسموگ|سب عیسوی|اجیکشن", blob):
+        reasons.append("doubtful urdu")
+    # The English stem has a blank, but the Urdu stem dropped it.
+    stem_ur = item.get("stemUr") or ""
+    if re.search(r"\.{3,}|…", stem) and not re.search(r"\.{3,}|…|۔۔۔", stem_ur):
+        reasons.append("doubtful urdu")
     # Keep unique reasons, and keep the reader's own drop reasons.
     seen = []
     for reason in reasons:
@@ -144,14 +184,77 @@ def _doubtful(item: dict) -> list[str]:
     return seen
 
 
+def _stacked_option_numbers(pdf: Path, questions: list[dict]) -> set[int]:
+    """Drop a row when an option column shows a number the saved option lost."""
+    by_number = {item["number"]: item for item in questions}
+    found: set[int] = set()
+    doc = pymupdf.open(pdf)
+    for page in doc:
+        words = page.get_text("words")
+        anchors = sorted(
+            (
+                w
+                for w in words
+                if w[4].isdigit()
+                and w[0] < 45
+                and 1 <= int(w[4]) <= 90
+                and not (page.number == 0 and w[1] < 100)
+            ),
+            key=lambda w: w[1],
+        )
+        for index, anchor in enumerate(anchors):
+            number = int(anchor[4])
+            item = by_number.get(number)
+            if item is None:
+                continue
+            # Stay on the option line, below the stem and above the next question.
+            top = anchor[1] + 10
+            bottom = anchors[index + 1][1] - 2 if index + 1 < len(anchors) else anchor[1] + 48
+            nums = [
+                w
+                for w in words
+                if top <= w[1] <= bottom
+                and re.fullmatch(r"-?\d+(?:\.\d+)?%?", w[4])
+                and 50 < w[0] < page.rect.width - 40
+            ]
+            columns: list[list] = []
+            for word in sorted(nums, key=lambda w: w[0]):
+                if columns and abs(word[0] - columns[-1][0][0]) < 18:
+                    columns[-1].append(word)
+                else:
+                    columns.append([word])
+            saved = " ".join([*(item.get("optionsEn") or []), *(item.get("optionsUr") or [])])
+            for column in columns:
+                values = {word[4] for word in column}
+                if len(values) >= 2 and any(value not in saved for value in values):
+                    found.add(number)
+                # The Urdu line printed 90, but the saved Urdu option kept 90%.
+                percents = {value for value in values if value.endswith("%")}
+                bares = {value for value in values if not value.endswith("%")}
+                if any(percent[:-1] in bares and percent in (item.get("optionsUr") or []) for percent in percents):
+                    found.add(number)
+    return found
+
+
+def _restore_graphite(item: dict) -> None:
+    """The page prints گریفائٹ. The reader inserted an extra yeh."""
+    item["stemUr"] = (item.get("stemUr") or "").replace("گریفائیٹ", "گریفائٹ")
+    item["optionsUr"] = [str(opt).replace("گریفائیٹ", "گریفائٹ") for opt in (item.get("optionsUr") or [])]
+
+
 def extract_pdf(pdf: Path) -> dict:
     CHEM.answer_key = answer_key
     CHEM.repair_known = lambda *_args, **_kwargs: None
     extracted = CHEM.extract_pdf(pdf)
     chapter = int(re.search(r"(\d+)", pdf.stem).group(1))
+    stacked = _stacked_option_numbers(pdf, extracted["questions"])
     problems = []
     for item in extracted["questions"]:
+        _restore_graphite(item)
         reasons = _doubtful(item)
+        # One option cell held two numbers, as in 106 over 109.
+        if item["number"] in stacked:
+            reasons.append("doubtful formula")
         reviewed = REVIEWED_DROPS.get((chapter, item["number"]))
         if reviewed:
             reasons.append(reviewed)
