@@ -172,6 +172,9 @@ def _doubtful(item: dict) -> list[str]:
     # A space split گلوکوز, or ٹیکنیکس lost its opening letters.
     if re.search(r"گلو کوز|یکیکس|کسیجنسموگ|سب عیسوی|اجیکشن", blob):
         reasons.append("doubtful urdu")
+    # A printed space, yeh, or name spelling is still missing after the restore.
+    if re.search(r"امائنوایسڈ|کمپاؤنڈ ز|پیسیلی|ٹیٹراسائیکلین|کاربوہائڈریٹ|اریتھرومائی|وا لی|عطاال|ثمرمبارک|ٹیسٹز|\d ء", blob):
+        reasons.append("doubtful urdu")
     # The English stem has a blank, but the Urdu stem dropped it.
     stem_ur = item.get("stemUr") or ""
     if re.search(r"\.{3,}|…", stem) and not re.search(r"\.{3,}|…|۔۔۔", stem_ur):
@@ -236,10 +239,40 @@ def _stacked_option_numbers(pdf: Path, questions: list[dict]) -> set[int]:
     return found
 
 
+def _restore_printed_urdu(text: str) -> str:
+    """Restore Urdu spellings and spaces that the page prints and the reader dropped."""
+    value = (text or "").replace("گریفائیٹ", "گریفائٹ")
+    # The page prints ہائیڈرو. The reader dropped the yeh, as in ہائڈروجن.
+    value = value.replace("ہائڈرو", "ہائیڈرو")
+    value = value.replace("بوعلی", "بو علی")
+    value = value.replace("اورکیمسٹری", "اور کیمسٹری")
+    # A space before ہے was lost, as in ہوتاہے, کہلاتاہے, or جاتاہے.
+    value = re.sub(r"([\u0600-\u06FF])ہے", r"\1 ہے", value)
+    # The page prints these words with a space, a yeh, or the letters the reader changed.
+    value = value.replace("امائنوایسڈ", "امائنو ایسڈ")
+    value = value.replace("کمپاؤنڈ ز", "کمپاؤنڈز")
+    value = value.replace("پیسیلیئم", "پیسلیئم")
+    value = value.replace("پیسیلیم", "پیسلیئم")
+    value = value.replace("ٹیٹراسائیکلین", "ٹیٹرا سائیکلین")
+    value = value.replace("کاربوہائڈریٹ", "کاربوہائیڈریٹ")
+    value = value.replace("اریتھرومائی", "اریتھرو مائی")
+    value = value.replace("وا لی", "والی")
+    value = value.replace("عطاالرٰحمٰن", "عطاء الرحمن")
+    value = value.replace("عطاالرحمٰن", "عطاء الرحمن")
+    value = value.replace("عطاالرحمن", "عطاء الرحمن")
+    value = value.replace("ثمرمبارک", "ثمر مبارک")
+    # The page prints ٹیسٹیز. The reader dropped the yeh.
+    value = value.replace("ٹیسٹز", "ٹیسٹیز")
+    # The era mark sits on the year, as in 1999ء, and a blank keeps its leading space.
+    value = re.sub(r"(\d) ء", r"\1ء", value)
+    value = re.sub(r"([\u0621-\u063A\u0641-\u064A\u066E-\u06D3\u064B-\u0652])(\.{3,}|۔{3,})", r"\1 \2", value)
+    return value
+
+
 def _restore_graphite(item: dict) -> None:
-    """The page prints گریفائٹ. The reader inserted an extra yeh."""
-    item["stemUr"] = (item.get("stemUr") or "").replace("گریفائیٹ", "گریفائٹ")
-    item["optionsUr"] = [str(opt).replace("گریفائیٹ", "گریفائٹ") for opt in (item.get("optionsUr") or [])]
+    """Keep the older name. The printed-Urdu restore covers graphite and the later clip patterns."""
+    item["stemUr"] = _restore_printed_urdu(item.get("stemUr") or "")
+    item["optionsUr"] = [_restore_printed_urdu(str(opt)) for opt in (item.get("optionsUr") or [])]
 
 
 def extract_pdf(pdf: Path) -> dict:
