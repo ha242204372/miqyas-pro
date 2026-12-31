@@ -859,6 +859,8 @@ async function main() {
   await seedPhysicsAdnan(db);
   const { seedComputerScienceAdnan } = await import("./seed-computer-science-adnan");
   await seedComputerScienceAdnan(db);
+  const { seedMathematicsAdnan } = await import("./seed-mathematics-adnan");
+  await seedMathematicsAdnan(db);
   const typeRows = await db.select().from(questionTypes);
   const subjectRows = await db.select().from(subjects);
   for (const subject of subjectRows) {
