@@ -39,9 +39,10 @@ export function buildPaperSet<T extends QuestionDTO>(
   if (setLabel === "A") return questions.map((q) => ({ ...q }));
   const seed = hashSeed(`${paperKey}:${setLabel}`);
   return shuffle(questions, seed).map((q, index) => {
-    if (q.questionType !== "mcq" || !q.optionsEn?.length) return { ...q };
+    const optionSource = q.optionsEn?.some((option) => option.trim()) ? q.optionsEn : q.optionsUr;
+    if (q.questionType !== "mcq" || !optionSource?.length) return { ...q };
     const order = shuffle(
-      q.optionsEn.map((_, i) => i),
+      optionSource.map((_, i) => i),
       seed + index + 17,
     );
     const remap = (opts: string[] | null) => (opts ? order.map((i) => opts[i] ?? "") : opts);
@@ -56,7 +57,7 @@ export function buildPaperSet<T extends QuestionDTO>(
       optionsAr: remap(q.optionsAr),
       correctOptionIndex: correct,
       answerKeyEn:
-        correct !== null && correct !== undefined && q.optionsEn
+        correct !== null && correct !== undefined && q.optionsEn?.some((option) => option.trim())
           ? remap(q.optionsEn)?.[correct] ?? q.answerKeyEn
           : q.answerKeyEn,
     };

@@ -3,7 +3,7 @@
   "subject": "Chemistry-Tech",
   "grade": "9",
   "curriculum": "ptb",
-  "total": 291,
+  "total": 290,
   "expected": 684,
   "chapters": [
     {
@@ -2953,7 +2953,7 @@
       "slug": "chapter-7",
       "pdf": "Chemistry-Tech/ch7.pdf",
       "expected": 65,
-      "count": 35,
+      "count": 34,
       "questions": [
         {
           "number": 1,
@@ -3086,25 +3086,6 @@
             "نمکین ذائقہ"
           ],
           "answer": "A",
-          "page": 1
-        },
-        {
-          "number": 14,
-          "stemEn": "",
-          "stemUr": "ہائیڈروکسونیم آئن کا فارمولا ہے:",
-          "optionsEn": [
-            "",
-            "",
-            "",
-            ""
-          ],
-          "optionsUr": [
-            "H₂O⁺",
-            "H₃O⁺",
-            "OH⁻",
-            "H₃O⁻"
-          ],
-          "answer": "B",
           "page": 1
         },
         {

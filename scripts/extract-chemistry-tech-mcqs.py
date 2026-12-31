@@ -650,6 +650,9 @@ def write_bank(pdf_dir: Path, out_path: Path) -> dict:
         pdf = pdf_dir / f"ch{number}.pdf"
         extracted = extract_pdf(pdf)
         valid = [bank_question(item) for item in extracted["questions"] if item["valid"]]
+        # Chapter 7 question 14 repeats the chapter 3 hydroxonium-ion item.
+        if number == 7:
+            valid = [item for item in valid if item["number"] != 14]
         chapters.append(
             {
                 "chapter": number,

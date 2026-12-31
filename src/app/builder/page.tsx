@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { PaperPreview } from "@/components/PaperPreview";
 import { ScaledPreview } from "@/components/ScaledPreview";
 import { BidiMath } from "@/components/BidiMath";
+import { englishCopy } from "@/lib/english-copy";
 import type { CatalogCurriculum, Medium, QuestionDTO } from "@/lib/types";
 import { MCQ_MAX, MCQ_MIN } from "@/lib/builder-limits";
 import { buildPaperSet, SET_LABELS, type PaperSetLabel } from "@/lib/paper-sets";
@@ -773,6 +774,7 @@ function BuilderInner() {
               const showAr = medium === "ar" || medium === "dual_en_ar";
               const urduStem = q.stemUr?.trim() || "";
               const arabicStem = q.stemAr?.trim() || "";
+              const englishStem = englishCopy(q.stemEn, q.stemUr);
               const optionCount = Math.max(q.optionsEn?.length ?? 0, q.optionsUr?.length ?? 0, q.optionsAr?.length ?? 0);
               return (
               <div key={q.id} className={`glass-panel flex flex-col gap-2 p-3 md:flex-row md:items-start md:justify-between ${checked ? "" : "opacity-50"}`}>
@@ -788,13 +790,14 @@ function BuilderInner() {
                     <span className="text-xs uppercase text-[var(--th-accent)]">{index + 1}. {q.questionType} · {q.difficulty} · {q.marks} mark · {q.chapterName}</span>
                   </label>
                   <div className="mt-1 pl-6">
-                    {showEn || (medium === "ur" && !urduStem) || (medium === "ar" && !arabicStem) ? <BidiMath text={q.stemEn} /> : null}
+                    {(showEn || (medium === "ur" && !urduStem) || (medium === "ar" && !arabicStem)) && englishStem ? <BidiMath text={englishStem} /> : null}
+                    {showEn && !englishStem && urduStem && !showUr ? <p className="font-urdu mt-1 text-right" dir="rtl">{urduStem}</p> : null}
                     {showUr && urduStem ? <p className="font-urdu mt-1 text-[var(--th-text-2)]" dir="rtl">{urduStem}</p> : null}
                     {showAr && arabicStem ? <p className="mt-1 text-right text-[var(--th-text-2)]" dir="rtl">{arabicStem}</p> : null}
                     {q.questionType === "mcq" && optionCount ? (
                       <div className="mt-2 grid gap-1.5 sm:grid-cols-2">
                         {Array.from({ length: optionCount }).map((_, optionIndex) => {
-                          const englishOption = q.optionsEn?.[optionIndex]?.trim() || "";
+                          const englishOption = englishCopy(q.optionsEn?.[optionIndex], q.optionsUr?.[optionIndex]);
                           const urduOption = q.optionsUr?.[optionIndex]?.trim() || "";
                           const arabicOption = q.optionsAr?.[optionIndex]?.trim() || "";
                           const urduFallback = medium === "ur" && !urduOption;
@@ -803,6 +806,7 @@ function BuilderInner() {
                           <div key={optionIndex} className="rounded-lg border border-[var(--th-border)] bg-[var(--th-surface)] px-2 py-1.5 text-xs text-[var(--th-text)]">
                             <span className="font-semibold text-[var(--th-accent)]">({String.fromCharCode(65 + optionIndex)})</span>
                             {(showEn || urduFallback || arabicFallback) && englishOption ? <span className="ml-1"><BidiMath text={englishOption} /></span> : null}
+                            {showEn && !englishOption && urduOption && !showUr ? <p className="font-urdu mt-0.5 text-right" dir="rtl">{urduOption}</p> : null}
                             {showUr && urduOption ? <p className="font-urdu mt-0.5 text-right text-[var(--th-text-2)]" dir="rtl">{urduOption}</p> : null}
                             {showAr && arabicOption ? <p className="mt-0.5 text-right text-[var(--th-text-2)]" dir="rtl">{arabicOption}</p> : null}
                           </div>

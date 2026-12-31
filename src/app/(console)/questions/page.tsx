@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { BidiMath } from "@/components/BidiMath";
 import { GlassCard3D } from "@/components/GlassCard3D";
+import { englishCopy } from "@/lib/english-copy";
 import { isolateMathForRtl, stripBidiMarks } from "@/lib/rtl-text";
 import type { CatalogCurriculum, QuestionDTO } from "@/lib/types";
 
@@ -208,9 +209,11 @@ export default function QuestionsPage() {
               {q.curriculumName} · {q.subjectName} · {q.chapterName} · {q.questionType} · {q.difficulty}
               {q.smartSyllabus2027 ? ` · Smart Syllabus 2027 · ${q.smartSyllabusStatus ?? "included"}` : ""}
             </p>
-            <p className="mt-1">
-              <BidiMath text={q.stemEn} />
-            </p>
+            {englishCopy(q.stemEn, q.stemUr) ? (
+              <p className="mt-1">
+                <BidiMath text={englishCopy(q.stemEn, q.stemUr)} />
+              </p>
+            ) : null}
             {q.stemUr ? (
               <p className="font-urdu mt-1 text-right text-[var(--th-text)]" dir="rtl">
                 <BidiMath text={q.stemUr} dir="rtl" />

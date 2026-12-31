@@ -50,12 +50,18 @@ function isChemistryTechAdnan(tags: string[] | null | undefined) {
   return (tags ?? []).some((tag) => tag === "adnan-chemtech9" || tag.startsWith("adnan-chemtech9-"));
 }
 
+function hasRealEnglish(item: AdnanQuestion) {
+  const stem = item.stemEn.trim();
+  return Boolean(stem) && !/[\u0600-\u06FF]/.test(stem);
+}
+
 function storedStem(item: AdnanQuestion) {
-  return item.stemEn.trim() || item.stemUr.trim();
+  // stem_en is required and unique per chapter, so a Urdu-only row keeps the Urdu stem there.
+  return hasRealEnglish(item) ? item.stemEn.trim() : item.stemUr.trim();
 }
 
 function storedOptionsEn(item: AdnanQuestion) {
-  return item.optionsEn.some((opt) => opt.trim()) ? item.optionsEn : item.optionsUr;
+  return hasRealEnglish(item) ? item.optionsEn : null;
 }
 
 export async function seedChemistryTechAdnan(db: Db) {
@@ -140,9 +146,10 @@ export async function seedChemistryTechAdnan(db: Db) {
       if (!stemEn || !item.stemUr.trim()) {
         throw new Error(`Missing stem ch${chapterBank.chapter} #${item.number}`);
       }
-      if (new Set(optionsEn.map((opt) => opt.trim())).size < 4 || optionsEn.some((opt) => !opt.trim())) {
+      if (optionsEn && (new Set(optionsEn.map((opt) => opt.trim())).size < 4 || optionsEn.some((opt) => !opt.trim()))) {
         throw new Error(`Incomplete or identical options ch${chapterBank.chapter} #${item.number}`);
       }
+      const answerKeyEn = optionsEn ? optionsEn[letterIndex] : null;
 
       const tag = questionTag(chapterBank.chapter, item.number);
       const tagged = existingByTag.get(tag);
@@ -174,7 +181,7 @@ export async function seedChemistryTechAdnan(db: Db) {
             optionsEn,
             optionsUr: item.optionsUr,
             correctOptionIndex: correct,
-            answerKeyEn: optionsEn[correct],
+            answerKeyEn,
             answerKeyUr: item.optionsUr[correct],
             boardTag: "PTB",
           })
@@ -184,7 +191,7 @@ export async function seedChemistryTechAdnan(db: Db) {
           .set({
             correctOptionIndex: correct,
             correctOptionLetter: item.answer,
-            answerKeyEn: optionsEn[correct],
+            answerKeyEn,
             answerKeyUr: item.optionsUr[correct],
           })
           .where(eq(questionAnswers.questionId, prior.id))
@@ -194,7 +201,7 @@ export async function seedChemistryTechAdnan(db: Db) {
             questionId: prior.id,
             correctOptionIndex: correct,
             correctOptionLetter: item.answer,
-            answerKeyEn: optionsEn[correct],
+            answerKeyEn,
             answerKeyUr: item.optionsUr[correct],
             explanationEn: `Answer key ${item.answer} from the chapter PDF.`,
           });
@@ -222,7 +229,7 @@ export async function seedChemistryTechAdnan(db: Db) {
             optionsEn,
             optionsUr: item.optionsUr,
             correctOptionIndex: correct,
-            answerKeyEn: optionsEn[correct],
+            answerKeyEn,
             answerKeyUr: item.optionsUr[correct],
             explanationEn: `Answer key ${item.answer} from Adnan Sheeraz Test System, Class 9 Chemistry-Tech chapter ${chapterBank.chapter}, question ${item.number}.`,
             boardTag: "PTB",
@@ -237,7 +244,7 @@ export async function seedChemistryTechAdnan(db: Db) {
         questionId: row.id,
         correctOptionIndex: correct,
         correctOptionLetter: item.answer,
-        answerKeyEn: optionsEn[correct],
+        answerKeyEn,
         answerKeyUr: item.optionsUr[correct],
         explanationEn: `Answer key ${item.answer} from the chapter PDF.`,
       });
