@@ -45,8 +45,6 @@ const NAV = [
   { href: "/settings", label: "White-Label", icon: ClipboardList },
 ];
 
-const PRIMARY = NAV.slice(0, 6);
-
 function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }

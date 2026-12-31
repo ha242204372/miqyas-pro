@@ -1,5 +1,5 @@
 import { listImportBatches } from "@/lib/import-batch";
-import { error, json, withImporter } from "@/lib/http";
+import { json, withImporter } from "@/lib/http";
 
 export const runtime = "nodejs";
 
