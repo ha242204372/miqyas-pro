@@ -23,17 +23,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PDF_DIR = Path("/cursor/stores/bot/miqyas-ingest-fixtures-2026-12-31/batch2/Chemistry-Tech")
 BANK_PATH = ROOT / "src" / "db" / "data" / "chemistry-tech-9-adnan.json"
 CHAPTERS = {n: f"chapter-{n}" for n in range(1, 12)}
-REVIEWED_DROPS = {
-    (2, 1): "doubtful urdu",
-    (5, 2): "doubtful urdu",
-    (5, 10): "doubtful formula",
-    (7, 10): "doubtful charge",
-    (9, 1): "doubtful urdu",
-    (2, 5): "doubtful superscript",
-    (4, 4): "doubtful urdu",
-    (11, 1): "doubtful urdu",
-    (3, 1): "doubtful urdu",
-}
+# Clip failures are covered by the bank-wide pattern gates in _doubtful.
+REVIEWED_DROPS = {}
 SUBSCRIPT = "₀₁₂₃₄₅₆₇₈₉"
 SUPERSCRIPT = "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻"
 FORMULA_MARK = re.compile(rf"[{SUBSCRIPT}{SUPERSCRIPT}→⇌]")
@@ -465,13 +456,6 @@ def extract_urdu_pdf(pdf: Path) -> dict:
                 reasons.append("doubtful urdu")
             if any(opt in stem for opt in options_ur if len(opt) >= 10):
                 reasons.append("stem leaked options")
-            blob = " ".join([stem, *options_ur])
-            if "ایلیمس" in blob or "یلیمس" in blob or "آرگیک" in blob:
-                reasons.append("doubtful urdu")
-            if any(opt.startswith(("نٹ", "لٹ", "نت")) for opt in options_ur):
-                reasons.append("doubtful urdu")
-            if any(re.search(r"mol⁻¹\s*kJ|kJ\s*نٹ", opt) for opt in options_ur):
-                reasons.append("doubtful formula")
             item = {
                 "number": number,
                 "stemEn": "",
@@ -483,11 +467,9 @@ def extract_urdu_pdf(pdf: Path) -> dict:
                 "valid": not reasons,
                 "reasons": reasons,
             }
-            reviewed = REVIEWED_DROPS.get((int(re.search(r"(\d+)", pdf.stem).group(1)), number))
-            if reviewed and reviewed not in reasons:
-                reasons.append(reviewed)
-                item["reasons"] = reasons
-                item["valid"] = False
+            reasons = _doubtful(item)
+            item["reasons"] = reasons
+            item["valid"] = not reasons
             if reasons:
                 problems.append(f"q{number}: {', '.join(reasons)}")
             questions.append(item)
@@ -511,13 +493,91 @@ def extract_urdu_pdf(pdf: Path) -> dict:
     return {"engine": "biology-chemistry-tech", "questions": questions, "problems": problems, "expected": max(key)}
 
 
+def _doubtful(item: dict) -> list[str]:
+    """Drop a row when it matches a clip-audit defect, wherever it sits in the bank."""
+    reasons = list(item.get("reasons") or [])
+    stem = item.get("stemUr") or ""
+    options = [str(opt) for opt in (item.get("optionsUr") or [])]
+    blob = " ".join([stem, item.get("stemEn") or "", *options, *(item.get("optionsEn") or [])])
+    # The instruction line above the first question leaked its last letters onto an option.
+    if any(re.match(r"^(نٹ|لٹ|نت|ٹن|نک|ئ|ٹنک)", opt.strip()) for opt in options):
+        reasons.append("doubtful urdu")
+    if any(re.search(r"(نک|نت|ٹن)$", opt.strip()) or re.search(r"نٹ$", opt.strip()) and not re.search(r"(ایلیمنٹ|پولیوٹنٹ)$", opt.strip()) for opt in options):
+        reasons.append("doubtful urdu")
+    if re.search(r"نٹ", blob) and not re.search(r"ایلیمنٹ|پولیوٹنٹ|کنسنٹریشن", blob):
+        reasons.append("doubtful urdu")
+    if any("نٹ" in opt and not re.search(r"ایلیمنٹ|پولیوٹنٹ|کنسنٹریشن", opt) for opt in options):
+        reasons.append("doubtful urdu")
+    # Nastaleeq letters were dropped from a cluster.
+    if re.search(
+        r"آرگیک|ایلیمس|یلیمس|کوویل(?!ن)|آئیو(?!ن)|ایلیم(?!ن)|ایھ|میھین|سما ہیں|در فارمولا|در راستے|سکتے الیکٹرانز|فوراا|میلگ|افینٹ|ااَن|پرنسپلست|لگ ہیں|اس و ہوتا|کتنے و میں|حا کہلاتی|اسٹیٹئ|اسٹیٹلت|نمبرمت|نمبرئ|مایکیول|ہو ہیں|یگیی|کا یو ہے|سٹٹ|سریشن|پارٹیکوس|مینیقت|چوناسفیدی|لیٹرن|جانبن|انن میں|اس و بنتی|سباً|کورئن|سراؤنڈ(?!ن)|کا ر |گلابینگ|بیکنگ|(?<!ا)ئٹروجن|اینتھالپین|پیا ہائیڈر|دھندست|را ملتی",
+        blob,
+    ):
+        reasons.append("doubtful urdu")
+    if re.match(r"^[^\u0600-\u06FF]*[A-Za-zΔ]", stem.strip()) and re.search(r"[\u0600-\u06FF]", stem):
+        # A Urdu stem may start with a formula. Drop it only when option text leaked in front.
+        if re.match(r"^[نA-ZΔ].{0,40}(کیا|کون|کس)", stem.strip()) or re.match(r"^ن\s", stem.strip()):
+            reasons.append("doubtful urdu")
+    if any(re.fullmatch(r"[A-Z]مت", opt.strip()) or re.search(r"[\u0600-\u06FF]{14,}", opt) for opt in options):
+        reasons.append("doubtful urdu")
+    # A charge or isotope mark was painted on the wrong side of the symbol.
+    if re.search(r"[⁻⁺][A-Za-z]", blob):
+        reasons.append("doubtful charge")
+    if re.search(r"(?:کاربن|سلفر|ہائیڈروجن|آکسیجن|نائٹروجن|آئن)\s*\d+-|(?:^|\s)\d+-(?:\s|$)", blob):
+        reasons.append("doubtful superscript")
+    if re.search(r"mol⁻¹\s*kJ", blob):
+        reasons.append("doubtful formula")
+    # Parentheses or the atomic-number pair were reversed.
+    if re.search(r"\d\)\s*=\s*\(|\)\s*[A-Za-z]{1,8}\s*\(|\)\s*=\s*\(", blob):
+        reasons.append("doubtful formula")
+    if re.search(r"\)\s*\(", stem) and re.search(r"[A-Za-z]", stem):
+        reasons.append("doubtful formula")
+    if re.search(r"TIME|MARKS|Chemistry-Tech|درست جواب کا انتخاب", blob):
+        reasons.append("doubtful urdu")
+    if re.match(r"^(س|لز|یلز|علا|ھی|ز)\s", stem.strip()):
+        reasons.append("doubtful urdu")
+    if any(re.search(r"[A-Z]ن$|ئ$|لت$|مت$", opt.strip()) or re.search(r"\d+\s+[A-D]\b", opt) for opt in options):
+        reasons.append("doubtful urdu")
+    if re.search(r"%\s*\d+%", blob):
+        reasons.append("doubtful urdu")
+    # A final نگ was split off رنگ, سراؤنڈنگ, or بیکنگ and glued onto the option.
+    if any(re.search(r"ہےنگ|نگ$", opt.strip()) and not re.search(r"(رنگ|بیکنگ|سراؤنڈنگ)$", opt.strip()) for opt in options):
+        reasons.append("doubtful urdu")
+    if any(re.search(r"ppm", opt) and re.search(r"[\u0600-\u06FF]", opt) for opt in options):
+        reasons.append("doubtful urdu")
+    if any(re.match(r"^-[n0-9]", opt.strip()) for opt in options):
+        reasons.append("doubtful urdu")
+    # The gram unit was moved after the formula, as in "25 H₂SO₄ g".
+    if re.search(r"\d+\s+\S+\s+g\b", stem):
+        reasons.append("doubtful formula")
+    # Shell notation was reversed, as in "3( = n )" instead of "(n = 3)".
+    if re.search(r"\d\(\s*=", blob):
+        reasons.append("doubtful formula")
+    if re.search(r"ااِر|ڈیسی(?!ن)|کھونے کان", blob):
+        reasons.append("doubtful urdu")
+    seen = []
+    for reason in reasons:
+        if reason not in seen:
+            seen.append(reason)
+    return seen
+
+
 def extract_pdf(pdf: Path) -> dict:
     if pdf.name.lower() == "ch1.pdf":
         CHEM.answer_key = answer_key
         extracted = CHEM.extract_pdf(pdf)
         extracted["engine"] = "biology-chemistry-tech"
-        return extracted
-    return extract_urdu_pdf(pdf)
+    else:
+        extracted = extract_urdu_pdf(pdf)
+    problems = []
+    for item in extracted["questions"]:
+        reasons = _doubtful(item)
+        item["reasons"] = reasons
+        item["valid"] = not reasons
+        if reasons:
+            problems.append(f"q{item['number']}: {', '.join(reasons)}")
+    extracted["problems"] = problems
+    return extracted
 
 
 def bank_question(item: dict) -> dict:
