@@ -168,8 +168,8 @@ export const BENTO_CARDS = [
     body: "Syllabus Planner, Date Sheet, Revision Planner, and bulk Urdu A4 certificates.",
   },
   {
-    href: "/ingest",
-    title: "AI-less Bulk PDF Ingest",
+    href: "/import",
+    title: "Import questions",
     body: "Upload papers, review every extracted item, and save only teacher-approved questions.",
   },
 ] as const;

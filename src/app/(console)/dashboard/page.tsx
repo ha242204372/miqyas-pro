@@ -92,7 +92,7 @@ export default function DashboardPage() {
         </div>
       </GlassCard3D>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <Link href="/builder">
           <GlassCard3D className="h-full p-5">
             <span className="glass-icon-badge glass-icon-badge-navy mb-3">
@@ -118,6 +118,15 @@ export default function DashboardPage() {
             </span>
             <h2 className="text-lg font-semibold text-[var(--th-text)]">Browse Question Bank</h2>
             <p className="mt-1 text-sm text-[var(--th-text-2)]">Search Pakistan and GCC items in EN / UR / AR.</p>
+          </GlassCard3D>
+        </Link>
+        <Link href="/import">
+          <GlassCard3D className="h-full p-5">
+            <span className="glass-icon-badge glass-icon-badge-navy mb-3">
+              <FileStack size={18} />
+            </span>
+            <h2 className="text-lg font-semibold text-[var(--th-text)]">Import from PDF or image</h2>
+            <p className="mt-1 text-sm text-[var(--th-text-2)]">Read papers, check every question, and save only what you approve.</p>
           </GlassCard3D>
         </Link>
       </div>

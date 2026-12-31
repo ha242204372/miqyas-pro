@@ -5,6 +5,7 @@ const PROTECTED_PAGES = [
   "/text-to-paper",
   "/bank",
   "/ingest",
+  "/import",
   "/syllabi",
   "/papers",
   "/questions",

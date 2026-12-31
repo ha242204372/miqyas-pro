@@ -29,7 +29,7 @@ const NAV = [
   { href: "/papers", label: "Saved Papers", icon: ClipboardList },
   { href: "/mock", label: "Mock Exams", icon: Timer },
   { href: "/bank", label: "Question Bank", icon: BookOpen },
-  { href: "/ingest", label: "Book & Image Ingest", icon: ScanText },
+  { href: "/import", label: "Import questions", icon: ScanText },
   { href: "/syllabi", label: "ALP & Blueprints", icon: Library },
   { href: "/resources", label: "Resources Hub", icon: FolderOpen },
   { href: "/syllabus-planner", label: "Syllabus Planner", icon: BookMarked },
