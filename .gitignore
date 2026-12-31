@@ -40,3 +40,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# ingest parse cache
+/.cache/
+
+# python
+__pycache__/
+*.pyc
