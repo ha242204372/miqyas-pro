@@ -1262,13 +1262,20 @@ export function ImportStudio() {
                             <span className="answer">{row.answer || "—"}</span>
                           </td>
                           <td className="tdconf">
-                            <span className={`pill ${bucketOf(row) === "needs_fix" ? "fix" : bucketOf(row) === "already_in_bank" ? "dup" : bucketOf(row)}`}>
-                              {row.confidence}%
-                            </span>
+                            {bucketOf(row) === "already_in_bank" ? null : (
+                              <span className={`pill ${bucketOf(row) === "needs_fix" ? "fix" : bucketOf(row)}`}>
+                                {row.confidence}%
+                              </span>
+                            )}
                           </td>
                           <td className="tdreason">
                             <span className={`reason ${bucketOf(row) === "needs_fix" ? "fix" : ""}`}>
-                              {row.saveError || (row.skipped ? "Skipped" : row.reasons[0] || (row.bucket === "already_in_bank" ? "Exact match in bank" : "Ready"))}
+                              {row.saveError ||
+                                (row.skipped
+                                  ? "Skipped"
+                                  : row.bucket === "already_in_bank"
+                                    ? "Exact match in bank"
+                                    : row.reasons[0] || "Ready")}
                             </span>
                           </td>
                         </tr>
@@ -1485,7 +1492,12 @@ export function ImportStudio() {
                 )}
               </div>
               <div className="notice" style={current.bucket === "needs_fix" ? undefined : { color: "#455568" }}>
-                <span>{current.saveError || current.reasons[0] || (current.bucket === "ready" ? "Ready to save" : "This question is already in your bank.")}</span>
+                <span>
+                  {current.saveError ||
+                    (current.bucket === "already_in_bank"
+                      ? "This question is already in your bank."
+                      : current.reasons[0] || (current.bucket === "ready" ? "Ready to save" : "This question still needs a fix."))}
+                </span>
               </div>
               <div className="bilingual">
                 <label className="field">
