@@ -35,6 +35,7 @@ function readableExtractorReason(reason: string): string {
   if (text.includes("incomplete")) return "options incomplete";
   if (text.includes("empty")) return "empty stem or option";
   if (text.includes("header")) return "header leaked into the question";
+  if (text.includes("log base")) return "Symbol lost: log base";
   if (text.includes("formula") || text.includes("superscript") || text.includes("subscript")) return "symbol lost";
   if (text.includes("reversed")) return "Urdu digits/operators reversed";
   return reason;
@@ -105,6 +106,9 @@ export function runRowGates(row: GateInput): string[] {
     /\blog\d/i.test(text)
   ) {
     reasons.push("symbol lost");
+  }
+  if (glyphs.logBaseMissing) {
+    reasons.push("Symbol lost: log base");
   }
 
   if (bidiOrderDiffers(row.stemEn, row.stemUr)) {

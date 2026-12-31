@@ -9,6 +9,7 @@ const WEIGHTS: Record<string, number> = {
   "Urdu options incomplete": 25,
   "English and Urdu option counts differ": 20,
   "symbol lost": 20,
+  "Symbol lost: log base": 20,
   "Urdu digits/operators reversed": 20,
 };
 

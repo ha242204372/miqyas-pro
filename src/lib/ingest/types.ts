@@ -21,6 +21,7 @@ export type GlyphFlags = {
   times: boolean;
   sqrt: boolean;
   logBase: boolean;
+  logBaseMissing?: boolean;
 };
 
 export type IngestBucket = "ready" | "needs_fix" | "already_in_bank";

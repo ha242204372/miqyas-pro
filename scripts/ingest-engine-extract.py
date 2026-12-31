@@ -262,6 +262,7 @@ def glyph_flags(spans: list[dict]) -> dict:
         "times": "×" in blob or "·" in blob,
         "sqrt": "√" in blob,
         "logBase": bool(re.search(r"\blog\b", blob, re.I)),
+        "logBaseMissing": False,
     }
 
 
@@ -328,10 +329,81 @@ def attach_boxes(pdf: Path, questions: list[dict], progress: bool) -> list[dict]
             "times": False,
             "sqrt": False,
             "logBase": False,
+            "logBaseMissing": False,
         })
         if not question.get("page"):
             question["page"] = 1
     return questions
+
+
+LETTER_SUB = {"a": "ₐ", "e": "ₑ", "x": "ₓ", "i": "ᵢ", "o": "ₒ"}
+DIGIT_SUB = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
+
+
+def log_base_represented(blob: str, token: str) -> bool:
+    if token.translate(DIGIT_SUB) in blob:
+        return True
+    letter = LETTER_SUB.get(token)
+    if letter and letter in blob:
+        return True
+    if f"_{token}" in blob or f"log_{token}" in blob.lower():
+        return True
+    return False
+
+
+def mark_missing_log_bases(pdf: Path, questions: list[dict]) -> None:
+    doc = pymupdf.open(pdf)
+    for question in questions:
+        page_no = int(question.get("page") or 1)
+        bbox = question.get("bbox")
+        if not bbox or not (1 <= page_no <= doc.page_count):
+            continue
+        page = doc[page_no - 1]
+        page_span_list = page_spans(page)
+        anchors = question_anchors(page_span_list, page)
+        anchor = next((item for item in anchors if item[0] == int(question.get("number") or 0)), None)
+        if anchor:
+            next_y = min((item[1] for item in anchors if item[1] > anchor[1] + 2), default=page.rect.height)
+            top = anchor[1] - 2
+            bottom = next_y - 2
+        else:
+            top = bbox[1]
+            bottom = bbox[3]
+        spans = [
+            span
+            for span in page_span_list
+            if top <= span["y"] < bottom and span["x"] < page.rect.width * 0.62
+        ]
+        blob = " ".join(
+            [
+                str(question.get("stemEn") or ""),
+                str(question.get("stemUr") or ""),
+                *[str(item) for item in question.get("optionsEn") or []],
+                *[str(item) for item in question.get("optionsUr") or []],
+            ]
+        )
+        missing = False
+        for span in spans:
+            if not re.fullmatch(r"(?i)log|ln", span["text"].strip()):
+                continue
+            for other in spans:
+                token = other["text"].strip()
+                if other["size"] > span["size"] - 1.8:
+                    continue
+                if not re.fullmatch(r"[A-Za-z0-9]+", token):
+                    continue
+                dx = other["x"] - span["x1"]
+                dy = other["y"] - span["y"]
+                if -1.2 <= dx <= 6.5 and 1.6 <= dy <= 7.5 and not log_base_represented(blob, token):
+                    missing = True
+        glyphs = question.setdefault("glyphs", {})
+        glyphs["logBaseMissing"] = missing
+        if missing:
+            reasons = list(question.get("reasons") or [])
+            if "Symbol lost: log base" not in reasons:
+                reasons.append("Symbol lost: log base")
+            question["reasons"] = reasons
+            question["valid"] = False
 
 
 def render_crop(pdf: Path, page_number: int, bbox: list[float], out_path: Path) -> None:
@@ -355,6 +427,7 @@ def extract(pdf: Path, profile: str | None, progress: bool) -> dict:
     questions = [normalize_question(item) for item in extracted.get("questions") or [] if item.get("number")]
     questions.sort(key=lambda item: item["number"])
     attach_boxes(pdf, questions, progress)
+    mark_missing_log_bases(pdf, questions)
     if progress:
         emit_progress({"type": "progress", "stage": "done", "page": meta["pageCount"], "pageCount": meta["pageCount"], "questions": len(questions)})
     return {
