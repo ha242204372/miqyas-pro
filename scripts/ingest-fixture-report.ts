@@ -1,9 +1,11 @@
+import { spawnSync } from "node:child_process";
 import { readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { matchChapter, subjectSlugFromHeader } from "../src/lib/chapter-match";
 import { rowIsInvalid, validatePdfMcqRow, type PdfMcqRow } from "../src/lib/pdf-mcq";
 import { extractPdfMcqText } from "../src/lib/pdf-mcq-extract";
 import { parseMcqLines } from "../src/lib/pdf-mcq";
+import { pythonCommand } from "../src/lib/python-bin";
 import { readFileSync } from "node:fs";
 
 const root = process.argv[2] || "/cursor/stores/bot/miqyas-ingest-fixtures-2026-12-31/maths";
@@ -23,9 +25,37 @@ function chapterNumber(file: string) {
   return match ? Number(match[1]) : 0;
 }
 
+function questionNumber(row: PdfMcqRow) {
+  const match = row.localId.match(/pdf-(\d+)-/);
+  return match ? Number(match[1]) : 0;
+}
+
+function independentFailures(pdfPath: string, rows: PdfMcqRow[]) {
+  const payload = {
+    questions: rows.map((row) => ({
+      number: questionNumber(row),
+      stemEn: row.stemEn,
+      stemUr: row.stemUr,
+      optionsEn: row.optionsEn,
+      optionsUr: row.optionsUr,
+      answer: row.correctOptionIndex === null ? "" : "ABCD"[row.correctOptionIndex] ?? "",
+    })),
+  };
+  const result = spawnSync(pythonCommand(), [path.join("scripts", "ingest-independent-check.py"), pdfPath], {
+    encoding: "utf8",
+    input: JSON.stringify(payload),
+    maxBuffer: 20 * 1024 * 1024,
+  });
+  if (result.status !== 0) {
+    return [{ number: 0, reasons: [result.stderr || "independent check failed"] }];
+  }
+  const parsed = JSON.parse(result.stdout) as { failures: { number: number; reasons: string[] }[] };
+  return parsed.failures;
+}
+
 async function main() {
   const files = walk(root);
-  console.log(["file", "parsed", "valid", "invalid", "chapter", "reasons"].join("\t"));
+  console.log(["file", "parsed", "valid", "flagged", "valid_failed_independent", "chapter", "reasons"].join("\t"));
   for (const file of files) {
     const buffer = readFileSync(file);
     let rows: PdfMcqRow[] = [];
@@ -35,7 +65,7 @@ async function main() {
       header = extracted.text;
       rows = extracted.questions?.length ? extracted.questions : parseMcqLines(extracted.lines);
     } catch (error) {
-      console.log([path.relative(root, file), 0, 0, 0, "", error instanceof Error ? error.message : "parse failed"].join("\t"));
+      console.log([path.relative(root, file), 0, 0, 0, 0, "", error instanceof Error ? error.message : "parse failed"].join("\t"));
       continue;
     }
     const invalid = rows
@@ -45,6 +75,10 @@ async function main() {
         return { row, invalid: row.needsReview || rowIsInvalid(errors), reasons };
       })
       .filter((item) => item.invalid);
+    const validRows = rows.filter((row) => !invalid.some((item) => item.row.localId === row.localId));
+    const failures = independentFailures(file, rows);
+    const failedNumbers = new Set(failures.map((item) => item.number));
+    const validFailed = validRows.filter((row) => failedNumbers.has(questionNumber(row)));
     const slug = subjectSlugFromHeader(header) ?? "";
     const number = chapterNumber(file);
     const chapter = matchChapter({
@@ -54,11 +88,24 @@ async function main() {
         ? [{ id: `ch-${number}`, slug: `chapter-${number}`, nameEn: `Chapter ${number}`, sortOrder: number }]
         : [],
     });
-    const reasons = [...new Set(invalid.flatMap((item) => item.reasons))].slice(0, 6).join(" | ");
+    const reasons = [
+      ...new Set([
+        ...invalid.flatMap((item) => item.reasons),
+        ...validFailed.map((row) => `Q${questionNumber(row)} failed independent check`),
+      ]),
+    ]
+      .slice(0, 6)
+      .join(" | ");
     console.log(
-      [path.relative(root, file), rows.length, rows.length - invalid.length, invalid.length, `${slug || "?"} ch${chapter.chapterId ? number : "?"}`, reasons].join(
-        "\t",
-      ),
+      [
+        path.relative(root, file),
+        rows.length,
+        validRows.length,
+        invalid.length,
+        validFailed.length,
+        `${slug || "?"} ch${chapter.chapterId ? number : "?"}`,
+        reasons,
+      ].join("\t"),
     );
   }
 }

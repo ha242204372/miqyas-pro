@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import path from "node:path";
+import { pythonCommand } from "../src/lib/python-bin";
 import { describe, it } from "node:test";
 import { isSeedOwnedQuestion } from "../src/lib/seed-ownership";
 import { ingestBankMetadata } from "../src/lib/ingest-bank-meta";
@@ -13,6 +15,17 @@ describe("seed purge ownership", () => {
     assert.equal(isSeedOwnedQuestion({ boardTag: "PTB", isCustom: false, syllabusTags: ["adnan-bio9", "adnan-bio9-ch1"] }), false);
     assert.equal(isSeedOwnedQuestion({ boardTag: "PTB", isCustom: false, syllabusTags: ["adnan-mathematics9"] }), false);
     assert.equal(isSeedOwnedQuestion({ boardTag: "PTB", isCustom: true, syllabusTags: ["smart_syllabus_2027"] }), false);
+  });
+
+  it("does not let the phase-2 seed rewrite ingested or Adnan tags", () => {
+    assert.equal(
+      isSeedOwnedQuestion({
+        boardTag: "PTB",
+        isCustom: false,
+        syllabusTags: ["ptb-alp-2026", "ptb-pairing-2026", "adnan-mathematics9", "adnan-mathematics9-ch2"],
+      }),
+      false,
+    );
   });
 
   it("still recognises rows the PTB seed created", () => {
@@ -109,6 +122,12 @@ describe("header and junk fallback", () => {
       { id: "c5", slug: "linear", nameEn: "Linear equations", sortOrder: 5 },
     ];
     assert.equal(matchChapter({ filename: "ch5.pdf", chapters }).chapterId, "c5");
+    const maths = [
+      { id: "log", slug: "logarithms", nameEn: "Logarithms", sortOrder: 2 },
+      { id: "alg", slug: "algebraic-expressions", nameEn: "Algebraic Expressions", sortOrder: 15 },
+      { id: "real", slug: "real-numbers", nameEn: "Real Numbers", sortOrder: 1 },
+    ];
+    assert.equal(matchChapter({ filename: "ch2.pdf", chapters: maths }).chapterId, "log");
   });
 
   it("does not turn the Adnan header into a question", () => {
@@ -122,11 +141,12 @@ Choose the correct answer.
 
 describe("shared parser fixtures", () => {
   it("reads answer keys that print the label after the pairs", () => {
+    const script = path.join("scripts", "extract-adnan-layout.py");
     const result = spawnSync(
-      "python3",
+      pythonCommand(),
       [
         "-c",
-        "import importlib.util; s=importlib.util.spec_from_file_location('l','scripts/extract-adnan-layout.py'); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); key=m.collect_answer_key('1 C\\n2 A\\n3 B\\nAnswer Key\\n', 3); assert key=={1:'C',2:'A',3:'B'}, key; key2=m.collect_answer_key('1 A  2 B\\n3 C  4 D\\n', 4); assert key2[4]=='D'",
+        `import importlib.util; s=importlib.util.spec_from_file_location('l', ${JSON.stringify(script)}); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); key=m.collect_answer_key('1 C\\n2 A\\n3 B\\nAnswer Key\\n', 3); assert key=={1:'C',2:'A',3:'B'}, key; key2=m.collect_answer_key('1 A  2 B\\n3 C  4 D\\n', 4); assert key2[4]=='D'`,
       ],
       { encoding: "utf8" },
     );
@@ -134,11 +154,12 @@ describe("shared parser fixtures", () => {
   });
 
   it("keeps superscripts and stacked fractions", () => {
+    const script = path.join("scripts", "extract-adnan-layout.py");
     const result = spawnSync(
-      "python3",
+      pythonCommand(),
       [
         "-c",
-        "import importlib.util; s=importlib.util.spec_from_file_location('l','scripts/extract-adnan-layout.py'); m=importlib.util.module_from_spec(s); s.loader.exec_module(m);\nspans=[{'text':'sec','x':10,'y':20,'x1':20,'y1':30,'size':11,'font':'Calibri','flags':0},{'text':'2','x':22,'y':18,'x1':26,'y1':26,'size':8,'font':'Calibri','flags':1},{'text':'1','x':40,'y':18,'x1':44,'y1':26,'size':8,'font':'Calibri','flags':0},{'text':'6','x':40,'y':27,'x1':44,'y1':35,'size':8,'font':'Calibri','flags':0}]\ntext=m.join_latin_math(spans)\nassert '²' in text, text\nassert '1/6' in text, text\nclean=m.sanitize_text('a\\ud800b')\nassert clean=='ab', clean",
+        `import importlib.util; s=importlib.util.spec_from_file_location('l', ${JSON.stringify(script)}); m=importlib.util.module_from_spec(s); s.loader.exec_module(m);\nspans=[{'text':'sec','x':10,'y':20,'x1':20,'y1':30,'size':11,'font':'Calibri','flags':0},{'text':'2','x':22,'y':18,'x1':26,'y1':26,'size':8,'font':'Calibri','flags':1},{'text':'1','x':40,'y':18,'x1':44,'y1':26,'size':8,'font':'Calibri','flags':0},{'text':'6','x':40,'y':27,'x1':44,'y1':35,'size':8,'font':'Calibri','flags':0}]\ntext=m.join_latin_math(spans)\nassert '²' in text, text\nassert '1/6' in text, text\nclean=m.sanitize_text('a\\ud800b')\nassert clean=='ab', clean`,
       ],
       { encoding: "utf8" },
     );

@@ -65,7 +65,13 @@ export function cleanPdfText(value: string) {
 }
 
 export function normalizeStem(value: string) {
-  return cleanPdfText(value).replace(/\s+/g, " ").trim().toLowerCase();
+  return cleanPdfText(value)
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670]/g, "")
+    .replace(/[^\p{L}\p{N}\p{M}⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻₀₁₂₃₄₅₆₇₈₉]+/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 export function matchDuplicate(
@@ -136,6 +142,8 @@ export function validatePdfMcqRow(row: {
   difficulty?: unknown;
   marks?: unknown;
   smartSyllabus?: unknown;
+  needsReview?: unknown;
+  reviewReasons?: unknown;
 }): PdfMcqFieldErrors {
   const errors: PdfMcqFieldErrors = {};
   const stemEn = typeof row.stemEn === "string" ? row.stemEn : "";
@@ -189,6 +197,10 @@ export function validatePdfMcqRow(row: {
   if (lostInlineExpression(stemEn) || lostInlineExpression(stemUr)) {
     errors.row = "needs_human_review: the stem lost an inline expression.";
   }
+  const reviewReasons = Array.isArray(row.reviewReasons) ? row.reviewReasons.map((item) => String(item)) : [];
+  if (row.needsReview && reviewReasons.some((reason) => /needs_human_review|could not be paired|independent check/i.test(reason))) {
+    errors.row = reviewReasons.find((reason) => /needs_human_review|could not be paired|independent check/i.test(reason)) ?? "needs_human_review";
+  }
 
   const index = row.correctOptionIndex;
   if (index !== 0 && index !== 1 && index !== 2 && index !== 3) {
@@ -215,6 +227,9 @@ export function lostMathFormatting(text: string) {
   if (/\b(?:ms|kg|cm|mm)\s*[-−]\s*\d/.test(text)) return true;
   if (/\b(?:sin|cos|tan|sec|cot|cosec)[2-9](?![0-9⁰¹²³⁴⁵⁶⁷⁸⁹])/.test(text)) return true;
   if (/×\s*10\s*N\b/.test(text) && !/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻-]/.test(text)) return true;
+  if (/×\s*10\d/.test(text)) return true;
+  if (/×\s*10\s+[0-9]/.test(text)) return true;
+  if (/\d\s*[<>=]\s*[⁰¹²³⁴⁵⁶⁷⁸⁹]\//.test(text)) return true;
   if (/\/\d+[⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(text)) return true;
   if (/\d\/\d{2}\/\S/.test(text)) return true;
   if (/\/d\d\/[⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(text)) return true;

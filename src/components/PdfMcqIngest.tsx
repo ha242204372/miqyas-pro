@@ -154,7 +154,7 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
     const review = rows.some((row) => row.needsReview) || item.match.needsReview || !item.chapterId;
     const duplicates = rows.some((row) => row.duplicateMatch);
     const valid =
-      (item.status === "parsed" || item.status === "saved") && rows.length > 0 && !invalid && Boolean(item.chapterId);
+      (item.status === "parsed" || item.status === "saved") && rows.length > 0 && !invalid && !review && Boolean(item.chapterId);
     return { invalid, review, duplicates, valid, rows };
   }
 
@@ -435,6 +435,8 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
       marks: row.marks,
       smartSyllabus: row.smartSyllabus,
       duplicateAction: row.duplicateAction,
+      needsReview: row.needsReview,
+      reviewReasons: row.reviewReasons,
     }));
   }
 

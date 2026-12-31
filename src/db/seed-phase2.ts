@@ -13,6 +13,7 @@ import {
   syllabusProfiles,
 } from "./schema";
 import { questionTypeId } from "../lib/catalog-refs";
+import { isSeedOwnedQuestion } from "../lib/seed-ownership";
 
 type Db = ReturnType<typeof drizzle>;
 
@@ -231,6 +232,15 @@ export async function seedPhase2(db: Db, instituteId: string) {
     .innerJoin(curricula, eq(grades.curriculumId, curricula.id));
 
   for (const row of qRows) {
+    if (
+      !isSeedOwnedQuestion({
+        boardTag: row.question.boardTag,
+        isCustom: row.question.isCustom,
+        syllabusTags: row.question.syllabusTags,
+      })
+    ) {
+      continue;
+    }
     const code = sloForQuestion(row.chapterSlug, row.question.stemEn, row.questionType);
     await db
       .update(questions)

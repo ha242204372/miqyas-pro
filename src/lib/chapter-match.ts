@@ -12,20 +12,12 @@ export type ChapterMatch = {
   needsReview: boolean;
 };
 
-function sortedChapters(chapters: ChapterCandidate[]) {
-  return [...chapters].sort((a, b) => {
-    const aOrder = a.sortOrder && a.sortOrder > 0 ? a.sortOrder : Number.POSITIVE_INFINITY;
-    const bOrder = b.sortOrder && b.sortOrder > 0 ? b.sortOrder : Number.POSITIVE_INFINITY;
-    if (aOrder !== bOrder) return aOrder - bOrder;
-    return a.nameEn.localeCompare(b.nameEn);
-  });
-}
-
 function chapterByNumber(chapters: ChapterCandidate[], number: number) {
   if (!Number.isInteger(number) || number < 1) return null;
-  const byOrder = chapters.find((chapter) => chapter.sortOrder === number);
-  if (byOrder) return byOrder;
-  return sortedChapters(chapters)[number - 1] ?? null;
+  const byOrder = chapters.filter((chapter) => chapter.sortOrder === number);
+  if (byOrder.length === 1) return byOrder[0] ?? null;
+  if (byOrder.length > 1) return null;
+  return null;
 }
 
 function normalizeTitle(value: string) {

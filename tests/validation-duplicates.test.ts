@@ -56,9 +56,9 @@ describe("validation and duplicate detection", () => {
   });
 
   it("matches normalized stems for duplicates", () => {
-    assert.equal(normalizeStem("  The   BASIC unit of life is: "), "the basic unit of life is:");
+    assert.equal(normalizeStem("  The   BASIC unit of life is: "), "the basic unit of life is");
     const match = matchDuplicate(
-      { stemEn: "The  basic unit of life is:", stemUr: "" },
+      { stemEn: "The  basic unit of life is", stemUr: "" },
       [{ id: "q1", chapterId: "c1", stemEn: "The basic unit of life is:", stemUr: null }],
       "c1",
     );

@@ -23,6 +23,8 @@ export type McqSaveRow = {
   marks?: number;
   smartSyllabus?: string;
   duplicateAction?: DuplicateAction;
+  needsReview?: boolean;
+  reviewReasons?: string[];
 };
 
 export type SaveCounts = { inserted: number; updated: number; skipped: number };
@@ -57,7 +59,7 @@ export async function prepareMcqSave(subjectId: string, chapterId: string, rows:
     if (duplicateMatch && duplicateAction === "skip") {
       return { localId, draft, duplicateMatch, duplicateAction, skip: true };
     }
-    const errors = validatePdfMcqRow(draft);
+    const errors = validatePdfMcqRow({ ...draft, needsReview: row.needsReview, reviewReasons: row.reviewReasons });
     if (rowIsInvalid(errors)) {
       rowErrors.push({ index, localId, errors: errors as Record<string, string> });
     }

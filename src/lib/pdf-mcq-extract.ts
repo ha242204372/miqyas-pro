@@ -4,6 +4,7 @@ import { tmpdir } from "os";
 import { join } from "path";
 import { inflateSync } from "zlib";
 import { cleanPdfText, emptyOptions, type PdfExtractLine, type PdfMcqRow } from "@/lib/pdf-mcq";
+import { pythonCandidates } from "@/lib/python-bin";
 import {
   answerKeyTextFromPayload,
   readMiqyasPdfPayload,
@@ -19,14 +20,12 @@ export type ExtractedPdfText = {
   engine: "pymupdf" | "pdfjs" | "biology-table" | "miqyas-embedded";
 };
 
-const PYTHON_COMMANDS: { bin: string; prefix: string[] }[] = [
-  { bin: "python3", prefix: [] },
-  { bin: "python", prefix: [] },
-  { bin: "py", prefix: ["-3"] },
-];
+function pythonCommands() {
+  return pythonCandidates().map((bin) => ({ bin, prefix: bin === "py" ? ["-3"] : [] }));
+}
 
 function runPython(script: string, pdfPath: string, extraArgs: string[] = []) {
-  for (const command of PYTHON_COMMANDS) {
+  for (const command of pythonCommands()) {
     const result = spawnSync(command.bin, [...command.prefix, script, ...extraArgs, pdfPath], {
       encoding: "utf8",
       timeout: 60000,
@@ -54,6 +53,7 @@ function rowsFromTableQuestions(
     optionsEn: string[];
     optionsUr: string[];
     answer: string;
+    urduPairing?: string;
   }[],
   smartSyllabus: string,
 ): PdfMcqRow[] {
@@ -80,6 +80,9 @@ function rowsFromTableQuestions(
       reasons.push(`Question ${question.number}: needs_human_review: English options must be unique within the MCQ.`);
     }
     if (correct === null) reasons.push(`Question ${question.number}: answer key was missing or ambiguous.`);
+    if (question.urduPairing === "unpaired") {
+      reasons.push(`Question ${question.number}: needs_human_review: Urdu text could not be paired with this question number.`);
+    }
     return {
       localId: `pdf-${question.number}-${index + 1}`,
       stemEn: cleanPdfText(question.stemEn),
@@ -280,7 +283,7 @@ async function extractWithPdfJs(buffer: Buffer): Promise<ExtractedPdfText> {
 
 function extractTablePdf(pdfPath: string, smartSyllabus: string): ExtractedPdfText | null {
   const script = join(process.cwd(), "scripts", "extract-biology-mcqs.py");
-  for (const command of PYTHON_COMMANDS) {
+  for (const command of pythonCommands()) {
     const result = spawnSync(command.bin, [...command.prefix, script, "--pdf", pdfPath], {
       encoding: "utf8",
       timeout: 60000,
@@ -314,13 +317,52 @@ function extractTablePdf(pdfPath: string, smartSyllabus: string): ExtractedPdfTe
   return null;
 }
 
+function flagIndependentFailures(pdfPath: string, extracted: ExtractedPdfText): ExtractedPdfText {
+  if (!extracted.questions?.length) return extracted;
+  const payload = {
+    questions: extracted.questions.map((row) => {
+      const match = row.localId.match(/pdf-(\d+)-/);
+      return {
+        number: match ? Number(match[1]) : 0,
+        stemEn: row.stemEn,
+        stemUr: row.stemUr,
+        optionsEn: row.optionsEn,
+        optionsUr: row.optionsUr,
+        answer: row.correctOptionIndex === null ? "" : "ABCD"[row.correctOptionIndex] ?? "",
+      };
+    }),
+  };
+  const script = join(process.cwd(), "scripts", "ingest-independent-check.py");
+  for (const command of pythonCommands()) {
+    const result = spawnSync(command.bin, [...command.prefix, script, pdfPath], {
+      encoding: "utf8",
+      input: JSON.stringify(payload),
+      timeout: 60000,
+      maxBuffer: 20 * 1024 * 1024,
+    });
+    if (result.status !== 0 || !result.stdout.trim()) continue;
+    const checked = JSON.parse(result.stdout) as { failures: { number: number; reasons: string[] }[] };
+    const failed = new Map(checked.failures.map((item) => [item.number, item.reasons]));
+    const questions = extracted.questions.map((row) => {
+      const match = row.localId.match(/pdf-(\d+)-/);
+      const number = match ? Number(match[1]) : 0;
+      const reasons = failed.get(number);
+      if (!reasons?.length) return row;
+      const reviewReasons = [...row.reviewReasons, `Question ${number}: needs_human_review: independent check failed (${reasons[0]}).`];
+      return { ...row, needsReview: true, reviewReasons: [...new Set(reviewReasons)] };
+    });
+    return { ...extracted, questions };
+  }
+  return extracted;
+}
+
 function extractWithPython(buffer: Buffer, smartSyllabus: string, allowTable: boolean): ExtractedPdfText | null {
   const dir = mkdtempSync(join(tmpdir(), "miqyas-pdf-mcq-"));
   const pdfPath = join(dir, "upload.pdf");
   try {
     writeFileSync(pdfPath, buffer);
     const table = allowTable ? extractTablePdf(pdfPath, smartSyllabus) : null;
-    if (table) return table;
+    if (table) return flagIndependentFailures(pdfPath, table);
     const script = join(process.cwd(), "scripts", "extract-pdf-mcq-text.py");
     const stdout = runPython(script, pdfPath);
     if (stdout) {

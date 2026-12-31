@@ -247,6 +247,8 @@ def _join_math_line(items: list[dict]) -> str:
     out = re.sub(r"\s+([,.:;?!])", r"\1", out)
     out = re.sub(r"([,;:])(\S)", r"\1 \2", out)
     out = re.sub(r"(\d)\s*-\s*([⁰¹²³⁴⁵⁶⁷⁸⁹]+)", r"\1⁻\2", out)
+    out = re.sub(r"(10)\s+([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)", r"\1\2", out)
+    out = re.sub(r"(×\s*10)\s+([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)", r"\1\2", out)
     out = re.sub(r"(?:^|\s)[⁻-](?=\s|$)", " ", out)
     return sanitize_text(out)
 
@@ -479,7 +481,145 @@ def urdu_runs_for_page(doc: pymupdf.Document, page: pymupdf.Page, maps: dict) ->
     mapped = []
     for run in urdu:
         mapped.append({**run, "x": run["x"] / scale, "y": slope * run["y"] + intercept})
+    # Content-stream y can drift by several points. Snap each run to the
+    # nearest Nastaleeq line from the page dict, which shares the English y.
+    dict_lines = sorted(set(round(y, 1) for y in dict_urdu_ys))
+    if dict_lines:
+        snapped = []
+        for run in mapped:
+            nearest = min(dict_lines, key=lambda y: abs(y - run["y"]))
+            if abs(nearest - run["y"]) <= 14:
+                run = {**run, "y": nearest}
+            snapped.append(run)
+        mapped = snapped
     return mapped, offset
+
+
+URDU_HEADER_RE = re.compile(r"انتخاب\s*کریں|سوال\s*نمبر|درست\s*جواب|^ست$")
+
+
+def question_number_anchors(spans: list[dict], page_height: float) -> tuple[dict[int, dict], dict[int, dict]]:
+    left: dict[int, dict] = {}
+    right: dict[int, dict] = {}
+    for span in spans:
+        if span["y"] > page_height - 18 or not is_bold_number(span):
+            continue
+        number = int(span["text"].strip())
+        if number < 1 or number > 200:
+            continue
+        target = left if span["x"] < 36 else right
+        current = target.get(number)
+        if current is None or abs(span["y"] - current["y"]) > 0:
+            if current is None or span["x"] < current["x"]:
+                target[number] = {"n": number, "x": span["x"], "y": span["y"]}
+    return left, right
+
+
+def dict_urdu_spans(page: pymupdf.Page) -> list[dict]:
+    found = []
+    data = page.get_text("dict")
+    for block in data.get("blocks", []):
+        for line in block.get("lines", []):
+            for span in line.get("spans", []):
+                font = str(span.get("font") or "")
+                text = span.get("text") or ""
+                if "Nastaleeq" in font or "Jameel" in font or is_arabic(text):
+                    bbox = span.get("bbox") or [0, 0, 0, 0]
+                    found.append({"text": text, "y": float(bbox[1])})
+    return found
+
+
+def urdu_letter_set(text: str) -> set[str]:
+    normalized = unicodedata.normalize("NFKC", text or "")
+    return {ch for ch in normalized if "\u0600" <= ch <= "\u06FF"}
+
+
+def urdu_matches_dict(spans: list[dict], stem: str, y0: float, y1: float, prev_y: float | None) -> bool:
+    letters = urdu_letter_set(stem)
+    if len(letters) < 4:
+        return True
+    band = "".join(span["text"] for span in spans if y0 - 16 <= span["y"] < y1 - 6)
+    band_letters = urdu_letter_set(band)
+    if not band_letters:
+        return False
+    own = len(letters & band_letters) / len(letters)
+    if own < 0.72:
+        return False
+    if prev_y is not None:
+        prev = "".join(span["text"] for span in spans if prev_y - 16 <= span["y"] < y0 - 8)
+        prev_letters = urdu_letter_set(prev)
+        if prev_letters and len(letters & prev_letters) / len(letters) > own:
+            return False
+    return True
+
+
+def answer_key_y(spans: list[dict]) -> float | None:
+    hits = [span["y"] for span in spans if re.search(r"answer\s*key", span["text"], flags=re.I)]
+    return min(hits) if hits else None
+
+
+def _wide_urdu_line(runs: list[dict], y0: float, y1: float) -> float | None:
+    lines: dict[int, list[dict]] = {}
+    for run in runs:
+        if y0 <= run["y"] < y1 and run["x"] >= 40:
+            lines.setdefault(round(run["y"]), []).append(run)
+    wide = []
+    for y, items in lines.items():
+        xs = [item["x"] for item in items]
+        if max(xs) - min(xs) >= 300:
+            wide.append(float(y))
+    return min(wide) if wide else None
+
+
+def pair_urdu_row(
+    runs: list[dict],
+    left: dict,
+    right: dict | None,
+    letter_y: float,
+    prev_letter_y: float | None,
+    next_letter_y: float | None,
+    next_number_y: float | None,
+    bounds: list[tuple[float, float]],
+    letters: list[dict],
+) -> dict:
+    # The right-hand number must be the same question and sit on the same row.
+    if right is None or abs(right["y"] - left["y"]) > 4:
+        return {"status": "unpaired", "stem": "", "options": ["", "", "", ""]}
+    prev_option_y = _wide_urdu_line(runs, (prev_letter_y or 0) + 10, letter_y - 4) if prev_letter_y else None
+    # Urdu stems can sit a few points above the question number.
+    stem_top = left["y"] - 14
+    if prev_option_y is not None:
+        stem_top = max(stem_top, prev_option_y + 4)
+    # Urdu options sit about 12–30 pt below the English option letters.
+    option_limit = min((next_letter_y - 4) if next_letter_y else letter_y + 34, letter_y + 34)
+    option_line_y = _wide_urdu_line(runs, letter_y + 10, option_limit)
+    stem_bottom = left["y"] + 24
+    if next_number_y is not None:
+        stem_bottom = min(stem_bottom, next_number_y - 10)
+    if option_line_y is not None:
+        stem_bottom = min(stem_bottom, option_line_y - 2)
+    stem_runs = [
+        run
+        for run in runs
+        if stem_top <= run["y"] < stem_bottom and run["x"] >= 160 and run.get("text", "").strip() not in {"ست", "در", "جواب", "کا", "انتخاب", "کریں۔", "کریں"}
+    ]
+    stem = sanitize_text(BIO.join_urdu(stem_runs)) if stem_runs else ""
+    stem = URDU_HEADER_RE.sub("", stem).strip()
+    stem = re.sub(r"در\s*جواب\s*۔?", "", stem).strip()
+    options = ["", "", "", ""]
+    if len(letters) == 4 and len(bounds) == 4 and option_line_y is not None:
+        for index, (x0, x1) in enumerate(bounds):
+            chosen = [
+                run
+                for run in runs
+                if abs(run["y"] - option_line_y) <= 3 and x0 - 10 <= run["x"] < x1 + 4
+            ]
+            options[index] = sanitize_text(BIO.join_urdu(chosen)) if chosen else ""
+    if not stem:
+        return {"status": "unpaired", "stem": "", "options": ["", "", "", ""]}
+    if any(options) and any(not value for value in options):
+        return {"status": "unpaired", "stem": "", "options": ["", "", "", ""]}
+    return {"status": "ok", "stem": stem, "options": options}
 
 
 def urdu_in_band(runs: list[dict], y0: float, y1: float, x0: float, x1: float) -> str:
@@ -496,11 +636,16 @@ def extract_layout_pdf(pdf: Path) -> dict:
     anchors: list[dict] = []
     pages_spans: list[list[dict]] = []
     pages_urdu: list[list[dict]] = []
+    page_rights: list[dict[int, dict]] = []
+    page_dict_urdu: list[list[dict]] = []
     for page_index, page in enumerate(doc):
         spans = page_spans(page)
         pages_spans.append(spans)
         pages_urdu.append(urdu_runs_for_page(doc, page, maps)[0])
-        for anchor in question_anchors(spans, page.rect.height):
+        page_dict_urdu.append(dict_urdu_spans(page))
+        left_map, right_map = question_number_anchors(spans, page.rect.height)
+        page_rights.append(right_map)
+        for anchor in left_map.values():
             anchors.append({**anchor, "page": page_index})
 
     # Keep the first occurrence of each number in reading order.
@@ -520,9 +665,13 @@ def extract_layout_pdf(pdf: Path) -> dict:
         page_index = anchor["page"]
         spans = pages_spans[page_index]
         urdu = pages_urdu[page_index]
+        right_anchors = page_rights[page_index]
         y0 = anchor["y"] - 3
         next_same = next((item for item in ordered[index + 1 :] if item["page"] == page_index), None)
         y1 = (next_same["y"] - 2) if next_same else (anchor["y"] + 78)
+        key_y = answer_key_y(spans)
+        if key_y is not None:
+            y1 = min(y1, key_y - 2)
         letters = option_letters(spans, y0, y1)
         rtl = False
         if len(letters) == 4:
@@ -556,10 +705,43 @@ def extract_layout_pdf(pdf: Path) -> dict:
         ]
         stem_en = join_latin_math(stem_spans)
         stem_en = re.sub(rf"^{anchor['n']}\s*", "", stem_en).strip()
-        stem_ur = urdu_in_band(urdu, y0 - 6, stem_cut, 180, 780)
+        right_anchor = right_anchors.get(anchor["n"])
+        page_has_urdu = any(is_arabic(run.get("text", "")) for run in urdu)
+        urdu_pairing = "absent"
+        stem_ur = ""
+        paired_options_ur = ["", "", "", ""]
+        if page_has_urdu:
+            prev_same = next((item for item in reversed(ordered[:index]) if item["page"] == page_index), None)
+            next_letters = option_letters(spans, next_same["y"] - 3, y1 + 40) if next_same else []
+            prev_letters = option_letters(spans, prev_same["y"] - 3, anchor["y"] - 1) if prev_same else []
+            paired = pair_urdu_row(
+                urdu,
+                anchor,
+                right_anchor,
+                letter_y,
+                min((span["y"] for span in prev_letters), default=None),
+                min((span["y"] for span in next_letters), default=None),
+                next_same["y"] if next_same else None,
+                bounds,
+                letters,
+            )
+            urdu_pairing = paired["status"]
+            stem_ur = paired["stem"]
+            paired_options_ur = paired["options"]
+            prev_anchor = next((item for item in reversed(ordered[:index]) if item["page"] == page_index), None)
+            if urdu_pairing == "ok" and not urdu_matches_dict(
+                page_dict_urdu[page_index],
+                stem_ur,
+                anchor["y"],
+                y1,
+                prev_anchor["y"] if prev_anchor else None,
+            ):
+                urdu_pairing = "unpaired"
+                stem_ur = ""
+                paired_options_ur = ["", "", "", ""]
 
         options_en = ["", "", "", ""]
-        options_ur = ["", "", "", ""]
+        options_ur = paired_options_ur
         option_bottom = min(y1, letter_y + 28)
         for option_index, (x0, x1) in enumerate(bounds):
             option_spans = [
@@ -571,19 +753,20 @@ def extract_layout_pdf(pdf: Path) -> dict:
                 and not is_bold_number(span)
             ]
             options_en[option_index] = join_latin_math(option_spans)
-            # Reversed dict fallback invents unreadable Urdu. Leave the slot empty.
-            urdu_option = urdu_in_band(urdu, max(stem_cut, letter_y - 1), min(y1, option_bottom + 6), x0 - 8, x1 + 8)
-            if urdu_option and stem_ur and urdu_option == stem_ur:
-                urdu_option = ""
-            options_ur[option_index] = urdu_option
 
         # English-only papers have no Urdu. Drop copied Latin from the Urdu slots.
         if not any(is_arabic(value) for value in [stem_ur, *options_ur]):
             stem_ur = ""
             options_ur = ["", "", "", ""]
-        # A partial Urdu option set is usually a leaked stem. Keep Urdu options
-        # only when all four were read; otherwise leave them blank.
+            if page_has_urdu and urdu_pairing == "ok":
+                urdu_pairing = "unpaired"
+        # A partial Urdu option set is usually a leaked stem. Drop the Urdu side.
         if any(options_ur) and (any(not value for value in options_ur) or len(set(options_ur)) < 4):
+            stem_ur = ""
+            options_ur = ["", "", "", ""]
+            urdu_pairing = "unpaired"
+        if urdu_pairing == "unpaired":
+            stem_ur = ""
             options_ur = ["", "", "", ""]
         # Urdu-only papers: keep Latin formulas that appear as the option text.
         if not stem_en and stem_ur:
@@ -603,7 +786,10 @@ def extract_layout_pdf(pdf: Path) -> dict:
             "optionsUr": options_ur,
             "answer": answer,
             "page": page_index + 1,
+            "urduPairing": urdu_pairing,
         }
+        if urdu_pairing == "unpaired":
+            problems.append(f"q{anchor['n']}: Urdu text could not be paired with this question number")
         if not stem_en and not stem_ur:
             problems.append(f"q{anchor['n']}: no stem matched a clean pattern")
         if stem_en and any(not value for value in options_en):
