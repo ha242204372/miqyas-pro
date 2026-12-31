@@ -72,6 +72,8 @@ export type IngestDetect = {
     englishOnly: boolean;
     adnanHeader: boolean;
   };
+  textChars?: number;
+  scanned?: boolean;
 };
 
 export type IngestSummary = {

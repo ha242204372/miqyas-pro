@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { matchChapter, subjectSlugFromHeader } from "@/lib/chapter-match";
 import { profileForSubject } from "@/lib/ingest/profiles";
+import { SCANNED_PDF_CODE, SCANNED_PDF_MESSAGE } from "@/lib/ingest/scanned";
 import type { IngestParseResult, IngestQuestion } from "@/lib/ingest/types";
 import type { CatalogCurriculum } from "@/lib/types";
 import "@/app/(console)/import/import.css";
@@ -253,6 +254,20 @@ export function ImportStudio() {
         if (res.ok) {
           profile = data.profile ?? null;
           mapped = resolveCatalog(data.headerText ?? "", file.name, data.chapterNumber ?? null);
+        } else if (data.code === SCANNED_PDF_CODE) {
+          next.push({
+            id,
+            file,
+            name: file.name,
+            sizeLabel: sizeLabel(file),
+            ...mapped,
+            profile,
+            state: "failed",
+            progress: 0,
+            error: SCANNED_PDF_MESSAGE,
+            parse: null,
+          });
+          continue;
         }
       } catch {
         mapped = resolveCatalog("", file.name, null);
@@ -329,8 +344,9 @@ export function ImportStudio() {
           form.set("chapterId", item.chapterId);
           if (answerKey) form.set("answerKey", answerKey);
           const res = await fetch("/api/ingest/engine/parse", { method: "POST", body: form });
-          const data = (await res.json()) as IngestParseResult & { error?: string };
-          if (!res.ok) throw new Error(data.error || "Could not read this PDF.");
+          const data = (await res.json()) as IngestParseResult & { error?: string; code?: string };
+          if (!res.ok) throw new Error(data.code === SCANNED_PDF_CODE ? SCANNED_PDF_MESSAGE : data.error || "Could not read this PDF.");
+          if (!data.questions?.length) throw new Error(SCANNED_PDF_MESSAGE);
           patchFile(item.id, { state: "done", progress: 100, parse: data });
           for (const question of data.questions) {
             collected.push({
@@ -394,6 +410,10 @@ export function ImportStudio() {
     setRows(collected);
     setBusy(false);
     setFilter("needs_fix");
+    if (!collected.length) {
+      setStep(1);
+      return;
+    }
     setStep(2);
   }
 

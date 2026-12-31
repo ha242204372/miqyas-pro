@@ -8,6 +8,7 @@ import { confidenceFromReasons, isReadyScore } from "@/lib/ingest/confidence";
 import { writeCropsForResult } from "@/lib/ingest/crop";
 import { chapterNumberFromFilename } from "@/lib/chapter-match";
 import { detectPdf } from "@/lib/ingest/detect";
+import { ScannedPdfError } from "@/lib/ingest/scanned";
 import { letterIndex, runRowGates } from "@/lib/ingest/gates";
 import { isProfileId } from "@/lib/ingest/profiles";
 import { runIngestPython } from "@/lib/ingest/python";
@@ -222,6 +223,7 @@ function detectOrEmpty(bytes: Buffer, fileName: string): IngestDetect {
   try {
     return detectPdf(bytes, fileName);
   } catch (err) {
+    if (err instanceof ScannedPdfError) throw err;
     console.error("[ingest detect]", err);
     return emptyDetect(fileName);
   }
@@ -231,6 +233,7 @@ export async function parseIngestPdf(input: ParsePdfInput): Promise<IngestParseR
   const hash = fileHash(input.bytes);
   const requested = isProfileId(input.profile) ? input.profile : null;
   const detect = detectOrEmpty(input.bytes, input.fileName);
+  if (detect.scanned) throw new ScannedPdfError();
   const profile = requested ?? detect.profile;
   if (!profile) {
     throw new Error("Choose the class, subject and chapter, then read this PDF again.");
@@ -269,6 +272,9 @@ export async function parseIngestPdf(input: ParsePdfInput): Promise<IngestParseR
     const questions = (parsed.questions ?? []).map((row, index) =>
       evaluateQuestion(row, index, input.existing ?? [], input.chapterId ?? "", input.source ?? null),
     );
+    if (!questions.length && (detect.scanned || Number(detect.textChars ?? 0) === 0)) {
+      throw new ScannedPdfError();
+    }
     const result: IngestParseResult = {
       saved: false,
       cached: false,

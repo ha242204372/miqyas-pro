@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { chapterNumberFromFilename, subjectSlugFromHeader } from "@/lib/chapter-match";
 import { isProfileId, profileForSubject } from "@/lib/ingest/profiles";
 import { runIngestPython } from "@/lib/ingest/python";
+import { isScannedTextLayer, ScannedPdfError } from "@/lib/ingest/scanned";
 import type { IngestDetect, IngestProfileId } from "@/lib/ingest/types";
 
 export function detectFromHeader(headerText: string, filename: string): {
@@ -35,10 +36,15 @@ export function detectPdf(bytes: Buffer, filename: string): IngestDetect {
     }
     const fromHeader = detectFromHeader(parsed.headerText || "", filename);
     const profile = isProfileId(parsed.profile) ? parsed.profile : fromHeader.profile;
+    const textChars = Number(parsed.textChars ?? 0);
+    const scanned = Boolean(parsed.scanned) || isScannedTextLayer(textChars, parsed.pageCount || 1);
+    if (scanned) throw new ScannedPdfError();
     return {
       ...parsed,
       profile,
       chapterNumber: parsed.chapterNumber ?? fromHeader.chapterNumber,
+      textChars,
+      scanned: false,
     };
   } finally {
     rmSync(dir, { recursive: true, force: true });

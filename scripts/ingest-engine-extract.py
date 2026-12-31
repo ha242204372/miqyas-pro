@@ -111,6 +111,13 @@ def fingerprint(header: str) -> dict:
     }
 
 
+def text_layer_chars(doc: pymupdf.Document) -> int:
+    total = 0
+    for page in doc:
+        total += len("".join((page.get_text() or "").split()))
+    return total
+
+
 def detect_meta(pdf: Path) -> dict:
     doc = pymupdf.open(pdf)
     header = page_text(doc, 2)
@@ -120,6 +127,8 @@ def detect_meta(pdf: Path) -> dict:
     if match:
         chapter = int(match.group(1))
     class_match = re.search(r"\b([9]|10|11|12)\s*\(", header)
+    text_chars = text_layer_chars(doc)
+    page_count = max(doc.page_count, 1)
     return {
         "pageCount": doc.page_count,
         "headerText": "\n".join(header.splitlines()[:40]),
@@ -128,6 +137,8 @@ def detect_meta(pdf: Path) -> dict:
         "classLabel": class_match.group(1) if class_match else None,
         "board": "PTB" if re.search(r"PTB|Punjab|ADNAN\s+SHEERAZ", header, re.I) else None,
         "fingerprint": fingerprint(header),
+        "textChars": text_chars,
+        "scanned": text_chars < 20 * page_count,
     }
 
 
