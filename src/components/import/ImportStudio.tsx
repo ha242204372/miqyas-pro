@@ -51,6 +51,7 @@ type ReviewRow = IngestQuestion & {
   fileId: string;
   skipped: boolean;
   saved: boolean;
+  saveError?: string;
 };
 
 type SaveResult = {
@@ -108,6 +109,7 @@ export function ImportStudio() {
   const [keyText, setKeyText] = useState("");
   const [message, setMessage] = useState("");
   const [readyBlock, setReadyBlock] = useState("");
+  const [saveSummary, setSaveSummary] = useState("");
   const [result, setResult] = useState<SaveResult | null>(null);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const [imagePreview, setImagePreview] = useState<string | null>(null);
@@ -443,6 +445,8 @@ export function ImportStudio() {
       groups.set(key, [...(groups.get(key) ?? []), file]);
     }
     const saveRows: SaveResult["rows"] = [];
+    const failed: { localId: string; error: string }[] = [];
+    setSaveSummary("");
     try {
       for (const group of groups.values()) {
         const first = group[0];
@@ -484,6 +488,9 @@ export function ImportStudio() {
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "Save failed.");
+        for (const item of data.rowErrors ?? []) {
+          failed.push({ localId: String(item.localId ?? ""), error: String(item.error ?? "This question still needs a fix.") });
+        }
         for (const item of data.perFile ?? []) {
           const file = group.find((entry) => entry.name === item.fileName);
           saveRows.push({
@@ -495,14 +502,32 @@ export function ImportStudio() {
           });
         }
       }
-      setRows((prev) => prev.map((row) => (row.bucket === "ready" || row.duplicateAction === "update" ? { ...row, saved: true } : row)));
-      setResult({
-        total: saveRows.reduce((sum, row) => sum + row.inserted + row.updated, 0),
-        rows: saveRows,
-      });
+      const failedIds = new Set(failed.map((item) => item.localId));
+      const savedCount = saveRows.reduce((sum, row) => sum + row.inserted + row.updated, 0);
+      setRows((prev) =>
+        prev.map((row) => {
+          const fail = failed.find((item) => item.localId === row.localId);
+          if (fail) return { ...row, saved: false, saveError: fail.error, bucket: "ready" };
+          if ((row.bucket === "ready" || row.duplicateAction === "update") && !failedIds.has(row.localId)) {
+            return { ...row, saved: true, saveError: "" };
+          }
+          return row;
+        }),
+      );
+      setSaveSummary(`Saved ${savedCount} · ${failed.length} need attention`);
+      if (!failed.length) {
+        setResult({
+          total: savedCount,
+          rows: saveRows,
+        });
+      } else {
+        setResult(null);
+      }
       setStep(3);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Save failed.");
+      const text = error instanceof Error ? error.message : "Save failed.";
+      setMessage(text);
+      setSaveSummary(text);
     } finally {
       setBusy(false);
     }
@@ -1242,7 +1267,7 @@ export function ImportStudio() {
                           </td>
                           <td className="tdreason">
                             <span className={`reason ${bucketOf(row) === "needs_fix" ? "fix" : ""}`}>
-                              {row.skipped ? "Skipped" : row.reasons[0] || (row.bucket === "already_in_bank" ? "Exact match in bank" : "Ready")}
+                              {row.saveError || (row.skipped ? "Skipped" : row.reasons[0] || (row.bucket === "already_in_bank" ? "Exact match in bank" : "Ready"))}
                             </span>
                           </td>
                         </tr>
@@ -1346,6 +1371,12 @@ export function ImportStudio() {
                   <div>
                     <h2>Save approved questions</h2>
                     <p className="sub">Only ready questions and the existing questions you chose to update will be saved.</p>
+                    {saveSummary ? <p className="error">{saveSummary}</p> : null}
+                    {rows.filter((row) => row.saveError).map((row) => (
+                      <p className="error" key={`${row.fileId}-${row.localId}`}>
+                        Question {row.number}: {row.saveError}
+                      </p>
+                    ))}
                   </div>
                 </div>
                 <div className="summary">
@@ -1398,7 +1429,7 @@ export function ImportStudio() {
             ) : (
               <>
                 <span>
-                  {totalFix} need fix · {totalSkipped} skipped
+                  {saveSummary || `${totalFix} need fix · ${totalSkipped} skipped`}
                 </span>
               </>
             )}
@@ -1453,7 +1484,7 @@ export function ImportStudio() {
                 )}
               </div>
               <div className="notice" style={current.bucket === "needs_fix" ? undefined : { color: "#455568" }}>
-                <span>{current.reasons[0] || (current.bucket === "ready" ? "Ready to save" : "This question is already in your bank.")}</span>
+                <span>{current.saveError || current.reasons[0] || (current.bucket === "ready" ? "Ready to save" : "This question is already in your bank.")}</span>
               </div>
               <div className="bilingual">
                 <label className="field">
