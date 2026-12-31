@@ -21,13 +21,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PDF_DIR = Path("/cursor/stores/bot/miqyas-ingest-fixtures-2026-12-31/batch2/General-Science")
 BANK_PATH = ROOT / "src" / "db" / "data" / "general-science-9-adnan.json"
 CHAPTERS = {n: f"chapter-{n}" for n in range(1, 7)}
-# Rows the 20-row clip check found doubtful. Dropped, not repaired.
-REVIEWED_DROPS = {
-    (1, 30): "doubtful urdu",
-    (2, 24): "doubtful subscript",
-    (2, 50): "doubtful urdu",
-    (5, 1): "doubtful urdu",
-}
+# Clip failures are covered by the bank-wide pattern gates in _doubtful.
+REVIEWED_DROPS = {}
 
 
 def _load(name: str, filename: str):
@@ -89,6 +84,58 @@ def _doubtful(item: dict) -> list[str]:
         re.search(r"[₁₂₆\d]", opt) for opt in vitamin_opts
     ):
         reasons.append("doubtful subscript")
+    options_ur = [str(opt) for opt in (item.get("optionsUr") or [])]
+    stem_ur = item.get("stemUr") or ""
+    # The last Urdu word was joined onto the front, as in "فورسگریوی".
+    if any(
+        ur.startswith("فورس") and re.search(r"\bforce\b", en, re.I) and not re.match(r"force\b", en, re.I)
+        for en, ur in zip(options, options_ur)
+    ):
+        reasons.append("doubtful urdu")
+    # A comma list lost the space after the first item, or moved the last item to the front.
+    if any(re.search(r"[\u0600-\u06FF]{8,}[\u0600-\u06FF]،", opt) and "، " not in opt[: opt.find("،") + 2] for opt in options_ur):
+        reasons.append("doubtful urdu")
+    if any("گلائیکوجنگلوکوز" in opt or re.search(r"[\u0600-\u06FF]{18,}", opt) and "کاربوہائیڈریٹ" not in opt and "کلوروفلوروکاربن" not in opt for opt in options_ur):
+        reasons.append("doubtful urdu")
+    # Equation blanks and the equals sign were moved to the start of the Urdu stem.
+    if re.match(r"^[.=…]{2,}", stem_ur.strip()) and not re.match(r"^[.=…]", stem.strip()):
+        reasons.append("doubtful urdu")
+    # Isotope mass numbers were painted as subscripts, or Carbon was read as Corbin.
+    if re.search(r"[A-Za-z]{2,}[₀₁₂₃₄₅₆₇₈₉]{2,}", blob) or "Corbin" in blob or re.search(r"کوبال(?!ٹ)", blob):
+        reasons.append("doubtful subscript")
+    if re.search(r"اجیکس|نظامم|ہوتی ہیں بہت زیادہ", blob):
+        reasons.append("doubtful urdu")
+    # The paper's Urdu says fats, but the English option was read as Fates.
+    if re.search(r"\bFates\b", blob):
+        reasons.append("doubtful latin")
+    # A stray leading zero landed on an Urdu option, as in "0 ریڈیوایکٹویٹی".
+    if any(re.match(r"^0\s+[\u0600-\u06FF]", opt.strip()) for opt in options_ur):
+        reasons.append("doubtful urdu")
+    if "فوٹوسھیس" in blob or "پینکر یاز" in blob:
+        reasons.append("doubtful urdu")
+    # English Suit disagrees with Urdu سوٹ on the carbon allotrope.
+    if any(en.strip() == "Suit" and "سوٹ" in ur for en, ur in zip(options, options_ur)):
+        reasons.append("doubtful latin")
+    # English blood-group letter and the Urdu option letter do not match.
+    for en, ur in zip(options, options_ur):
+        if not re.search(r"group|گروپ", en + ur, re.I):
+            continue
+        en_ab = bool(re.search(r"\bAB\b", en))
+        ur_ab = "AB" in ur
+        en_b = bool(re.search(r"\bB\b", en)) and not en_ab
+        ur_b = bool(re.search(r"(^|\s)B(\s|$)", ur)) and not ur_ab
+        if (en_ab or ur_ab or en_b or ur_b) and (en_ab != ur_ab or en_b != ur_b):
+            reasons.append("doubtful urdu")
+            break
+    # A digit lost the space after سے, as in "1 سے3 سال" or "16 سے20 سال".
+    if re.search(r"سے\d", blob):
+        reasons.append("doubtful urdu")
+    # An extra alef was inserted, as in ااُنیس, ااِن, or فورااً.
+    if re.search(r"اا[ُِ]|فوراا", blob):
+        reasons.append("doubtful urdu")
+    # A final yeh was split off the word, as in "پذیر ی".
+    if re.search(r"پذیر ی", blob):
+        reasons.append("doubtful urdu")
     # Keep unique reasons, and keep the reader's own drop reasons.
     seen = []
     for reason in reasons:

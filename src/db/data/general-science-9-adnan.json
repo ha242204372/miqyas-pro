@@ -3,7 +3,7 @@
   "subject": "General Science",
   "grade": "9",
   "curriculum": "ptb",
-  "total": 364,
+  "total": 332,
   "expected": 378,
   "chapters": [
     {
@@ -1103,7 +1103,7 @@
       "slug": "chapter-2",
       "pdf": "General-Science/ch2.pdf",
       "expected": 63,
-      "count": 61,
+      "count": 50,
       "questions": [
         {
           "number": 1,
@@ -1255,25 +1255,6 @@
             "-¹¹⁰C"
           ],
           "answer": "C",
-          "page": 1
-        },
-        {
-          "number": 9,
-          "stemEn": "The chemistry of carbon compounds is:",
-          "stemUr": "کاربن کے کمپاؤنڈز کی کیمیا ہے:",
-          "optionsEn": [
-            "Organic Chemistry",
-            "In Organic Chemistry",
-            "Biochemistry",
-            "Physical chemistry"
-          ],
-          "optionsUr": [
-            "آرگینک کیمیا",
-            "ااِن آرگینک کیمیا",
-            "بائیو کیمیا",
-            "فزیکل کیمیا"
-          ],
-          "answer": "A",
           "page": 1
         },
         {
@@ -1502,25 +1483,6 @@
             "ان میں کوئی نہیں"
           ],
           "answer": "C",
-          "page": 2
-        },
-        {
-          "number": 22,
-          "stemEn": "The process by which organisms obtain energy from food is:",
-          "stemUr": "وہ عمل جس سے جاندار خوراک سے انرجی حاصل کرتے ہیں:",
-          "optionsEn": [
-            "Photosynthesis",
-            "Respiration",
-            "Digestion",
-            "Excretion"
-          ],
-          "optionsUr": [
-            "فوٹوسھیسز",
-            "ریسپیریشن",
-            "ڈاجیسشن",
-            "ایکسکریشن"
-          ],
-          "answer": "B",
           "page": 2
         },
         {
@@ -1771,25 +1733,6 @@
           "page": 2
         },
         {
-          "number": 37,
-          "stemEn": "The allotropic form of carbon is:",
-          "stemUr": "کاربن کی ایلوٹروپک فارم ہے:",
-          "optionsEn": [
-            "Coal",
-            "Charcoal",
-            "Suit",
-            "Graphite"
-          ],
-          "optionsUr": [
-            "کول",
-            "چارکول",
-            "سوٹ",
-            "گریفائیٹ"
-          ],
-          "answer": "D",
-          "page": 3
-        },
-        {
           "number": 38,
           "stemEn": "The density of ice is:",
           "stemUr": "برف کی ڈینسٹی ہوتی ہے:",
@@ -1885,25 +1828,6 @@
           "page": 3
         },
         {
-          "number": 43,
-          "stemEn": "An element occurring in more than one different physical state is called:",
-          "stemUr": "کسی ایلیمنٹ کا ایک سے زیادہ مختلف طبعی حالتوں میں پایا جانا کہلاتا ہے:",
-          "optionsEn": [
-            "Isomerism",
-            "Allotropy",
-            "Isotopy",
-            "Radioactivity"
-          ],
-          "optionsUr": [
-            "آئسومیرزم",
-            "ایلوٹروپی",
-            "آئسوٹوپی",
-            "0 ریڈیوایکٹویٹی"
-          ],
-          "answer": "B",
-          "page": 3
-        },
-        {
           "number": 44,
           "stemEn": "Density of water at 0oC is:",
           "stemUr": "0⁰0C پرپانی کی ڈینسٹی ہوتی ہے:",
@@ -1961,25 +1885,6 @@
           "page": 3
         },
         {
-          "number": 47,
-          "stemEn": "A crystalline allotropic form of carbon is:",
-          "stemUr": "کاربن کی ایک کرسٹلائن ایلوٹروپک فارم ہے:",
-          "optionsEn": [
-            "Diamond",
-            "Suit",
-            "Charcoal",
-            "Kajal"
-          ],
-          "optionsUr": [
-            "ہیرا",
-            "سوٹ",
-            "چارکول",
-            "کاجل"
-          ],
-          "answer": "A",
-          "page": 3
-        },
-        {
           "number": 48,
           "stemEn": "The percentage of water in tomatoes by weight is:",
           "stemUr": "ٹماٹر میں پانی کی فیصد مقدار بلحاظ وزن ہے:",
@@ -1994,25 +1899,6 @@
             "95%",
             "75%",
             "55%"
-          ],
-          "answer": "B",
-          "page": 3
-        },
-        {
-          "number": 49,
-          "stemEn": "Sodium is:",
-          "stemUr": "سوڈیم ہے:",
-          "optionsEn": [
-            "Organic compound",
-            "In Organic compound",
-            "Both A and B",
-            "None of these"
-          ],
-          "optionsUr": [
-            "آرگینک کمپاؤنڈ",
-            "ااِن آرگینک کمپاؤنڈ",
-            "A اور B دونوں",
-            "ان میں کوئی نہیں"
           ],
           "answer": "B",
           "page": 3
@@ -2075,25 +1961,6 @@
           "page": 3
         },
         {
-          "number": 54,
-          "stemEn": "An example of a catabolic chemical reaction is:",
-          "stemUr": "کیٹابولک کیمیائی عمل کی ایک مثا ل ہے:",
-          "optionsEn": [
-            "Respiration",
-            "Photosynthesis",
-            "Protein synthesis",
-            "DNA replication"
-          ],
-          "optionsUr": [
-            "ریسپیریشن",
-            "فوٹوسھیسز",
-            "پروٹین فوٹوسھیسز",
-            "ڈی این اے ریپلیکیسشن"
-          ],
-          "answer": "A",
-          "page": 3
-        },
-        {
           "number": 55,
           "stemEn": "A young man's body consists of about...... liters of water.",
           "stemUr": "ایک نوجوان آدمی کا جسم تقریباً...... لٹر پانی پر مشتمل ہوتا ہے۔",
@@ -2111,25 +1978,6 @@
           ],
           "answer": "A",
           "page": 3
-        },
-        {
-          "number": 56,
-          "stemEn": "A naturally occurring organic compound other than carbohydrates is:",
-          "stemUr": "کاربوہائیڈریٹس کے علاوہ قدرتی طور پر پایا جانے والا آرگینک مرکب ہے:",
-          "optionsEn": [
-            "Proteins",
-            "Fates",
-            "Oil",
-            "All of these"
-          ],
-          "optionsUr": [
-            "پروٹینز",
-            "فیٹس",
-            "آئلز",
-            "یہ تمام"
-          ],
-          "answer": "D",
-          "page": 4
         },
         {
           "number": 57,
@@ -2167,63 +2015,6 @@
             "76%"
           ],
           "answer": "D",
-          "page": 4
-        },
-        {
-          "number": 59,
-          "stemEn": "In organic compound is:",
-          "stemUr": "ااِن آرگینک کمپاؤنڈ ہے:",
-          "optionsEn": [
-            "Sodium",
-            "Calcium",
-            "Magnesium",
-            "All of these"
-          ],
-          "optionsUr": [
-            "سوڈیم",
-            "کیلسیم",
-            "میگیسیم",
-            "یہ تمام"
-          ],
-          "answer": "D",
-          "page": 4
-        },
-        {
-          "number": 60,
-          "stemEn": "Processes that increase the amount of carbon dioxide in the air:",
-          "stemUr": "وہ عمل جو ہوا میں کاربن ڈائی آکسائیڈ کی مقدار بڑھاتا ہے:",
-          "optionsEn": [
-            "Photosynthesis",
-            "Respiration",
-            "Digestion",
-            "Excretion"
-          ],
-          "optionsUr": [
-            "فوٹوسھیسز",
-            "ریسپیریشن",
-            "ڈاجیسشن",
-            "ایکسکریشن"
-          ],
-          "answer": "B",
-          "page": 4
-        },
-        {
-          "number": 61,
-          "stemEn": "All human, animal, bird and fish meat is made of:",
-          "stemUr": "تمام انسانوں، جانوروں، پرندوں اور مچھلیوں کا گوشت بنا ہوتا ہے:",
-          "optionsEn": [
-            "From proteins",
-            "From calcium",
-            "From carbon",
-            "From Fates"
-          ],
-          "optionsUr": [
-            "پروٹینز سے",
-            "کیلشیم سے",
-            "کاربن سے",
-            "فیٹس سے"
-          ],
-          "answer": "A",
           "page": 4
         },
         {
@@ -2271,7 +2062,7 @@
       "slug": "chapter-3",
       "pdf": "General-Science/ch3.pdf",
       "expected": 59,
-      "count": 56,
+      "count": 49,
       "questions": [
         {
           "number": 1,
@@ -2692,25 +2483,6 @@
           "page": 2
         },
         {
-          "number": 23,
-          "stemEn": "Absorption and absorption of food components into the body is called:",
-          "stemUr": "خوراک کے اجزاء کا جسم میں جذب ہونا اور جزو بدن بننا، کہلاتا ہے:",
-          "optionsEn": [
-            "Assimilation",
-            "Digestion",
-            "Photosynthesis",
-            "Respiration"
-          ],
-          "optionsUr": [
-            "اسیمیلیسشن",
-            "ڈاجیسشن",
-            "فوٹوسھیسز",
-            "ریسپیریشن"
-          ],
-          "answer": "A",
-          "page": 2
-        },
-        {
           "number": 24,
           "stemEn": "If the blood cells are separated from the blood, what remains is:",
           "stemUr": "خون سے اگر بلڈ سیلز الگ کر لیے جائیں تو باقی رہ جاتا ہے:",
@@ -2784,25 +2556,6 @@
             "یہ تمام"
           ],
           "answer": "D",
-          "page": 2
-        },
-        {
-          "number": 28,
-          "stemEn": "The process in which plants produce glucose is called:",
-          "stemUr": "ایسا عمل جس میں پودے گلوکوز تیار کرتے ہیں، کہلاتا ہے:",
-          "optionsEn": [
-            "Respiration",
-            "Photosynthesis",
-            "Oxidation",
-            "Metabolism"
-          ],
-          "optionsUr": [
-            "ریسپریشن",
-            "فوٹوسھیسز",
-            "آکسیڈیشن",
-            "میٹا بولزم"
-          ],
-          "answer": "B",
           "page": 2
         },
         {
@@ -3053,25 +2806,6 @@
           "page": 3
         },
         {
-          "number": 44,
-          "stemEn": "People of which blood group are called universal donors?",
-          "stemUr": "کس خون گروپ کے افراد عالمی ڈونرز کہلاتے ہیں؟",
-          "optionsEn": [
-            "Of the O group",
-            "Of the A group",
-            "Of the B group",
-            "Of the AB group"
-          ],
-          "optionsUr": [
-            "O گروپ کے",
-            "A گروپ کے",
-            "AB گروپ کے",
-            "B گروپ کے"
-          ],
-          "answer": "A",
-          "page": 3
-        },
-        {
           "number": 45,
           "stemEn": "Vicca means:",
           "stemUr": "ویکا کا مطلب ہے:",
@@ -3088,25 +2822,6 @@
             "گھوڑا"
           ],
           "answer": "A",
-          "page": 3
-        },
-        {
-          "number": 46,
-          "stemEn": "The study of biological and chemical factors in living organisms is called:",
-          "stemUr": "جانداروں میں ہونے والے بائیو لوجیکل اور کیمیائی عوامل کے مطالعہ کوکہتے ہیں:",
-          "optionsEn": [
-            "Physical Chemistry",
-            "Organic Chemistry",
-            "Biochemistry",
-            "Inorganic Chemistry"
-          ],
-          "optionsUr": [
-            "فزیکل کیمسٹری",
-            "آرگینک کیمسٹری",
-            "بائیوکیمسٹری",
-            "ااِن آرگینک کیمسٹری"
-          ],
-          "answer": "C",
           "page": 3
         },
         {
@@ -3148,25 +2863,6 @@
           "page": 3
         },
         {
-          "number": 49,
-          "stemEn": "An example of catabolism is:",
-          "stemUr": "کیٹابولزم کی مثال ہے:",
-          "optionsEn": [
-            "Assimilation",
-            "Breading",
-            "Respiration",
-            "Photosynthesis"
-          ],
-          "optionsUr": [
-            "اسیمیلیسشن",
-            "بریڈنگ",
-            "ریسپیریشن",
-            "فوٹوسھیسز"
-          ],
-          "answer": "C",
-          "page": 3
-        },
-        {
           "number": 50,
           "stemEn": "If a person has blood type A, the antigen on their red cells will be:",
           "stemUr": "اگر کسی شخص کا بلڈ گروپ A ہوتو اس کے ریڈ سیلز پر اینٹی جن ہو گی:",
@@ -3202,25 +2898,6 @@
             "متحرک کر دیتا ہے"
           ],
           "answer": "D",
-          "page": 3
-        },
-        {
-          "number": 52,
-          "stemEn": "Glucose is:",
-          "stemUr": "گلوکوز ہے:",
-          "optionsEn": [
-            "Carbohydrate",
-            "Protein",
-            "Vitamin",
-            "Fates"
-          ],
-          "optionsUr": [
-            "کاربوہائڈریٹ",
-            "پروٹین",
-            "وٹامن",
-            "گیسوفیٹس"
-          ],
-          "answer": "A",
           "page": 3
         },
         {
@@ -3300,25 +2977,6 @@
           "page": 4
         },
         {
-          "number": 58,
-          "stemEn": "The process of breaking down or dividing food components into smaller molecules is called:",
-          "stemUr": "خوراک کے اجزاء کو چھوٹے مالیکیولز میں توڑنے یا تقسیم کرنےکےعمل کو کہتے ہیں:",
-          "optionsEn": [
-            "Respiration",
-            "Photosynthesis",
-            "Digestion",
-            "Assimilation"
-          ],
-          "optionsUr": [
-            "ریسپیریشن",
-            "فوٹوسھیسز",
-            "ڈاجیسشن",
-            "اسیمیلیسشن"
-          ],
-          "answer": "C",
-          "page": 4
-        },
-        {
           "number": 59,
           "stemEn": "The end result of digestion of proteins are:",
           "stemUr": "پروٹینز کے انہضام کا حتمی حاصل ہیں:",
@@ -3344,7 +3002,7 @@
       "slug": "chapter-4",
       "pdf": "General-Science/ch4.pdf",
       "expected": 75,
-      "count": 73,
+      "count": 64,
       "questions": [
         {
           "number": 1,
@@ -3651,25 +3309,6 @@
           "page": 2
         },
         {
-          "number": 17,
-          "stemEn": "Children aged 1 to 3 years need energy from:",
-          "stemUr": "1 سے3 سال کے عمر کے بچوں کو انرجی درکار ہوتی ہے:",
-          "optionsEn": [
-            "800 kilocalories",
-            "1000 kilocalories",
-            "1200 kilocalories",
-            "600 kilocalories"
-          ],
-          "optionsUr": [
-            "800 کلو کیلوریز",
-            "1000 کلو کیلوریز",
-            "1200 کلو کیلوریز",
-            "600 کلو کیلوریز"
-          ],
-          "answer": "C",
-          "page": 2
-        },
-        {
           "number": 18,
           "stemEn": "The human body requires very small amounts of:",
           "stemUr": "انسانی جسم کو بہت قلیل مقدار میں ضرورت ہوتی ہے:",
@@ -3860,25 +3499,6 @@
           "page": 2
         },
         {
-          "number": 28,
-          "stemEn": "Adolescence is a period of approximately:",
-          "stemUr": "نوجوانی کی عمر کا دورانیہ ہے قریباً:",
-          "optionsEn": [
-            "Thirteen to fifteen years",
-            "Thirteen to nineteen years",
-            "Thirteen to twenty years",
-            "Fifteen to twenty-five years"
-          ],
-          "optionsUr": [
-            "تیرہ سے پندرہ سال",
-            "تیرہ سے ااُنیس سال",
-            "تیرہ سے بیس سال",
-            "پندرہ سے پچیس سال"
-          ],
-          "answer": "B",
-          "page": 2
-        },
-        {
           "number": 29,
           "stemEn": "Energy per gram of fat is:",
           "stemUr": "ایک گرام روغنیات کی تکسید سے انرجی حاصل ہوتی ہے:",
@@ -4050,25 +3670,6 @@
           "page": 3
         },
         {
-          "number": 38,
-          "stemEn": "Hormones and enzymes are chemically:",
-          "stemUr": "ہارمونز اور انزائمز کیمیائی طور پر ہوتے ہیں:",
-          "optionsEn": [
-            "Proteins",
-            "Fates",
-            "Fatty acids",
-            "Carbohydrates"
-          ],
-          "optionsUr": [
-            "پروٹینز",
-            "فیٹس",
-            "فیٹی ایسڈز",
-            "کاربوہائیڈریٹس"
-          ],
-          "answer": "A",
-          "page": 3
-        },
-        {
           "number": 39,
           "stemEn": "The gland located at the front of the neck is:",
           "stemUr": "گردن کی اگلی جانب واقع گلینڈ ہے:",
@@ -4085,25 +3686,6 @@
             "پینکریاز"
           ],
           "answer": "B",
-          "page": 3
-        },
-        {
-          "number": 40,
-          "stemEn": "The early childhood stage is:",
-          "stemUr": "ابتدائی بچپن کا مرحلہ ہے:",
-          "optionsEn": [
-            "2 to 6 years",
-            "4 to 9 years",
-            "10 to 15 years",
-            "16 to 20 years"
-          ],
-          "optionsUr": [
-            "2 سے 6 سال",
-            "4 سے 9 سال",
-            "10 سے 15 سال",
-            "16 سے20 سال"
-          ],
-          "answer": "A",
           "page": 3
         },
         {
@@ -4221,25 +3803,6 @@
           "page": 3
         },
         {
-          "number": 47,
-          "stemEn": "Insulin is obtained from the Joss Gland:",
-          "stemUr": "انسولین جواس گلینڈ سے حاصل ہوتی ہے:",
-          "optionsEn": [
-            "Pituitary gland",
-            "Pancreas",
-            "Thyroid gland",
-            "Overies"
-          ],
-          "optionsUr": [
-            "پچوٹری گلینڈ",
-            "پینکر یاز",
-            "تھائی رائڈ گلینڈ",
-            "اووریز"
-          ],
-          "answer": "B",
-          "page": 3
-        },
-        {
           "number": 49,
           "stemEn": "Which gland controls the amount of glucose in the blood?",
           "stemUr": "کونسا گلینڈ خون میں گلوکوز کی مقدار کو کنٹرول کرتا ہے؟",
@@ -4256,25 +3819,6 @@
             "تھائی رائیڈ گلینڈ"
           ],
           "answer": "C",
-          "page": 3
-        },
-        {
-          "number": 50,
-          "stemEn": "Hormones are structurally......:",
-          "stemUr": "ہارمونز ساخت کے لحاظ سے ......ہوتے ہیں:",
-          "optionsEn": [
-            "Carbohydrates",
-            "Proteins",
-            "Fates",
-            "Vitamins"
-          ],
-          "optionsUr": [
-            "کاربوہائیڈریٹس",
-            "پروٹینز",
-            "فیٹس",
-            "وٹامنز"
-          ],
-          "answer": "B",
           "page": 3
         },
         {
@@ -4525,25 +4069,6 @@
           "page": 4
         },
         {
-          "number": 65,
-          "stemEn": "Vitamins are divided into groups based on solubility:",
-          "stemUr": "وٹامنز کو حل پذیر ی کی بنیاد پر گروپوں میں تقسیم کیا جاتا ہے:",
-          "optionsEn": [
-            "Two",
-            "Three",
-            "Four",
-            "Five"
-          ],
-          "optionsUr": [
-            "دو",
-            "تین",
-            "چار",
-            "پانچ"
-          ],
-          "answer": "A",
-          "page": 4
-        },
-        {
           "number": 66,
           "stemEn": "Vitamin D deficiency can cause disease in adults:",
           "stemUr": "وٹامن D کی کمی سے بڑوں میں بیماری لاحق ہو سکتی ہے:",
@@ -4582,25 +4107,6 @@
           "page": 4
         },
         {
-          "number": 68,
-          "stemEn": "Examples of carbohydrates are:",
-          "stemUr": "کاربوہائیڈریٹس کی مثالیں ہیں:",
-          "optionsEn": [
-            "Glucose, fats, fatty acids, sucrose",
-            "Meat, glycerol, aminoacids, starch",
-            "Glucose, lactose, sucrose, cellulose, starch, glycogen",
-            "Pulses, lipids, starches, amino acids"
-          ],
-          "optionsUr": [
-            "گلوکوز، فیٹس، فیٹی ایسڈز، سکروز",
-            "گوشت، گلیسرول، امائنوایسڈز، سٹارچ",
-            "گلائیکوجنگلوکوز، لیکٹوز، سکروز، سیلولوز، سٹارچ،",
-            "دالیں، لپڈز، سٹارچ، امائینوایسڈز"
-          ],
-          "answer": "C",
-          "page": 4
-        },
-        {
           "number": 69,
           "stemEn": "Diseases caused by iron deficiency:",
           "stemUr": "آئرن کی کمی سے جو بیماری لگ جاتی ہے:",
@@ -4636,25 +4142,6 @@
             "کوئی نہیں"
           ],
           "answer": "C",
-          "page": 4
-        },
-        {
-          "number": 71,
-          "stemEn": "The most abundant substance in the body after water is:",
-          "stemUr": "جسم میں پانی کے بعد سب سے زیادہ مقدار میں پایا جانے والا مادہ ہے:",
-          "optionsEn": [
-            "Carbohydrates",
-            "Proteins",
-            "Vitamins",
-            "Fates"
-          ],
-          "optionsUr": [
-            "کاربوہائیڈریٹس",
-            "پروٹینز",
-            "وٹامنز",
-            "فیٹس"
-          ],
-          "answer": "B",
           "page": 4
         },
         {
@@ -4740,7 +4227,7 @@
       "slug": "chapter-5",
       "pdf": "General-Science/ch5.pdf",
       "expected": 80,
-      "count": 79,
+      "count": 74,
       "questions": [
         {
           "number": 2,
@@ -4838,25 +4325,6 @@
           "page": 1
         },
         {
-          "number": 7,
-          "stemEn": "Diseases like bronchitis and emphysema are very common:",
-          "stemUr": "برونکائیٹس اور ایمفی سیما جیسی بیماریاں ہوتی ہیں بہت زیادہ:",
-          "optionsEn": [
-            "From sleeping",
-            "From drinking wine",
-            "From smoking",
-            "From spicy food"
-          ],
-          "optionsUr": [
-            "سونے سے",
-            "شراب نوشی سے",
-            "سگریٹ نوشی سے",
-            "مصالحے دار کھانے سے"
-          ],
-          "answer": "C",
-          "page": 1
-        },
-        {
           "number": 8,
           "stemEn": "Organisms that cause smallpox:",
           "stemUr": "جاندار جو سمال پوکس کا سبب بنتے ہیں:",
@@ -4949,25 +4417,6 @@
             "ایڈز"
           ],
           "answer": "B",
-          "page": 1
-        },
-        {
-          "number": 13,
-          "stemEn": "The polio virus attacks the body's ...... Part:",
-          "stemUr": "پولیو وائرس جسم کے ...... پر حملہ کرتا ہے:",
-          "optionsEn": [
-            "Management system",
-            "Circulatory system",
-            "Nervous system",
-            "Reproductive system"
-          ],
-          "optionsUr": [
-            "نظاممِ انہظام",
-            "نظاممِ دوران خون",
-            "عصبی نظام",
-            "تولیدی نظام"
-          ],
-          "answer": "C",
           "page": 1
         },
         {
@@ -5405,25 +4854,6 @@
             "ریبیز"
           ],
           "answer": "D",
-          "page": 3
-        },
-        {
-          "number": 37,
-          "stemEn": "Immunization given soon after birth:",
-          "stemUr": "پیدائش کے فورااً بعد ٹیکہ لگایا جاتا ہے:",
-          "optionsEn": [
-            "Of T.B",
-            "Of tetanus",
-            "Of cough",
-            "Of the flu"
-          ],
-          "optionsUr": [
-            "ٹی بی کا",
-            "ٹیٹنس کا",
-            "کھانسی کا",
-            "فلو کا"
-          ],
-          "answer": "A",
           "page": 3
         },
         {
@@ -5902,25 +5332,6 @@
           "page": 4
         },
         {
-          "number": 63,
-          "stemEn": "Vaccination should be given soon after birth to prevent TB:",
-          "stemUr": "ٹی بی سے بچنے کے لیے پیدائش کے فورااً بعد ٹیکہ لگوانا چاہیے:",
-          "optionsEn": [
-            "B.C.G",
-            "D.P.T",
-            "T.T",
-            "Both A and B"
-          ],
-          "optionsUr": [
-            "B.C.G",
-            "D.P.T",
-            "T.T",
-            "A اور B"
-          ],
-          "answer": "A",
-          "page": 4
-        },
-        {
           "number": 64,
           "stemEn": "Organisms that cause AIDS:",
           "stemUr": "جاندار جو ایڈز کا موجب ہوتے ہیں:",
@@ -5935,25 +5346,6 @@
             "بیکٹیریا",
             "فنجائی",
             "ورمز"
-          ],
-          "answer": "A",
-          "page": 4
-        },
-        {
-          "number": 65,
-          "stemEn": "Hepatitis is a disease of:",
-          "stemUr": "ہیپاٹائٹس ایک بیماری ہے:",
-          "optionsEn": [
-            "Of the liver",
-            "Of the stomach",
-            "Of the kidney",
-            "Pankar Yaz's"
-          ],
-          "optionsUr": [
-            "جگر کی",
-            "معدے کی",
-            "گردے کی",
-            "پینکر یاز کی"
           ],
           "answer": "A",
           "page": 4
