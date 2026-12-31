@@ -1,0 +1,386 @@
+{
+  "subject": "computer-science",
+  "grade": "9",
+  "rows": [
+    {
+      "chapter": 1,
+      "number": 1,
+      "stemEn": "ASCII stand for:",
+      "stemUr": "ASCII کا مطلب ہے:",
+      "optionsEn": [
+        "American Standard Code for Information Interchange",
+        "Advanced Standard Code for Information Interchange",
+        "American Standard Communication for Information Interchange",
+        "Advanced Standard Communication for Information Interchange"
+      ],
+      "optionsUr": [
+        "American Standard Code for Information Interchange",
+        "Advanced Standard Code for Information Interchange",
+        "American Standard Communication for Information Interchange",
+        "Advanced Standard Communication for Information Interchange"
+      ],
+      "answer": "A"
+    },
+    {
+      "chapter": 1,
+      "number": 8,
+      "stemEn": "Which of the following is an example of application software?",
+      "stemUr": "درج ذیل میں سے کون سا ایپلیکیسشن سافٹ ویئر کی مثال ہے؟",
+      "optionsEn": [
+        "Microsoft Word",
+        "BIOS",
+        "Disk Cleanup",
+        "Device Manager"
+      ],
+      "optionsUr": [
+        "Microsoft Word",
+        "BIOS",
+        "Disk Cleanup",
+        "Device Manager"
+      ],
+      "answer": "A"
+    },
+    {
+      "chapter": 1,
+      "number": 22,
+      "stemEn": "The Creeper virus displayed the message:",
+      "stemUr": "کریپر وائرس یہ پیغام دکھاتا تھا:",
+      "optionsEn": [
+        "I'm the creeper, catch me if you can!",
+        "Hello World",
+        "Your files are locked",
+        "System error"
+      ],
+      "optionsUr": [
+        "I'm the creeper, catch !me if you can",
+        "Hello World",
+        "Your files are locked",
+        "System error"
+      ],
+      "answer": "A"
+    },
+    {
+      "chapter": 1,
+      "number": 28,
+      "stemEn": "1 PB (Peta Byte) is equivalent to:",
+      "stemUr": "1 PB برابر ہوتا ہے:",
+      "optionsEn": [
+        "1024 MB",
+        "1024 GB",
+        "1024 TB",
+        "1024 YB"
+      ],
+      "optionsUr": [
+        "MB 1024",
+        "GB 1024",
+        "TB 1024",
+        "YB 1024"
+      ],
+      "answer": "C"
+    },
+    {
+      "chapter": 3,
+      "number": 38,
+      "stemEn": "The total number of unique IPv4 addresses is calculated as:",
+      "stemUr": "IPv4 کے منفرد ایڈریسز کی کل تعداد اس طرح نکالی جاتی ہے:",
+      "optionsEn": [
+        "2³²",
+        "2¹⁶",
+        "2¹²⁸",
+        "2⁸"
+      ],
+      "optionsUr": [
+        "2³²",
+        "2¹⁶",
+        "2¹²⁸",
+        "2⁸"
+      ],
+      "answer": "A"
+    },
+    {
+      "chapter": 3,
+      "number": 43,
+      "stemEn": "Network security helps in preventing:",
+      "stemUr": "نیٹ ورک کی حفاظت کو روکنے میں مدد ملتی ہے:",
+      "optionsEn": [
+        "Data encryption",
+        "Malicious attacks",
+        "IP assignment",
+        "Domain translation"
+      ],
+      "optionsUr": [
+        "ڈیٹا کی خفیہ کاری",
+        "بدنیتی پر مبنی حملے",
+        "IP تفویض",
+        "ڈومین ترجمہ"
+      ],
+      "answer": "B"
+    },
+    {
+      "chapter": 3,
+      "number": 50,
+      "stemEn": "The value of 2³² is:",
+      "stemUr": "2³² کی قیمت ہے:",
+      "optionsEn": [
+        "4,294,967,295",
+        "4,294,967,296",
+        "4,294,976,296",
+        "2,147,483,648"
+      ],
+      "optionsUr": [
+        "4,294,967,295",
+        "4,294,967,296",
+        "4,294,976,296",
+        "2,147,483,648"
+      ],
+      "answer": "B"
+    },
+    {
+      "chapter": 3,
+      "number": 78,
+      "stemEn": "At 500 bps, the time to transmit a message of 1000 bits is:",
+      "stemUr": "500 bps کی شرح پر 1000 bits کا پیغام منتقل کرنے کا وقت ہے:",
+      "optionsEn": [
+        "2 s",
+        "0.5 s",
+        "5 s",
+        "20 s"
+      ],
+      "optionsUr": [
+        "s 2",
+        "s 0.5",
+        "s 5",
+        "s 20"
+      ],
+      "answer": "A"
+    },
+    {
+      "chapter": 4,
+      "number": 36,
+      "stemEn": "According to the quote of Albert Einstein, if he had an hour to solve a problem he would spend how many minutes thinking about the problem?",
+      "stemUr": "البرٹ آئن سٹائن کے قول کے مطابق اگر ان کے پاس مسئلہ حل کرنے کے لیے ایک گھنٹہ ہو تو وہ مسئلے پر سوچنے میں کتنے منٹ صرف کریں گے؟",
+      "optionsEn": [
+        "5",
+        "30",
+        "55",
+        "60"
+      ],
+      "optionsUr": [
+        "5",
+        "30",
+        "55",
+        "60"
+      ],
+      "answer": "C"
+    },
+    {
+      "chapter": 4,
+      "number": 76,
+      "stemEn": "Dry runs and simulations are used to:",
+      "stemUr": "ڈرائی رن اور سمیولیشنز کو استعمال کیا جاتا ہے:",
+      "optionsEn": [
+        "Increase time complexity",
+        "Reduce input size",
+        "Ensure algorithms work as intended",
+        "Write pseudocode"
+      ],
+      "optionsUr": [
+        "وقت کی پیچیدگی میں اضافہ",
+        "ان پٹ سائز کم",
+        "یقینی بنائیں کہ الگورتھم حسب منشا کام کرتے ہیں",
+        "سیڈوکوڈ لکھیں"
+      ],
+      "answer": "C"
+    },
+    {
+      "chapter": 5,
+      "number": 25,
+      "stemEn": "The first website is still accessible at:",
+      "stemUr": "پہلی ویب سائٹ اب بھی کس پتے پر دستیاب ہے؟",
+      "optionsEn": [
+        "http://www.google.com",
+        "http://www.microsoft.com",
+        "http://www.w3.org",
+        "http://info.cern.ch"
+      ],
+      "optionsUr": [
+        "http://www.google.com",
+        "http://www.microsoft.com",
+        "http://www.w3.org",
+        "http://info.cern.ch"
+      ],
+      "answer": "D"
+    },
+    {
+      "chapter": 5,
+      "number": 47,
+      "stemEn": "Hotmail was created by students from which university?",
+      "stemUr": "ہاٹ میل کس یونیورسٹی کے طلبہ کی جانب سے بنائی گئی تھی؟",
+      "optionsEn": [
+        "MIT",
+        "Harvard",
+        "Stanford",
+        "Oxford"
+      ],
+      "optionsUr": [
+        "ایم آئی ٹی",
+        "ہاورڈ",
+        "اسٹینفورڈ",
+        "آکسفورڈ"
+      ],
+      "answer": "C"
+    },
+    {
+      "chapter": 5,
+      "number": 51,
+      "stemEn": "What does the <p> tag define?",
+      "stemUr": "<p>ٹیگ کس کو بیان کرتے ہیں؟",
+      "optionsEn": [
+        "Paragraph",
+        "Picture",
+        "Page",
+        "Position"
+      ],
+      "optionsUr": [
+        "پیراگراف",
+        "تصویر",
+        "صفحہ",
+        "پوزیشن"
+      ],
+      "answer": "A"
+    },
+    {
+      "chapter": 5,
+      "number": 87,
+      "stemEn": "What does <ol> tag define?",
+      "stemUr": "<ol>ٹیگ کیا وضاحت کرتا ہے؟",
+      "optionsEn": [
+        "Overlined text",
+        "Ordered list",
+        "Object list",
+        "Outlined text"
+      ],
+      "optionsUr": [
+        "اوور لائن شدہ متن",
+        "آرڈر شدہ فہرست",
+        "آبجیکٹ کی فہرست",
+        "خاکہ شدہ متن"
+      ],
+      "answer": "B"
+    },
+    {
+      "chapter": 6,
+      "number": 79,
+      "stemEn": "In structured data, each column in a spreadsheet represents:",
+      "stemUr": "سٹرکچرڈ ڈیٹا میں، اسپریڈشیٹ میں ہر کالم کس کی نمائندگی کرتا ہے:",
+      "optionsEn": [
+        "Comment",
+        "Picture",
+        "Attribute",
+        "Video"
+      ],
+      "optionsUr": [
+        "کمنٹ",
+        "تصویر",
+        "خوبی",
+        "ویڈیو"
+      ],
+      "answer": "C"
+    },
+    {
+      "chapter": 7,
+      "number": 72,
+      "stemEn": "In healthcare, AI is used for:",
+      "stemUr": "ہیلتھ کیئر میں AI استعمال ہوتی ہے:",
+      "optionsEn": [
+        "Diagnosing diseases",
+        "Designing game characters",
+        "Algorithmic trading",
+        "Traffic management"
+      ],
+      "optionsUr": [
+        "بیماریوں کی تشخیص کے لیے",
+        "گیم کے کردار بنانے کے لیے",
+        "الگورھمک ٹریڈنگ کے لیے",
+        "ٹریفک مینجمنٹ کے لیے"
+      ],
+      "answer": "A"
+    },
+    {
+      "chapter": 7,
+      "number": 88,
+      "stemEn": "In 2020, the number of IoT devices in use worldwide was over:",
+      "stemUr": "2020 میں دنیا بھر میں استعمال ہونے والی IoT ڈیوائسز کی تعداد کتنی سے زیادہ تھی؟",
+      "optionsEn": [
+        "2 million",
+        "20 billion",
+        "200 thousand",
+        "2 billion"
+      ],
+      "optionsUr": [
+        "million 2",
+        "billion 20",
+        "thousand 200",
+        "billion 2"
+      ],
+      "answer": "B"
+    },
+    {
+      "chapter": 8,
+      "number": 43,
+      "stemEn": "Apps should be downloaded only from trusted sources such as:",
+      "stemUr": "ایپس صرف معتبر ذرائع سے ڈاؤن لوڈ کرنی چاہئیں جیسے:",
+      "optionsEn": [
+        "Unknown websites",
+        "Links in spam emails",
+        "Pop-up advertisements",
+        "Google Play Store or Apple App Store"
+      ],
+      "optionsUr": [
+        "نامعلوم ویب سائٹس",
+        "اسپیم ای میلز کے لنکس",
+        "پاپ اپ اشتہارات",
+        "گوگل پلے اسٹور یا ایپل ایپ اسٹور"
+      ],
+      "answer": "D"
+    },
+    {
+      "chapter": 9,
+      "number": 50,
+      "stemEn": "The first step in generating a viable business idea is:",
+      "stemUr": "ایک قابل عمل کاروباری خیال پیدا کرنے کا پہلا قدم ہے:",
+      "optionsEn": [
+        "Building a prototype",
+        "Identifying market needs and opportunities",
+        "Setting up an online store",
+        "Hiring employees"
+      ],
+      "optionsUr": [
+        "پروٹوٹائپ بنانا",
+        "مارکیٹ کی ضروریات اور مواقع کی نشاندہی",
+        "آن لائن اسٹور بنانا",
+        "ملازمین بھرتی کرنا"
+      ],
+      "answer": "B"
+    },
+    {
+      "chapter": 9,
+      "number": 78,
+      "stemEn": "New businesses bring fresh ideas and ______, which lead to better products and services.",
+      "stemUr": "نئے کاروبار تازہ خیالات اور ______ لاتے ہیں جس سے بہتر مصنوعات اور خدمات ملتی ہیں:",
+      "optionsEn": [
+        "Monopoly",
+        "Unemployment",
+        "Competition",
+        "Higher taxes"
+      ],
+      "optionsUr": [
+        "اجارہ داری",
+        "بے روزگاری",
+        "مقابلہ",
+        "زیادہ ٹیکس"
+      ],
+      "answer": "C"
+    }
+  ]
+}

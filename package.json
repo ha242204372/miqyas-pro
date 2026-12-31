@@ -12,6 +12,7 @@
     "db:setup": "node scripts/db-setup.mjs",
     "db:extract-biology": "node scripts/run-python.mjs scripts/extract-biology-mcqs.py",
     "db:extract-physics": "node scripts/run-python.mjs scripts/extract-physics-mcqs.py",
+    "db:extract-computer-science": "node scripts/run-python.mjs scripts/extract-computer-science-mcqs.py",
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
