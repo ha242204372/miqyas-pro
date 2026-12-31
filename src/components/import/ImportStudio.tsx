@@ -243,9 +243,38 @@ export function ImportStudio() {
   async function addPdfFiles(list: File[]) {
     const next: QueueFile[] = [];
     for (const file of list) {
-      if (!file.name.toLowerCase().endsWith(".pdf") || file.size > 20 * 1024 * 1024) continue;
       const id = `${file.name}-${file.size}-${file.lastModified}`;
       let mapped = resolveCatalog("", file.name, null);
+      if (!file.name.toLowerCase().endsWith(".pdf")) {
+        next.push({
+          id,
+          file,
+          name: file.name,
+          sizeLabel: sizeLabel(file),
+          ...mapped,
+          profile: null,
+          state: "failed",
+          progress: 0,
+          error: "Not a PDF",
+          parse: null,
+        });
+        continue;
+      }
+      if (file.size > 20 * 1024 * 1024) {
+        next.push({
+          id,
+          file,
+          name: file.name,
+          sizeLabel: sizeLabel(file),
+          ...mapped,
+          profile: null,
+          state: "failed",
+          progress: 0,
+          error: "Bigger than 20 MB",
+          parse: null,
+        });
+        continue;
+      }
       let profile: string | null = null;
       try {
         const form = new FormData();
