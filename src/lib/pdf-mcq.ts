@@ -164,11 +164,21 @@ export function validatePdfMcqRow(row: {
 
   const enKeys = optionsEn.map(optionKeyEn).filter(Boolean);
   if (enKeys.length === 4 && new Set(enKeys).size !== 4) {
-    errors.optionsEn = "English options must be unique within the MCQ.";
+    errors.optionsEn = "needs_human_review: English options must be unique within the MCQ.";
   }
   const urKeys = optionsUr.map(optionKeyUr).filter(Boolean);
   if (urKeys.length === 4 && new Set(urKeys).size !== 4) {
-    errors.optionsUr = "Urdu options must be unique within the MCQ.";
+    errors.optionsUr = "needs_human_review: Urdu options must be unique within the MCQ.";
+  }
+  if (stemEn.trim() && enFilled === 0) {
+    errors.optionsEn = "needs_human_review: English options are empty while an English stem is present.";
+  }
+  if ((enFilled > 0 && enFilled < 4) || (urFilled > 0 && urFilled < 4) || (!enComplete && !urComplete)) {
+    errors.row = "needs_human_review: options are incomplete or empty.";
+  }
+  const mathBlob = [stemEn, stemUr, ...optionsEn, ...optionsUr].join("\n");
+  if (lostMathFormatting(mathBlob)) {
+    errors.row = "needs_human_review: a superscript or fraction looks lost.";
   }
 
   const index = row.correctOptionIndex;
@@ -190,6 +200,13 @@ export function validatePdfMcqRow(row: {
   }
 
   return errors;
+}
+
+export function lostMathFormatting(text: string) {
+  if (/\b(?:ms|kg|cm|mm)\s*[-−]\s*\d/.test(text)) return true;
+  if (/\b(?:sin|cos|tan|sec|cot|cosec)[2-9](?![0-9⁰¹²³⁴⁵⁶⁷⁸⁹])/.test(text)) return true;
+  if (/×\s*10\s*N\b/.test(text) && !/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻-]/.test(text)) return true;
+  return false;
 }
 
 export function rowIsInvalid(errors: PdfMcqFieldErrors) {
@@ -235,6 +252,8 @@ function isHeaderOrFooter(line: string) {
   if (/^\d+\s*x\s*\d+\s*=\s*\d+$/i.test(compact)) return true;
   if (/^\d+\s*\(biology\)/i.test(compact)) return true;
   if (/^ch\.\s*\d+/i.test(compact)) return true;
+  if (/adnan\s+sheeraz/i.test(compact)) return true;
+  if (/^9\s*\(/.test(compact)) return true;
   if (/^page\s+\d+/i.test(compact)) return true;
   if (/^\d{1,2}-\d{1,2}-\d{4}/.test(compact)) return true;
   return false;

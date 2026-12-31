@@ -1,0 +1,146 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { describe, it } from "node:test";
+import { isSeedOwnedQuestion } from "../src/lib/seed-ownership";
+import { ingestBankMetadata } from "../src/lib/ingest-bank-meta";
+import { subjectSlugFromHeader, matchChapter } from "../src/lib/chapter-match";
+import { lostMathFormatting, parseMcqText, validatePdfMcqRow } from "../src/lib/pdf-mcq";
+import { PTB_CLASS9_EXTRA_SUBJECTS } from "../src/lib/ptb-class9-catalog";
+
+describe("seed purge ownership", () => {
+  it("never treats ingest, custom, or Adnan rows as seed-owned", () => {
+    assert.equal(isSeedOwnedQuestion({ boardTag: "PDF-MCQ", isCustom: true, syllabusTags: ["ptb-alp-2026"] }), false);
+    assert.equal(isSeedOwnedQuestion({ boardTag: "PTB", isCustom: false, syllabusTags: ["adnan-bio9", "adnan-bio9-ch1"] }), false);
+    assert.equal(isSeedOwnedQuestion({ boardTag: "PTB", isCustom: false, syllabusTags: ["adnan-mathematics9"] }), false);
+    assert.equal(isSeedOwnedQuestion({ boardTag: "PTB", isCustom: true, syllabusTags: ["smart_syllabus_2027"] }), false);
+  });
+
+  it("still recognises rows the PTB seed created", () => {
+    assert.equal(
+      isSeedOwnedQuestion({ boardTag: "PTB", isCustom: false, syllabusTags: ["smart_syllabus_2027", "ptb-9-physics"] }),
+      true,
+    );
+  });
+});
+
+describe("PTB ingest metadata", () => {
+  it("saves PTB class 9 bank rows with board PTB and Adnan tags", () => {
+    const meta = ingestBankMetadata({
+      curriculumSlug: "ptb",
+      subjectSlug: "mathematics",
+      gradeSlug: "9",
+      chapterNumber: 5,
+    });
+    assert.equal(meta.boardTag, "PTB");
+    assert.equal(meta.isCustom, false);
+    assert.deepEqual(meta.syllabusTags, [
+      "ptb-alp-2026",
+      "ptb-pairing-2026",
+      "adnan-mathematics9",
+      "adnan-mathematics9-ch5",
+    ]);
+  });
+
+  it("keeps the board tag overridable and does not rewrite other boards", () => {
+    const overridden = ingestBankMetadata({
+      curriculumSlug: "ptb",
+      subjectSlug: "physics",
+      gradeSlug: "9",
+      chapterNumber: 1,
+      boardTag: "PTB-CUSTOM",
+    });
+    assert.equal(overridden.boardTag, "PTB-CUSTOM");
+    const other = ingestBankMetadata({
+      curriculumSlug: "fbise",
+      subjectSlug: "physics",
+      gradeSlug: "9",
+      chapterNumber: 1,
+    });
+    assert.equal(other.boardTag, "FBISE");
+    assert.equal(other.isCustom, true);
+  });
+});
+
+describe("needs_human_review validation", () => {
+  const base = {
+    stemEn: "The basic unit of life is:",
+    stemUr: "",
+    optionsEn: ["Tissue", "Organ", "Cell", "Organism"],
+    optionsUr: ["", "", "", ""],
+    correctOptionIndex: 2,
+    difficulty: "medium",
+    marks: 1,
+    smartSyllabus: "ptb-alp-2026",
+  };
+
+  it("flags identical, incomplete, and empty English options", () => {
+    assert.match(validatePdfMcqRow({ ...base, optionsEn: ["Cell", "Cell", "Organ", "Tissue"] }).optionsEn ?? "", /needs_human_review/);
+    assert.match(validatePdfMcqRow({ ...base, optionsEn: ["Tissue", "Organ", "", ""] }).row ?? "", /needs_human_review/);
+    assert.match(validatePdfMcqRow({ ...base, optionsEn: ["", "", "", ""] }).optionsEn ?? "", /needs_human_review/);
+  });
+
+  it("flags a lost superscript", () => {
+    assert.equal(lostMathFormatting("acceleration is 2 ms-2"), true);
+    assert.match(validatePdfMcqRow({ ...base, stemEn: "The unit ms-2 means:" }).row ?? "", /needs_human_review/);
+  });
+});
+
+describe("header and junk fallback", () => {
+  it("maps Adnan subject headers, including Urdu presentation forms", () => {
+    assert.equal(subjectSlugFromHeader("9 (Mathematics)"), "mathematics");
+    assert.equal(subjectSlugFromHeader("9 (Chemistry-Tech)"), "chemistry-tech");
+    assert.equal(subjectSlugFromHeader("9 (General Science)"), "general-science");
+    assert.equal(subjectSlugFromHeader("9 (English)"), "english");
+    assert.equal(subjectSlugFromHeader("9 (اخالقیات)"), "ethics");
+    assert.equal(subjectSlugFromHeader("9 (اسالمیات الزمی)"), "islamiyat-lazmi");
+  });
+
+  it("maps chN filenames onto chapter sort order", () => {
+    const chapters = [
+      { id: "c1", slug: "chapter-1", nameEn: "Chapter 1", sortOrder: 1 },
+      { id: "c5", slug: "linear", nameEn: "Linear equations", sortOrder: 5 },
+    ];
+    assert.equal(matchChapter({ filename: "ch5.pdf", chapters }).chapterId, "c5");
+  });
+
+  it("does not turn the Adnan header into a question", () => {
+    const rows = parseMcqText(`ADNAN SHEERAZ TEST SYSTEM
+9 (Mathematics)
+Choose the correct answer.
+`);
+    assert.equal(rows.length, 0);
+  });
+});
+
+describe("shared parser fixtures", () => {
+  it("reads answer keys that print the label after the pairs", () => {
+    const result = spawnSync(
+      "python3",
+      [
+        "-c",
+        "import importlib.util; s=importlib.util.spec_from_file_location('l','scripts/extract-adnan-layout.py'); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); key=m.collect_answer_key('1 C\\n2 A\\n3 B\\nAnswer Key\\n', 3); assert key=={1:'C',2:'A',3:'B'}, key; key2=m.collect_answer_key('1 A  2 B\\n3 C  4 D\\n', 4); assert key2[4]=='D'",
+      ],
+      { encoding: "utf8" },
+    );
+    assert.equal(result.status, 0, result.stderr);
+  });
+
+  it("keeps superscripts and stacked fractions", () => {
+    const result = spawnSync(
+      "python3",
+      [
+        "-c",
+        "import importlib.util; s=importlib.util.spec_from_file_location('l','scripts/extract-adnan-layout.py'); m=importlib.util.module_from_spec(s); s.loader.exec_module(m);\nspans=[{'text':'sec','x':10,'y':20,'x1':20,'y1':30,'size':11,'font':'Calibri','flags':0},{'text':'2','x':22,'y':18,'x1':26,'y1':26,'size':8,'font':'Calibri','flags':1},{'text':'1','x':40,'y':18,'x1':44,'y1':26,'size':8,'font':'Calibri','flags':0},{'text':'6','x':40,'y':27,'x1':44,'y1':35,'size':8,'font':'Calibri','flags':0}]\ntext=m.join_latin_math(spans)\nassert '²' in text, text\nassert '1/6' in text, text\nclean=m.sanitize_text('a\\ud800b')\nassert clean=='ab', clean",
+      ],
+      { encoding: "utf8" },
+    );
+    assert.equal(result.status, 0, result.stderr + result.stdout);
+  });
+
+  it("lists the four new PTB class 9 subjects", () => {
+    assert.deepEqual(
+      PTB_CLASS9_EXTRA_SUBJECTS.map((item) => item.slug),
+      ["chemistry-tech", "general-science", "ethics", "islamiyat-lazmi"],
+    );
+  });
+});

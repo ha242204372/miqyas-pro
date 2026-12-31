@@ -14,6 +14,7 @@ import {
   subjects,
 } from "./schema";
 import { questionTypeCode, questionTypeId } from "../lib/catalog-refs";
+import { isSeedOwnedQuestion } from "../lib/seed-ownership";
 
 type Db = ReturnType<typeof drizzle>;
 type QType = "mcq" | "short" | "long";
@@ -94,6 +95,8 @@ function isPlaceholderText(value: string | null | undefined) {
   if (!value) return false;
   return PLACEHOLDER_PATTERNS.some((pattern) => pattern.test(value));
 }
+
+export { isSeedOwnedQuestion } from "../lib/seed-ownership";
 
 const BIO9_SHORT_LONG: SeedQuestion[] = [
   ["the-science-of-biology", "short", "Define biology and name its two main study areas in Class 9.", "حیاتیات کی تعریف کریں اور جماعت نہم کے دو بنیادی مطالعہ جاتی شعبے لکھیں۔", "Biology is the scientific study of living organisms. Class 9 focuses on the nature of biology and its branches such as botany and zoology.", "حیاتیات جانداروں کا سائنسی مطالعہ ہے۔ جماعت نہم میں حیاتیات کی نوعیت اور نباتیات و حیوانیات جیسی شاخیں زیر بحث آتی ہیں۔"],
@@ -344,6 +347,7 @@ async function cleanPlaceholderQuestions(db: Db, bank: SeedQuestion[]) {
   const answerByQuestion = new Map(answerRows.map((row) => [row.questionId, row]));
   const placeholderIds = questionRows
     .filter((row) => {
+      if (!isSeedOwnedQuestion(row)) return false;
       const answer = answerByQuestion.get(row.id);
       const optionText = [...(row.optionsEn ?? []), ...(row.optionsUr ?? [])].join("\n");
       return (
@@ -406,8 +410,20 @@ async function assertNoPlaceholders(db: Db) {
     })
     .from(questionAnswers)
     .innerJoin(questions, eq(questions.id, questionAnswers.questionId));
+  const owned = await db
+    .select({
+      id: questions.id,
+      boardTag: questions.boardTag,
+      isCustom: questions.isCustom,
+      syllabusTags: questions.syllabusTags,
+      stemEn: questions.stemEn,
+    })
+    .from(questions);
+  const ownedIds = new Set(owned.filter((row) => isSeedOwnedQuestion(row)).map((row) => row.stemEn));
   const bad = rows.filter(
-    (row) => isPlaceholderText(row.stemEn) || isPlaceholderText(row.answerKeyEn) || isPlaceholderText(row.explanationEn),
+    (row) =>
+      ownedIds.has(row.stemEn) &&
+      (isPlaceholderText(row.stemEn) || isPlaceholderText(row.answerKeyEn) || isPlaceholderText(row.explanationEn)),
   );
   if (bad.length) {
     throw new Error(`Placeholder questions remain after seed: ${bad.length}. Example: ${bad[0]?.stemEn}`);

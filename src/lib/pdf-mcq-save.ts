@@ -75,7 +75,14 @@ export async function prepareMcqSave(subjectId: string, chapterId: string, rows:
 
 export async function writeMcqRows(
   tx: Tx,
-  input: { curriculumId: string; chapterId: string; prepared: Awaited<ReturnType<typeof prepareMcqSave>>["prepared"] },
+  input: {
+    curriculumId: string;
+    chapterId: string;
+    prepared: Awaited<ReturnType<typeof prepareMcqSave>>["prepared"];
+    boardTag?: string;
+    isCustom?: boolean;
+    syllabusTags?: string[];
+  },
 ): Promise<SaveCounts> {
   const typeId = await questionTypeId("mcq");
   let inserted = 0;
@@ -110,10 +117,10 @@ export async function writeMcqRows(
       correctOptionIndex: index,
       answerKeyEn,
       answerKeyUr,
-      syllabusTags: [row.draft.smartSyllabus],
+      syllabusTags: input.syllabusTags ?? [row.draft.smartSyllabus],
       smartSyllabusStatus: "included" as const,
-      boardTag: "PDF-MCQ",
-      isCustom: true,
+      boardTag: input.boardTag ?? "PDF-MCQ",
+      isCustom: input.isCustom ?? true,
     };
 
     if (row.duplicateAction === "update" && row.duplicateMatch) {

@@ -72,6 +72,13 @@ function rowsFromTableQuestions(
     if (optionsEn.some((item) => !item) && optionsUr.some((item) => !item)) {
       reasons.push(`Question ${question.number}: options A–D were incomplete.`);
     }
+    if (question.stemEn && optionsEn.every((item) => !item)) {
+      reasons.push(`Question ${question.number}: needs_human_review: English options are empty while an English stem is present.`);
+    }
+    const enKeys = optionsEn.map((item) => item.trim().toLowerCase()).filter(Boolean);
+    if (enKeys.length === 4 && new Set(enKeys).size !== 4) {
+      reasons.push(`Question ${question.number}: needs_human_review: English options must be unique within the MCQ.`);
+    }
     if (correct === null) reasons.push(`Question ${question.number}: answer key was missing or ambiguous.`);
     return {
       localId: `pdf-${question.number}-${index + 1}`,
@@ -291,12 +298,13 @@ function extractTablePdf(pdfPath: string, smartSyllabus: string): ExtractedPdfTe
           optionsUr: string[];
           answer: string;
         }[];
+        headerText?: string;
       };
       if (!parsed.questions?.length) return null;
       const questions = rowsFromTableQuestions(parsed.questions, smartSyllabus);
       return {
         pageCount: parsed.pageCount,
-        text: questions.map((row) => row.stemEn).join("\n"),
+        text: [parsed.headerText, ...questions.map((row) => row.stemEn)].filter(Boolean).join("\n"),
         lines: [],
         questions,
         engine: "biology-table",

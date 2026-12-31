@@ -1,0 +1,560 @@
+#!/usr/bin/env python3
+"""Deterministic layout parser for Adnan Sheeraz Class 9 MCQ papers.
+
+Biology papers keep the dedicated extractor. This module handles the rest of
+the same family: bilingual maths/science, English-only, and Urdu-only layouts.
+It never invents missing text. Unreadable rows stay empty and are flagged.
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import re
+import unicodedata
+from pathlib import Path
+
+import pymupdf
+
+LETTERS = "ABCD"
+SUPER = str.maketrans("0123456789+-=()", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾")
+SUB = str.maketrans("0123456789+-=()", "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎")
+HEADER_RE = re.compile(r"ADNAN\s+SHEERAZ", re.I)
+SUBJECT_RE = re.compile(r"9\s*\(([^)]+)\)")
+PAIR_RE = re.compile(r"(?<!\d)(\d{1,3})\s*([A-Da-d])\b")
+LINE_PAIR_RE = re.compile(r"^\s*(\d{1,3})\s+([A-Da-d])\s*$")
+
+
+def _load_biology():
+    path = Path(__file__).with_name("extract-biology-mcqs.py")
+    spec = importlib.util.spec_from_file_location("extract_biology_mcqs", path)
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+    return module
+
+
+BIO = _load_biology()
+
+
+SCRIPT_CHARS = set("⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎")
+
+
+def sanitize_text(value: str) -> str:
+    cleaned = []
+    for char in value:
+        code = ord(char)
+        if 0xD800 <= code <= 0xDFFF:
+            continue
+        if code in (0x200B, 0xFEFF, 0x200E, 0x200F, 0x00AD):
+            continue
+        cleaned.append(char)
+    # NFKC turns superscripts into plain digits. Keep script glyphs intact.
+    text = "".join(char if char in SCRIPT_CHARS else unicodedata.normalize("NFKC", char) for char in cleaned)
+    return re.sub(r"[ \t]+", " ", text.replace("\xa0", " ")).strip()
+
+
+def sanitize_obj(value):
+    if isinstance(value, str):
+        return sanitize_text(value)
+    if isinstance(value, list):
+        return [sanitize_obj(item) for item in value]
+    if isinstance(value, dict):
+        return {key: sanitize_obj(item) for key, item in value.items()}
+    return value
+
+
+def is_arabic(text: str) -> bool:
+    return bool(re.search(r"[\u0600-\u06FF]", text))
+
+
+def is_latin(text: str) -> bool:
+    return bool(re.search(r"[A-Za-z]", text))
+
+
+def page_spans(page: pymupdf.Page) -> list[dict]:
+    spans = []
+    data = page.get_text("dict")
+    for block in data.get("blocks", []):
+        for line in block.get("lines", []):
+            for span in line.get("spans", []):
+                text = span.get("text") or ""
+                if not text.strip():
+                    continue
+                bbox = span.get("bbox") or [0, 0, 0, 0]
+                spans.append(
+                    {
+                        "text": text,
+                        "x": float(bbox[0]),
+                        "y": float(bbox[1]),
+                        "x1": float(bbox[2]),
+                        "y1": float(bbox[3]),
+                        "size": float(span.get("size") or 0),
+                        "font": str(span.get("font") or ""),
+                        "flags": int(span.get("flags") or 0),
+                    }
+                )
+    return spans
+
+
+def is_bold_number(span: dict) -> bool:
+    text = span["text"].strip()
+    if not re.fullmatch(r"\d{1,3}", text):
+        return False
+    # Answer-key numbers are Calibri-Bold. Question numbers use Arial-Bold or SegoeUI-Bold.
+    if "Calibri" in span["font"]:
+        return False
+    if "Bold" not in span["font"]:
+        return False
+    if span["size"] < 8 or span["size"] > 12.5:
+        return False
+    return span["x"] < 36 or span["x"] > 530
+
+
+def question_anchors(spans: list[dict], page_height: float) -> list[dict]:
+    found: dict[int, dict] = {}
+    for span in spans:
+        if span["y"] > page_height - 18:
+            continue
+        if not is_bold_number(span):
+            continue
+        number = int(span["text"].strip())
+        if number < 1 or number > 200:
+            continue
+        current = found.get(number)
+        if current is None or span["x"] < current["x"]:
+            found[number] = {"n": number, "x": span["x"], "y": span["y"]}
+    return [found[key] for key in sorted(found)]
+
+
+def option_letters(spans: list[dict], y0: float, y1: float) -> list[dict]:
+    letters = []
+    for span in spans:
+        text = span["text"].strip()
+        if text not in LETTERS:
+            continue
+        if "Bold" not in span["font"] or span["size"] > 12:
+            continue
+        if y0 - 2 <= span["y"] <= y1:
+            letters.append(span)
+    letters.sort(key=lambda span: (span["y"], span["x"]))
+    picked = []
+    for letter in LETTERS:
+        match = next((span for span in letters if span["text"].strip() == letter and span not in picked), None)
+        if match:
+            picked.append(match)
+    return picked
+
+
+def column_bounds(letters: list[dict], rtl: bool) -> list[tuple[float, float]]:
+    visual = sorted(letters, key=lambda span: span["x"])
+    if len(visual) != 4:
+        xs = [0, 150, 300, 450, 600]
+        bands = list(zip(xs, xs[1:]))
+        return list(reversed(bands)) if rtl else bands
+    # Option text starts after its letter and stops before the next letter.
+    # A midpoint split drops stacked fractions that sit just right of centre.
+    edges = [visual[0]["x"] - 4]
+    for right in visual[1:]:
+        edges.append(right["x"] - 2)
+    edges.append(visual[-1]["x"] + 160)
+    bands = list(zip(edges, edges[1:]))
+    # RTL papers print D C B A from left to right. Index 0 stays option A.
+    return list(reversed(bands)) if rtl else bands
+
+
+def latinish_span(span: dict) -> bool:
+    font = span["font"]
+    if "Nastaleeq" in font or "Jameel" in font:
+        return False
+    text = span["text"]
+    if is_arabic(text) and not is_latin(text) and not re.search(r"[0-9=+\-−<>≤≥πθ×÷/]", text):
+        return False
+    return True
+
+
+def _join_math_line(items: list[dict]) -> str:
+    if not items:
+        return ""
+    sizes = sorted(span["size"] for span in items if span["size"] >= 9)
+    baseline_size = sizes[len(sizes) // 2] if sizes else 11.0
+    baseline_y = sorted(span["y"] for span in items if span["size"] >= baseline_size - 0.6)
+    base_y = baseline_y[len(baseline_y) // 2] if baseline_y else items[0]["y"]
+
+    used = set()
+    pieces: list[tuple[float, str]] = []
+    ordered = sorted(items, key=lambda span: (span["x"], span["y"]))
+    for index, span in enumerate(ordered):
+        if index in used:
+            continue
+        text = span["text"].replace("\xa0", " ")
+        below = None
+        above = None
+        for other_index, other in enumerate(ordered):
+            if other_index == index or other_index in used:
+                continue
+            if abs(other["x"] - span["x"]) <= 8 and 5 <= other["y"] - span["y"] <= 12:
+                if len(span["text"].strip()) <= 6 and len(other["text"].strip()) <= 6:
+                    below = other_index
+                    break
+            if abs(other["x"] - span["x"]) <= 8 and 5 <= span["y"] - other["y"] <= 12:
+                if len(span["text"].strip()) <= 6 and len(other["text"].strip()) <= 6:
+                    above = other_index
+        if above is not None and below is None and span["size"] <= baseline_size + 0.4:
+            numer = ordered[above]["text"].strip()
+            denom = text.strip()
+            if numer and denom:
+                pieces.append((ordered[above]["x"], f"{numer}/{denom}"))
+                used.add(index)
+                used.add(above)
+                continue
+        if below is not None and span["size"] <= baseline_size + 0.4:
+            denom = ordered[below]["text"].strip().translate(SUPER) if ordered[below]["flags"] & 1 else ordered[below]["text"].strip()
+            numer = text.strip().translate(SUPER) if span["flags"] & 1 and not re.search(r"\d", text) else text.strip()
+            # A stacked pair is a fraction even when the PDF marks the numerator as superscript.
+            if numer and denom:
+                pieces.append((span["x"], f"{numer}/{denom}"))
+                used.add(index)
+                used.add(below)
+                continue
+        small = span["size"] <= baseline_size * 0.88
+        superscript = small and (bool(span["flags"] & 1) or span["y"] <= base_y - 1.0)
+        subscript = (not superscript) and small and span["y"] >= base_y + 2.4
+        if superscript:
+            pieces.append((span["x"], text.strip().translate(SUPER)))
+            used.add(index)
+            continue
+        if subscript:
+            pieces.append((span["x"], text.strip().translate(SUB)))
+            used.add(index)
+            continue
+        pieces.append((span["x"], text))
+        used.add(index)
+
+    pieces.sort(key=lambda item: item[0])
+    out = ""
+    prev_x = None
+    for x, text in pieces:
+        if prev_x is not None and x - prev_x > 8 and out and not out.endswith(" ") and not text.startswith(" "):
+            out += " "
+        elif out and not out.endswith((" ", "(", "/", "√")) and text[:1] in "([√":
+            out += " "
+        out += text
+        prev_x = x + max(len(text), 1) * 4.0
+    out = out.replace("−", "-")
+    out = re.sub(r"\s+", " ", out).strip()
+    out = re.sub(r"\s+([,.:;?!])", r"\1", out)
+    out = re.sub(r"([,;:])(\S)", r"\1 \2", out)
+    return sanitize_text(out)
+
+
+def join_latin_math(spans: list[dict]) -> str:
+    items = [span for span in spans if latinish_span(span) and span["text"].strip()]
+    if not items:
+        return ""
+    # Keep wrapped stem lines in top-to-bottom order. A pure x-sort splices
+    # the second line into the first.
+    ordered = sorted(items, key=lambda span: (span["y"], span["x"]))
+    lines: list[list[dict]] = []
+    for span in ordered:
+        host = None
+        for line in lines:
+            line_y = sum(item["y"] for item in line) / len(line)
+            if abs(span["y"] - line_y) <= 4.2:
+                host = line
+                break
+            # Stacked fraction glyphs sit about 8 pt apart and belong together.
+            if (
+                5 <= abs(span["y"] - line_y) <= 12
+                and len(span["text"].strip()) <= 4
+                and any(abs(span["x"] - item["x"]) <= 6 and len(item["text"].strip()) <= 4 for item in line)
+            ):
+                host = line
+                break
+        if host is None:
+            lines.append([span])
+        else:
+            host.append(span)
+    lines.sort(key=lambda line: sum(item["y"] for item in line) / len(line))
+    return sanitize_text(" ".join(part for part in (_join_math_line(line) for line in lines) if part))
+
+
+def collect_answer_key(text: str, question_count: int) -> dict[int, str]:
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    # Walk from the end and keep the dense trailing run of n+letter pairs.
+    tail: list[tuple[int, str]] = []
+    seen_pair = False
+    for line in reversed(lines):
+        if re.fullmatch(r"answer\s*key", line, flags=re.I):
+            if seen_pair:
+                continue
+            continue
+        match = LINE_PAIR_RE.match(line)
+        if match:
+            tail.append((int(match.group(1)), match.group(2).upper()))
+            seen_pair = True
+            continue
+        grid = PAIR_RE.findall(line)
+        if grid and len(grid) >= 2 and all(letter.upper() in LETTERS for _, letter in grid):
+            for number, letter in reversed(grid):
+                tail.append((int(number), letter.upper()))
+            seen_pair = True
+            continue
+        if seen_pair:
+            break
+    tail.reverse()
+    found: dict[int, str] = {}
+    limit = question_count if question_count > 0 else 200
+    for number, letter in tail:
+        if 1 <= number <= limit and letter in LETTERS:
+            found[number] = letter
+    if question_count and len(found) >= max(4, int(question_count * 0.8)):
+        return found
+
+    # Grid or unlabeled key: take the densest run of pairs after the last question.
+    pairs = [(int(number), letter.upper()) for number, letter in PAIR_RE.findall(text)]
+    dense: dict[int, str] = {}
+    for number, letter in pairs:
+        if 1 <= number <= limit and letter in LETTERS:
+            dense[number] = letter
+    if question_count and len(dense) >= max(4, int(question_count * 0.8)):
+        # Drop stray pairs whose numbers sit far above the question count.
+        return {n: dense[n] for n in range(1, question_count + 1) if n in dense}
+    return found or dense
+
+
+def header_info(text: str) -> dict:
+    subject = ""
+    match = SUBJECT_RE.search(text)
+    if match:
+        subject = sanitize_text(match.group(1))
+    return {
+        "adnan": bool(HEADER_RE.search(text)),
+        "subject": subject,
+        "biology": bool(re.search(r"9\s*\(\s*Biology\s*\)", text, flags=re.I)),
+    }
+
+
+def looks_like_adnan(pdf: Path) -> bool:
+    doc = pymupdf.open(pdf)
+    text = "\n".join(page.get_text() for page in doc)
+    if not HEADER_RE.search(text):
+        return False
+    letters = len(re.findall(r"(?m)^\s*[A-D]\s*$", text))
+    glued = len(re.findall(r"[A-D][\u0600-\u06FF]", text))
+    return letters >= 8 or glued >= 4 or "Answer Key" in text or bool(re.search(r"(?m)^\d{1,3}\s+[A-D]\s*$", text))
+
+
+def urdu_runs_for_page(doc: pymupdf.Document, page: pymupdf.Page, maps: dict) -> tuple[list[dict], float]:
+    runs = BIO.extract_runs(doc, page, maps)
+    urdu = [run for run in runs if run["urdu"]]
+    latin_nums = [
+        run
+        for run in runs
+        if (not run["urdu"]) and re.fullmatch(r"\d{1,3}", run["text"].strip()) and (run["x"] < 40 or run["x"] > 740)
+    ]
+    dict_nums = []
+    data = page.get_text("dict")
+    for block in data.get("blocks", []):
+        for line in block.get("lines", []):
+            for span in line.get("spans", []):
+                text = (span.get("text") or "").strip()
+                bbox = span.get("bbox") or [0, 0, 0, 0]
+                font = str(span.get("font") or "")
+                if re.fullmatch(r"\d{1,3}", text) and "Bold" in font and "Calibri" not in font and (bbox[0] < 36 or bbox[0] > 530):
+                    dict_nums.append((int(text), float(bbox[1])))
+    offsets = []
+    for run in latin_nums:
+        number = int(run["text"].strip())
+        match = next((item for item in dict_nums if item[0] == number), None)
+        if match:
+            delta = run["y"] - match[1]
+            if 50 <= delta <= 80:
+                offsets.append(delta)
+    offset = sorted(offsets)[len(offsets) // 2] if offsets else 67.0
+    # Urdu content-stream y drifts relative to dict y. Fit a line from the
+    # first and last Nastaleeq lines on the page.
+    dict_urdu_ys = []
+    data_urdu = page.get_text("dict")
+    for block in data_urdu.get("blocks", []):
+        for line in block.get("lines", []):
+            for span in line.get("spans", []):
+                font = str(span.get("font") or "")
+                bbox = span.get("bbox") or [0, 0, 0, 0]
+                if "Nastaleeq" in font and float(bbox[1]) > 145:
+                    dict_urdu_ys.append(float(bbox[1]))
+    content_ys = [run["y"] for run in urdu if run["y"] > 180]
+    slope = 1.0
+    intercept = -offset
+    if len(dict_urdu_ys) >= 2 and len(content_ys) >= 2:
+        c0, c1 = min(content_ys), max(content_ys)
+        d0, d1 = min(dict_urdu_ys), max(dict_urdu_ys)
+        if c1 - c0 > 20:
+            slope = (d1 - d0) / (c1 - c0)
+            intercept = d0 - slope * c0
+    # Content-stream x is about 4/3 of the dict x on these Chrome papers.
+    dict_rights = []
+    data = page.get_text("dict")
+    for block in data.get("blocks", []):
+        for line in block.get("lines", []):
+            for span in line.get("spans", []):
+                text = (span.get("text") or "").strip()
+                bbox = span.get("bbox") or [0, 0, 0, 0]
+                font = str(span.get("font") or "")
+                if re.fullmatch(r"\d{1,3}", text) and "Bold" in font and "Calibri" not in font and bbox[0] > 530:
+                    dict_rights.append(float(bbox[0]))
+    content_rights = [run["x"] for run in latin_nums if run["x"] > 700]
+    scale = 1.0
+    if dict_rights and content_rights:
+        scale = (sum(content_rights) / len(content_rights)) / (sum(dict_rights) / len(dict_rights))
+    if not (1.15 <= scale <= 1.5):
+        scale = 4 / 3
+    mapped = []
+    for run in urdu:
+        mapped.append({**run, "x": run["x"] / scale, "y": slope * run["y"] + intercept})
+    return mapped, offset
+
+
+def urdu_in_band(runs: list[dict], y0: float, y1: float, x0: float, x1: float) -> str:
+    chosen = [run for run in runs if y0 <= run["y"] < y1 and x0 <= run["x"] < x1]
+    if not chosen:
+        return ""
+    return sanitize_text(BIO.join_urdu(chosen))
+
+
+def extract_layout_pdf(pdf: Path) -> dict:
+    doc = pymupdf.open(pdf)
+    full_text = "\n".join(page.get_text() for page in doc)
+    maps = BIO.font_maps(doc)
+    anchors: list[dict] = []
+    pages_spans: list[list[dict]] = []
+    pages_urdu: list[list[dict]] = []
+    for page_index, page in enumerate(doc):
+        spans = page_spans(page)
+        pages_spans.append(spans)
+        pages_urdu.append(urdu_runs_for_page(doc, page, maps)[0])
+        for anchor in question_anchors(spans, page.rect.height):
+            anchors.append({**anchor, "page": page_index})
+
+    # Keep the first occurrence of each number in reading order.
+    ordered: list[dict] = []
+    seen = set()
+    for anchor in sorted(anchors, key=lambda item: (item["page"], item["y"], item["x"])):
+        if anchor["n"] in seen:
+            continue
+        seen.add(anchor["n"])
+        ordered.append(anchor)
+    ordered.sort(key=lambda item: item["n"])
+
+    key = collect_answer_key(full_text, len(ordered) or 0)
+    questions = []
+    problems = []
+    for index, anchor in enumerate(ordered):
+        page_index = anchor["page"]
+        spans = pages_spans[page_index]
+        urdu = pages_urdu[page_index]
+        y0 = anchor["y"] - 3
+        next_same = next((item for item in ordered[index + 1 :] if item["page"] == page_index), None)
+        y1 = (next_same["y"] - 2) if next_same else (anchor["y"] + 78)
+        letters = option_letters(spans, y0, y1)
+        rtl = False
+        if len(letters) == 4:
+            xs = [span["x"] for span in letters]
+            rtl = xs[0] > xs[-1] or (letters[0]["text"].strip() == "A" and letters[0]["x"] > 400)
+            # Confirm RTL when A sits to the right of D.
+            by_letter = {span["text"].strip(): span["x"] for span in letters}
+            if all(letter in by_letter for letter in LETTERS):
+                rtl = by_letter["A"] > by_letter["D"]
+        letter_y = min((span["y"] for span in letters), default=anchor["y"] + 16)
+        option_text_y = min(
+            (
+                span["y"]
+                for span in spans
+                if letter_y - 10 <= span["y"] <= letter_y + 8
+                and span["x"] > 28
+                and span["text"].strip() not in LETTERS
+                and not is_bold_number(span)
+            ),
+            default=letter_y,
+        )
+        stem_cut = min(letter_y, option_text_y) - 1
+        bounds = column_bounds(letters, rtl) if letters else column_bounds([], rtl)
+
+        stem_spans = [
+            span
+            for span in spans
+            if y0 <= span["y"] < stem_cut
+            and 20 < span["x"] < 560
+            and not is_bold_number(span)
+        ]
+        stem_en = join_latin_math(stem_spans)
+        stem_en = re.sub(rf"^{anchor['n']}\s*", "", stem_en).strip()
+        stem_ur = urdu_in_band(urdu, y0 - 6, stem_cut, 180, 780)
+
+        options_en = ["", "", "", ""]
+        options_ur = ["", "", "", ""]
+        option_bottom = min(y1, letter_y + 28)
+        for option_index, (x0, x1) in enumerate(bounds):
+            option_spans = [
+                span
+                for span in spans
+                if stem_cut <= span["y"] <= option_bottom
+                and x0 <= span["x"] < x1
+                and span["text"].strip() not in LETTERS
+                and not is_bold_number(span)
+            ]
+            options_en[option_index] = join_latin_math(option_spans)
+            # Reversed dict fallback invents unreadable Urdu. Leave the slot empty.
+            urdu_option = urdu_in_band(urdu, max(stem_cut, letter_y - 1), min(y1, option_bottom + 6), x0 - 8, x1 + 8)
+            if urdu_option and stem_ur and urdu_option == stem_ur:
+                urdu_option = ""
+            options_ur[option_index] = urdu_option
+
+        # English-only papers have no Urdu. Drop copied Latin from the Urdu slots.
+        if not any(is_arabic(value) for value in [stem_ur, *options_ur]):
+            stem_ur = ""
+            options_ur = ["", "", "", ""]
+        # A partial Urdu option set is usually a leaked stem. Keep Urdu options
+        # only when all four were read; otherwise leave them blank.
+        if any(options_ur) and (any(not value for value in options_ur) or len(set(options_ur)) < 4):
+            options_ur = ["", "", "", ""]
+        # Urdu-only papers: keep Latin formulas that appear as the option text.
+        if not stem_en and stem_ur:
+            options_en = ["", "", "", ""]
+        elif stem_en and not any(options_en) and any(options_ur) and all(
+            (not value) or (not is_arabic(value) and bool(re.search(r"[A-Za-z0-9]", value))) for value in options_ur
+        ):
+            options_en = options_ur[:]
+            options_ur = ["", "", "", ""]
+
+        answer = key.get(anchor["n"], "")
+        item = {
+            "number": anchor["n"],
+            "stemEn": stem_en,
+            "stemUr": stem_ur,
+            "optionsEn": options_en,
+            "optionsUr": options_ur,
+            "answer": answer,
+            "page": page_index + 1,
+        }
+        if not stem_en and not stem_ur:
+            problems.append(f"q{anchor['n']}: no stem matched a clean pattern")
+        if stem_en and any(not value for value in options_en):
+            problems.append(f"q{anchor['n']}: English options A–D were incomplete")
+        if stem_ur and not stem_en and any(not value for value in options_ur):
+            problems.append(f"q{anchor['n']}: Urdu options A–D were incomplete")
+        if not stem_en and not any(options_ur) and any(not value for value in options_en):
+            problems.append(f"q{anchor['n']}: options A–D were incomplete")
+        if answer not in LETTERS:
+            problems.append(f"q{anchor['n']}: answer key was missing or ambiguous")
+        questions.append(item)
+
+    return sanitize_obj(
+        {
+            "engine": "adnan-layout",
+            "pageCount": doc.page_count,
+            "questions": questions,
+            "problems": problems,
+            "header": header_info(full_text),
+            "headerText": "\n".join(full_text.splitlines()[:40]),
+        }
+    )

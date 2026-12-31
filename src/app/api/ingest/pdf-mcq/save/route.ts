@@ -1,6 +1,7 @@
 import { db } from "@/db";
 import { error, json, readJson, withUser } from "@/lib/http";
 import { resolveCatalogNode } from "@/lib/ingest-catalog";
+import { ingestBankMetadata } from "@/lib/ingest-bank-meta";
 import { prepareMcqSave, writeMcqRows, type McqSaveRow } from "@/lib/pdf-mcq-save";
 
 export const runtime = "nodejs";
@@ -13,6 +14,7 @@ export async function POST(request: Request) {
     gradeId?: string;
     subjectId?: string;
     chapterId?: string;
+    boardTag?: string;
     rows?: McqSaveRow[];
   }>(request);
   if (parsed.response) return parsed.response;
@@ -39,8 +41,15 @@ export async function POST(request: Request) {
   }
 
   try {
+    const meta = ingestBankMetadata({
+      curriculumSlug: node.curriculumSlug,
+      subjectSlug: node.subjectSlug,
+      gradeSlug: node.gradeSlug,
+      chapterNumber: node.chapterNumber,
+      boardTag: body.boardTag,
+    });
     const counts = await db.transaction(async (tx) =>
-      writeMcqRows(tx, { curriculumId, chapterId, prepared }),
+      writeMcqRows(tx, { curriculumId, chapterId, prepared, ...meta }),
     );
     return json(counts);
   } catch (err) {

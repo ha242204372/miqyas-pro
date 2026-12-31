@@ -52,7 +52,7 @@ describe("validation and duplicate detection", () => {
       ...validMcq,
       optionsEn: ["Cell", "Cell", "Organ", "Tissue"],
     });
-    assert.equal(errors.optionsEn, "English options must be unique within the MCQ.");
+    assert.equal(errors.optionsEn, "needs_human_review: English options must be unique within the MCQ.");
   });
 
   it("matches normalized stems for duplicates", () => {

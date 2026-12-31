@@ -842,6 +842,8 @@ async function main() {
   const { seedPhase4 } = await import("./seed-phase4");
   await seedPhase4(db, institute.id, adminId!);
   await seedOfficialSchemes(db, institute.id);
+  const { seedPtbClass9Catalog } = await import("./seed-ptb-class9-catalog");
+  await seedPtbClass9Catalog(db);
   const { seedBio9Chapter2 } = await import("./seed-bio9-ch2");
   await seedBio9Chapter2(db, institute.id);
   const { seedBiologyAdnan } = await import("./seed-biology-adnan");
