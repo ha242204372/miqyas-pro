@@ -24,7 +24,7 @@
     {
       "chapter": 1,
       "number": 4,
-      "stemEn": "The average of5/2 and 3 is:",
+      "stemEn": "The average of 5/2 and 3 is:",
       "stemUr": "5/2 اور 3 کی اوسط ہے:",
       "optionsEn": [
         "11/2",
@@ -42,28 +42,28 @@
     },
     {
       "chapter": 1,
-      "number": 5,
-      "stemEn": "The value of √12×√3/√4 is:",
-      "stemUr": "√12×√3/√4 کی قیمت کیا ہوگی:",
+      "number": 1,
+      "stemEn": "3.36788542... is a non-terminating, non-recurring decimal, so it is:",
+      "stemUr": "...3.36788542 ایک غیر مختتم غیر متواتر اعشاریہ ہے، اس لیے یہ ہے:",
       "optionsEn": [
-        "3",
-        "6",
-        "9",
-        "12"
+        "a rational number",
+        "an integer",
+        "an irrational number",
+        "a terminating decimal"
       ],
       "optionsUr": [
-        "3",
-        "6",
-        "9",
-        "12"
+        "ناطق عدد",
+        "صحیح عدد",
+        "غیر ناطق عدد",
+        "مختتم اعشاریہ"
       ],
-      "answer": "A"
+      "answer": "C"
     },
     {
       "chapter": 2,
       "number": 11,
       "stemEn": "4.5 × 10³ in ordinary notation is:",
-      "stemUr": "4.5 10³ عام ترقیم میں ہے:",
+      "stemUr": "4.5 × 10³ عام ترقیم میں ہے:",
       "optionsEn": [
         "450",
         "45,000",
@@ -82,7 +82,7 @@
       "chapter": 2,
       "number": 16,
       "stemEn": "6.6 × 10⁻⁵ in ordinary notation is:",
-      "stemUr": "6.6 10⁻⁵ عام ترقیم میں ہے:",
+      "stemUr": "6.6 × 10⁻⁵ عام ترقیم میں ہے:",
       "optionsEn": [
         "0.000066",
         "0.00066",
@@ -112,7 +112,7 @@
         "{ }",
         "{1}",
         "({})",
-        "111"
+        "ϕ"
       ],
       "answer": "C"
     },
@@ -131,7 +131,7 @@
         "a³ b³",
         "ab²",
         "a⁴ b⁵",
-        "2"
+        "a² b"
       ],
       "answer": "B"
     },
@@ -158,7 +158,7 @@
       "chapter": 6,
       "number": 1,
       "stemEn": "sec² θ −tan² θ:",
-      "stemUr": "n²tac²se = :______",
+      "stemUr": "sec² θ −tan² θ:",
       "optionsEn": [
         "sin² θ",
         "1",
@@ -180,15 +180,15 @@
       "stemUr": "سمیٹرک شکل میں خط کی مساوات ہے:",
       "optionsEn": [
         "x/a + y/b = 1",
-        "x₁−x₁ + y−y₁/m = z₁−z₁",
-        "x−x₁/cos α = y−y₁/sin α = r",
+        "(x−x)/1¹+(y−y)/m¹=(z−z)/1¹",
+        "(x−x)/cos α₁=(y−y)/sin α₁= r",
         "y − y₁ = m(x − x₁ )"
       ],
       "optionsUr": [
         "x/a + y/b = 1",
-        "x−x1 y−y1 z−z1",
-        "x−x1 y−y1 −y1",
-        "−x1)"
+        "(x−x)/1¹+(y−y)/m¹=(z−z)/1¹",
+        "(x−x)/cos α₁=(y−y)/sin α₁= r",
+        "y − y₁ = m(x − x₁ )"
       ],
       "answer": "C"
     },
@@ -310,7 +310,7 @@
       "chapter": 2,
       "number": 1,
       "stemEn": "Log(0) =. . . . . .",
-      "stemUr": "Log)0(=......",
+      "stemUr": "Log(0) =. . . . . .",
       "optionsEn": [
         "Positive",
         "Negative",
@@ -328,19 +328,19 @@
     {
       "chapter": 7,
       "number": 2,
-      "stemEn": "x + 3y −6 = 0 in the slope-intercept form is:",
+      "stemEn": "2x + 3y −6 = 0 in the slope-intercept form is:",
       "stemUr": "2x+3y−6=0 کی ڈھلوان قاطع شکل ہے:",
       "optionsEn": [
-        "y =⁻² x + 2 3",
+        "y =(−2)/3x + 2",
         "y = 2/3 x −2",
         "y = 2/3 x + 1",
-        "y =⁻² x −2 3"
+        "y =(−2)/3x −2"
       ],
       "optionsUr": [
-        "y =⁻² x + 2 3",
+        "y =(−2)/3x + 2",
         "y = 2/3 x −2",
         "y = 2/3 x + 1",
-        "y =⁻² x −2 3"
+        "y =(−2)/3x −2"
       ],
       "answer": "A"
     },
@@ -371,13 +371,13 @@
       "optionsEn": [
         "1/6",
         "1/3",
-        "5",
+        "5/6",
         "1/36"
       ],
       "optionsUr": [
         "1/6",
         "1/3",
-        "5",
+        "5/6",
         "1/36"
       ],
       "answer": "D"

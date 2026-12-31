@@ -3,14 +3,14 @@
   "subject": "Mathematics",
   "grade": "9",
   "curriculum": "ptb",
-  "total": 1148,
+  "total": 1160,
   "chapters": [
     {
       "chapter": 1,
       "slug": "real-numbers",
       "pdf": "Maths/Ch1.pdf",
       "expected": 100,
-      "count": 99,
+      "count": 96,
       "questions": [
         {
           "number": 1,
@@ -71,7 +71,7 @@
         },
         {
           "number": 4,
-          "stemEn": "The average of5/2 and 3 is:",
+          "stemEn": "The average of 5/2 and 3 is:",
           "stemUr": "5/2 اور 3 کی اوسط ہے:",
           "optionsEn": [
             "11/2",
@@ -86,25 +86,6 @@
             "8/2"
           ],
           "answer": "C",
-          "page": 1
-        },
-        {
-          "number": 5,
-          "stemEn": "The value of √12×√3/√4 is:",
-          "stemUr": "√12×√3/√4 کی قیمت کیا ہوگی:",
-          "optionsEn": [
-            "3",
-            "6",
-            "9",
-            "12"
-          ],
-          "optionsUr": [
-            "3",
-            "6",
-            "9",
-            "12"
-          ],
-          "answer": "A",
           "page": 1
         },
         {
@@ -140,14 +121,14 @@
             "ac > bc",
             "ac < bc",
             "ac = bc",
-            "1"
+            "a + c < b"
           ],
           "answer": "B",
           "page": 1
         },
         {
           "number": 8,
-          "stemEn": "The decimal form of1/4 is:",
+          "stemEn": "The decimal form of 1/4 is:",
           "stemUr": "1/4 کی اعشاری شکل ہے:",
           "optionsEn": [
             "0.25",
@@ -178,26 +159,26 @@
             "جمعی ذاتی عنصر کی خاصیت",
             "مبادلی خاصیت",
             "جمعی معکوس کی خاصیت",
-            "3ضربی معکوس کی خاصیت"
+            "ضربی معکوس کی خاصیت"
           ],
           "answer": "C",
           "page": 1
         },
         {
           "number": 10,
-          "stemEn": "The simplified form of [ 81/16 ]⁻³⁴ is:",
-          "stemUr": "[81/16]4کی سادہ ترین شکل ہے:",
+          "stemEn": "The simplified form of [81/16]^((-3)/4) is:",
+          "stemUr": "of [81/16]^((-3)/4) is [ ] کی سادہ ترین شکل ہے:",
           "optionsEn": [
             "8/27",
             "27/8",
-            "32/23",
-            "(81)3/(16)4"
+            "3²/2³",
+            "(81)³/(16)⁴"
           ],
           "optionsUr": [
             "8/27",
             "27/8",
-            "32/23",
-            "(81)3/(16)4"
+            "3²/2³",
+            "(81)³/(16)⁴"
           ],
           "answer": "A",
           "page": 1
@@ -207,13 +188,13 @@
           "stemEn": "If a = 3, b = 4, then √a² + b²",
           "stemUr": "√a² اگر a=3,b=4 ہو تو b²+a²",
           "optionsEn": [
-            "5/–",
+            "5",
             "7",
             "12",
             "25"
           ],
           "optionsUr": [
-            "5/–",
+            "5",
             "7",
             "12",
             "25"
@@ -319,7 +300,7 @@
         {
           "number": 17,
           "stemEn": "√5 lies between the integers:",
-          "stemUr": "√ ان صحیح اعداد کے درمیان واقع ہے:",
+          "stemUr": "√5 ان صحیح اعداد کے درمیان واقع ہے:",
           "optionsEn": [
             "1 and 2",
             "3 and 4",
@@ -338,7 +319,7 @@
         {
           "number": 18,
           "stemEn": "The number √71 is a/an:",
-          "stemUr": "عدد√ ہے :",
+          "stemUr": "√71 is a/an عدد ہے :",
           "optionsEn": [
             "Whole number",
             "Rational number",
@@ -375,8 +356,8 @@
         },
         {
           "number": 20,
-          "stemEn": "The product √2 × √2 is:",
-          "stemUr": "حاصل ضرب √ ہے:",
+          "stemEn": "The product √2 × √2 is: √4",
+          "stemUr": "√2 × √2 is: √4 حاصل ضرب ہے:",
           "optionsEn": [
             "2, a rational number",
             "√4, an irrational number √",
@@ -384,10 +365,10 @@
             "4, an irrational number"
           ],
           "optionsUr": [
-            "2، ایک ناطق عدد",
+            "، ایک ناطق عدد",
             "√,، ایک غیر ناطق عدد",
             "√,2، ایک غیر ناطق عدد",
-            "4، ایک غیر ناطق عدد"
+            "، ایک غیر ناطق عدد"
           ],
           "answer": "A",
           "page": 2
@@ -395,7 +376,7 @@
         {
           "number": 21,
           "stemEn": "2 × (3 × 5) = (2 × 3) × 5 is an example of:",
-          "stemUr": "2 3( )5 = 2( )3 5 مثال ہے:",
+          "stemUr": "2 × (3 × 5) = (2 × 3) × 5 is an of مثال ہے:",
           "optionsEn": [
             "associative property w.r.t. multiplication",
             "commutative property w.r.t. multiplication",
@@ -466,6 +447,25 @@
             "ناطق اعداد"
           ],
           "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 25,
+          "stemEn": "The set of rational numbers is defined as:",
+          "stemUr": "ناطق اعداد کا سیٹ اس طرح بیان کیا جاتا ہے:",
+          "optionsEn": [
+            "Q = {p/q | p, q ∈ Z}",
+            "Q = {p/q | p, q ∈ Z ∧ q ≠ 0}",
+            "Q = {p/q | p ∈ N ∧ q = 0}",
+            "Q = {√p | p ∈ Z}"
+          ],
+          "optionsUr": [
+            "Q = {p/q | p, q ∈ Z}",
+            "Q = {p/q | p, q ∈ Z ∧ q ≠ 0}",
+            "Q = {p/q | p ∈ N ∧ q = 0}",
+            "Q = {√p | p ∈ Z}"
+          ],
+          "answer": "B",
           "page": 2
         },
         {
@@ -585,7 +585,7 @@
         {
           "number": 32,
           "stemEn": "√50 in the simplest form is:",
-          "stemUr": "√ کی سادہ ترین شکل ہے:",
+          "stemUr": "√50 in is کی سادہ ترین شکل ہے:",
           "optionsEn": [
             "2√5",
             "25√2",
@@ -603,19 +603,19 @@
         },
         {
           "number": 33,
-          "stemEn": "with rational denominator is:",
-          "stemUr": "ناطق مخرج کےساتھ35",
+          "stemEn": "(4√3)/(√7+√5) with rational denominator is:",
+          "stemUr": "(4√3)/(√7+√5) is ناطق مخرج کےساتھ",
           "optionsEn": [
             "2√3 (√7 + √5)",
-            "4√3/12",
+            "(4√3)/12",
             "2√3 (√7 −√5)",
-            "4√3 √7−√5"
+            "(4√3)/(√7−√5)"
           ],
           "optionsUr": [
             "2√3 (√7 + √5)",
-            "4√3/12",
+            "(4√3)/12",
             "2√3 (√7 −√5)",
-            "4√3 √7−√5"
+            "(4√3)/(√7−√5)"
           ],
           "answer": "C",
           "page": 2
@@ -623,7 +623,7 @@
         {
           "number": 34,
           "stemEn": "To locate √5 on the number line, the two perpendicular sides of the right-angled triangle are:",
-          "stemUr": "√ کو عددی خط پر معلوم کرنے کے لیے قائمۃ الزاویہ مثلث کے دو عمودی اضلاع ہوتے ہیں:",
+          "stemUr": "To √5 on , of - کو عددی خط پر معلوم کرنے کے لیے قائمۃ الزاویہ مثلث کے دو عمودی اضلاع ہوتے ہیں:",
           "optionsEn": [
             "1 unit and 1 unit",
             "2 units and 1 unit",
@@ -642,7 +642,7 @@
         {
           "number": 35,
           "stemEn": "√3 lies between:",
-          "stemUr": "√ واقع ہے:",
+          "stemUr": "√3 واقع ہے:",
           "optionsEn": [
             "1 and 2",
             "2 and 3",
@@ -685,13 +685,13 @@
             "2/3",
             "1/6",
             "3/5",
-            "6"
+            "6/99"
           ],
           "optionsUr": [
             "2/3",
             "1/6",
             "3/5",
-            "6"
+            "6/99"
           ],
           "answer": "A",
           "page": 3
@@ -756,7 +756,7 @@
         {
           "number": 41,
           "stemEn": "√5 is located on the number line by using:",
-          "stemUr": "√ کو عددی خط پر معلوم کرنے کے لیے استعمال کیا جاتا ہے:",
+          "stemUr": "√5 is on by کو عددی خط پر معلوم کرنے کے لیے استعمال کیا جاتا ہے:",
           "optionsEn": [
             "Pythagoras theorem",
             "the distributive property",
@@ -775,7 +775,7 @@
         {
           "number": 42,
           "stemEn": "The conjugate of 3 − √8 is:",
-          "stemUr": "3 √ کا مزدوج ہے:",
+          "stemUr": "of 3 − √8 is کا مزدوج ہے:",
           "optionsEn": [
             "−3 − √8",
             "√8 − 3",
@@ -787,25 +787,6 @@
             "√8 − 3",
             "3 − √8",
             "3 + √8"
-          ],
-          "answer": "D",
-          "page": 3
-        },
-        {
-          "number": 43,
-          "stemEn": "The area of a rectangle with sides (√2 + 1) m and (√2 − 1) m is:",
-          "stemUr": "ایک مستطیل جس کے اضلاع √( + )−1 m اور 2( )1 m ہوں، اس کا رقبہ ہے:",
-          "optionsEn": [
-            "2√2 m²",
-            "3 m²",
-            "√2 m²",
-            "1 m²"
-          ],
-          "optionsUr": [
-            "2√2 m²",
-            "3 m²",
-            "√2 m²",
-            "1 m²"
           ],
           "answer": "D",
           "page": 3
@@ -824,14 +805,14 @@
             "R = Q ∪ Q'",
             "R = Q ∩ Q'",
             "R = Q − Q'",
-            "22"
+            "R = Z ∪ N"
           ],
           "answer": "A",
           "page": 3
         },
         {
           "number": 45,
-          "stemEn": "22 = 3.142857142857... is:",
+          "stemEn": "22/7 = 3.142857142857... is:",
           "stemUr": "22/7 = ...3.142857142857 ہے:",
           "optionsEn": [
             "an irrational number",
@@ -875,13 +856,13 @@
             "4/10",
             "4/9",
             "44/100",
-            "4"
+            "4/99"
           ],
           "optionsUr": [
             "4/10",
             "4/9",
             "44/100",
-            "4"
+            "4/99"
           ],
           "answer": "B",
           "page": 3
@@ -889,7 +870,7 @@
         {
           "number": 48,
           "stemEn": "2 × 3 = 3 × 2 = 6 shows the:",
-          "stemUr": "2 3 = 3 2 = 6 ظاہر کرتا ہے:",
+          "stemUr": "2 × 3 = 3 × 2 = 6 ظاہر کرتا ہے:",
           "optionsEn": [
             "associative property w.r.t. multiplication",
             "closure property w.r.t. multiplication",
@@ -926,7 +907,7 @@
         },
         {
           "number": 50,
-          "stemEn": "( 27/8 ) 1/3 is equal to:",
+          "stemEn": "(27/8)¹³ is equal to:",
           "stemUr": ")27/8(3 برابر ہے:",
           "optionsEn": [
             "9/8",
@@ -946,7 +927,7 @@
         {
           "number": 51,
           "stemEn": "The value of (16)− 1/2 is:",
-          "stemUr": ")16(2 کی قیمت ہے:",
+          "stemUr": "of (16)− 1/2 is کی قیمت ہے:",
           "optionsEn": [
             "−4",
             "1/4",
@@ -964,19 +945,19 @@
         },
         {
           "number": 52,
-          "stemEn": "–/0.12– is equal to:",
+          "stemEn": "0.12 is equal to:",
           "stemUr": "0.12 برابر ہے:",
           "optionsEn": [
             "12/100",
             "1/12",
             "4/33",
-            "6"
+            "6/50"
           ],
           "optionsUr": [
             "12/100",
             "1/12",
             "4/33",
-            "6"
+            "6/50"
           ],
           "answer": "C",
           "page": 3
@@ -996,25 +977,6 @@
             "قدرتی اعداد",
             "غیر ناطق اعداد",
             "ان میں سے کوئی نہیں"
-          ],
-          "answer": "A",
-          "page": 3
-        },
-        {
-          "number": 54,
-          "stemEn": "Which is equivalent to √3+√2/√3−√2 =?",
-          "stemUr": "√3+√2/√3−√2=؟ کے برابر کیا ہے:",
-          "optionsEn": [
-            "5 + 2√6",
-            "1",
-            "√6",
-            "5 −2√6"
-          ],
-          "optionsUr": [
-            "5 + 2√6",
-            "1",
-            "√6",
-            "5 −2√6"
           ],
           "answer": "A",
           "page": 3
@@ -1040,7 +1002,7 @@
         },
         {
           "number": 56,
-          "stemEn": "–/0.93– expressed in the form p/q is:",
+          "stemEn": "0.93 expressed in the form p/q is:",
           "stemUr": "0.93 کو p/q کی صورت میں لکھیں تو:",
           "optionsEn": [
             "93/100",
@@ -1090,7 +1052,7 @@
             "π",
             "3/4",
             "√2",
-            "x"
+            "e"
           ],
           "answer": "B",
           "page": 4
@@ -1121,13 +1083,13 @@
           "optionsEn": [
             "1/a >¹ b",
             "1/a <¹ b",
-            "1/a =¹ b",
+            "1/a = 1/b",
             "ab < 0"
           ],
           "optionsUr": [
             "1/a >¹ b",
             "1/a <¹ b",
-            "1/a =¹ b",
+            "1/a = 1/b",
             "ab < 0"
           ],
           "answer": "A",
@@ -1136,7 +1098,7 @@
         {
           "number": 61,
           "stemEn": "The value of³√−8 is:",
-          "stemUr": "3√− کی قیمت ہے:",
+          "stemUr": "of³√−8 is کی قیمت ہے:",
           "optionsEn": [
             "2",
             "−4",
@@ -1174,7 +1136,7 @@
         {
           "number": 63,
           "stemEn": "Rationalize the denominator 1/√5 :",
-          "stemUr": "مخرج کا ناطق ہے: 1/√",
+          "stemUr": "1/√5 مخرج کا ناطق ہے:",
           "optionsEn": [
             "√5",
             "√5/5",
@@ -1350,13 +1312,13 @@
             "4/3",
             "13/10",
             "13/9",
-            "3"
+            "3/4"
           ],
           "optionsUr": [
             "4/3",
             "13/10",
             "13/9",
-            "3"
+            "3/4"
           ],
           "answer": "A",
           "page": 4
@@ -1394,14 +1356,14 @@
             "ایک",
             "دو",
             "دس",
-            "1لامتناہی"
+            "لامتناہی"
           ],
           "answer": "D",
           "page": 4
         },
         {
           "number": 75,
-          "stemEn": "The decimal expansion of1/7 is:",
+          "stemEn": "The decimal expansion of 1/7 is: Non-terminating and non-",
           "stemUr": "1/7 کا اعشاری پھیلاؤ ہے:",
           "optionsEn": [
             "Terminating",
@@ -1451,28 +1413,9 @@
             "1 سے بڑا",
             "1 سے چھوٹا",
             "0 کے برابر",
-            "1منفی"
+            "منفی"
           ],
           "answer": "A",
-          "page": 5
-        },
-        {
-          "number": 78,
-          "stemEn": "To rationalize the denominator of 1/b√/x , we multiply the a+ numerator and denominator by:",
-          "stemUr": "√/x 1a+b کے نسب نما کو ناطق بنانے کے لیے شمار کنندہ اور نسب نما کو ضرب دیتے ہیں:",
-          "optionsEn": [
-            "a + b√x",
-            "√x",
-            "a",
-            "a − b√x"
-          ],
-          "optionsUr": [
-            "a + b√x",
-            "√x",
-            "a",
-            "a − b√x"
-          ],
-          "answer": "D",
           "page": 5
         },
         {
@@ -1489,15 +1432,15 @@
             "جمع کے لحاظ سے تلازمی خاصیت",
             "جمع کے لحاظ سے مبادلی خاصیت",
             "بندش کی خاصیت",
-            "362جمعی ذاتی عنصر"
+            "جمعی ذاتی عنصر"
           ],
           "answer": "B",
           "page": 5
         },
         {
           "number": 80,
-          "stemEn": "(x³ y⁶ ) 2/3 is equal to:",
-          "stemUr": "(3y³⁶)x برابر ہے:",
+          "stemEn": "(x³y⁶)^(2/3) is equal to:",
+          "stemUr": "(x³y⁶)^(2/3) is to ³⁶ برابر ہے:",
           "optionsEn": [
             "x⁶ y⁹",
             "x² y⁴",
@@ -1534,19 +1477,19 @@
         },
         {
           "number": 82,
-          "stemEn": "Rationalized denominator of √2+√5/√3 is:",
-          "stemUr": "√2+√5/√3 کا ریشنلائزڈمخرج ہے:",
+          "stemEn": "Rationalized denominator of (√2+√5)/√3 is:",
+          "stemUr": "√2+√5)/√3 کا ریشنلائزڈمخرج ہے:",
           "optionsEn": [
-            "√2+√5/3",
-            "√6+√15/3",
-            "√6+√15/√3",
-            "√2+√15/3√₃"
+            "(√2+√5)/3",
+            "(√6+√15)/3",
+            "(√6+√15)/√3",
+            "(√2+√15)/√"
           ],
           "optionsUr": [
-            "√2+√5/3",
-            "√6+√15/3",
-            "√6+√15/√3",
-            "√2+√15/3√₃"
+            "(√2+√5)/3",
+            "(√6+√15)/3",
+            "(√6+√15)/√3",
+            "(√2+√15)/√"
           ],
           "answer": "B",
           "page": 5
@@ -1554,7 +1497,7 @@
         {
           "number": 83,
           "stemEn": "If x = 1 + √2, then x² =?",
-          "stemUr": "اگر x=1+√, ہوتو x²=؟",
+          "stemUr": "If x = 1 + √2, x² = اگر ہوتو ؟",
           "optionsEn": [
             "2√2",
             "1 + 2√2",
@@ -1572,18 +1515,18 @@
         },
         {
           "number": 84,
-          "stemEn": "If x = 3 + √8, then value of x + will be:",
-          "stemUr": "اگرx=3+√,ہوتوx+xکی قیمت ہوگی:",
+          "stemEn": "1 If x = 3 + √8, then value of x + will be: x",
+          "stemUr": "1 If x = 3 + √8, of x + be: x اگر ہوتو کی قیمت ہوگی:",
           "optionsEn": [
             "18",
             "x 6 + √8",
-            "1 3+√8",
+            "1/(3+√8)",
             "6"
           ],
           "optionsUr": [
             "18",
             "x 6 + √8",
-            "1 3+√8",
+            "1/(3+√8)",
             "6"
           ],
           "answer": "D",
@@ -1660,7 +1603,7 @@
             "√a − √b",
             "√a + b",
             "√a − b",
-            "√"
+            "√ √b −√a"
           ],
           "answer": "A",
           "page": 5
@@ -1717,7 +1660,7 @@
             "am n",
             "amn",
             "a m/n",
-            "11"
+            "am+n"
           ],
           "answer": "C",
           "page": 5
@@ -1725,7 +1668,7 @@
         {
           "number": 92,
           "stemEn": "x1/2 · x1/3 is equal to:",
-          "stemUr": "x2 x3 برابر ہے:",
+          "stemUr": "x1/2 · x1/3 is to برابر ہے:",
           "optionsEn": [
             "x5/6",
             "x1/6",
@@ -1744,7 +1687,7 @@
         {
           "number": 93,
           "stemEn": "According to law of indices⁴√16x⁴ y⁸ becomes:",
-          "stemUr": "قوت نمائی قوانین کےمطابقy⁴⁸4√x⁴xہوگا:",
+          "stemUr": "to of indices⁴√16x⁴ y⁸ قوت نمائی قوانین کےمطابق ⁴⁸ ہوگا:",
           "optionsEn": [
             "2xy²",
             "2x² y",
@@ -1781,19 +1724,19 @@
         },
         {
           "number": 95,
-          "stemEn": "√813 can also be written as:",
-          "stemUr": "√813 381کوایسےبھی لکھاجاسکتاہے:",
+          "stemEn": "³√81 can also be written as:",
+          "stemUr": "³√81 be as کوایسےبھی لکھاجاسکتاہے:",
           "optionsEn": [
             "81²",
             "81³",
-            "(81) 1/3",
-            "(81) 3/2"
+            "(81)^(1/3)",
+            "(81)^(3/2)"
           ],
           "optionsUr": [
             "81²",
             "81³",
-            "(81) 1/3",
-            "(81) 3/2"
+            "(81)^(1/3)",
+            "(81)^(3/2)"
           ],
           "answer": "C",
           "page": 5
@@ -1812,7 +1755,7 @@
             "مساوات کی جمعی خاصیت",
             "مساوات کی ضربی خاصیت",
             "اخراجی خاصیت",
-            "1متعدی خاصیت"
+            "متعدی خاصیت"
           ],
           "answer": "A",
           "page": 6
@@ -1820,7 +1763,7 @@
         {
           "number": 97,
           "stemEn": "The rationalizing factor of 1/√3 is:",
-          "stemUr": "1/√ کا ناطق بنانے والا جزو ہے:",
+          "stemUr": "of 1/√3 is کا ناطق بنانے والا جزو ہے:",
           "optionsEn": [
             "3",
             "√3",
@@ -1850,14 +1793,14 @@
             "17",
             "27",
             "60",
-            "11ت"
+            "ت"
           ],
           "answer": "B",
           "page": 6
         },
         {
           "number": 99,
-          "stemEn": "lie between following two rational numbers:",
+          "stemEn": "1/3,1/4 lie between following two rational numbers:",
           "stemUr": "1/3,1/4دوناطق اعدادکےدرمیان پایاجاتاہے:",
           "optionsEn": [
             "1/5 , 1/2",
@@ -1877,7 +1820,7 @@
         {
           "number": 100,
           "stemEn": "The perimeter of a square of side (3 + √2) cm is:",
-          "stemUr": "3( + )√) cm ضلع والے مربع کا احاطہ ہے:",
+          "stemUr": "of a of (3 + √2) cm is ضلع والے مربع کا احاطہ ہے:",
           "optionsEn": [
             "(11 + 6√2) cm",
             "(12 + 4√2) cm",
@@ -1900,12 +1843,12 @@
       "slug": "logarithms",
       "pdf": "Maths/ch2.pdf",
       "expected": 100,
-      "count": 98,
+      "count": 99,
       "questions": [
         {
           "number": 1,
           "stemEn": "Log(0) =. . . . . .",
-          "stemUr": "Log)0(=......",
+          "stemUr": "Log(0) =. . . . . .",
           "optionsEn": [
             "Positive",
             "Negative",
@@ -1924,7 +1867,7 @@
         {
           "number": 2,
           "stemEn": "Log10, 000 =",
-          "stemUr": "Log10,000=",
+          "stemUr": "Log10, 000 =",
           "optionsEn": [
             "2",
             "3",
@@ -1981,7 +1924,7 @@
         {
           "number": 5,
           "stemEn": "Log100 =. . . . . . :",
-          "stemUr": "Log100=......:",
+          "stemUr": "Log100 =. . . . . . :",
           "optionsEn": [
             "2",
             "3",
@@ -2038,7 +1981,7 @@
         {
           "number": 8,
           "stemEn": "In a × 10n, the number 'a' is called:",
-          "stemUr": "a 10n میں عدد 'a' کہلاتا ہے:",
+          "stemUr": "a × 10n میں عدد 'a' کہلاتا ہے:",
           "optionsEn": [
             "exponent",
             "coefficient or base number",
@@ -2087,7 +2030,7 @@
             "نسبت",
             "تناسب",
             "AاورBدونوں",
-            "3ان میں سےکوئی بھی نہیں"
+            "ان میں سےکوئی بھی نہیں"
           ],
           "answer": "C",
           "page": 1
@@ -2095,7 +2038,7 @@
         {
           "number": 11,
           "stemEn": "4.5 × 10³ in ordinary notation is:",
-          "stemUr": "4.5 10³ عام ترقیم میں ہے:",
+          "stemUr": "4.5 × 10³ عام ترقیم میں ہے:",
           "optionsEn": [
             "450",
             "45,000",
@@ -2125,7 +2068,7 @@
             "صرف گنتی میں",
             "صرف جیومیٹری میں",
             "صرف حساب میں",
-            "3کیلکولس اور افزائش/تنزل کے عوامل میں"
+            "کیلکولس اور افزائش/تنزل کے عوامل میں"
           ],
           "answer": "D",
           "page": 1
@@ -2144,7 +2087,7 @@
             "log₁₀ 3 = 1000",
             "log₃ 10 = 1000",
             "log₁₀ 1000 = 3",
-            "8"
+            "log₃ 1000 = 10"
           ],
           "answer": "C",
           "page": 1
@@ -2152,7 +2095,7 @@
         {
           "number": 14,
           "stemEn": "In 6.41×10⁻⁸ , the base is:",
-          "stemUr": "ںیم10⁻⁸.41 اساس ہے:",
+          "stemUr": "In 6.41×10⁻⁸ , is ںیم ⁻⁸ اساس ہے:",
           "optionsEn": [
             "10",
             "8",
@@ -2182,7 +2125,7 @@
             "نقطے کے ساتھ",
             "بار (لکیر) کے ساتھ",
             "قوسین کے ساتھ",
-            "5کاما کے ساتھ"
+            "کاما کے ساتھ"
           ],
           "answer": "B",
           "page": 1
@@ -2190,7 +2133,7 @@
         {
           "number": 16,
           "stemEn": "6.6 × 10⁻⁵ in ordinary notation is:",
-          "stemUr": "6.6 10⁻⁵ عام ترقیم میں ہے:",
+          "stemUr": "6.6 × 10⁻⁵ عام ترقیم میں ہے:",
           "optionsEn": [
             "0.000066",
             "0.00066",
@@ -2382,13 +2325,13 @@
           "stemEn": "log₂₃ 1 = 0 in exponential form will be:",
           "stemUr": "log231=0قوت نمائی شکل میں ہوتاہے:",
           "optionsEn": [
-            "23⁰ = 1/––3.678",
+            "23⁰= 1",
             "23 = 0",
             "1⁰ = 23",
             "0 = 23"
           ],
           "optionsUr": [
-            "23⁰ = 1/––3.678",
+            "23⁰= 1",
             "23 = 0",
             "1⁰ = 23",
             "0 = 23"
@@ -2418,7 +2361,7 @@
         {
           "number": 28,
           "stemEn": "A number in scientific notation is written in the form a × 10n, where:",
-          "stemUr": "سائنسی ترقیم میں عدد کو a 10n کی شکل میں لکھا جاتا ہے، جہاں:",
+          "stemUr": "سائنسی ترقیم میں عدد کو a × 10n کی شکل میں لکھا جاتا ہے، جہاں:",
           "optionsEn": [
             "1 ≤ a < 10 and n ∈ Z",
             "0 < a < 1 and n ∈ N",
@@ -2428,8 +2371,8 @@
           "optionsUr": [
             "1 ≤ a < 10 and n ∈ Z",
             "0 < a < 1 and n ∈ N",
-            "1 < a ≤ 1 and n ∈ Q",
-            "≤ a < and n ∈ W"
+            "1 < a ≤ 10 and n ∈ Q",
+            "0 ≤ a < 10 and n ∈ W"
           ],
           "answer": "A",
           "page": 2
@@ -2781,16 +2724,16 @@
           "stemEn": "If log x = −1.4567, then it is written with positive mantissa as:",
           "stemUr": "اگر −1.4567 = x log ہو تو مثبت مینٹیسا کے ساتھ اسے لکھا جاتا ہے:",
           "optionsEn": [
-            "–2.5433",
-            "–1.4567",
-            "–1.5433",
-            "–2.4567"
+            "2̄.5433",
+            "1̄.4567",
+            "1̄.5433",
+            "2̄.4567"
           ],
           "optionsUr": [
-            "–2.5433",
-            "–1.4567",
-            "–1.5433",
-            "–2.4567"
+            "2̄.5433",
+            "1̄.4567",
+            "1̄.5433",
+            "2̄.4567"
           ],
           "answer": "A",
           "page": 3
@@ -2895,16 +2838,16 @@
           "stemEn": "If log x = −2.1234, then it is written with positive mantissa as:",
           "stemUr": "اگر −2.1234 = x log ہو تو مثبت مینٹیسا کے ساتھ اسے لکھا جاتا ہے:",
           "optionsEn": [
-            "–2.1234",
-            "–3.8766",
-            "–2.8766",
-            "–3.1234"
+            "2̄.1234",
+            "3̄.8766",
+            "2̄.8766",
+            "3̄.1234"
           ],
           "optionsUr": [
-            "–2.1234",
-            "–3.8766",
-            "–2.8766",
-            "–3.1234"
+            "2̄.1234",
+            "3̄.8766",
+            "2̄.8766",
+            "3̄.1234"
           ],
           "answer": "B",
           "page": 3
@@ -2960,7 +2903,7 @@
           "optionsUr": [
             "حوالہ جاتی مقام",
             "اعشاری مقام",
-            "6اوسط فرق",
+            "اوسط فرق",
             "خاصہ"
           ],
           "answer": "A",
@@ -3015,10 +2958,10 @@
             "x² = e"
           ],
           "optionsUr": [
-            "e2",
+            "e² = x",
             "10² = x",
             "2¹⁰ = x",
-            "x2"
+            "x² = e"
           ],
           "answer": "A",
           "page": 3
@@ -3026,7 +2969,7 @@
         {
           "number": 61,
           "stemEn": "9.1 × 10⁻² in ordinary notation is:",
-          "stemUr": "9.1 10⁻² عام ترقیم میں ہے:",
+          "stemUr": "9.1 × 10⁻² عام ترقیم میں ہے:",
           "optionsEn": [
             "0.091",
             "0.91",
@@ -3105,13 +3048,13 @@
           "stemUr": "xکی کس قیمت کےلیے=2x 256ہوگا؟",
           "optionsEn": [
             "1/8",
-            "1/−8",
+            "1/(−8)",
             "18",
             "8"
           ],
           "optionsUr": [
             "1/8",
-            "1/−8",
+            "1/(−8)",
             "18",
             "8"
           ],
@@ -3151,9 +3094,28 @@
             "سائنسی ترقیم",
             "عام ترقیم",
             "کوایفی شینٹ",
-            "0قوت نما"
+            "قوت نما"
           ],
           "answer": "D",
+          "page": 4
+        },
+        {
+          "number": 68,
+          "stemEn": "Convert 7⁰ = 1 to logarithmic form:",
+          "stemUr": "70=1 کو لوگارتھمی شکل میں تبدیل کریں:",
+          "optionsEn": [
+            "log₁ 7 = 0",
+            "log₀ 7 = 1",
+            "log₇ 1 = 0",
+            "log₇ 0 = 1"
+          ],
+          "optionsUr": [
+            "log₁ 7 = 0",
+            "log₀ 7 = 1",
+            "log₇ 1 = 0",
+            "log₇ 0 = 1"
+          ],
+          "answer": "C",
           "page": 4
         },
         {
@@ -3273,7 +3235,7 @@
         {
           "number": 75,
           "stemEn": "If 725 = 7.25 × 10² , then the characteristic of log 725 is:",
-          "stemUr": "اگر 725 = 7.25 10² ہو تو 725 log کا خاصہ ہے:",
+          "stemUr": "اگر 725 = 7.25 × 10² ہو تو 725 log کا خاصہ ہے:",
           "optionsEn": [
             "7",
             "3",
@@ -3615,7 +3577,7 @@
         {
           "number": 93,
           "stemEn": "The mantissa of log 345 (given log 345 = 2.5378) is:",
-          "stemUr": "log345 کا منٹیسا ہے:",
+          "stemUr": "of 345 ( 345 = 2.5378) is کا منٹیسا ہے:",
           "optionsEn": [
             "2",
             "0.5378",
@@ -3661,9 +3623,9 @@
             "p log q"
           ],
           "optionsUr": [
-            "q",
-            "p",
-            "log",
+            "logₚ q",
+            "logq p",
+            "log qp",
             "p log q"
           ],
           "answer": "B",
@@ -3683,7 +3645,7 @@
             "0",
             "1",
             "10",
-            "4غیر تعریف شدہ"
+            "غیر تعریف شدہ"
           ],
           "answer": "B",
           "page": 5
@@ -3691,7 +3653,7 @@
         {
           "number": 97,
           "stemEn": "6.23 × 10⁻⁴ in ordinary notation is:",
-          "stemUr": "6.23 10⁻⁴ عام ترقیم میں ہے:",
+          "stemUr": "6.23 × 10⁻⁴ عام ترقیم میں ہے:",
           "optionsEn": [
             "0.0623",
             "0.00623",
@@ -3710,17 +3672,17 @@
         {
           "number": 98,
           "stemEn": "log₂ ( 1/8 ) =",
-          "stemUr": "og2l¹ )8( کی قیمت ہے:",
+          "stemUr": "log₂ ( 1/8 ) = کی قیمت ہے:",
           "optionsEn": [
             "3",
             "−3",
-            "1",
+            "1/3",
             "− 1/3"
           ],
           "optionsUr": [
             "3",
             "−3",
-            "1",
+            "1/3",
             "− 1/3"
           ],
           "answer": "B",
@@ -3740,7 +3702,7 @@
             "حوالہ جاتی مقام سے 2 ہندسے بائیں جانب",
             "حوالہ جاتی مقام پر",
             "حوالہ جاتی مقام سے 3 ہندسے دائیں جانب",
-            "6حوالہ جاتی مقام سے 2 ہندسے دائیں جانب"
+            "حوالہ جاتی مقام سے 2 ہندسے دائیں جانب"
           ],
           "answer": "D",
           "page": 5
@@ -3748,7 +3710,7 @@
         {
           "number": 100,
           "stemEn": "3.47 × 10⁶ in ordinary notation is:",
-          "stemUr": "3.47 10⁶ عام ترقیم میں ہے:",
+          "stemUr": "3.47 × 10⁶ عام ترقیم میں ہے:",
           "optionsEn": [
             "347,000",
             "34,700,000",
@@ -3771,7 +3733,7 @@
       "slug": "sets-and-functions",
       "pdf": "Maths/ch3.pdf",
       "expected": 100,
-      "count": 95,
+      "count": 94,
       "questions": [
         {
           "number": 1,
@@ -3787,9 +3749,28 @@
             "{ }",
             "{1}",
             "({})",
-            "111"
+            "ϕ"
           ],
           "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 2,
+          "stemEn": "The set builder form of the set {1,1/3,1/5,1/7, …} is: {x ∣x =¹,n ∈W}",
+          "stemUr": "سیٹ {1,1/3,1/5,1/7,} کی سیٹ بلڈر صورت ہے:",
+          "optionsEn": [
+            "n",
+            "{x ∣ x =₂¹ , n ∈ W} n⁺¹ ∣ ∈",
+            "{x ∣ x = , n ∈ W} n⁺¹¹ ∣ ∈",
+            "{x ∣ x = 2n + 1, n ∈ W} ∣ ∈"
+          ],
+          "optionsUr": [
+            "n",
+            "{x ∣ x =₂¹ , n ∈ W} n⁺¹ ∣ ∈",
+            "{x ∣ x = , n ∈ W} n⁺¹¹ ∣ ∈",
+            "{x ∣ x = 2n + 1, n ∈ W} ∣ ∈"
+          ],
+          "answer": "B",
           "page": 1
         },
         {
@@ -3863,7 +3844,7 @@
             "0",
             "n(B)",
             "n(A)",
-            "≠ ⊆ n(B)-n(A)"
+            "⊆ n(B)-n(A)"
           ],
           "answer": "D",
           "page": 1
@@ -4127,7 +4108,7 @@
           ],
           "optionsUr": [
             "{A}",
-            "{}",
+            "{ϕ} ϕ",
             "ϕ ϕ",
             "{ϕ, {3}} ϕ"
           ],
@@ -4325,25 +4306,6 @@
           "page": 2
         },
         {
-          "number": 31,
-          "stemEn": "Consider P={x:x is a prime number ∧ 0 < x ≤ 10} and Q={x:x is/∪Q is: a divisor of 210 ∧ 0 < x ≤ 10}, then P",
-          "stemUr": "اگر10} x < 0 number prime a is P={x:xاور Q={x:x 10} x < 0 210 of divisor a is ہوتوPQہے:",
-          "optionsEn": [
-            "{1,2,3,5,6,7,10}",
-            "{1,2,3,5,6,7}",
-            "{2,3,5,6,7,10}",
-            "{2,3,5,6,7}"
-          ],
-          "optionsUr": [
-            "{1,2,3,5,6,7,10}",
-            "{1,2,3,5,6,7}",
-            "{2,3,5,6,7,10}",
-            "{2,3,5,6,7}"
-          ],
-          "answer": "A",
-          "page": 2
-        },
-        {
           "number": 32,
           "stemEn": "The set of whole numbers W is:",
           "stemUr": "مکمل اعداد کا سیٹ W ہے:",
@@ -4512,25 +4474,6 @@
             "نیوٹن نے"
           ],
           "answer": "A",
-          "page": 3
-        },
-        {
-          "number": 42,
-          "stemEn": "In the set of rational numbers Q = {x | x = p/q, p, q ∈ Z}, the condition on q is:",
-          "stemUr": "ناطق اعداد کے سیٹ Z} q p, p/q, = x | {x = Q میں q پر شرط ہے:",
-          "optionsEn": [
-            "q = 0",
-            "q < 0",
-            "q ≠ 0",
-            "q = 1"
-          ],
-          "optionsUr": [
-            "q = 0",
-            "q < 0",
-            "q ≠ 0",
-            "q = 1"
-          ],
-          "answer": "C",
           "page": 3
         },
         {
@@ -4824,13 +4767,13 @@
           "stemUr": "دو سیٹوں کے لیے شمولیت و اخراج کا اصول ہے:",
           "optionsEn": [
             "n(A ∪ B) = n(A) + n(B)",
-            "n(A ∩ B) = n(A) + n(B) −/n(A ∪ B) + 1",
-            "n(A ∪B) = n(A) − n(B) +/n(A ∩ B)",
-            "n(A ∪B) = n(A) + n(B) −/n(A ∩ B)"
+            "n(A ∩ B) = n(A) + n(B) − n(A ∪ B) + 1",
+            "n(A ∪ B) = n(A) − n(B) + n(A ∩ B)",
+            "n(A ∪ B) = n(A) + n(B) − n(A ∩ B)"
           ],
           "optionsUr": [
             "n(A ∪ B) = n(A) + n(B)",
-            "n(A ∩ B) = n(A) + n(B) −/n(A ∪ B) + 1",
+            "n(A ∩ B) = n(A) + n(B) − n(A ∪ B) + 1",
             "n(A ∪ B) = n(A) − n(B) + n(A ∩ B)",
             "n(A ∪ B) = n(A) + n(B) − n(A ∩ B)"
           ],
@@ -5585,7 +5528,7 @@
       "slug": "factorization-and-algebraic-manipulation",
       "pdf": "Maths/ch4.pdf",
       "expected": 100,
-      "count": 97,
+      "count": 100,
       "questions": [
         {
           "number": 1,
@@ -5601,7 +5544,7 @@
             "a³ b³",
             "ab²",
             "a⁴ b⁵",
-            "2"
+            "a² b"
           ],
           "answer": "B",
           "page": 1
@@ -5640,6 +5583,25 @@
             "2",
             "3",
             "4"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 4,
+          "stemEn": "The LCM of (a − b)² and (a − b)⁴ is:",
+          "stemUr": ")ab( اور )ab( کا ذواضعاف اقل ہے:",
+          "optionsEn": [
+            "(a − b)²",
+            "(a − b)³",
+            "(a − b)⁴",
+            "(a − b)⁶"
+          ],
+          "optionsUr": [
+            "(a − b)²",
+            "(a − b)³",
+            "(a − b)⁴",
+            "(a − b)⁶"
           ],
           "answer": "C",
           "page": 1
@@ -5734,7 +5696,7 @@
             "x −3",
             "x + 3",
             "x² −3x + 9",
-            "3الف اور ج دونوں"
+            "الف اور ج دونوں"
           ],
           "answer": "A",
           "page": 1
@@ -5775,6 +5737,25 @@
             "(x² + 3x −5)(x² −3x −5)"
           ],
           "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 12,
+          "stemEn": "Which option is not correct for (x − y)³ ?",
+          "stemUr": "ان میں سےکون ساy(x³)کےلیےدرست نہیں ہے؟",
+          "optionsEn": [
+            "x³ − y³ −3xy(x − y)",
+            "(x − y)(x − y)(x − y)",
+            "x³ − y³ −3x² y + 3xy²",
+            "(x − y)(x² + y² + xy)"
+          ],
+          "optionsUr": [
+            "x³ − y³ −3xy(x − y)",
+            "(x − y)(x − y)(x − y)",
+            "x³ − y³ −3x² y + 3xy²",
+            "(x − y)(x² + y² + xy)"
+          ],
+          "answer": "D",
           "page": 1
         },
         {
@@ -5924,7 +5905,7 @@
             "(a + b)² = a² + b²",
             "(a + b)³ = a³ + b³",
             "(a − b)² = a² − b²",
-            "3"
+            "(a + b)² ≠ a² + b²"
           ],
           "answer": "D",
           "page": 2
@@ -6019,7 +6000,7 @@
             "زیرو پیئر",
             "اکائی جوڑا",
             "مربع",
-            "2سہ رقمی"
+            "سہ رقمی"
           ],
           "answer": "A",
           "page": 2
@@ -6171,7 +6152,7 @@
             "(a + b)²",
             "(a − b)²",
             "a² − b²",
-            "44"
+            "a² + b²"
           ],
           "answer": "B",
           "page": 2
@@ -6209,7 +6190,7 @@
             "ایک نیاالجبری جملہ",
             "وہی الجبری جملہ",
             "اصل رقم کامربع",
-            "4ان میں سےکوئی بھی نہیں"
+            "ان میں سےکوئی بھی نہیں"
           ],
           "answer": "B",
           "page": 2
@@ -6304,7 +6285,7 @@
             "x",
             "2x",
             "−x²",
-            "3"
+            "x²"
           ],
           "answer": "D",
           "page": 3
@@ -6342,7 +6323,7 @@
             "2(x² + x² )",
             "2x(x² + x)",
             "2x² (x + 1)",
-            "32ان میں سے کوئی بھی نہیں"
+            "ان میں سے کوئی بھی نہیں"
           ],
           "answer": "C",
           "page": 3
@@ -6380,7 +6361,7 @@
             "مکعبات کا فرق",
             "مکعبات کا مجموعہ",
             "مجموعہ کا مکعب",
-            "2222مکمل مربع"
+            "مکمل مربع"
           ],
           "answer": "B",
           "page": 3
@@ -6532,7 +6513,7 @@
             "5",
             "(x + 3)",
             "Aاور Bدونوں",
-            "2ان میں سے کوئی بھی نہیں"
+            "ان میں سے کوئی بھی نہیں"
           ],
           "answer": "C",
           "page": 3
@@ -6722,7 +6703,7 @@
             "−1",
             "1",
             "x",
-            "22"
+            "x²"
           ],
           "answer": "B",
           "page": 4
@@ -6817,7 +6798,7 @@
             "مشترک جزووِ ضربی",
             "مشترک ضعف",
             "حاصلِ قسمت",
-            "2باقی"
+            "باقی"
           ],
           "answer": "A",
           "page": 4
@@ -7042,7 +7023,7 @@
             "x² + 4"
           ],
           "optionsUr": [
-            "x2",
+            "x²",
             "x² + 5x",
             "5x",
             "x² + 4"
@@ -7109,8 +7090,8 @@
         },
         {
           "number": 83,
-          "stemEn": "(x −/2)(x + 2)(x + 1)(x −4) + 2x² is equal to:",
-          "stemUr": "x²)x/2()x+/2()x+1()x−4(+2 برابر ہے:",
+          "stemEn": "(x −2)(x + 2)(x + 1)(x −4) + 2x² is equal to:",
+          "stemUr": "(x −2)(x + 2)(x + 1)(x −4) + 2x² is to ² برابر ہے:",
           "optionsEn": [
             "(x² −2x −4)(x² − x −4)",
             "(x² + 2x −4)(x² + x −4)",
@@ -7140,7 +7121,7 @@
             "چھوڑ دیا جاتا ہے",
             "ضرب دیا جاتا ہے",
             "جمع کیا جاتا ہے",
-            "44مربع کیا جاتا ہے"
+            "مربع کیا جاتا ہے"
           ],
           "answer": "A",
           "page": 5
@@ -7178,7 +7159,7 @@
             "ضرب کے",
             "کے",
             "عاداعظم اورذواضعاف اقل کی فریکشن کے",
-            "32ان میں سے کوئی بھی نہیں"
+            "ان میں سے کوئی بھی نہیں"
           ],
           "answer": "A",
           "page": 5
@@ -7209,14 +7190,14 @@
           "optionsEn": [
             "p(x)×q(x/H.C.F)",
             "H.C.F ×/(x)/q p(x)",
-            "p(x) × q(x)× H.C.F",
+            "(x/F)H..F/qx(×)p(x)p(x) × q(x)× H.C.F",
             "None of these"
           ],
           "optionsUr": [
             "p(x)×q(x/H.C.F)",
             "H.C.F ×/(x)/q p(x)",
-            "p(x) × q(x)× H.C.F",
-            "3ان میں کوئی نہیں"
+            "(x/F)H..F/qx(×)p(x)p(x) × q(x)× H.C.F",
+            "ان میں کوئی نہیں"
           ],
           "answer": "A",
           "page": 5
@@ -7355,6 +7336,25 @@
           "page": 5
         },
         {
+          "number": 96,
+          "stemEn": "If LCM, HCF and p(x) are known, then q(x) is equal to:",
+          "stemUr": "اگر ذو اضعاففِ اقل، عاددِ اعظم اور p)x( معلوم ہوں تو q)x( برابر ہے:",
+          "optionsEn": [
+            "LCM ÷ HCF",
+            "(LCM + HCF) ÷p(x)",
+            "(LCM × HCF) ÷p(x)",
+            "p(x)× HCF ÷ LCM"
+          ],
+          "optionsUr": [
+            "LCM ÷ HCF",
+            "(LCM + HCF) ÷p(x)",
+            "(LCM × HCF) ÷p(x)",
+            "p(x)× HCF ÷ LCM"
+          ],
+          "answer": "C",
+          "page": 5
+        },
+        {
           "number": 97,
           "stemEn": "(x + 1)(x + 3)(x + 5)(x + 7) + 16 is equal to:",
           "stemUr": ")x+1()x+3()x+5()x+7(+16 برابر ہے:",
@@ -7416,15 +7416,15 @@
           "stemEn": "To find out HCF for polynomials x² + x and x³ + x² with LCM x² (x + 1), we will arrange it as:",
           "stemUr": "کثیررقمیوں+xx²اورx²+x³کےلیےاگرذواضعاف اقلx² )x+1( ہوتوہم عاداعظم معلوم کرنےکےلیےترتیب ایسےدیں گے:",
           "optionsEn": [
-            "(x² +x)+(x³/x² (x+1)+x² )",
-            "x² (x+1)/x² +x)(x³/( +x² )",
-            "(x² +x)(x³/x² (x+1)+x² )",
+            "(x²(+x+)/x²)(((x³+x²)/(x+1)))",
+            "(x(2+1))/(x²+x)()(x/(x³+x²))",
+            "((x²+x)/x²()((x³+x²)/(x+1)))",
             "None of these"
           ],
           "optionsUr": [
-            "(x² +x)+(x³/x² (x+1)+x² )",
-            "x² (x+1)/x² +x)(x³/( +x² )",
-            "(x² +x)(x³/x² (x+1)+x² )",
+            "(x²(+x+)/x²)(((x³+x²)/(x+1)))",
+            "(x(2+1))/(x²+x)()(x/(x³+x²))",
+            "((x²+x)/x²()((x³+x²)/(x+1)))",
             "ان میں سے کوئی بھی نہیں"
           ],
           "answer": "C",
@@ -7839,6 +7839,25 @@
           "page": 2
         },
         {
+          "number": 22,
+          "stemEn": "Solution of (x−2)/5−(x−4)/2= 2 is:",
+          "stemUr": "of (x−2)/5−(x−4)/2= 2 is کا حل ہے:",
+          "optionsEn": [
+            "4/3",
+            "− 3/4",
+            "3/4",
+            "− 4/3"
+          ],
+          "optionsUr": [
+            "4/3",
+            "− 3/4",
+            "3/4",
+            "− 4/3"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
           "number": 23,
           "stemEn": "The interval notation of x > 1 is:",
           "stemUr": "x>1 کی وقفہ ترقیم ہے:",
@@ -7897,7 +7916,7 @@
         },
         {
           "number": 26,
-          "stemEn": "Solution of₃ x + 6 = −12 is:",
+          "stemEn": "Solution of x/3+ 6 = −12 is:",
           "stemUr": "x/3+6=−12 کا حل ہے:",
           "optionsEn": [
             "−18",
@@ -7965,27 +7984,8 @@
           "optionsUr": [
             "مستقل رقم سے",
             "متغیر سے",
-            "11متغیر کے عددی سر سے",
-            "1صفر سے"
-          ],
-          "answer": "C",
-          "page": 2
-        },
-        {
-          "number": 30,
-          "stemEn": "For what value of x, the inequality1/4 x − 1/2 ≤−1 + 1/2 x is true?",
-          "stemUr": "xکی کس قیمت کےلیےغیرمساواتx¹−1/21+2x1/4درست ہے؟",
-          "optionsEn": [
-            "x = 2",
-            "x = 4",
-            "Both A and B",
-            "None of these"
-          ],
-          "optionsUr": [
-            "x = 2",
-            "x = 4",
-            "Aاور Bدونوں",
-            "ان میں سے کوئی بھی نہیں"
+            "متغیر کے عددی سر سے",
+            "صفر سے"
           ],
           "answer": "C",
           "page": 2
@@ -8064,6 +8064,25 @@
             "(4, 1)"
           ],
           "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 35,
+          "stemEn": "Solution of ( 2/3 )x −1 < 0 is:",
+          "stemUr": "of ( 2/3 )x −1 < 0 is < کا حل ہے:",
+          "optionsEn": [
+            "x > 3/2",
+            "x < 2/3",
+            "x < 3/2",
+            "x > 2/3"
+          ],
+          "optionsUr": [
+            "x > 3/2",
+            "x < 2/3",
+            "x < 3/2",
+            "x > 2/3"
+          ],
+          "answer": "C",
           "page": 2
         },
         {
@@ -8460,7 +8479,7 @@
             ">",
             "<",
             "≤",
-            "x+5"
+            "≥"
           ],
           "answer": "C",
           "page": 4
@@ -8689,25 +8708,6 @@
             "(2, 4)",
             "(3, 3)",
             "(6, 0)"
-          ],
-          "answer": "A",
-          "page": 4
-        },
-        {
-          "number": 70,
-          "stemEn": "The value of x in² x⁻¹/3 − 3x/4 = 5/6 is:",
-          "stemUr": "2x1/33x/4=5/6میںxکی قیمت ہے:",
-          "optionsEn": [
-            "−14",
-            "14",
-            "−12",
-            "12"
-          ],
-          "optionsUr": [
-            "−14",
-            "14",
-            "−12",
-            "12"
           ],
           "answer": "A",
           "page": 4
@@ -9099,12 +9099,12 @@
       "slug": "trigonometry",
       "pdf": "Maths/ch6.pdf",
       "expected": 100,
-      "count": 95,
+      "count": 99,
       "questions": [
         {
           "number": 1,
           "stemEn": "sec² θ −tan² θ:",
-          "stemUr": "n²tac²se = :______",
+          "stemUr": "sec² θ −tan² θ:",
           "optionsEn": [
             "sin² θ",
             "1",
@@ -9125,16 +9125,16 @@
           "stemEn": "Which of the following is a valid identity:",
           "stemUr": "درج ذیل میں سے کون سی ایک درست تکونیاتی اکائی ہے؟",
           "optionsEn": [
-            "cos (/2 π − θ) = sin θ ∘",
-            "cos (/2 π − θ) = cos θ",
-            "cos (/2 π − θ) = sec θ",
-            "cos (/2 π − θ) = cosec"
+            "cos (π/2−θ) = sinθ",
+            "cos (π/2−θ) = cosθ",
+            "cos (π/2−θ) = secθ",
+            "cos (π/2−θ) = cosecθ"
           ],
           "optionsUr": [
-            "cos (/2 π − θ) = sin θ ∘",
-            "cos (/2 π − θ) = cos θ",
-            "cos (/2 π − θ) = sec θ",
-            "cos (/2 π − θ) = cosec"
+            "cos (π/2−θ) = sinθ",
+            "cos (π/2−θ) = cosθ",
+            "cos (π/2−θ) = secθ",
+            "cos (π/2−θ) = cosecθ"
           ],
           "answer": "A",
           "page": 1
@@ -9142,7 +9142,7 @@
         {
           "number": 3,
           "stemEn": "sin 60∘ = . . . . . . :",
-          "stemUr": "......: = 60 sin",
+          "stemUr": "sin 60∘ = . . . . . . :",
           "optionsEn": [
             "1",
             "1/2",
@@ -9218,7 +9218,7 @@
         {
           "number": 7,
           "stemEn": "cos² 100 π + sin² 100 π = ......:",
-          "stemUr": "= 100 n²+si 100 s²co :......",
+          "stemUr": "cos² 100 π + sin² 100 π = ......:",
           "optionsEn": [
             "1",
             "2",
@@ -9236,8 +9236,8 @@
         },
         {
           "number": 8,
-          "stemEn": "...... degrees.",
-          "stemUr": "rad= 5/24 ......",
+          "stemEn": "5π/24rad = ...... degrees.",
+          "stemUr": "5π/24rad = ...... degrees.",
           "optionsEn": [
             "rad = ...... degrees. 30∘ ∘",
             "37.5∘",
@@ -9245,7 +9245,7 @@
             "π 52.5∘"
           ],
           "optionsUr": [
-            "24",
+            "rad = ...... degrees. 30∘ ∘",
             "37.5∘",
             "45∘",
             "π 52.5∘"
@@ -9256,7 +9256,7 @@
         {
           "number": 9,
           "stemEn": "292.5∘ = . . . . . . rad :",
-          "stemUr": "......rad: = 292.5",
+          "stemUr": "292.5∘ = . . . . . . rad :",
           "optionsEn": [
             "17π/6 ∘",
             "17π/4",
@@ -9349,6 +9349,25 @@
           "page": 1
         },
         {
+          "number": 14,
+          "stemEn": "In right angled triangle ABC if m∠B = 90∘ then which statement is true:",
+          "stemUr": "قائمۃ الزاویہ مثلث ABC میں mB=90 ہوتو کون سا بیان درست ہوگا:",
+          "optionsEn": [
+            "a² + b² = c² ∘",
+            "a² − b² = c²",
+            "a² + c² = b²",
+            "a² + b² = a²"
+          ],
+          "optionsUr": [
+            "a² + b² = c² ∘",
+            "a² − b² = c²",
+            "a² + c² = b²",
+            "a² + b² = a²"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
           "number": 15,
           "stemEn": "67.5∘ =.............?",
           "stemUr": "۔۔۔۔۔۔۔۔۔۔۔۔۔67.5=",
@@ -9356,13 +9375,13 @@
             "π/4",
             "3π/8",
             "π/6",
-            "π"
+            "π/12"
           ],
           "optionsUr": [
             "π/4",
             "3π/8",
             "π/6",
-            "π"
+            "π/12"
           ],
           "answer": "B",
           "page": 1
@@ -9388,7 +9407,7 @@
         },
         {
           "number": 17,
-          "stemEn": "The percentage area of sector subtending an angle of₈ π radians will be:",
+          "stemEn": "The percentage area of sector subtending an angle of π/8 radians will be:",
           "stemUr": "علاقےکافیصدرقبہ ہوگااگرزاویہ8ریڈین ہو:",
           "optionsEn": [
             "6.05%",
@@ -9444,6 +9463,25 @@
           "page": 2
         },
         {
+          "number": 20,
+          "stemEn": "cos θ.sec θ = .................?",
+          "stemUr": "؟۔۔۔۔۔۔۔۔۔۔۔۔sec.=cos",
+          "optionsEn": [
+            "−1",
+            "1",
+            "1/2",
+            "(−1)/2"
+          ],
+          "optionsUr": [
+            "−1",
+            "1",
+            "1/2",
+            "(−1)/2"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
           "number": 21,
           "stemEn": "The symbol of radian is:",
           "stemUr": "ریڈین کی علامت ہے:",
@@ -9479,6 +9517,25 @@
             "180∘"
           ],
           "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 23,
+          "stemEn": "One full revolution of a circle is:",
+          "stemUr": "دائرے کی ایک مکمل گردش ہے:",
+          "optionsEn": [
+            "π rad",
+            "π/2 rad ∘",
+            "4π rad",
+            "2π rad"
+          ],
+          "optionsUr": [
+            "π rad",
+            "π/2 rad ∘",
+            "4π rad",
+            "2π rad"
+          ],
+          "answer": "D",
           "page": 2
         },
         {
@@ -9654,7 +9711,7 @@
         },
         {
           "number": 33,
-          "stemEn": "radians in degrees is:",
+          "stemEn": "3π/4 radians in degrees is:",
           "stemUr": "3/4 ریڈین ڈگری میں ہے:",
           "optionsEn": [
             "radians in degrees is: 135∘",
@@ -9685,7 +9742,7 @@
             "بالواسطہ پیمائش",
             "براہ راست پیمائش",
             "صرف اندازہ",
-            "22عملی جیومیٹری"
+            "عملی جیومیٹری"
           ],
           "answer": "A",
           "page": 3
@@ -9711,7 +9768,7 @@
         },
         {
           "number": 36,
-          "stemEn": "The value of cos₃ π is:",
+          "stemEn": "The value of cosπ/3 is:",
           "stemUr": "cos3کی قیمت ہے:",
           "optionsEn": [
             "√3/2",
@@ -9780,7 +9837,7 @@
             "1/cos θ",
             "1/tan θ",
             "sin θ/cos θ",
-            "2"
+            "1/sin θ"
           ],
           "answer": "D",
           "page": 3
@@ -9862,9 +9919,28 @@
           "page": 3
         },
         {
+          "number": 44,
+          "stemEn": "sin θ =...................",
+          "stemUr": "sin θ =...................",
+          "optionsEn": [
+            "√1 −cos² θ",
+            "1/tanθ",
+            "sin/cos θ/θ",
+            "1 −cos² θ"
+          ],
+          "optionsUr": [
+            "√1 −cos² θ",
+            "1/tanθ",
+            "sin/cos θ/θ",
+            "1 −cos² θ"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
           "number": 45,
           "stemEn": "What is the tan θ, if cot θ = 1/√3 ?",
-          "stemUr": "tanکی کیاقیمت ہوگی اگرcot=1√ہو؟",
+          "stemUr": "is θ, if θ = 1/√3 کی کیاقیمت ہوگی اگر ہو؟",
           "optionsEn": [
             "1/√2 ∘",
             "√2",
@@ -9932,7 +10008,7 @@
             "2 rad",
             "0.5 rad",
             "50 rad",
-            "5"
+            "15 rad"
           ],
           "answer": "B",
           "page": 3
@@ -9959,7 +10035,7 @@
         {
           "number": 50,
           "stemEn": "What is tan θ if sin θ = 1/2 and cos θ = √3/2 ?",
-          "stemUr": "tanکی قیمت کیاہوگی اگرsin=1/2اورcos=3/2ہو؟",
+          "stemUr": "is θ if θ = 1/2 θ = √3/2 کی قیمت کیاہوگی اگر اور ہو؟",
           "optionsEn": [
             "√3/2 ∘",
             "1/2",
@@ -10046,7 +10122,7 @@
             "نیوٹن اور لائبنیز",
             "ہپارکس اور اقلیدس",
             "البتانی اور الخوارزمی",
-            "1عمر خیام اور ارشمیدس"
+            "عمر خیام اور ارشمیدس"
           ],
           "answer": "A",
           "page": 4
@@ -10057,13 +10133,13 @@
           "stemUr": "اگرtan=1/2ہوتوsinاورcosکی قیمتیں بالترتیب ہیں:",
           "optionsEn": [
             "1/5 , 2/5",
-            "−1/5 ,⁻² 5 ∘",
+            "(−1)/5,(−2)/5",
             "1/√5 , 2/√5",
             "3/2 , √3/2"
           ],
           "optionsUr": [
             "1/5 , 2/5",
-            "−1/5 ,⁻² 5 ∘",
+            "(−1)/5,(−2)/5",
             "1/√5 , 2/√5",
             "3/2 , √3/2"
           ],
@@ -10228,15 +10304,15 @@
           "stemUr": "اگر =2/3 sin ہوتو cosec کی قدر کیا ہوگی:",
           "optionsEn": [
             "2/3",
-            "−2/3",
+            "(−2)/3",
             "3/2",
-            "−3/2"
+            "(−3)/2"
           ],
           "optionsUr": [
             "2/3",
-            "−2/3",
+            "(−2)/3",
             "3/2",
-            "−3/2"
+            "(−3)/2"
           ],
           "answer": "C",
           "page": 4
@@ -10261,25 +10337,6 @@
           "page": 4
         },
         {
-          "number": 66,
-          "stemEn": "If θ = π then, the value of 5 cos θ −3 sin θ is:",
-          "stemUr": "اگر=4ہوتو5cos−3sinکی قیمت ہے:",
-          "optionsEn": [
-            "4 2/√2",
-            "√2",
-            "Both A and B",
-            "θ− θ θ None of these"
-          ],
-          "optionsUr": [
-            "4 2/√2",
-            "√2",
-            "Aاور Bدونوں",
-            "ان میں سے کوئی بھی نہیں"
-          ],
-          "answer": "C",
-          "page": 4
-        },
-        {
           "number": 67,
           "stemEn": "If tan A = 1 and A is acute, then m∠ A is:",
           "stemUr": "اگر tanA=1 اور A حادہ ہو تو m A ہے:",
@@ -10287,13 +10344,13 @@
             "45∘",
             "30∘",
             "60∘",
-            "∠ 90∘"
+            "90∘"
           ],
           "optionsUr": [
             "45∘",
             "30∘",
             "60∘",
-            "∠ 90∘"
+            "90∘"
           ],
           "answer": "A",
           "page": 4
@@ -10331,7 +10388,7 @@
             "sin 30∘",
             "cos 60∘",
             "Aاور B دونوں",
-            "3ان میں سے کوئی بھی نہیں"
+            "ان میں سے کوئی بھی نہیں"
           ],
           "answer": "C",
           "page": 5
@@ -10490,7 +10547,7 @@
         },
         {
           "number": 78,
-          "stemEn": "rad is equal to:",
+          "stemEn": "5π/3 rad is equal to:",
           "stemUr": "5/3 ریڈین برابر ہے:",
           "optionsEn": [
             "rad is equal to: 270∘",
@@ -10537,7 +10594,7 @@
             "sec θ + cosec θ = 1"
           ],
           "optionsUr": [
-            "sin2 cos2",
+            "sin² θ + cos² θ = 1 ∘",
             "sin θ + cos θ = 1 ∘",
             "tan θ + cot θ = 1",
             "sec θ + cosec θ = 1"
@@ -10548,7 +10605,7 @@
         {
           "number": 81,
           "stemEn": "The value of 2 sin 60∘ cos 60∘ is:",
-          "stemUr": "60 60cos sin 2کی قیمت ہے:",
+          "stemUr": "of 2 60∘ 60∘ is کی قیمت ہے:",
           "optionsEn": [
             "1/2",
             "√3/2 ∘ ∘",
@@ -10819,13 +10876,13 @@
             "2 sec θ ∘ ∘",
             "0",
             "θ sec² θ",
-            "θ θ− θ 1"
+            "1"
           ],
           "optionsUr": [
             "2 sec θ ∘ ∘",
             "0",
-            "sec2",
-            "θ θ− θ 1"
+            "θ sec² θ",
+            "1"
           ],
           "answer": "D",
           "page": 6
@@ -10851,19 +10908,19 @@
         },
         {
           "number": 97,
-          "stemEn": "If sin A =¹ and A is acute, then m∠ A is:",
+          "stemEn": "If sin A =1/2 and A is acute, then m∠ A is:",
           "stemUr": "اگر sinA=1/2 اور A حادہ ہو تو m A ہے:",
           "optionsEn": [
-            "2 60∘ ∘",
+            "60∘",
             "30∘",
             "45∘",
-            "∠ 90∘"
+            "90∘"
           ],
           "optionsUr": [
-            "2 60∘ ∘",
+            "60∘",
             "30∘",
             "45∘",
-            "∠ 90∘"
+            "90∘"
           ],
           "answer": "B",
           "page": 6
@@ -10885,6 +10942,25 @@
             "π/3"
           ],
           "answer": "A",
+          "page": 6
+        },
+        {
+          "number": 99,
+          "stemEn": "tan(90∘ − θ) is equal to:",
+          "stemUr": "tan)90( برابر ہے:",
+          "optionsEn": [
+            "tan θ",
+            "sin θ",
+            "cot θ",
+            "∘ − θ sec θ"
+          ],
+          "optionsUr": [
+            "tan θ",
+            "sin θ",
+            "cot θ",
+            "∘ − θ sec θ"
+          ],
+          "answer": "C",
           "page": 6
         },
         {
@@ -10921,34 +10997,34 @@
           "stemUr": "سمیٹرک شکل میں خط کی مساوات ہے:",
           "optionsEn": [
             "x/a + y/b = 1",
-            "x₁−x₁ + y−y₁/m = z₁−z₁",
-            "x−x₁/cos α = y−y₁/sin α = r",
+            "(x−x)/1¹+(y−y)/m¹=(z−z)/1¹",
+            "(x−x)/cos α₁=(y−y)/sin α₁= r",
             "y − y₁ = m(x − x₁ )"
           ],
           "optionsUr": [
             "x/a + y/b = 1",
-            "x−x1 y−y1 z−z1",
-            "x−x1 y−y1 −y1",
-            "−x1)"
+            "(x−x)/1¹+(y−y)/m¹=(z−z)/1¹",
+            "(x−x)/cos α₁=(y−y)/sin α₁= r",
+            "y − y₁ = m(x − x₁ )"
           ],
           "answer": "C",
           "page": 1
         },
         {
           "number": 2,
-          "stemEn": "x + 3y −6 = 0 in the slope-intercept form is:",
+          "stemEn": "2x + 3y −6 = 0 in the slope-intercept form is:",
           "stemUr": "2x+3y−6=0 کی ڈھلوان قاطع شکل ہے:",
           "optionsEn": [
-            "y =⁻² x + 2 3",
+            "y =(−2)/3x + 2",
             "y = 2/3 x −2",
             "y = 2/3 x + 1",
-            "y =⁻² x −2 3"
+            "y =(−2)/3x −2"
           ],
           "optionsUr": [
-            "y =⁻² x + 2 3",
+            "y =(−2)/3x + 2",
             "y = 2/3 x −2",
             "y = 2/3 x + 1",
-            "y =⁻² x −2 3"
+            "y =(−2)/3x −2"
           ],
           "answer": "A",
           "page": 1
@@ -11003,7 +11079,7 @@
           ],
           "optionsUr": [
             "y = m(x + c)",
-            "−y1= −x1) )",
+            "y − y₁ = m(x − x₁ )",
             "y = c + mx",
             "ax + by + c = 0"
           ],
@@ -11036,13 +11112,13 @@
           "optionsEn": [
             "y = mx + c",
             "x/a + y/b = 1",
-            "x−x₁/cos α = y−y₁/sin α",
+            "(x−x)/cos α₁=(y−y)/sin α₁",
             "xcosα + ysinα = p"
           ],
           "optionsUr": [
             "y = mx + c",
             "x/a + y/b = 1",
-            "x−x1 y−y1",
+            "(x−x)/cos α₁=(y−y)/sin α₁",
             "xcosα + ysinα = p"
           ],
           "answer": "D",
@@ -11274,25 +11350,6 @@
             "x > 0, y < 0"
           ],
           "answer": "A",
-          "page": 2
-        },
-        {
-          "number": 20,
-          "stemEn": "For the equation 5x −12y + 39 = 0, the value of √a² + b² is:",
-          "stemUr": "√a² مساوات 5x−12y+39=0 کے لیے b²+a² کی قیمت ہے:",
-          "optionsEn": [
-            "17",
-            "13",
-            "7",
-            "169"
-          ],
-          "optionsUr": [
-            "17",
-            "13",
-            "7",
-            "169"
-          ],
-          "answer": "B",
           "page": 2
         },
         {
@@ -11689,7 +11746,7 @@
             "(0, b)",
             "(a, 0)",
             "(a, a)",
-            "(a, )"
+            "(a, b)"
           ],
           "answer": "B",
           "page": 3
@@ -11934,9 +11991,9 @@
           ],
           "optionsUr": [
             "300 قبل مسیح 250 قبل مسیح",
-            "1642 1727 عیسوی",
-            "1452 1519 عیسوی",
-            "1596 1650 عیسوی"
+            "1642 – 1727 A.D.",
+            "1452 – 1519 A.D.",
+            "1596 – 1650 A.D."
           ],
           "answer": "D",
           "page": 3
@@ -12085,7 +12142,7 @@
             "(/2 b ,₂ a )"
           ],
           "optionsUr": [
-            "(a, )",
+            "(a, b)",
             "(2a, 2b)",
             "(/2 a ,₂ b )",
             "(/2 b ,₂ a )"
@@ -12095,7 +12152,7 @@
         },
         {
           "number": 63,
-          "stemEn": "The midpoint M of the segment joining A(x/1 , y₁ ) and B(x/2 , y₂ ) is:",
+          "stemEn": "The midpoint M of the segment joining A(x₁ , y₁ ) and B(x₂ , y₂ ) is:",
           "stemUr": "A)x/1,y1( اور B)x/2,y2/( کو ملانے والے قطعہ خط کا وسطی نقطہ M ہے:",
           "optionsEn": [
             "( x₁₂ −x₂ , y₁₂ −y₂ )",
@@ -12104,7 +12161,7 @@
             "( x/1/2 +x/2 , y₁₂ +y₂ )"
           ],
           "optionsUr": [
-            "x1−x2y1−y2",
+            "( x₁₂ −x₂ , y₁₂ −y₂ )",
             "(x₁ + x/2 , y₁ + y₂ )",
             "( x/1 +y₁/2 , x₂ +y₂/2 )",
             "( x/1/2 +x/2 , y₁₂ +y₂ )"
@@ -12180,9 +12237,9 @@
             "0"
           ],
           "optionsUr": [
-            "|y2−y1|",
-            "|x2−x1|",
-            "x2 x1",
+            "|y₂ − y₁ |",
+            "|x₂ − x₁ |",
+            "x₂ + x₁",
             "0"
           ],
           "answer": "B",
@@ -12332,7 +12389,7 @@
             "(0, 0)"
           ],
           "optionsUr": [
-            "(a, )",
+            "(a, b)",
             "(/2 b ,₂ a )",
             "(/2 a ,₂ b )",
             "(0, 0)"
@@ -12429,7 +12486,7 @@
           "optionsUr": [
             "|AB| = |BC|",
             "|AB| + |BC| = |AC|",
-            "|AB|2 |BC|2 |AC|2",
+            "|AB|² + |BC|² = |AC|²",
             "|AB| = |BC| = |AC|"
           ],
           "answer": "B",
@@ -12547,6 +12604,25 @@
             "صرف محوروں پر"
           ],
           "answer": "B",
+          "page": 5
+        },
+        {
+          "number": 87,
+          "stemEn": "If P (x, y) satisfies x = y, it lies on:",
+          "stemUr": "اگرP )x,y(پوراکرتاہےx=yکوتوپھریہ اس پرہوگا:",
+          "optionsEn": [
+            "x-axis",
+            "y-axis",
+            "Line y = x",
+            "Line y = −x"
+          ],
+          "optionsUr": [
+            "x-axis",
+            "y-axis",
+            "Line y = x",
+            "Line y = −x"
+          ],
+          "answer": "C",
           "page": 5
         },
         {
@@ -12696,7 +12772,7 @@
             "فاصلہ",
             "وسطی نقطہ",
             "A22اور Bدونوں",
-            "2ان میں سے کوئی بھی نہیں"
+            "ان میں سے کوئی بھی نہیں"
           ],
           "answer": "A",
           "page": 5
@@ -12803,7 +12879,7 @@
       "slug": "similar-figures",
       "pdf": "Maths/ch9.pdf",
       "expected": 92,
-      "count": 91,
+      "count": 92,
       "questions": [
         {
           "number": 1,
@@ -12837,8 +12913,8 @@
           "optionsUr": [
             "ان کے متناطرہ زاویے برابر ہوتے ہیں",
             "ان کے رقبے برابر ہوتے ہیں",
-            "3ان کے حجم برابر ہوتے ہیں",
-            "3ان کے متناطرہ اضلاع برابر ہوتے ہیں"
+            "ان کے حجم برابر ہوتے ہیں",
+            "ان کے متناطرہ اضلاع برابر ہوتے ہیں"
           ],
           "answer": "A",
           "page": 1
@@ -13167,6 +13243,25 @@
           "page": 2
         },
         {
+          "number": 20,
+          "stemEn": "Symbol used for Similarity:",
+          "stemUr": "مماثلت کی علامت ہے:",
+          "optionsEn": [
+            "≡",
+            "∼",
+            "=",
+            "≠"
+          ],
+          "optionsUr": [
+            "≡",
+            "∼",
+            "=",
+            "≠"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
           "number": 21,
           "stemEn": "Areas of two triangles are 144 cm² and 81 cm² . If base of large triangle is 30cm, then base of small triangle is:",
           "stemUr": "دو مثلثوں کے رقبے 144 cm 81 روا cm² ںیہ2۔ اگر بڑی مثلث کاقاعدہ 30 سینٹی میٹر ہے، تو چھوٹی مثلث کاقاعدہ ہے:",
@@ -13301,7 +13396,7 @@
         },
         {
           "number": 28,
-          "stemEn": "In the relation A₁/A₂ = 1/ℓ = k² , the number k is called:",
+          "stemEn": "(ℓ)² In the relation A₁/A₂ = ℓ1/2 = k², the number k is called:",
           "stemUr": "تعلق A1/A2 = )/1/2( = k² میں عدد k کہلاتا ہے:",
           "optionsEn": [
             "area factor",
@@ -13405,8 +13500,8 @@
             "27 cm²"
           ],
           "optionsUr": [
-            "3. If the area of the smaller is: 18 cm cm2",
-            "is 12 cm , the area of the larger 24 cm cm2",
+            "3. If the area of the smaller is 12 cm is: 18 cm²",
+            "2, the area of the larger 24 cm²",
             "40.5 cm²",
             "27 cm²"
           ],
@@ -13445,7 +13540,7 @@
           "optionsUr": [
             "عمود",
             "متناسب",
-            "22متوازی",
+            "متوازی",
             "صرف تعداد میں برابر"
           ],
           "answer": "B",
@@ -13559,7 +13654,7 @@
           "optionsUr": [
             "متماثل",
             "متشابہ",
-            "22رقبے میں برابر",
+            "رقبے میں برابر",
             "قائمۃ الزاویہ"
           ],
           "answer": "B",
@@ -13671,7 +13766,7 @@
             "Principia"
           ],
           "optionsUr": [
-            "Elements The",
+            "The Elements",
             "المجسطی",
             "الجبر",
             "پرنسپیا"
@@ -13798,16 +13893,16 @@
           "stemEn": "If △ABC and/△△DEF are similar with scale factor k = 3 (each side of ABC is 3 times the corresponding side of △DEF). If area of △ABC = 50 cm² , then area of △DEF is:",
           "stemUr": "اگرABCاورDEFاسکیل فیکٹر k=3کے ساتھ ملتے جلتے ہیں۔ اگر ABC=50 cm اک2 رقبہ ہے، تو DEFکا رقبہ ہے:",
           "optionsEn": [
-            "9 5/9 cm²",
-            "5 5/9 cm²",
-            "8 5/9 cm²",
-            "6 5/9 cm²"
+            "95/9 cm ²",
+            "55/9 cm ²",
+            "85/9 cm ²",
+            "65/9 cm ²"
           ],
           "optionsUr": [
-            "9 5/9 cm²",
-            "5 5/9 cm²",
-            "8 5/9 cm²",
-            "6 5/9 cm²"
+            "95/9 cm ²",
+            "55/9 cm ²",
+            "85/9 cm ²",
+            "65/9 cm ²"
           ],
           "answer": "B",
           "page": 4
@@ -13844,7 +13939,7 @@
           "optionsUr": [
             "تمام مسطیلیں",
             "تمام مساوی الساقین مثلثیں",
-            "2تمام قائمۃ الزاویہ مثلثیں",
+            "تمام قائمۃ الزاویہ مثلثیں",
             "تمام مساوی الاضلاع مثلثیں"
           ],
           "answer": "D",
@@ -13901,7 +13996,7 @@
           "optionsUr": [
             "اضلاع کی تعداد",
             "صرف ضلع کی لمبائی",
-            "2رقبہ",
+            "رقبہ",
             "احاطہ"
           ],
           "answer": "A",
@@ -14119,7 +14214,7 @@
         {
           "number": 71,
           "stemEn": "Triangles with sides 2, 3, 4 and 4, 6, 9 are:",
-          "stemUr": "، 3، 4 اور 4، 6، 9 اضلاع والی مثلثیں ہیں:",
+          "stemUr": "2, 3, 4 4, 6, 9 ، ، اور ، ، اضلاع والی مثلثیں ہیں:",
           "optionsEn": [
             "similar",
             "not similar",
@@ -14224,7 +14319,7 @@
           "optionsUr": [
             "2πrh",
             "πr² h/3",
-            "πr2h",
+            "πr² h",
             "2πr(r + h)"
           ],
           "answer": "C",
@@ -14336,10 +14431,10 @@
             "r₁ h₁ = r₂ h₂"
           ],
           "optionsUr": [
-            "r1h2 =",
-            "r1/r2h1/h2 =",
-            "r1h1r2h2 + = +",
-            "r1h1r2h2 ="
+            "r₁ = h₂",
+            "r₁/r₂ = h₁/h₂",
+            "r₁ + h₁ = r₂ + h₂",
+            "r₁ h₁ = r₂ h₂"
           ],
           "answer": "B",
           "page": 6
@@ -14541,7 +14636,7 @@
       "slug": "graphs-of-functions",
       "pdf": "Maths/ch10.pdf",
       "expected": 100,
-      "count": 97,
+      "count": 100,
       "questions": [
         {
           "number": 1,
@@ -14576,7 +14671,7 @@
             "افزائش",
             "انحطاط",
             "الف اور ب دونوں",
-            "2خط کو"
+            "خط کو"
           ],
           "answer": "A",
           "page": 1
@@ -14633,7 +14728,7 @@
             "قوت نمائی",
             "سہ درجی",
             "یک درجی",
-            "2معکوس"
+            "معکوس"
           ],
           "answer": "B",
           "page": 1
@@ -14652,7 +14747,7 @@
             "اوپر کی طرف",
             "نیچے کی طرف",
             "بائیں طرف",
-            "3دائیں طرف"
+            "دائیں طرف"
           ],
           "answer": "B",
           "page": 1
@@ -14701,13 +14796,13 @@
           "stemUr": "معکوس تفاعل ہے:",
           "optionsEn": [
             "y = 7x",
-            "y =² x",
+            "y =2/x",
             "y = 2x²",
             "y = 5x³"
           ],
           "optionsUr": [
             "y = 7x",
-            "y =² x",
+            "y =2/x",
             "y = 2x²",
             "y = 5x³"
           ],
@@ -14735,7 +14830,7 @@
         },
         {
           "number": 11,
-          "stemEn": "As x becomes very large, the value of y =¹ : x",
+          "stemEn": "As x becomes very large, the value of y = 1/x:",
           "stemUr": "جب x بہت بڑا ہو جائے تو y = 1/x کی قیمت:",
           "optionsEn": [
             "gets closer to 0",
@@ -14747,7 +14842,7 @@
             "0 کے قریب ہوتی جاتی ہے",
             "بہت بڑی ہو جاتی ہے",
             "1 ہو جاتی ہے",
-            "2منفی ہو جاتی ہے"
+            "منفی ہو جاتی ہے"
           ],
           "answer": "A",
           "page": 1
@@ -14812,7 +14907,7 @@
         {
           "number": 15,
           "stemEn": "For y = x1/2, the value of y at x = 9 is:",
-          "stemUr": "y = 2x¹ میں 9 = x پر y کی قیمت ہے:",
+          "stemUr": "y = x1/2, of y at x = 9 is میں پر کی قیمت ہے:",
           "optionsEn": [
             "81",
             "3",
@@ -14886,6 +14981,25 @@
           "page": 2
         },
         {
+          "number": 19,
+          "stemEn": "An exponential function is of the form:",
+          "stemUr": "قوت نمائی تفاعل کی شکل ہوتی ہے:",
+          "optionsEn": [
+            "y = kax",
+            "y = a/x",
+            "y = ax²",
+            "y = mx + c"
+          ],
+          "optionsUr": [
+            "y = kax",
+            "y = a/x",
+            "y = ax²",
+            "y = mx + c"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
           "number": 20,
           "stemEn": "The area of a circle depends on its:",
           "stemUr": "دائرے کا رقبہ انحصار کرتا ہے اس کے:",
@@ -14956,7 +15070,7 @@
             "لائن کو",
             "پیرا بولا اوپر کی جانب کھلتا ہے",
             "پیرابولا نیچے کی جانب کھلتا ہے",
-            "3سہ درجی تفاعل"
+            "سہ درجی تفاعل"
           ],
           "answer": "B",
           "page": 2
@@ -14994,7 +15108,7 @@
             "ایک سیدھی لائن",
             "اوپر کی جانب کھلنے والا پیرابولا",
             "نیچے کی طرف کھلنے والا پیرابولا",
-            "32ایک کیوبک کرو"
+            "ایک کیوبک کرو"
           ],
           "answer": "B",
           "page": 2
@@ -15039,7 +15153,7 @@
         },
         {
           "number": 28,
-          "stemEn": "The graph of y =² + 3 approaches the horizontal line: x",
+          "stemEn": "The graph of y = 2/x + 3 approaches the horizontal line:",
           "stemUr": "3 + 2/x = y کا گراف افقی خط کے قریب ہوتا جاتا ہے:",
           "optionsEn": [
             "y = 2",
@@ -15134,7 +15248,7 @@
         },
         {
           "number": 33,
-          "stemEn": "For y =³ , the value of y at x = −3 is: x",
+          "stemEn": "For y = 3/x, the value of y at x = −3 is:",
           "stemUr": "y = −3/x میں 3 = x پر y کی قیمت ہے:",
           "optionsEn": [
             "1",
@@ -15147,6 +15261,44 @@
             "−9",
             "−1",
             "9"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 34,
+          "stemEn": "The x-intercepts of y = x² − 4 are:",
+          "stemUr": "−4 x² = y کے -xقطعات ہیں:",
+          "optionsEn": [
+            "x = ±2",
+            "x = ±4",
+            "x = 0, 4",
+            "x = −4 only"
+          ],
+          "optionsUr": [
+            "x = ±2",
+            "x = ±4",
+            "x = 0, 4",
+            "x = −4 only"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 35,
+          "stemEn": "The graph of y = x³ + 2x² − 5x − 6 cuts the x-axis at:",
+          "stemUr": "6 −5x x²2 + x³ = y کا گراف -xمحور کو قطع کرتا ہے:",
+          "optionsEn": [
+            "x = 3, 1, −2",
+            "x = 0, 1, 2",
+            "x = −3, −1, 2",
+            "x = −6 only"
+          ],
+          "optionsUr": [
+            "x = 3, 1, −2",
+            "x = 0, 1, 2",
+            "x = −3, −1, 2",
+            "x = −6 only"
           ],
           "answer": "C",
           "page": 2
@@ -15172,7 +15324,7 @@
         },
         {
           "number": 37,
-          "stemEn": "Which of the following is the domain of the reciprocal function y =¹ ? x",
+          "stemEn": "Which of the following is the domain of the reciprocal function y =1/x? All real numbers except",
           "stemUr": "درج ذیل میں سے معکوس تفاعل y=1/x کی ڈومین کیا ہے؟",
           "optionsEn": [
             "All real numbers except zero",
@@ -15192,7 +15344,7 @@
         {
           "number": 38,
           "stemEn": "For y = 2x1/5, the value of y at x = 32 is:",
-          "stemUr": "y = 5x¹2 میں 32 = x پر y کی قیمت ہے:",
+          "stemUr": "y = 2x1/5, of y at x = 32 is میں پر کی قیمت ہے:",
           "optionsEn": [
             "4",
             "2",
@@ -15210,7 +15362,7 @@
         },
         {
           "number": 39,
-          "stemEn": "The graph of y =⁶ passes through the point: x",
+          "stemEn": "The graph of y = 6/x passes through the point:",
           "stemUr": "y = 6/x کا گراف نقطہ سے گزرتا ہے:",
           "optionsEn": [
             "(6, 6)",
@@ -15279,7 +15431,7 @@
             "x ≠ 0",
             "x > 1",
             "x < 0",
-            "32"
+            "x ≠ a"
           ],
           "answer": "A",
           "page": 3
@@ -15298,7 +15450,7 @@
             "یک درجی",
             "دو درجی",
             "سہ درجی",
-            "2قوت نمائی"
+            "قوت نمائی"
           ],
           "answer": "C",
           "page": 3
@@ -15317,7 +15469,7 @@
             "اوپر کی طرف",
             "نیچے کی طرف",
             "بائیں",
-            "1دائیں"
+            "دائیں"
           ],
           "answer": "B",
           "page": 3
@@ -15355,7 +15507,7 @@
             "-yمحور کے متوازی",
             "-xمحور کے متوازی",
             "مبدا سے گزرنے والا",
-            "2جس کی ڈھلوان 5 ہو"
+            "جس کی ڈھلوان 5 ہو"
           ],
           "answer": "B",
           "page": 3
@@ -15374,7 +15526,7 @@
             "(0,5)",
             "(5,0)",
             "(−5, 0)",
-            "2یہ x محور کو قطع نہیں کرتا"
+            "یہ x محور کو قطع نہیں کرتا"
           ],
           "answer": "D",
           "page": 3
@@ -15393,7 +15545,7 @@
             "قوت نمائی مساوات",
             "یک درجی مساوات",
             "دودرجی مساوات",
-            "32سہ درجی مساوات"
+            "سہ درجی مساوات"
           ],
           "answer": "C",
           "page": 3
@@ -15431,7 +15583,7 @@
             "یک درجی بڑھوتری",
             "قوت نمائی بڑھوتری",
             "پیرابولک بڑھوتری",
-            "4سہ درجی بڑھوتری"
+            "سہ درجی بڑھوتری"
           ],
           "answer": "B",
           "page": 3
@@ -15533,7 +15685,7 @@
         },
         {
           "number": 56,
-          "stemEn": "The slope of y =₂ x + 3 is:",
+          "stemEn": "The slope of y = x/2 + 3 is:",
           "stemUr": "3 + x/2 = y کی ڈھلوان ہے:",
           "optionsEn": [
             "3",
@@ -15564,14 +15716,14 @@
             "قوت نمائی بڑھوتری",
             "قوت نمائی انحطاط",
             "ایک لائن مرکز سے گزررہی ہے",
-            "1ایک ہائپر بولا"
+            "ایک ہائپر بولا"
           ],
           "answer": "C",
           "page": 4
         },
         {
           "number": 58,
-          "stemEn": "The two branches of the graph of y =¹ lie in: x",
+          "stemEn": "The two branches of the graph of y = 1/x lie in:",
           "stemUr": "y = 1/x کے گراف کی دونوں شاخیں واقع ہوتی ہیں:",
           "optionsEn": [
             "quadrants I and II",
@@ -15621,14 +15773,14 @@
             "نیچے کی جانب کھلتا ہے",
             "مبدا سے نہیں گزرتا",
             "مبدا سے گزرتا ہے اور اوپر کی جانب کھلتا ہے",
-            "2خطِ مستقیم ہے"
+            "خطِ مستقیم ہے"
           ],
           "answer": "C",
           "page": 4
         },
         {
           "number": 61,
-          "stemEn": "For y =² , the value of y at x = 4 is: x",
+          "stemEn": "For y = 2/x, the value of y at x = 4 is:",
           "stemUr": "y = 2/x میں 4 = x پر y کی قیمت ہے:",
           "optionsEn": [
             "8",
@@ -15705,7 +15857,7 @@
         {
           "number": 65,
           "stemEn": "In y = 2x1/5, the exponent n is:",
-          "stemUr": "y = 5x¹2 میں قوت نما n ہے:",
+          "stemUr": "In y = 2x1/5, n is میں قوت نما ہے:",
           "optionsEn": [
             "a positive integer",
             "a rational number",
@@ -15792,14 +15944,14 @@
             "لائن",
             "پیرا بولا",
             "ہائپر بولا",
-            "1قوت نمائی تفاعل"
+            "قوت نمائی تفاعل"
           ],
           "answer": "A",
           "page": 4
         },
         {
           "number": 70,
-          "stemEn": "The vertical asymptote of y =¹ is: x",
+          "stemEn": "The vertical asymptote of y = 1/x is:",
           "stemUr": "y = 1/x کا عمودی مقارب ہے:",
           "optionsEn": [
             "x = 1",
@@ -15849,7 +16001,7 @@
             "دودرجی",
             "سہ درجی",
             "یک درجی",
-            "2نان یک درجی"
+            "نان یک درجی"
           ],
           "answer": "C",
           "page": 4
@@ -15876,7 +16028,7 @@
         {
           "number": 74,
           "stemEn": "For y = 2x1/5, the value of y at x = 1 is:",
-          "stemUr": "y = 5x¹2 میں 1 = x پر y کی قیمت ہے:",
+          "stemUr": "y = 2x1/5, of y at x = 1 is میں پر کی قیمت ہے:",
           "optionsEn": [
             "1",
             "0.2",
@@ -15903,10 +16055,10 @@
             "y = a/x"
           ],
           "optionsUr": [
-            "ax3 bx2 y = + + cx + d",
-            "ax2 y = + bx + c",
+            "y = ax³ + bx² + cx + d",
+            "y = ax² + bx + c",
             "y = mx + c",
-            "y ="
+            "y = a/x"
           ],
           "answer": "A",
           "page": 5
@@ -15925,7 +16077,7 @@
             "y = ax + b",
             "y = ax² + bx + c",
             "y = q/x",
-            "32"
+            "y = x³"
           ],
           "answer": "C",
           "page": 5
@@ -15989,7 +16141,7 @@
         },
         {
           "number": 80,
-          "stemEn": "The horizontal asymptote of y =¹ is: x",
+          "stemEn": "The horizontal asymptote of y = 1/x is:",
           "stemUr": "y = 1/x کا افقی مقارب ہے:",
           "optionsEn": [
             "y = 0 (x-axis)",
@@ -16014,13 +16166,13 @@
             "y = 4x³ − x",
             "y = 4x² − x",
             "y = 4x",
-            "y =⁴ x"
+            "y = 4/x"
           ],
           "optionsUr": [
             "y = 4x³ − x",
             "y = 4x² − x",
             "y = 4x",
-            "2"
+            "y = 4/x"
           ],
           "answer": "A",
           "page": 5
@@ -16058,7 +16210,7 @@
             "آزاد متغیر",
             "تابع متغیر",
             "ان پٹ",
-            "2قطع"
+            "قطع"
           ],
           "answer": "B",
           "page": 5
@@ -16217,7 +16369,7 @@
         },
         {
           "number": 92,
-          "stemEn": "For y =¹ , the value of y at x = 0.1 is: x",
+          "stemEn": "For y = 1/x, the value of y at x = 0.1 is:",
           "stemUr": "y = 1/x میں 0.1 = x پر y کی قیمت ہے:",
           "optionsEn": [
             "10",
@@ -16343,7 +16495,7 @@
             "-yقطع",
             "-xقطع",
             "مبدا",
-            "2خط کی ڈھلوان"
+            "خط کی ڈھلوان"
           ],
           "answer": "D",
           "page": 6
@@ -16393,7 +16545,7 @@
       "slug": "loci-and-construction",
       "pdf": "Maths/ch11.pdf",
       "expected": 97,
-      "count": 96,
+      "count": 97,
       "questions": [
         {
           "number": 1,
@@ -17027,14 +17179,14 @@
           "stemEn": "The locus of a point equidistant from two lines AB and CD intersecting at O is the bisector of:",
           "stemUr": "O پر قطع کرنے والے دو خطوط AB اور CD سے مساوی فاصلے پر واقع نقطے کا لوکس کس کا ناصف ہے:",
           "optionsEn": [
-            "∠AOB only",
-            "∠AOC and ∠BOD",
+            "AOB only",
+            "AOC and ∠BOD",
             "line AB",
             "line CD"
           ],
           "optionsUr": [
-            "∠AOB only",
-            "∠AOC and ∠BOD",
+            "AOB only",
+            "AOC and ∠BOD",
             "line AB",
             "line CD"
           ],
@@ -17764,6 +17916,25 @@
           "page": 5
         },
         {
+          "number": 73,
+          "stemEn": "Which abbreviation is used for the ambiguous case?",
+          "stemUr": "مبہم صورت کے لیے کون سا مخفف استعمال ہوتا ہے:",
+          "optionsEn": [
+            "SSS",
+            "SAS",
+            "ASA",
+            "SSA"
+          ],
+          "optionsUr": [
+            "SSS",
+            "SAS",
+            "ASA",
+            "SSA"
+          ],
+          "answer": "D",
+          "page": 5
+        },
+        {
           "number": 74,
           "stemEn": "In ΔBCD, mBC = 5 cm, m∠B = 62° and mCD = 4.7 cm. The number of triangles possible is:",
           "stemUr": "BCD میں 62 = mB ،cm 5 = mBC اور 4.7 = CmD cm ہے۔ ممکنہ مثلثوں کی تعداد ہے:",
@@ -18226,7 +18397,7 @@
       "slug": "information-handling",
       "pdf": "Maths/ch12.pdf",
       "expected": 100,
-      "count": 96,
+      "count": 98,
       "questions": [
         {
           "number": 1,
@@ -18534,7 +18705,7 @@
         },
         {
           "number": 17,
-          "stemEn": "In the coding method with U = x−A/h , the arithmetic mean is:",
+          "stemEn": "In the coding method with U = (x−A)/h, the arithmetic mean is:",
           "stemUr": "کوڈنگ کے طریقے میں U = xAh ہو تو حسابی اوسط ہے:",
           "optionsEn": [
             "A + ΣfU/Σf",
@@ -18562,8 +18733,8 @@
             "x/2 ± h ±"
           ],
           "optionsUr": [
-            "h x",
-            "x h2",
+            "x ± h/±",
+            "x ±₂ h ±",
             "x ± 2h/±",
             "x/2 ± h ±"
           ],
@@ -19029,7 +19200,7 @@
         {
           "number": 43,
           "stemEn": "The arithmetic mean of 2, 4, 6, 8, 10 is:",
-          "stemUr": "، 4، 6، 8، 10 کی حسابی اوسط ہے:",
+          "stemUr": "of 2, 4, 6, 8, 10 is ، ، ، ، کی حسابی اوسط ہے:",
           "optionsEn": [
             "5",
             "6",
@@ -19052,13 +19223,13 @@
           "optionsEn": [
             "67",
             "f 12 16 61",
-            "13 09 16",
+            "16",
             "44"
           ],
           "optionsUr": [
             "67",
             "f 12 16 61",
-            "13 09 16",
+            "16",
             "44"
           ],
           "answer": "C",
@@ -19116,7 +19287,7 @@
             "x̂/x̂",
             "x̃/x̃",
             "x̄/x",
-            "x"
+            "Σx/Σ"
           ],
           "answer": "A",
           "page": 3
@@ -19312,6 +19483,25 @@
           "page": 4
         },
         {
+          "number": 59,
+          "stemEn": "The formula of mode for grouped data is:",
+          "stemUr": "گروہ بند مواد کے عادہ کا فارمولا ہے:",
+          "optionsEn": [
+            "l + fm−f₁/f −f₂ × h m",
+            "l +(f/(f−f)m(−f)/()+(f)¹−f)× h",
+            "l −(fm + f₁ ) × h/+f₂ f₁",
+            "l + h/f (/2 n − c)"
+          ],
+          "optionsUr": [
+            "l + fm−f₁/f −f₂ × h m",
+            "l +(f/(f−f)m(−f)/()+(f)¹−f)× h",
+            "l −(fm + f₁ ) × h/+f₂ f₁",
+            "l + h/f (/2 n − c)"
+          ],
+          "answer": "B",
+          "page": 4
+        },
+        {
           "number": 60,
           "stemEn": "What is the process of collecting, organizing, summarizing, analyzing, and interpreting numerical data called?",
           "stemUr": "اعددی مواد کو جمع کرنے، ترتیب دینے، تلخیص کرنے، تجزیہ کرنے اور تشریح کرنے کو کہتے ہیں:",
@@ -19382,7 +19572,7 @@
             "X˜",
             "X",
             "Xˆ",
-            "S"
+            "SD"
           ],
           "answer": "B",
           "page": 4
@@ -19535,6 +19725,25 @@
             "عادہ 0 ہے",
             "عادہ 19 ہے",
             "عادہ 10 ہے"
+          ],
+          "answer": "A",
+          "page": 5
+        },
+        {
+          "number": 72,
+          "stemEn": "Midpoint of a class is equal to:",
+          "stemUr": "کسی جماعت کی وسطی قیمت برابر ہوتی ہے:",
+          "optionsEn": [
+            "lower limit(+upper limit)/2",
+            "upper limit − lower limit",
+            "upper limit2/(−lower limit)2",
+            "lower limit × upper limit"
+          ],
+          "optionsUr": [
+            "lower limit(+upper limit)/2",
+            "upper limit − lower limit",
+            "upper limit2/(−lower limit)2",
+            "lower limit × upper limit"
           ],
           "answer": "A",
           "page": 5
@@ -19979,7 +20188,7 @@
         {
           "number": 97,
           "stemEn": "The median of 2, 7, 4, 9, 6 is:",
-          "stemUr": "، 7، 4، 9، 6 کا وسطانیہ ہے:",
+          "stemUr": "of 2, 7, 4, 9, 6 is ، ، ، ، کا وسطانیہ ہے:",
           "optionsEn": [
             "6",
             "4",
@@ -20059,7 +20268,7 @@
       "slug": "probability",
       "pdf": "Maths/ch13.pdf",
       "expected": 100,
-      "count": 98,
+      "count": 99,
       "questions": [
         {
           "number": 1,
@@ -20087,13 +20296,13 @@
           "optionsEn": [
             "1/6",
             "1/3",
-            "5",
+            "5/6",
             "1/36"
           ],
           "optionsUr": [
             "1/6",
             "1/3",
-            "5",
+            "5/6",
             "1/36"
           ],
           "answer": "D",
@@ -20220,14 +20429,14 @@
           "optionsEn": [
             "2/13",
             "11/13",
-            "2",
-            "11"
+            "2/52",
+            "11/52"
           ],
           "optionsUr": [
             "2/13",
             "11/13",
-            "2",
-            "11"
+            "2/52",
+            "11/52"
           ],
           "answer": "B",
           "page": 1
@@ -20467,13 +20676,13 @@
           "optionsEn": [
             "26/52",
             "26/39",
-            "1",
+            "1/2",
             "1/4"
           ],
           "optionsUr": [
             "26/52",
             "26/39",
-            "1",
+            "1/2",
             "1/4"
           ],
           "answer": "A",
@@ -20658,13 +20867,13 @@
             "1/9",
             "5/36",
             "1/36",
-            "1"
+            "1/12"
           ],
           "optionsUr": [
             "1/9",
             "5/36",
             "1/36",
-            "1"
+            "1/12"
           ],
           "answer": "B",
           "page": 2
@@ -20677,13 +20886,13 @@
             "1/6",
             "1/2",
             "2/3",
-            "1"
+            "1/3"
           ],
           "optionsUr": [
             "1/6",
             "1/2",
             "2/3",
-            "1"
+            "1/3"
           ],
           "answer": "D",
           "page": 2
@@ -21000,7 +21209,7 @@
             "1/6",
             "1/4",
             "1/3",
-            "1"
+            "1/2"
           ],
           "optionsUr": [
             "1/6",
@@ -21215,7 +21424,7 @@
             "صرف ایک بار",
             "مقررہ تعداد میں",
             "صفر بار",
-            "2گنے بغیر"
+            "گنے بغیر"
           ],
           "answer": "B",
           "page": 4
@@ -21228,13 +21437,13 @@
             "2/7",
             "7/2",
             "5/7",
-            "9"
+            "9/7"
           ],
           "optionsUr": [
             "2/7",
             "7/2",
             "5/7",
-            "9"
+            "9/7"
           ],
           "answer": "C",
           "page": 4
@@ -21715,6 +21924,25 @@
           "page": 5
         },
         {
+          "number": 89,
+          "stemEn": "A card is drawn from a pack of 52 cards. The probability of getting the ace of spade is:",
+          "stemUr": "52 پتوں کی گڈی سے ایک پتا نکالا جاتا ہے۔ اسپیڈ کا یکہ آنے کا احتمال ہے:",
+          "optionsEn": [
+            "1/4",
+            "1/52",
+            "1/13",
+            "1/26"
+          ],
+          "optionsUr": [
+            "1/4",
+            "1/52",
+            "1/13",
+            "1/26"
+          ],
+          "answer": "B",
+          "page": 5
+        },
+        {
           "number": 90,
           "stemEn": "An event which will probably not occur and has less chance to occur is called:",
           "stemUr": "وہ واقعہ جو غالباً وقوع پذیر نہیں ہوگا اور جس کا امکان کم ہو، کہلاتا ہے:",
@@ -21778,13 +22006,13 @@
           "optionsEn": [
             "35/36",
             "1/36",
-            "5",
+            "5/6",
             "31/36"
           ],
           "optionsUr": [
             "35/36",
             "1/36",
-            "5",
+            "5/6",
             "31/36"
           ],
           "answer": "A",

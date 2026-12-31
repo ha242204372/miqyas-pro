@@ -129,6 +129,7 @@ def page_spans(page: pymupdf.Page) -> list[dict]:
                         "y": box[1],
                         "y1": box[3],
                         "size": span.get("size") or 0,
+                        "font": span.get("font") or "",
                     }
                 )
     return spans
@@ -141,42 +142,289 @@ def _formula_token(text: str) -> bool:
     )
 
 
-def join_math(spans: list[dict], rtl: bool = False) -> str:
-    """Join a formula band, writing a stacked pair as numerator/denominator."""
+_SUP = str.maketrans("0123456789+−-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻")
+_SUB = str.maketrans("0123456789+−-", "₀₁₂₃₄₅₆₇₈₉₊₋₋")
+_MATH_BIT = re.compile(r"[\d√πθa-zA-Z+\-−]")
+
+
+def _center(span: dict) -> float:
+    return (span["x"] + span["x1"]) / 2
+
+
+def _small_math(span: dict) -> bool:
+    text = span["text"].strip()
+    return span["size"] <= 9.6 and bool(_MATH_BIT.search(text)) and not re.search(r"[\u0600-\u06FF]", text)
+
+
+def _power_beside_base(span: dict, items: list[dict]) -> bool:
+    """A tiny raised digit just right of a base is a power, not a fraction part."""
+    if span["size"] > 6.4 or not re.fullmatch(r"[+\-−]?\d+", span["text"].strip()):
+        return False
+    return any(
+        other is not span
+        and other["size"] >= 7.2
+        and -1.2 <= span["x"] - other["x1"] <= 3.2
+        and -2.2 <= span["y"] - other["y"] <= 0.6
+        for other in items
+    )
+
+
+def _join_line(spans: list[dict]) -> str:
+    """Join one baseline, writing stacked fractions, scripts, and radical indices."""
     items = [dict(span) for span in spans if span["text"].strip()]
     if not items:
         return ""
     used: set[int] = set()
-    pieces: list[tuple[float, str]] = []
-    ordered = sorted(items, key=lambda span: (span["x"], span["y"]))
-    for index, span in enumerate(ordered):
+    pieces: list[tuple[float, float, str]] = []
+    body = [span for span in items if span["size"] >= 9.4]
+    baseline = sorted(span["y"] for span in body)[len(body) // 2] if body else sorted(span["y"] for span in items)[len(items) // 2]
+
+    # Radical index: a small digit sitting just left of √.
+    for index, span in enumerate(items):
+        token = span["text"].strip()
+        if span["size"] > 8.2 or not re.fullmatch(r"\d", token):
+            continue
+        host = next(
+            (
+                other
+                for other in items
+                if other is not span
+                and "√" in other["text"]
+                and other["x"] - 1 <= span["x"] <= other["x"] + 8
+                and abs(other["y"] - span["y"]) <= 4
+            ),
+            None,
+        )
+        if host:
+            used.add(index)
+            host["text"] = token.translate(_SUP) + host["text"].lstrip()
+
+    # Claim scripts before fractions so a log base is not read as a denominator.
+    script_ids: set[int] = set()
+    for index, span in enumerate(items):
+        if index in used or not _small_math(span):
+            continue
+        token = span["text"].strip()
+        if not re.fullmatch(r"[+\-−]?\d+|[+\-−]", token):
+            continue
+        host = next(
+            (
+                other
+                for other in items
+                if other is not span
+                and other["size"] >= 7.2
+                and -1.2 <= span["x"] - other["x1"] <= 6
+                and (
+                    0.3 <= other["y"] - span["y"] <= 6.5
+                    or 2.2 <= span["y"] - other["y"] <= 6.8
+                )
+            ),
+            None,
+        )
+        if not host:
+            continue
+        # A stacked denominator sits farther below and shares the numerator's centre.
+        stacked = any(
+            other is not span
+            and _small_math(other)
+            and 5.5 <= abs(other["y"] - span["y"]) <= 14
+            and abs(_center(other) - _center(span)) <= 8
+            for other in items
+        )
+        if stacked:
+            continue
+        script_ids.add(index)
+
+    # Stacked fractions, including a multi-token numerator or denominator.
+    lowers = []
+    for index, span in enumerate(items):
+        if index in used or index in script_ids or not _small_math(span) or _power_beside_base(span, items):
+            continue
+        if any(
+            other_index not in used
+            and other_index not in script_ids
+            and other_index != index
+            and _small_math(other)
+            and 3.4 <= span["y"] - other["y"] <= 14.5
+            and abs(_center(other) - _center(span)) <= 14
+            for other_index, other in enumerate(items)
+        ):
+            lowers.append(index)
+    claimed_lower: set[int] = set()
+    for index in sorted(lowers, key=lambda item: items[item]["x"]):
+        if index in used or index in claimed_lower:
+            continue
+        seed = items[index]
+        den_ids = [
+            other_index
+            for other_index, other in enumerate(items)
+            if other_index not in used
+            and other_index not in script_ids
+            and _small_math(other)
+            and not _power_beside_base(other, items)
+            and abs(other["y"] - seed["y"]) <= 1.8
+            and other["x"] < seed["x1"] + 6
+            and other["x1"] > seed["x"] - 6
+        ]
+        # Grow the denominator across neighbouring small tokens on the same lower line.
+        changed = True
+        while changed:
+            changed = False
+            left = min(items[item]["x"] for item in den_ids)
+            right = max(items[item]["x1"] for item in den_ids)
+            for other_index, other in enumerate(items):
+                if other_index in den_ids or other_index in used or other_index in script_ids or not _small_math(other) or _power_beside_base(other, items):
+                    continue
+                if abs(other["y"] - seed["y"]) <= 1.8 and other["x"] <= right + 1.2 and other["x1"] >= left - 1.2:
+                    den_ids.append(other_index)
+                    changed = True
+        den_left = min(items[item]["x"] for item in den_ids)
+        den_right = max(items[item]["x1"] for item in den_ids)
+        num_ids = [
+            other_index
+            for other_index, other in enumerate(items)
+            if other_index not in used
+            and other_index not in script_ids
+            and other_index not in den_ids
+            and _small_math(other)
+            and not _power_beside_base(other, items)
+            and 5.2 <= seed["y"] - other["y"] <= 14.5
+            and other["x1"] >= den_left - 4
+            and other["x"] <= den_right + 4
+        ]
+        if not num_ids:
+            continue
+        num_y = min(items[item]["y"] for item in num_ids)
+        num_ids = [
+            other_index
+            for other_index, other in enumerate(items)
+            if other_index not in used
+            and other_index not in script_ids
+            and other_index not in den_ids
+            and _small_math(other)
+            and not _power_beside_base(other, items)
+            and abs(other["y"] - num_y) <= 1.8
+            and other["x1"] >= den_left - 6
+            and other["x"] <= den_right + 6
+        ]
+        if not num_ids:
+            continue
+        def _with_powers(ids: list[int]) -> str:
+            parts = []
+            for item in sorted(ids, key=lambda value: items[value]["x"]):
+                parts.append(items[item]["text"].strip())
+                host = items[item]
+                for power_index, power in enumerate(items):
+                    if power_index in used or not _power_beside_base(power, items):
+                        continue
+                    if -1.2 <= power["x"] - host["x1"] <= 3.2 and -2.2 <= power["y"] - host["y"] <= 0.6:
+                        parts.append(power["text"].strip().translate(_SUP))
+                        used.add(power_index)
+            return "".join(parts)
+
+        numerator = _with_powers(num_ids)
+        denominator = _with_powers(den_ids)
+        if not re.search(r"[\d√πa-zA-Z]", numerator) or not re.search(r"[\d√πa-zA-Z]", denominator):
+            continue
+        for item in num_ids + den_ids:
+            used.add(item)
+            claimed_lower.add(item)
+        fraction = f"{numerator}/{denominator}"
+        if (re.search(r"[+\-−×]", numerator) or "√" in numerator[1:]) and not numerator.startswith("("):
+            fraction = f"({numerator})/{denominator}"
+        if re.search(r"[+\-−×]", denominator) and not denominator.startswith("("):
+            fraction = f"{fraction.split('/', 1)[0]}/({denominator})"
+        host_left = [
+            other
+            for other in items
+            if other["x1"] <= min(items[item]["x"] for item in num_ids) + 1.5
+            and abs(other["y"] - baseline) <= 3.4
+            and other["size"] >= 9
+        ]
+        host = max(host_left, key=lambda other: other["x1"]) if host_left else None
+        raised = bool(host) and num_y < host["y"] - 1.8 and host["text"].rstrip().endswith(("]", ")", "81", ")"))
+        if raised:
+            fraction = "^(" + fraction.replace("−", "-") + ")"
+        pieces.append((min(items[item]["x"] for item in num_ids), num_y, fraction))
+
+    # Superscripts and subscripts that are not part of a fraction.
+    for index, span in enumerate(items):
+        if index in used or index not in script_ids:
+            continue
+        token = span["text"].strip()
+        if span["y"] < baseline - 0.2:
+            pieces.append((span["x"], span["y"], token.translate(_SUP)))
+        else:
+            pieces.append((span["x"], span["y"], token.translate(_SUB)))
+        used.add(index)
+
+    # A power on a fraction base is painted beside the stacked pair, so attach it
+    # after the fraction text exists.
+    for index, span in enumerate(items):
+        if index in used or span["size"] > 6.4:
+            continue
+        token = span["text"].strip()
+        if not re.fullmatch(r"[+\-−]?\d+", token):
+            continue
+        host_piece = next(
+            (
+                piece
+                for piece in pieces
+                if ("/" in piece[2] or piece[2].startswith("("))
+                and span["x"] >= piece[0] - 1
+                and span["x"] <= piece[0] + 36
+            ),
+            None,
+        )
+        if host_piece:
+            pieces.append((span["x"], span["y"], token.translate(_SUP)))
+            used.add(index)
+    for index, span in enumerate(items):
         if index in used:
             continue
-        below = [
-            other
-            for other_index, other in enumerate(ordered)
-            if other_index not in used
-            and other_index != index
-            and 4.0 <= other["y"] - span["y"] <= 14.0
-            and abs(((other["x"] + other["x1"]) / 2) - ((span["x"] + span["x1"]) / 2)) <= 8
-            and re.search(r"[\d√a-zA-Z]", span["text"])
-            and re.search(r"[\d√a-zA-Z]", other["text"])
-        ]
-        if below and span["size"] <= 9.2:
-            partner = min(below, key=lambda other: other["y"])
-            used.add(index)
-            used.add(ordered.index(partner))
-            numerator = span["text"].strip()
-            denominator = partner["text"].strip()
-            pieces.append((span["x"], f"{numerator}/{denominator}"))
-            continue
-        pieces.append((span["x"], span["text"]))
-        used.add(index)
-    pieces.sort(key=lambda item: item[0], reverse=rtl)
-    text = "".join(piece for _, piece in pieces)
+        pieces.append((span["x"], span["y"], span["text"]))
+    pieces.sort(key=lambda item: (item[0], item[1]))
+    text = "".join(piece for _, _, piece in pieces)
     text = text.replace("\xa0", " ")
     text = re.sub(r"\s+", " ", text).strip()
-    text = text.replace("−", "−").replace("–", "−")
+    text = text.replace("–", "−")
+    return text
+
+
+def join_math(spans: list[dict], rtl: bool = False) -> str:
+    """Join a formula band line by line so wrapped stems stay in reading order."""
+    items = [dict(span) for span in spans if span["text"].strip()]
+    if not items:
+        return ""
+    body = sorted((span for span in items if span["size"] >= 9.4), key=lambda span: (span["y"], span["x"]))
+    lines: list[list[dict]] = []
+    for span in body:
+        if lines and abs(span["y"] - min(item["y"] for item in lines[-1] if item["size"] >= 9.4)) <= 3.8:
+            lines[-1].append(span)
+        else:
+            lines.append([span])
+    if not lines:
+        lines = [items]
+    else:
+        for span in items:
+            if span["size"] >= 9.4:
+                continue
+            def _base(line: list[dict]) -> float:
+                body_ys = [item["y"] for item in line if item["size"] >= 9.4]
+                return sorted(body_ys)[0] if body_ys else min(item["y"] for item in line)
+
+            best = min(lines, key=lambda line: abs(span["y"] - _base(line)))
+            base = _base(best)
+            if abs(span["y"] - base) <= 13:
+                best.append(span)
+            else:
+                lines.append([span])
+        lines.sort(key=lambda line: min(item["y"] for item in line))
+    parts = [_join_line(line) for line in lines]
+    text = " ".join(part for part in parts if part)
+    text = re.sub(r"\s+", " ", text).strip()
+    if rtl:
+        return text
     return text
 
 
@@ -210,10 +458,22 @@ def _pdf_bands(pdf: Path) -> list[dict]:
 
 
 def _question_spans(pdf: Path, number: int) -> list[dict]:
-    for band in _pdf_bands(pdf):
+    for band in _first_bands(pdf):
         if band["number"] == number:
             return [span for span in band["spans"] if band["y0"] <= span["y"] < band["y1"]]
     return []
+
+
+def _first_bands(pdf: Path) -> list[dict]:
+    """Keep the question-page band when the answer key repeats the same number."""
+    seen = set()
+    kept = []
+    for band in _pdf_bands(pdf):
+        if band["number"] in seen:
+            continue
+        seen.add(band["number"])
+        kept.append(band)
+    return kept
 
 
 def _option_spans(pdf: Path, number: int, index: int) -> list[dict]:
@@ -232,42 +492,87 @@ def _option_spans(pdf: Path, number: int, index: int) -> list[dict]:
 def rebuild_formulas(pdf: Path) -> dict[int, dict]:
     doc = pymupdf.open(pdf)
     rebuilt: dict[int, dict] = {}
+    seen_numbers: set[int] = set()
     for page in doc:
+        key_y = None
+        for span in page_spans(page):
+            if span["text"].strip() == "Answer Key":
+                key_y = span["y"]
+                break
+        page_bands = []
         for band in question_bands(page):
+            if band["number"] in seen_numbers or band["number"] in rebuilt:
+                continue
+            if key_y is not None and band["y0"] >= key_y - 2:
+                continue
+            page_bands.append(band)
+        for band in page_bands:
             spans = [span for span in band["spans"] if band["y0"] <= span["y"] < band["y1"]]
             letters = [
                 span
                 for span in spans
-                if span["text"].strip() in LETTERS and span["x"] < 40 and span["y"] > band["y0"] + 8
+                if span["text"].strip() in LETTERS
+                and span["size"] <= 10.4
+                and span["y"] > band["y0"] + 8
+                and "Jameel" not in span.get("font", "")
             ]
-            if len(letters) < 4:
-                # Options may sit in four columns, with letters not at the left margin.
-                letters = [span for span in spans if span["text"].strip() in LETTERS and span["size"] >= 8.5]
-            if len(letters) < 4:
+            if len({span["text"].strip() for span in letters}) < 4:
                 continue
+            seen_numbers.add(band["number"])
             letter_y = min(span["y"] for span in letters)
+            # Option text is painted above its letter, and a stem fraction can sit low.
+            stem_cut = letter_y - 8
             english_stem = [
                 span
                 for span in spans
-                if span["x"] >= 24 and span["x"] < 310 and band["y0"] <= span["y"] < letter_y - 2
+                if span["x"] >= 24
+                and span["x"] < 318
+                and band["y0"] <= span["y"] < stem_cut
+                and not re.search(r"[\u0600-\u06FF]", span["text"])
+                and "Jameel" not in span.get("font", "")
             ]
             urdu_stem = [
                 span
                 for span in spans
-                if span["x"] >= 310 and band["y0"] <= span["y"] < letter_y - 1 and not re.fullmatch(r"\d{1,3}", span["text"].strip())
+                if span["x"] >= 310 and band["y0"] <= span["y"] < stem_cut and not re.fullmatch(r"\d{1,3}", span["text"].strip())
             ]
-            option_spans = [span for span in spans if span["y"] >= letter_y - 1]
+            option_spans = [span for span in spans if span["y"] >= stem_cut]
             columns = []
-            letter_spans = sorted(
-                [span for span in letters if span["text"].strip() in LETTERS],
-                key=lambda span: span["x"],
-            )[:4]
-            xs = [span["x"] for span in letter_spans]
-            for index, letter in enumerate(letter_spans):
-                x0 = letter["x"] + 8
-                x1 = xs[index + 1] - 4 if index + 1 < len(xs) else 590
-                cell = [span for span in option_spans if x0 <= span["x"] < x1 and span["text"].strip() not in LETTERS]
-                english = [span for span in cell if span["x"] < (x0 + x1) / 2 + 20 and not re.search(r"[\u0600-\u06FF]", span["text"])]
+            by_letter = {}
+            for span in letters:
+                token = span["text"].strip()
+                if token in LETTERS and token not in by_letter:
+                    by_letter[token] = span
+            if len(by_letter) < 4:
+                continue
+            letter_spans = [by_letter[token] for token in LETTERS]
+            rows: list[list[dict]] = []
+            for letter in sorted(letter_spans, key=lambda span: (span["y"], span["x"])):
+                if rows and abs(letter["y"] - rows[-1][0]["y"]) <= 6:
+                    rows[-1].append(letter)
+                else:
+                    rows.append([letter])
+            for letter in letter_spans:
+                row = next(group for group in rows if letter in group)
+                ordered = sorted(row, key=lambda span: span["x"])
+                position = ordered.index(letter)
+                x0 = letter["x"] + 6
+                x1 = ordered[position + 1]["x"] - 3 if position + 1 < len(ordered) else 600
+                row_top = letter["y"] - 12
+                row_bot = letter["y"] + 8
+                cell = [
+                    span
+                    for span in option_spans
+                    if x0 <= span["x"] < x1
+                    and row_top <= span["y"] <= row_bot
+                    and span["text"].strip() not in LETTERS
+                    and not (span["x"] < 24 and re.fullmatch(r"\d{1,3}", span["text"].strip()))
+                ]
+                english = [
+                    span
+                    for span in cell
+                    if not re.search(r"[\u0600-\u06FF]", span["text"]) and "Jameel" not in span.get("font", "")
+                ]
                 urdu = [span for span in cell if re.search(r"[\u0600-\u06FF√\d]", span["text"])]
                 columns.append({"en": join_math(english or cell), "ur": join_math(urdu, rtl=True)})
             rebuilt[band["number"]] = {
@@ -332,6 +637,38 @@ def repair_stacked(text: str, pairs: list[tuple[str, str]]) -> str:
     return text
 
 
+def repair_urdu_math(urdu: str, english: str) -> str:
+    """Put a formula the Urdu line dropped back beside the Urdu wording."""
+    text = urdu or ""
+    english = english or ""
+    if not re.search(r"[\u0600-\u06FF]", text):
+        return english or text
+    if not re.search(r"\d|√|/|=", text) and not _broken_math(text):
+        return text
+    english_digits = re.sub(r"\D", "", english)
+    urdu_digits = re.sub(r"\D", "", text)
+    missing_digit = bool(english_digits) and any(digit not in urdu_digits for digit in set(english_digits))
+    missing_radical = "√" in english and "√" not in text
+    missing_formula = bool(re.search(r"\d/\d|\^\(|√", english)) and not re.search(r"\d/\d|\^\(|√", text)
+    if not (missing_digit or missing_radical or missing_formula or _broken_math(text)):
+        return text
+    words = re.sub(r"[A-Za-z0-9√^=+\-−/().,πθ∠]+", " ", text)
+    words = re.sub(r"\s+", " ", words).strip()
+    formula = re.sub(r"\b[A-Za-z]{3,}\b", " ", english)
+    formula = re.sub(r"\s+", " ", formula).strip(" :?.")
+    if formula and formula not in text:
+        return f"{formula} {words}".strip() if words else formula
+    return text
+
+
+def _bar_mantissa(text: str) -> str:
+    """A barred characteristic is painted as a leading dash in the text layer."""
+    match = re.fullmatch(r"\s*[−–-]\s*(\d)(\.\d+)\s*", text or "")
+    if not match:
+        return text
+    return f"{match.group(1)}\u0304{match.group(2)}"
+
+
 def restore_minus(text: str, english: str) -> str:
     if "−" not in english and not re.search(r"(^|\s)-\d", english):
         return text
@@ -387,6 +724,49 @@ def restore_urdu_formula(urdu: str, english: str) -> str:
     return text
 
 
+def _letters(text: str) -> str:
+    return re.sub(r"[^a-z]", "", (text or "").lower())
+
+
+def _broken_math(text: str) -> bool:
+    value = text or ""
+    return bool(
+        re.search(r"/\s*[–−-]|−/|\+/|√/|is/|=\s*[⁰¹²³⁴⁵⁶⁷⁸⁹]|√\d{3}|[⁰¹²³⁴⁵⁶⁷⁸⁹][₀₁₂₃₄₅₆₇₈₉]|⁻/|/\d\)|x⁻¹/", value)
+        or "θ−" in value
+        or re.search(r"\d\s*/\s*$", value)
+        or value.startswith("with rational")
+        or re.search(r"^\d+\s+\d", value)
+    )
+
+
+def _prefer_rebuild(rebuilt: str, current: str) -> bool:
+    """Use the span rebuild when it keeps the words and restores the formula."""
+    text = re.sub(r"\s+", " ", rebuilt or "").strip()
+    current = re.sub(r"\s+", " ", current or "").strip()
+    if not text or re.search(r"/\s*[–−-]\s*$", text):
+        return False
+    rebuilt_letters = _letters(text)
+    current_letters = _letters(current)
+    if current_letters and rebuilt_letters and current_letters not in rebuilt_letters and rebuilt_letters not in current_letters:
+        # Keep the prose join when the rebuild dropped a word.
+        if len(current_letters) > len(rebuilt_letters) + 2:
+            return False
+    if current.endswith((":", "?", ".")) and len(text) > len(current) + 28:
+        return False
+    if _broken_math(current) and not _broken_math(text):
+        return True
+    marks = len(re.findall(r"[/√^()]|[⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉⁻]", text))
+    old_marks = len(re.findall(r"[/√^()]|[⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉⁻]", current))
+    letters_ok = (not current_letters) or current_letters in rebuilt_letters or rebuilt_letters in current_letters
+    if "/" in text and "/" not in current and letters_ok and len(text) <= len(current) + 24:
+        return True
+    if marks > old_marks and letters_ok and len(text) <= len(current) + 24:
+        return True
+    if not current:
+        return True
+    return False
+
+
 def lost_math(english: str, urdu: str) -> bool:
     if "√" in english and "√" not in urdu:
         return True
@@ -427,15 +807,34 @@ def extract_pdf(pdf: Path) -> dict:
         if rebuilt and all(rebuilt.get("optionsEn") or []):
             item["optionsEn"] = rebuilt["optionsEn"]
         rebuilt_urdu = urdu.get(number)
-        if rebuilt_urdu and rebuilt_urdu.get("stemUr"):
+        if rebuilt_urdu and rebuilt_urdu.get("stemUr") and re.search(r"[\u0600-\u06FF]", rebuilt_urdu["stemUr"]):
             item["stemUr"] = rebuilt_urdu["stemUr"]
         if rebuilt_urdu and any(rebuilt_urdu.get("optionsUr") or []):
-            item["optionsUr"] = rebuilt_urdu["optionsUr"]
+            merged_urdu = []
+            for index, current in enumerate(item.get("optionsUr") or ["", "", "", ""]):
+                candidate = rebuilt_urdu["optionsUr"][index] if index < len(rebuilt_urdu["optionsUr"]) else ""
+                merged_urdu.append(candidate or current)
+            item["optionsUr"] = merged_urdu
         formula = formulas.get(number) or {}
+        if formula.get("stemEn") and (
+            _prefer_rebuild(formula["stemEn"], item["stemEn"])
+            or (
+                re.match(r"\d", formula["stemEn"])
+                and not re.match(r"\d", item["stemEn"] or "")
+                and _letters(item["stemEn"]) in _letters(formula["stemEn"])
+            )
+        ):
+            item["stemEn"] = formula["stemEn"]
+        if formula.get("optionsEn") and len(formula["optionsEn"]) == 4 and all(formula["optionsEn"]):
+            item["optionsEn"] = [
+                rebuilt if (_prefer_rebuild(rebuilt, current) or _broken_math(current)) and not _broken_math(rebuilt) else current
+                for rebuilt, current in zip(formula["optionsEn"], item["optionsEn"])
+            ]
         stem_pairs = stacked_fractions(
             [span for span in _question_spans(pdf, number) if span["x"] < 320]
         )
-        item["stemEn"] = repair_stacked(item["stemEn"], stem_pairs)
+        if _broken_math(item["stemEn"]) or "−/" in item["stemEn"]:
+            item["stemEn"] = repair_stacked(item["stemEn"], stem_pairs)
         item["stemUr"] = repair_stacked(item["stemUr"], stacked_fractions(_question_spans(pdf, number)))
         item["stemUr"] = restore_minus(item["stemUr"], item["stemEn"])
         item["stemUr"] = restore_urdu_formula(item["stemUr"], item["stemEn"])
@@ -498,6 +897,29 @@ def extract_pdf(pdf: Path) -> dict:
             PHY.repair_reversed_powers(urdu_opt, english_opt)
             for urdu_opt, english_opt in zip(item["optionsUr"], item["optionsEn"])
         ]
+        item["stemUr"] = restore_urdu_formula(item["stemUr"], item["stemEn"])
+        item["stemUr"] = repair_urdu_math(item["stemUr"], item["stemEn"])
+        if "mantissa" in item["stemEn"].lower() or "مینٹیسا" in item["stemUr"]:
+            item["optionsEn"] = [_bar_mantissa(opt) for opt in item["optionsEn"]]
+            item["optionsUr"] = [_bar_mantissa(opt) for opt in item["optionsUr"]]
+        for index, english_opt in enumerate(item["optionsEn"]):
+            urdu_opt = item["optionsUr"][index]
+            urdu_opt = re.sub(r"^\d+(?=[\u0600-\u06FF])", "", urdu_opt).strip()
+            item["optionsUr"][index] = urdu_opt
+            if not re.search(r"[\u0600-\u06FF]", urdu_opt) or _broken_math(urdu_opt):
+                item["optionsUr"][index] = english_opt
+        item["optionsEn"] = [
+            re.sub(r"^∠\s*", "", re.sub(r"\)\s*(\d)/(\d)\b", r")^(\1/\2)", opt)).strip()
+            for opt in item["optionsEn"]
+        ]
+        if re.search(r"\d/\d|√", item["stemUr"]):
+            item["stemUr"] = re.sub(r"\s+[⁰¹²³⁴⁵⁶⁷⁸⁹]\s+", " ", item["stemUr"])
+        item["optionsUr"] = [
+            english if not re.search(r"[\u0600-\u06FF]", urdu) else urdu
+            for english, urdu in zip(item["optionsEn"], item["optionsUr"])
+        ]
+        if "×" in item["stemEn"] and "×" not in item["stemUr"] and re.search(r"\d", item["stemUr"]):
+            item["stemUr"] = item["stemUr"].replace(" 10", " × 10", 1) if " 10" in item["stemUr"] else item["stemUr"]
         item["answer"] = key[number]
         reasons = []
         if not item["stemEn"].strip() or not item["stemUr"].strip():
