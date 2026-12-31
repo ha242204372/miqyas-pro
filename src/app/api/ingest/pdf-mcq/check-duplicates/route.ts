@@ -1,10 +1,10 @@
-import { withUser, error, json, readJson } from "@/lib/http";
+import { withImporter, error, json, readJson } from "@/lib/http";
 import { findSubjectDuplicates, matchDuplicate } from "@/lib/pdf-mcq-duplicates";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
-  const auth = await withUser();
+  const auth = await withImporter();
   if (auth.response) return auth.response;
   const parsed = await readJson<{
     subjectId?: string;

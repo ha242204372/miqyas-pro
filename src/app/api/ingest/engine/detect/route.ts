@@ -1,4 +1,4 @@
-import { error, json, withUser } from "@/lib/http";
+import { error, json, withImporter } from "@/lib/http";
 import { detectPdf } from "@/lib/ingest/detect";
 import { publicIngestError } from "@/lib/ingest/errors";
 import { isScannedPdfError, SCANNED_PDF_CODE, SCANNED_PDF_MESSAGE } from "@/lib/ingest/scanned";
@@ -7,7 +7,7 @@ import { validatePdfUpload } from "@/lib/pdf-mcq";
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
-  const auth = await withUser();
+  const auth = await withImporter();
   if (auth.response) return auth.response;
   const form = await request.formData().catch(() => null);
   const file = form?.get("file");

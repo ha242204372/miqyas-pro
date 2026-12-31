@@ -1,4 +1,4 @@
-import { error, json, withUser } from "@/lib/http";
+import { error, json, withImporter } from "@/lib/http";
 import { readCachedParse } from "@/lib/ingest/cache";
 import { publicIngestError } from "@/lib/ingest/errors";
 import { isScannedPdfError, SCANNED_PDF_CODE, SCANNED_PDF_MESSAGE } from "@/lib/ingest/scanned";
@@ -11,7 +11,7 @@ import { validatePdfUpload } from "@/lib/pdf-mcq";
 export const runtime = "nodejs";
 
 export async function GET(request: Request) {
-  const auth = await withUser();
+  const auth = await withImporter();
   if (auth.response) return auth.response;
   const url = new URL(request.url);
   const hash = url.searchParams.get("hash") ?? "";
@@ -23,7 +23,7 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const auth = await withUser();
+  const auth = await withImporter();
   if (auth.response) return auth.response;
 
   const contentLength = Number(request.headers.get("content-length") ?? "0");

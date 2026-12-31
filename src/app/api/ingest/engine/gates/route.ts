@@ -1,4 +1,4 @@
-import { error, json, readJson, withUser } from "@/lib/http";
+import { error, json, readJson, withImporter } from "@/lib/http";
 import { loadIngestSourceContext } from "@/lib/ingest-catalog";
 import { reevaluateQuestions, summarize } from "@/lib/ingest/parse";
 import type { IngestQuestion } from "@/lib/ingest/types";
@@ -8,7 +8,7 @@ import type { BankDuplicateRow } from "@/lib/ingest-source-tag";
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
-  const auth = await withUser();
+  const auth = await withImporter();
   if (auth.response) return auth.response;
   const parsed = await readJson<{
     questions?: IngestQuestion[];

@@ -1,11 +1,11 @@
-import { error, withUser } from "@/lib/http";
+import { error, withImporter } from "@/lib/http";
 import { ensureCrop } from "@/lib/ingest/crop";
 import { readCachedParse } from "@/lib/ingest/cache";
 
 export const runtime = "nodejs";
 
 export async function GET(request: Request) {
-  const auth = await withUser();
+  const auth = await withImporter();
   if (auth.response) return auth.response;
   const url = new URL(request.url);
   const hash = url.searchParams.get("hash") ?? "";

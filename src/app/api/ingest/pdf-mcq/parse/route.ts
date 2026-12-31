@@ -1,4 +1,4 @@
-import { error, json, withUser } from "@/lib/http";
+import { error, json, withImporter } from "@/lib/http";
 import { headerTextFromExtracted, resolveCatalogNode } from "@/lib/ingest-catalog";
 import { findSubjectDuplicates, matchDuplicate } from "@/lib/pdf-mcq-duplicates";
 import { extractPdfMcqText } from "@/lib/pdf-mcq-extract";
@@ -7,7 +7,7 @@ import { applyAnswerKey, parseAnswerKeyText, parseMcqLines, validatePdfUpload } 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
-  const auth = await withUser();
+  const auth = await withImporter();
   if (auth.response) return auth.response;
 
   const contentLength = Number(request.headers.get("content-length") ?? "0");

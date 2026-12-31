@@ -1,16 +1,15 @@
 import { db } from "@/db";
-import { error, json, readJson, withUser } from "@/lib/http";
+import { error, json, readJson, withImporter } from "@/lib/http";
 import { resolveCatalogNode } from "@/lib/ingest-catalog";
-import { canImportQuestions, createImportBatch, finishImportBatch } from "@/lib/import-batch";
+import { createImportBatch, finishImportBatch } from "@/lib/import-batch";
 import { prepareSubjectiveSave, writeSubjectiveRows, type SubjectiveSaveRow } from "@/lib/pdf-subjective-save";
 import type { SubjectiveQuestionType } from "@/lib/pdf-subjective";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
-  const auth = await withUser();
+  const auth = await withImporter();
   if (auth.response) return auth.response;
-  if (!canImportQuestions(auth.user.role)) return error("Only staff can import questions.", 403);
   const parsed = await readJson<{
     curriculumId?: string;
     gradeId?: string;

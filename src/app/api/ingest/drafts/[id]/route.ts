@@ -3,12 +3,12 @@ import { db } from "@/db";
 import { aiQuestionDrafts } from "@/db/schema";
 import { validateLatex } from "@/lib/ai-extractor";
 import { questionTypeId } from "@/lib/catalog-refs";
-import { error, json, readJson, withUser } from "@/lib/http";
+import { error, json, readJson, withImporter } from "@/lib/http";
 
 type Ctx = { params: Promise<{ id: string }> };
 
 export async function PATCH(request: Request, ctx: Ctx) {
-  const auth = await withUser();
+  const auth = await withImporter();
   if (auth.response) return auth.response;
   const { id } = await ctx.params;
   const parsed = await readJson(request);

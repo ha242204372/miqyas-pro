@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { BookOpen, FileStack, Timer } from "lucide-react";
 import { DashboardHero3D } from "@/components/DashboardHero3D";
 import { GlassCard3D } from "@/components/GlassCard3D";
+import { canImportQuestions } from "@/lib/import-roles";
 
 type Dashboard = {
   institute: { name: string; city: string; country: string; plan: string; expiresAt: string };
@@ -23,8 +24,13 @@ type Dashboard = {
 export default function DashboardPage() {
   const [data, setData] = useState<Dashboard | null>(null);
   const [error, setError] = useState("");
+  const [role, setRole] = useState<string | null>(null);
 
   useEffect(() => {
+    fetch("/api/auth/me")
+      .then((res) => res.json())
+      .then((json) => setRole(json.user?.role ?? null))
+      .catch(() => setRole(null));
     fetch("/api/dashboard")
       .then(async (r) => {
         const json = await r.json();
@@ -120,15 +126,17 @@ export default function DashboardPage() {
             <p className="mt-1 text-sm text-[var(--th-text-2)]">Search Pakistan and GCC items in EN / UR / AR.</p>
           </GlassCard3D>
         </Link>
-        <Link href="/import">
-          <GlassCard3D className="h-full p-5">
-            <span className="glass-icon-badge glass-icon-badge-navy mb-3">
-              <FileStack size={18} />
-            </span>
-            <h2 className="text-lg font-semibold text-[var(--th-text)]">Import from PDF or image</h2>
-            <p className="mt-1 text-sm text-[var(--th-text-2)]">Read papers, check every question, and save only what you approve.</p>
-          </GlassCard3D>
-        </Link>
+        {role && canImportQuestions(role) ? (
+          <Link href="/import">
+            <GlassCard3D className="h-full p-5">
+              <span className="glass-icon-badge glass-icon-badge-navy mb-3">
+                <FileStack size={18} />
+              </span>
+              <h2 className="text-lg font-semibold text-[var(--th-text)]">Import from PDF or image</h2>
+              <p className="mt-1 text-sm text-[var(--th-text-2)]">Read papers, check every question, and save only what you approve.</p>
+            </GlassCard3D>
+          </Link>
+        ) : null}
       </div>
     </div>
   );

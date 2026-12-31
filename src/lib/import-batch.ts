@@ -16,9 +16,7 @@ import {
 
 export type ImportKind = "mcq" | "short" | "long";
 
-export function canImportQuestions(role: string) {
-  return role === "admin" || role === "sub_admin" || role === "teacher";
-}
+export { canImportQuestions, IMPORT_ROLES } from "@/lib/import-roles";
 
 export class ImportBatchError extends Error {
   status: number;

@@ -18,9 +18,10 @@ import {
   FolderOpen,
   X,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BrandMark } from "@/components/BrandMark";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
+import { canImportQuestions } from "@/lib/import-roles";
 
 const NAV = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -54,6 +55,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [role, setRole] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch("/api/auth/me")
+      .then((res) => res.json())
+      .then((data) => setRole(data.user?.role ?? null))
+      .catch(() => setRole(null));
+  }, []);
+
+  const items = NAV.filter((item) => item.href !== "/import" || (role !== null && canImportQuestions(role)));
 
   async function logout() {
     await fetch("/api/auth/logout", { method: "POST" });
@@ -62,7 +73,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const nav = (
     <nav className="flex flex-col gap-1 p-3">
-      {NAV.map((item) => {
+      {items.map((item) => {
         const active = isActive(pathname, item.href);
         const Icon = item.icon;
         return (
@@ -98,7 +109,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <BrandMark href="/" compact />
           </div>
           <nav className="hidden min-w-0 flex-1 items-center justify-center gap-1 2xl:flex">
-            {PRIMARY.map((item) => {
+            {items.slice(0, 6).map((item) => {
               const active = isActive(pathname, item.href);
               return (
                 <Link
