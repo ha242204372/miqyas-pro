@@ -16,6 +16,7 @@ from pathlib import Path
 import pymupdf
 
 LETTERS = "ABCD"
+OPTION_SET = set(LETTERS)
 SUPER = str.maketrans("0123456789+-=()", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾")
 SUB = str.maketrans("0123456789+-=()", "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎")
 HEADER_RE = re.compile(r"ADNAN\s+SHEERAZ", re.I)
@@ -126,11 +127,57 @@ def question_anchors(spans: list[dict], page_height: float) -> list[dict]:
     return [found[key] for key in sorted(found)]
 
 
+ENGLISH_RIGHT = 340.0
+
+
+def stem_line_ys(spans: list[dict], y0: float, y1: float) -> list[float]:
+    """Stem lines start at the left text margin. Option lines start inside a column."""
+    found = []
+    for span in spans:
+        if not (y0 <= span["y"] < y1):
+            continue
+        if span["x"] >= 33 or span["x"] < 20:
+            continue
+        if span["text"].strip() in OPTION_SET or is_bold_number(span):
+            continue
+        if "Nastaleeq" in span["font"] or "Jameel" in span["font"]:
+            continue
+        found.append(span["y"])
+    return found
+
+
+def option_band_top(spans: list[dict], letters: list[dict], y0: float, y1: float) -> float:
+    """Top of the option row, including wrapped option lines above the A marker."""
+    if len(letters) != 4:
+        return y0 + 16
+    letter_y = min(span["y"] for span in letters)
+    stem_ys = stem_line_ys(spans, y0, y1)
+    tops = []
+    for span in spans:
+        text = span["text"].strip()
+        if not text or text in OPTION_SET or is_bold_number(span):
+            continue
+        if not (letter_y - 28 <= span["y"] <= letter_y + 3):
+            continue
+        if span["x"] < 33 or span["x"] > 590:
+            continue
+        if "Nastaleeq" in span["font"] or "Jameel" in span["font"]:
+            continue
+        if any(abs(span["y"] - stem_y) <= 4.6 for stem_y in stem_ys):
+            continue
+        if stem_ys and span["y"] < max(stem_ys) + 7:
+            continue
+        tops.append(span["y"])
+    if not tops:
+        return letter_y - 2
+    return min(tops) - 1.2
+
+
 def option_letters(spans: list[dict], y0: float, y1: float) -> list[dict]:
     letters = []
     for span in spans:
         text = span["text"].strip()
-        if text not in LETTERS:
+        if text not in OPTION_SET:
             continue
         if "Bold" not in span["font"] or span["size"] > 12:
             continue
@@ -668,7 +715,7 @@ def pair_urdu_from_content(runs: list[dict], start: dict, next_y: float | None) 
     letter_runs = [
         run
         for run in band_latin
-        if run["text"].strip() in LETTERS and run["x"] < 700 and run["y"] > start["y"] + 6
+        if run["text"].strip() in OPTION_SET and run["x"] < 700 and run["y"] > start["y"] + 6
     ]
     if len(letter_runs) < 4:
         return {"status": "unpaired", "stem": "", "options": ["", "", "", ""]}
@@ -678,7 +725,7 @@ def pair_urdu_from_content(runs: list[dict], start: dict, next_y: float | None) 
     stem_runs = [
         run
         for run in urdu_runs
-        if start["y"] - 8 <= run["y"] < option_top - 1 and run["x"] > 280
+        if start["y"] - 3.5 <= run["y"] < option_top - 1 and run["x"] > 280
     ]
     stem = sanitize_text(BIO.join_urdu_lines(stem_runs))
     stem = URDU_HEADER_RE.sub("", stem).strip()
@@ -761,6 +808,104 @@ def urdu_in_band(runs: list[dict], y0: float, y1: float, x0: float, x1: float) -
     return sanitize_text(BIO.join_urdu(chosen))
 
 
+def _math_token(text: str) -> bool:
+    token = text.strip()
+    if not token:
+        return False
+    return bool(re.fullmatch(r"[0-9A-Za-z+\-−×÷=().,/√°∠Δπθαβγ]+", token.replace(" ", "")))
+
+
+def _embedded_math(text: str) -> str:
+    parts = re.findall(r"[0-9A-Za-z]+(?:\.[0-9]+)?|[+\-−×÷=()√°∠Δ]", text)
+    return "".join(parts)
+
+
+def rebuild_urdu_math(spans: list[dict], y0: float, y1: float) -> str:
+    """Rebuild the Urdu-side math cluster in logical order from dict spans."""
+    chosen = []
+    for span in spans:
+        if not (y0 <= span["y"] < y1 and span["x"] > 340):
+            continue
+        if is_bold_number(span) or span["text"].strip() in OPTION_SET:
+            continue
+        math = span["text"].strip() if _math_token(span["text"]) else _embedded_math(span["text"])
+        if not math or not re.search(r"[0-9A-Za-z+\-−×=]", math):
+            continue
+        chosen.append({**span, "text": math})
+    if not chosen:
+        return ""
+    # Math inside an Urdu line stays left-to-right.
+    chosen.sort(key=lambda span: span["x"])
+    baseline = sorted(span["y"] for span in chosen if span["size"] >= 9)
+    base_y = baseline[len(baseline) // 2] if baseline else chosen[0]["y"]
+    tokens = []
+    for span in chosen:
+        text = span["text"].strip().replace("−", "-")
+        superscript = span["size"] <= 9.0 and span["y"] <= base_y - 0.6 and re.fullmatch(r"[0-9+\-]+", text)
+        if superscript and tokens:
+            tokens[-1] += text.translate(SUPER)
+            continue
+        tokens.append(text.replace("-", "−"))
+    forward = " ".join(token for token in tokens if token)
+    backward = " ".join(token for token in reversed(tokens) if token)
+    return sanitize_text(forward), sanitize_text(backward)
+
+
+def math_signature(text: str) -> str:
+    mapped = (text or "").translate(str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-"))
+    mapped = mapped.replace("−", "-").replace("–", "-")
+    return "".join(ch for ch in mapped if ch.isdigit() or ch in "-+×x/^")
+
+
+def choose_urdu_math(stem_en: str, rebuilt) -> str:
+    if not rebuilt:
+        return ""
+    if isinstance(rebuilt, str):
+        return rebuilt
+    forward, backward = rebuilt
+    target = math_signature(stem_en)
+    if target and math_signature(forward) == target:
+        return forward
+    if target and math_signature(backward) == target:
+        return backward
+    return forward
+
+
+def restore_urdu_math(stem: str, math: str) -> str:
+    """Put superscripts and minus signs back when the Urdu join flattened them."""
+    if not stem or not math:
+        return stem
+    digit_map = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
+    stem_digits = re.findall(r"\d", stem.translate(digit_map))
+    math_digits = re.findall(r"\d", math.translate(digit_map))
+    if not math_digits or stem_digits != math_digits:
+        # Still restore a missing minus or superscript when the digits match as a multiset.
+        if sorted(stem_digits) != sorted(math_digits):
+            return stem
+    # Replace a flattened digit run with the math cluster when the cluster carries signs or scripts.
+    if not re.search(r"[⁻−\-×^²³]", math) and not re.search(r"[a-zA-Z]", math):
+        return stem
+    # If the stem already contains the math cluster, keep it.
+    compact_stem = re.sub(r"\s+", "", stem)
+    compact_math = re.sub(r"\s+", "", math)
+    if compact_math and compact_math in compact_stem:
+        return stem
+    # Swap the flattened digit sequence for the rebuilt math, preserving surrounding Urdu.
+    # Replace the flattened math run inside the Urdu stem with the rebuilt cluster.
+    pattern = r"[^\u0600-\u06FF]*".join(re.escape(digit) for digit in math_digits)
+    if not pattern:
+        return stem
+    match = re.search(pattern, stem)
+    if not match:
+        return stem
+    start, end = match.span()
+    while start > 0 and stem[start - 1] in "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ.+-−×÷=()[] ":
+        start -= 1
+    while end < len(stem) and stem[end] in "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ.+-−×÷=()[]²³ ":
+        end += 1
+    return sanitize_text(stem[:start] + math + stem[end:])
+
+
 def extract_layout_pdf(pdf: Path) -> dict:
     doc = pymupdf.open(pdf)
     full_text = "\n".join(page.get_text() for page in doc)
@@ -819,25 +964,17 @@ def extract_layout_pdf(pdf: Path) -> dict:
             if all(letter in by_letter for letter in LETTERS):
                 rtl = by_letter["A"] > by_letter["D"]
         letter_y = min((span["y"] for span in letters), default=anchor["y"] + 16)
-        option_text_y = min(
-            (
-                span["y"]
-                for span in spans
-                if letter_y - 10 <= span["y"] <= letter_y + 8
-                and span["x"] > 28
-                and span["text"].strip() not in LETTERS
-                and not is_bold_number(span)
-            ),
-            default=letter_y,
-        )
-        stem_cut = min(letter_y, option_text_y) - 1
+        # The stem ends where the option row begins. Wrapped option text sits
+        # above the A marker, so the cut is the option row's y-band, not the letter baseline.
+        stem_cut = option_band_top(spans, letters, y0, y1)
         bounds = column_bounds(letters, rtl) if letters else column_bounds([], rtl)
 
         stem_spans = [
             span
             for span in spans
             if y0 <= span["y"] < stem_cut
-            and 20 < span["x"] < 560
+            and 20 < span["x"] < ENGLISH_RIGHT
+            and span["text"].strip() not in OPTION_SET
             and not is_bold_number(span)
         ]
         stem_en = join_latin_math(stem_spans)
@@ -869,18 +1006,24 @@ def extract_layout_pdf(pdf: Path) -> dict:
             urdu_pairing = paired["status"]
             stem_ur = paired["stem"]
             paired_options_ur = paired["options"]
+            if stem_ur:
+                math = choose_urdu_math(stem_en, rebuild_urdu_math(spans, anchor["y"] - 4, stem_cut))
+                stem_ur = restore_urdu_math(stem_ur, math)
 
         options_en = ["", "", "", ""]
         options_ur = paired_options_ur
-        option_bottom = min(y1, letter_y + 28)
+        option_bottom = y1
         for option_index, (x0, x1) in enumerate(bounds):
             option_spans = [
                 span
                 for span in spans
-                if stem_cut <= span["y"] <= option_bottom
+                if stem_cut <= span["y"] < option_bottom
                 and x0 <= span["x"] < x1
-                and span["text"].strip() not in LETTERS
+                and span["x"] < 600
+                and span["text"].strip() not in OPTION_SET
                 and not is_bold_number(span)
+                and "Nastaleeq" not in span["font"]
+                and "Jameel" not in span["font"]
             ]
             options_en[option_index] = join_latin_math(option_spans)
 
@@ -926,7 +1069,7 @@ def extract_layout_pdf(pdf: Path) -> dict:
             problems.append(f"q{anchor['n']}: Urdu options A–D were incomplete")
         if not stem_en and not any(options_ur) and any(not value for value in options_en):
             problems.append(f"q{anchor['n']}: options A–D were incomplete")
-        if answer not in LETTERS:
+        if answer not in OPTION_SET:
             problems.append(f"q{anchor['n']}: answer key was missing or ambiguous")
         questions.append(item)
 

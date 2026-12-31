@@ -44,7 +44,10 @@ export async function seedPtbClass9Catalog(db: Db) {
     const existingChapters = await db.select().from(chapters).where(eq(chapters.subjectId, subject.id));
     const orders = new Set(existingChapters.map((chapter) => chapter.sortOrder));
     for (let number = 1; number <= minimum; number += 1) {
-      if (orders.has(number)) continue;
+      const namedForNumber = existingChapters.some(
+        (chapter) => chapter.sortOrder === number && !/^chapter-\d+(?:-n)?$/.test(chapter.slug),
+      );
+      if (orders.has(number) || namedForNumber) continue;
       const title = neutralChapterTitle(number);
       const slugTaken = existingChapters.some((chapter) => chapter.slug === title.slug);
       await db.insert(chapters).values({

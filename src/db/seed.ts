@@ -512,9 +512,13 @@ async function upsertCatalog(db: ReturnType<typeof drizzle>) {
               nameAr: ch.nameAr,
               nameUr: ch.nameUr,
               sortOrder:
-                s.slug === "mathematics" && g.slug === "9"
-                  ? ({ matrices: 14, logarithms: 2, "algebraic-expressions": 15 }[ch.slug] ?? ci + 1)
-                  : ci,
+                c.slug === "ptb" && g.slug === "9" && s.slug === "physics"
+                  ? ({ kinematics: 2, dynamics: 3 }[ch.slug] ?? ci + 1)
+                  : c.slug === "ptb" && g.slug === "9" && s.slug === "mathematics"
+                    ? ({ matrices: 14, logarithms: 2, "algebraic-expressions": 15 }[ch.slug] ?? ci + 1)
+                    : c.slug === "ptb" && g.slug === "9"
+                      ? ci + 1
+                      : ci,
             });
           }
         }

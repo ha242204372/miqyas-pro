@@ -93,15 +93,19 @@ async function main() {
       const text = item.reasons.join(" ");
       const bucket = /Urdu text could not be paired|Urdu stem is not paired|Urdu options are not paired/.test(text)
         ? "UR unpaired"
-        : /independent check failed \(English/.test(text)
-          ? "EN not in region"
-          : /must be unique/.test(text)
-            ? "identical options"
-            : /incomplete|partly filled|empty/.test(text)
-              ? "incomplete"
-              : /superscript or fraction|inline expression/.test(text)
-                ? "lost math"
-                : "other";
+        : /stem contains option text|cut fragment|not the full text of its cell|option cell is empty/.test(text)
+          ? "option boundary"
+          : /dangling symbol|numerals or signs|not fully accounted|not in the question region/.test(text)
+            ? "strict check"
+            : /independent check failed \(English/.test(text)
+              ? "EN not in region"
+              : /must be unique/.test(text)
+                ? "identical options"
+                : /incomplete|partly filled|empty/.test(text)
+                  ? "incomplete"
+                  : /superscript or fraction|inline expression/.test(text)
+                    ? "lost math"
+                    : "other";
       reasonCounts.set(bucket, (reasonCounts.get(bucket) ?? 0) + 1);
     }
     const reasons = [...reasonCounts.entries()].map(([name, count]) => `${name} ${count}`).join(" | ");
