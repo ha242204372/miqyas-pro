@@ -5,9 +5,10 @@ import { useEffect, useMemo, useState } from "react";
 import { GlassCard3D } from "@/components/GlassCard3D";
 import { PaperActionsMenu } from "@/components/PaperActionsMenu";
 import { downloadResponseFile, readErrorMessage } from "@/lib/download-file";
+import { buildEsheetHref } from "@/lib/esheet-query";
 import type { PaperDTO } from "@/lib/types";
 
-type SavedPaper = PaperDTO & { mockExamId?: string | null };
+type SavedPaper = PaperDTO & { mockExamId?: string | null; counts?: { mcq: number; short: number; long: number } };
 
 export default function PapersPage() {
   const [papers, setPapers] = useState<SavedPaper[]>([]);
@@ -111,6 +112,19 @@ export default function PapersPage() {
                 <div className="flex flex-wrap items-center gap-2 text-sm">
                   <Link href={`/builder?paperId=${p.id}`} className="btn-ghost px-3 py-1.5">
                     Open
+                  </Link>
+                  <Link
+                    href={buildEsheetHref({
+                      mcq: p.counts?.mcq,
+                      short: p.counts?.short,
+                      long: p.counts?.long,
+                      subject: p.subjectName,
+                      klass: p.headerJson?.classLabel,
+                      title: p.title,
+                    })}
+                    className="btn-ghost px-3 py-1.5"
+                  >
+                    E-Sheet
                   </Link>
                   <button
                     type="button"

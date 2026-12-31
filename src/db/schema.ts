@@ -1,5 +1,6 @@
 import {
   boolean,
+  date,
   index,
   integer,
   jsonb,
@@ -413,7 +414,8 @@ export const mockAttempts = pgTable(
       .notNull()
       .references(() => mockExams.id, { onDelete: "cascade" }),
     studentName: text("student_name").notNull(),
-    studentEmail: text("student_email").notNull(),
+    studentEmail: text("student_email"),
+    studentRoll: text("student_roll"),
     startedAt: timestamp("started_at", { withTimezone: true }).defaultNow().notNull(),
     submittedAt: timestamp("submitted_at", { withTimezone: true }),
     score: integer("score"),
@@ -702,5 +704,22 @@ export const syllabusSchemes = pgTable(
   (t) => [
     uniqueIndex("syllabus_schemes_institute_slug_uidx").on(t.instituteId, t.slug),
     index("syllabus_schemes_institute_idx").on(t.instituteId),
+  ],
+);
+
+export const freePaperUsage = pgTable(
+  "free_paper_usage",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    anonId: text("anon_id").notNull(),
+    ipHash: text("ip_hash").notNull(),
+    usageDay: date("usage_day").notNull(),
+    paperKey: text("paper_key").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("free_paper_usage_anon_day_paper_uidx").on(t.anonId, t.usageDay, t.paperKey),
+    index("free_paper_usage_anon_day_idx").on(t.anonId, t.usageDay),
+    index("free_paper_usage_ip_day_idx").on(t.ipHash, t.usageDay),
   ],
 );

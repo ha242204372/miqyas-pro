@@ -12,6 +12,8 @@ export async function renderPaperPdfBytes(input: {
   origin: string;
   instituteName: string;
   instituteAddress?: string | null;
+  logoData?: string | null;
+  freeWatermark?: boolean;
   preferFallback?: boolean;
 }) {
   const paper: PaperDTO = {
@@ -47,6 +49,8 @@ export async function renderPaperPdfBytes(input: {
       setLabel: input.setLabel,
       instituteName: input.instituteName,
       instituteAddress: input.instituteAddress,
+      logoData: input.logoData || input.paper.headerJson?.logoData,
+      freeWatermark: input.freeWatermark,
     });
   }
 

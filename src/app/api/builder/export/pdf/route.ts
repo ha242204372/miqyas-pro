@@ -1,6 +1,8 @@
 import { assembleBuilderPaper, parseSetLabel, type BuilderExportBody } from "@/lib/assemble-builder-paper";
 import { getBranding } from "@/lib/branding";
-import { error, readJson, withUser } from "@/lib/http";
+import { guardBuilderExport } from "@/lib/builder-export-guard";
+import { getSessionUser } from "@/lib/auth";
+import { error, readJson } from "@/lib/http";
 import { stampMiqyasPaperPdf } from "@/lib/miqyas-pdf-payload";
 import { findPdfBrowser, renderUrlToPdf } from "@/lib/paper-pdf";
 import { renderPaperPdfFallback } from "@/lib/paper-pdf-fallback";
@@ -12,8 +14,6 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 export async function POST(request: Request) {
-  const auth = await withUser();
-  if (auth.response) return auth.response;
   const parsed = await readJson<BuilderExportBody>(request);
   if (parsed.response) return parsed.response;
   const body = parsed.data;
@@ -22,14 +22,17 @@ export async function POST(request: Request) {
 
   const url = new URL(request.url);
   const mode = url.searchParams.get("mode") === "key" ? "key" : "paper";
+  const guarded = await guardBuilderExport(assembled.paper, mode);
+  if (!guarded.ok) return error(guarded.error, guarded.status);
   const setLabel: PaperSetLabel = parseSetLabel(url.searchParams.get("set"));
   const omrParam = url.searchParams.get("omr");
   const paper: PaperDTO = {
-    ...assembled.paper,
+    ...guarded.paper,
     showOmrSheet: mode === "paper" && (omrParam === null ? Boolean(body.showOmrSheet) : omrParam === "1"),
   };
 
-  const branding = await getBranding(auth.user.instituteId);
+  const user = await getSessionUser();
+  const branding = await getBranding(user?.instituteId);
   const token = storePaperPreview(paper);
   const printUrl = new URL(`/papers/preview/${token}/print`, url.origin);
   printUrl.searchParams.set("mode", mode);
@@ -53,6 +56,8 @@ export async function POST(request: Request) {
         setLabel,
         instituteName: branding.nameEn || paper.headerJson?.institute || "Miqyas Demo Academy",
         instituteAddress: branding.address,
+        logoData: branding.logoData,
+        freeWatermark: guarded.watermark,
       });
     }
   } finally {

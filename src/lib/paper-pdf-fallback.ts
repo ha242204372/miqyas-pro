@@ -1,10 +1,12 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import fontkit from "@pdf-lib/fontkit";
-import { PDFDocument, rgb, type PDFFont } from "pdf-lib";
+import { degrees, PDFDocument, rgb, type PDFFont } from "pdf-lib";
 import { chapterHeaderLabel, chaptersFromQuestions } from "./paper-chapters";
 import { formatPaperDuration, paperDurationMinutes } from "./paper-duration";
+import { validateLogoDataUrl } from "./logo-data";
 import { buildPaperSet, type PaperSetLabel } from "./paper-sets";
+import { FREE_WATERMARK_TEXT } from "./plans";
 import type { PaperDTO, QuestionDTO } from "./types";
 import { hasArabicScript, shapeUrdu } from "./urdu-pdf";
 
@@ -76,15 +78,54 @@ async function loadFonts(pdf: PDFDocument) {
   return { latin, urdu };
 }
 
+async function embedLogo(pdf: PDFDocument, logoData: string | null | undefined) {
+  const parsed = validateLogoDataUrl(logoData);
+  if (!parsed.ok || !parsed.bytes || !parsed.mime) return null;
+  try {
+    if (parsed.mime === "png") return await pdf.embedPng(parsed.bytes);
+    if (parsed.mime === "jpeg") return await pdf.embedJpg(parsed.bytes);
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function drawFreeWatermark(page: ReturnType<PDFDocument["addPage"]>, font: PDFFont) {
+  const label = FREE_WATERMARK_TEXT;
+  const size = 22;
+  const width = font.widthOfTextAtSize(label, size);
+  page.drawText(label, {
+    x: (PAGE.width - width) / 2,
+    y: PAGE.height / 2,
+    size,
+    font,
+    color: rgb(0.78, 0.8, 0.84),
+    rotate: degrees(28),
+    opacity: 0.35,
+  });
+  const footer = label;
+  const footerSize = 8;
+  page.drawText(footer, {
+    x: (PAGE.width - font.widthOfTextAtSize(footer, footerSize)) / 2,
+    y: 16,
+    size: footerSize,
+    font,
+    color: rgb(0.62, 0.65, 0.7),
+  });
+}
+
 export async function renderPaperPdfFallback(input: {
   paper: PaperDTO;
   mode: "paper" | "key";
   setLabel: PaperSetLabel;
   instituteName: string;
   instituteAddress?: string | null;
+  logoData?: string | null;
+  freeWatermark?: boolean;
 }) {
   const pdf = await PDFDocument.create();
   const fonts = await loadFonts(pdf);
+  const logo = await embedLogo(pdf, input.logoData || input.paper.headerJson?.logoData);
   const questions = buildPaperSet(input.paper.questions ?? [], input.setLabel, input.paper.id) as PreviewQuestion[];
   const duration = formatPaperDuration(paperDurationMinutes(input.paper.studioJson));
   const classLabel = input.paper.headerJson?.classLabel || "";
@@ -93,11 +134,13 @@ export async function renderPaperPdfFallback(input: {
 
   let page = pdf.addPage([PAGE.width, PAGE.height]);
   let y = PAGE.height - MARGIN;
+  if (input.freeWatermark) drawFreeWatermark(page, fonts.latin);
 
   const ensure = (needed: number) => {
     if (y - needed > MARGIN) return;
     page = pdf.addPage([PAGE.width, PAGE.height]);
     y = PAGE.height - MARGIN;
+    if (input.freeWatermark) drawFreeWatermark(page, fonts.latin);
   };
 
   const draw = (text: string, x: number, size: number, font: PDFFont, color = rgb(0.06, 0.09, 0.16)) => {
@@ -122,7 +165,10 @@ export async function renderPaperPdfFallback(input: {
   };
 
   // Header
-  draw(input.instituteName.toUpperCase(), MARGIN, 14, fonts.latin);
+  if (logo) {
+    page.drawImage(logo, { x: MARGIN, y: y - 36, width: 36, height: 36 });
+  }
+  draw(input.instituteName.toUpperCase(), logo ? MARGIN + 44 : MARGIN, 14, fonts.latin);
   y -= 18;
   draw(input.instituteAddress || input.paper.title, MARGIN, 9, fonts.latin, rgb(0.28, 0.33, 0.4));
   const marks = `MARKS  ${input.paper.totalMarks}`;
@@ -210,6 +256,7 @@ export async function renderPaperPdfFallback(input: {
       const mcqs = questions.filter((q) => q.questionType === "mcq");
       page = pdf.addPage([PAGE.width, PAGE.height]);
       y = PAGE.height - MARGIN;
+      if (input.freeWatermark) drawFreeWatermark(page, fonts.latin);
       draw("OMR BUBBLE SHEET", MARGIN, 14, fonts.latin);
       y -= 22;
       draw("Shade one bubble for each MCQ.", MARGIN, 9, fonts.latin);

@@ -23,7 +23,9 @@ export async function renderPaperBundle(input: {
   origin: string;
   instituteName: string;
   instituteAddress?: string | null;
+  logoData?: string | null;
   includeOmr?: boolean;
+  freeWatermark?: boolean;
 }) {
   const includeOmr =
     (input.includeOmr ?? input.paper.showOmrSheet) &&
@@ -57,6 +59,8 @@ export async function renderPaperBundle(input: {
       origin: input.origin,
       instituteName: input.instituteName,
       instituteAddress: input.instituteAddress,
+      logoData: input.logoData || input.paper.headerJson?.logoData,
+      freeWatermark: input.freeWatermark,
       preferFallback: true,
     });
     const keyBytes = await renderPaperPdfBytes({
@@ -66,6 +70,8 @@ export async function renderPaperBundle(input: {
       origin: input.origin,
       instituteName: input.instituteName,
       instituteAddress: input.instituteAddress,
+      logoData: input.logoData || input.paper.headerJson?.logoData,
+      freeWatermark: input.freeWatermark,
       preferFallback: true,
     });
     const paperName = `Set-${setLabel}-Question-Paper.pdf`;

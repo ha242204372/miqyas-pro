@@ -3,9 +3,9 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 import { BidiMath, dirFor, fontFor, optionLabels } from "@/components/BidiMath";
-import { isValidEmail } from "@/lib/email";
 import { GlassCard3D } from "@/components/GlassCard3D";
 import { WhatsAppShareButton } from "@/components/WhatsAppShareButton";
+import { mockSharePath, prefillAccessCode } from "@/lib/mock-entry";
 import type { QuestionDTO } from "@/lib/types";
 
 type Exam = {
@@ -14,7 +14,7 @@ type Exam = {
   language: "en" | "ar" | "ur";
   durationMinutes: number;
   totalMarks: number;
-  accessCode: string;
+  questionCount?: number;
 };
 
 type Result = {
@@ -49,8 +49,9 @@ export default function MockRunnerPage() {
   const params = useParams<{ id: string }>();
   const [exam, setExam] = useState<Exam | null>(null);
   const [questions, setQuestions] = useState<QuestionDTO[]>([]);
-  const [name, setName] = useState("Demo Student");
-  const [email, setEmail] = useState("student@example.com");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [roll, setRoll] = useState("");
   const [code, setCode] = useState("");
   const [attemptId, setAttemptId] = useState<string | null>(null);
   const [index, setIndex] = useState(0);
@@ -68,8 +69,8 @@ export default function MockRunnerPage() {
         const data = await r.json();
         if (!r.ok) throw new Error(data.error ?? "Exam not found");
         setExam(data.exam);
-        setQuestions(data.questions ?? []);
-        setCode(data.exam.accessCode);
+        setQuestions([]);
+        setCode(prefillAccessCode(window.location.search));
         setRemaining(data.exam.durationMinutes * 60);
       })
       .catch((e) => setError(e.message));
@@ -112,24 +113,25 @@ export default function MockRunnerPage() {
 
   async function start(e: FormEvent) {
     e.preventDefault();
-    if (!name.trim() || !email.trim()) {
-      setError("Name and email are required");
+    if (!name.trim()) {
+      setError("Full name is required");
       return;
     }
-    if (!isValidEmail(email)) {
-      setError("Enter a valid email address");
+    if (!code.trim()) {
+      setError("Access code is required");
       return;
     }
     const res = await fetch(`/api/mock/${params.id}/start`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ studentName: name, studentEmail: email, accessCode: code }),
+      body: JSON.stringify({ studentName: name, studentEmail: email, studentRoll: roll, accessCode: code }),
     });
     const data = await res.json();
     if (!res.ok) {
       setError(data.error ?? "Could not start");
       return;
     }
+    setQuestions(data.questions ?? []);
     setAttemptId(data.attempt.id);
     setStartedAt(Date.now());
     setError("");
@@ -281,27 +283,31 @@ export default function MockRunnerPage() {
         <form onSubmit={start} className="glass-panel w-full max-w-md space-y-3 p-6">
           <h1 className="text-xl font-bold text-[var(--th-text)]">{exam.title}</h1>
           <p className="text-sm text-[var(--th-text-2)]">
-            {exam.durationMinutes} minutes · {questions.length} questions · {exam.totalMarks} marks
+            {exam.durationMinutes} minutes · {exam.questionCount ?? questions.length} questions · {exam.totalMarks} marks
           </p>
           <label className="block text-sm text-[var(--th-text)]">
-            Student name
+            Access code
+            <input className="mt-1 w-full rounded-xl px-3 py-2" value={code} onChange={(e) => setCode(e.target.value)} autoComplete="off" />
+          </label>
+          <label className="block text-sm text-[var(--th-text)]">
+            Full name
             <input className="mt-1 w-full rounded-xl px-3 py-2" value={name} onChange={(e) => setName(e.target.value)} />
           </label>
           <label className="block text-sm text-[var(--th-text)]">
-            Email
-            <input className="mt-1 w-full rounded-xl px-3 py-2" value={email} onChange={(e) => setEmail(e.target.value)} />
+            Roll number <span className="text-[var(--th-text-2)]">(optional)</span>
+            <input className="mt-1 w-full rounded-xl px-3 py-2" value={roll} onChange={(e) => setRoll(e.target.value)} />
           </label>
           <label className="block text-sm text-[var(--th-text)]">
-            Access code
-            <input className="mt-1 w-full rounded-xl px-3 py-2" value={code} onChange={(e) => setCode(e.target.value)} />
+            Email <span className="text-[var(--th-text-2)]">(optional)</span>
+            <input className="mt-1 w-full rounded-xl px-3 py-2" value={email} onChange={(e) => setEmail(e.target.value)} />
           </label>
           {error ? <p className="text-sm text-[var(--th-danger)]">{error}</p> : null}
           <WhatsAppShareButton
             share={{
               title: exam.title,
               marks: exam.totalMarks,
-              url: `/mock/${exam.id}`,
-              mockUrl: `/mock/${exam.id}`,
+              url: mockSharePath(exam.id, code),
+              mockUrl: mockSharePath(exam.id, code),
             }}
           />
           <button className="btn-primary w-full py-2.5">Begin timed exam</button>

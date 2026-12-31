@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { GlassCard3D } from "@/components/GlassCard3D";
 import { WhatsAppShareButton } from "@/components/WhatsAppShareButton";
+import { mockSharePath } from "@/lib/mock-entry";
 
 type Exam = {
   id: string;
@@ -17,14 +18,35 @@ type Exam = {
   region: string;
 };
 
+type Attempt = {
+  id: string;
+  studentName: string;
+  studentEmail: string | null;
+  studentRoll: string | null;
+  submittedAt: string | null;
+  score: number | null;
+  totalMarks: number | null;
+  percentage: string | null;
+};
+
 export default function MockListPage() {
   const [exams, setExams] = useState<Exam[]>([]);
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [attempts, setAttempts] = useState<Record<string, Attempt[]>>({});
 
   useEffect(() => {
     fetch("/api/mock")
       .then((r) => r.json())
       .then((d) => setExams(d.exams ?? []));
   }, []);
+
+  async function loadAttempts(examId: string) {
+    setOpenId((current) => (current === examId ? null : examId));
+    if (attempts[examId]) return;
+    const res = await fetch(`/api/mock/${examId}/attempts`);
+    const data = await res.json();
+    setAttempts((prev) => ({ ...prev, [examId]: data.attempts ?? [] }));
+  }
 
   return (
     <div className="space-y-5">
@@ -59,19 +81,41 @@ export default function MockListPage() {
               </div>
             </dl>
             <div className="mt-4 flex flex-wrap gap-2">
-              <Link href={`/mock/${exam.id}`} className="btn-primary px-4 py-2 text-sm">
+              <Link href={mockSharePath(exam.id, exam.accessCode)} className="btn-primary px-4 py-2 text-sm">
                 Start exam
               </Link>
+              <button type="button" className="btn-ghost px-4 py-2 text-sm" onClick={() => loadAttempts(exam.id)}>
+                {openId === exam.id ? "Hide attempts" : "Attempts & scores"}
+              </button>
               <WhatsAppShareButton
                 share={{
                   title: exam.title,
                   subject: exam.curriculumName,
                   marks: exam.totalMarks,
-                  url: `/mock/${exam.id}`,
-                  mockUrl: `/mock/${exam.id}`,
+                  url: mockSharePath(exam.id, exam.accessCode),
+                  mockUrl: mockSharePath(exam.id, exam.accessCode),
                 }}
               />
             </div>
+            {openId === exam.id ? (
+              <div className="mt-4 space-y-2 text-sm">
+                {(attempts[exam.id] ?? []).length ? (
+                  (attempts[exam.id] ?? []).map((attempt) => (
+                    <div key={attempt.id} className="rounded-xl border border-[var(--th-border)] px-3 py-2">
+                      <p className="font-medium text-[var(--th-text)]">{attempt.studentName}</p>
+                      <p className="text-[var(--th-text-2)]">
+                        {attempt.studentRoll ? `Roll ${attempt.studentRoll} · ` : ""}
+                        {attempt.submittedAt
+                          ? `${attempt.score ?? "—"}/${attempt.totalMarks ?? "—"} · ${attempt.percentage ?? "—"}%`
+                          : "In progress"}
+                      </p>
+                    </div>
+                  ))
+                ) : (
+                  <p className="text-[var(--th-text-2)]">No attempts yet.</p>
+                )}
+              </div>
+            ) : null}
           </GlassCard3D>
         ))}
       </div>

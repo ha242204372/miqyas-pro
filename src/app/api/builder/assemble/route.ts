@@ -1,6 +1,8 @@
 import { MCQ_MAX, mcqCountInRange } from "@/lib/builder-limits";
-import { error, json, readJson, withUser } from "@/lib/http";
+import { getSessionUser } from "@/lib/auth";
+import { error, json, readJson } from "@/lib/http";
 import { countQuestions, queryQuestions } from "@/lib/questions";
+import { stripQuestionAnswers } from "@/lib/strip-answers";
 import type { QuestionDTO } from "@/lib/types";
 const PAPER_MAX = { short: 24, long: 10 } as const;
 
@@ -47,8 +49,7 @@ function pickAcrossChapters(
 }
 
 export async function POST(request: Request) {
-  const auth = await withUser();
-  if (auth.response) return auth.response;
+  const user = await getSessionUser();
   const parsed = await readJson<{
     subjectId?: string;
     chapterIds?: string[];
@@ -127,8 +128,9 @@ export async function POST(request: Request) {
   const clamped =
     requested.mcq !== counts.mcq || requested.short !== counts.short || requested.long !== counts.long;
 
+  const visible = user ? unique : unique.map((question) => stripQuestionAnswers(question));
   return json({
-    questions: unique,
+    questions: visible,
     questionIds: unique.map((q) => q.id),
     requested,
     counts,

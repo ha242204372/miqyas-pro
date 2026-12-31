@@ -1,5 +1,6 @@
 import { loadReadyPaper } from "@/lib/ready-papers";
 import { error, readJson } from "@/lib/http";
+import { validateLogoDataUrl } from "@/lib/logo-data";
 import { stampMiqyasPaperPdf } from "@/lib/miqyas-pdf-payload";
 import { findPdfBrowser, renderUrlToPdf } from "@/lib/paper-pdf";
 import { renderPaperPdfFallback } from "@/lib/paper-pdf-fallback";
@@ -27,6 +28,8 @@ async function renderReadyPdf(request: Request, input: {
 }) {
   const loaded = await loadReadyPaper(input.board, input.classSlug, input.subject, input.paperSlug, input.medium);
   if (!loaded) return error("Ready paper not found", 404);
+  const logo = validateLogoDataUrl(input.logoData);
+  if (!logo.ok) return error(logo.error);
   const setQuestions = buildPaperSet(loaded.paper.questions ?? [], input.setLabel, loaded.paper.id);
   const paper: PaperDTO = {
     ...loaded.paper,
@@ -38,7 +41,7 @@ async function renderReadyPdf(request: Request, input: {
       ...(loaded.paper.headerJson ?? {}),
       institute: input.institute || "Miqyas Demo Academy",
       address: input.address || "Lahore, Pakistan",
-      ...(input.logoData ? { logoData: input.logoData } : {}),
+      ...(logo.dataUrl ? { logoData: logo.dataUrl } : {}),
     },
   };
 
@@ -66,6 +69,7 @@ async function renderReadyPdf(request: Request, input: {
         setLabel: input.setLabel,
         instituteName: input.institute || "Miqyas Demo Academy",
         instituteAddress: input.address || "Lahore, Pakistan",
+        logoData: logo.dataUrl,
       });
     }
   } finally {
