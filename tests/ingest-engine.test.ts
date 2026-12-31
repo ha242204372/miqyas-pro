@@ -1,0 +1,120 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { bidiOrderDiffers, repairUrduBidi } from "../src/lib/ingest/bidi-repair";
+import { confidenceFromReasons, isReadyScore } from "../src/lib/ingest/confidence";
+import { runRowGates } from "../src/lib/ingest/gates";
+import { evaluateQuestion } from "../src/lib/ingest/parse";
+import { listProfiles, profileForSubject } from "../src/lib/ingest/profiles";
+
+describe("ingest engine profiles", () => {
+  it("registers the reviewed subject extractors", () => {
+    const ids = listProfiles().map((item) => item.id);
+    for (const id of [
+      "biology-table",
+      "maths",
+      "physics",
+      "chemistry",
+      "chemistry-tech-urdu",
+      "general-science",
+      "english-split-number",
+      "urdu-only-rtl",
+    ]) {
+      assert.ok(ids.includes(id as (typeof ids)[number]), id);
+    }
+    assert.equal(profileForSubject("mathematics"), "maths");
+    assert.equal(profileForSubject("biology"), "biology-table");
+  });
+});
+
+describe("ingest row gates", () => {
+  const glyphs = { superscript: false, subscript: false, times: false, sqrt: false, logBase: false };
+
+  it("marks a complete unique row ready", () => {
+    const reasons = runRowGates({
+      stemEn: "Which branch studies classification?",
+      stemUr: "کون سی شاخ درجہ بندی کا مطالعہ کرتی ہے؟",
+      optionsEn: ["Taxonomy", "Physiology", "Anatomy", "Ecology"],
+      optionsUr: ["ٹیکسونومی", "فزیالوجی", "اناٹومی", "ایکالوجی"],
+      correctOptionIndex: 0,
+      glyphs,
+      extractorReasons: [],
+    });
+    assert.deepEqual(reasons, []);
+    assert.equal(isReadyScore(confidenceFromReasons(reasons), reasons), true);
+  });
+
+  it("names empty Urdu options and identical options", () => {
+    const empty = runRowGates({
+      stemEn: "Log(0) = ......",
+      stemUr: "Log(0) = ......",
+      optionsEn: ["Positive", "Negative", "Zero", "Undefined"],
+      optionsUr: ["مثبت", "منفی", "", "غیر واضح"],
+      correctOptionIndex: 3,
+      glyphs,
+      extractorReasons: [],
+    });
+    assert.ok(empty.includes("Urdu option C empty"));
+
+    const identical = runRowGates({
+      stemEn: "Choose",
+      stemUr: "",
+      optionsEn: ["Same", "Same", "Other", "Last"],
+      optionsUr: ["", "", "", ""],
+      correctOptionIndex: 0,
+      glyphs,
+      extractorReasons: [],
+    });
+    assert.ok(identical.includes("options identical"));
+  });
+
+  it("drops confidence below Ready when a gate fails", () => {
+    const score = confidenceFromReasons(["Urdu option C empty"]);
+    assert.ok(score < 95);
+  });
+});
+
+describe("shared Urdu bidi repair", () => {
+  it("restores a reversed log equation", () => {
+    const repaired = repairUrduBidi("اگر 0.3010 = log 2 ہوتو log 200 ہے:", "If log 2 = 0.3010, then log 200 is:");
+    assert.match(repaired, /log 2 = 0\.3010/);
+    assert.equal(bidiOrderDiffers("If log 2 = 0.3010, then log 200 is:", repaired), false);
+  });
+
+  it("restores a reversed scale", () => {
+    const repaired = repairUrduBidi(
+      "1 m 10 = cm پیمانے کے مطابق ڈرائنگ میں 1.3 cm کا خط ظاہر کرتا ہے:",
+      "Using a scale of 1 cm = 10 m, a line of 1.3 cm on the drawing represents:",
+    );
+    assert.match(repaired, /1 cm = 10 m/);
+  });
+
+  it("restores a reversed angle equality", () => {
+    const repaired = repairUrduBidi(
+      "ΔGHI میں 68∘ = m∠G اور 50∘ = m∠H ہے۔ تو m∠I ہے:",
+      "In ΔGHI, m∠G = 68° and m∠H = 50°. Then m∠I is:",
+    );
+    assert.match(repaired, /m∠G = 68°/);
+    assert.match(repaired, /m∠H = 50°/);
+  });
+});
+
+describe("evaluateQuestion buckets", () => {
+  it("never marks a parse as saved and scores a clean row Ready", () => {
+    const row = evaluateQuestion(
+      {
+        number: 1,
+        stemEn: "Which branch studies classification?",
+        stemUr: "کون سی شاخ درجہ بندی کا مطالعہ کرتی ہے؟",
+        optionsEn: ["Taxonomy", "Physiology", "Anatomy", "Ecology"],
+        optionsUr: ["ٹیکسونومی", "فزیالوجی", "اناٹومی", "ایکالوجی"],
+        answer: "A",
+        page: 1,
+        valid: true,
+        reasons: [],
+      },
+      0,
+    );
+    assert.equal(row.bucket, "ready");
+    assert.equal(row.confidence, 100);
+  });
+});
