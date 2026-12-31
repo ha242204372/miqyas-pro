@@ -58,12 +58,14 @@
   background: none;
   border-bottom: 3px solid transparent;
   margin-bottom: -1px;
+  white-space: nowrap;
 }
 .mq-import .tabs button[aria-selected="true"] { color: var(--navy); border-bottom-color: var(--navy); }
 .mq-import .stepper-wrap {
   position: relative;
-  margin: 0 auto 32px;
+  margin: 0 auto 40px;
   max-width: 760px;
+  padding-bottom: 8px;
 }
 .mq-import .stepper {
   display: grid;
@@ -82,6 +84,7 @@
   right: 16.666%;
   list-style: none;
   pointer-events: none; /* decorative progress track must not catch clicks */
+  z-index: 0;
 }
 .mq-import .stepfill {
   height: 100%;
@@ -93,15 +96,20 @@
 }
 .mq-import .stepbtn {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  gap: 10px;
   width: 100%;
-  height: 64px;
+  min-height: 64px;
+  padding: 0 0 4px;
   font-weight: 600;
   color: var(--muted);
   border: 0;
   background: none;
   border-radius: 8px;
+  position: relative;
+  z-index: 1;
 }
 .mq-import .stepnum {
   width: 36px;
@@ -114,7 +122,7 @@
   font-weight: 700;
   position: relative;
 }
-.mq-import .steptext { position: absolute; top: 44px; white-space: nowrap; font-size: 13px; }
+.mq-import .steptext { position: static; white-space: nowrap; font-size: 13px; line-height: 1.2; }
 .mq-import .stepper li { position: relative; min-width: 0; }
 .mq-import .stepbtn.active { color: var(--ink); }
 .mq-import .active .stepnum { background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: 0 0 0 5px #e5ebf6; }
@@ -257,7 +265,7 @@
 .mq-import .lineback { height: 5px; background: rgba(255, 255, 255, 0.35); margin: 12px 18px; border-radius: 3px; }
 .mq-import .floatlabel {
   position: absolute;
-  z-index: 4;
+  z-index: 8;
   right: calc(50% - 177px);
   bottom: 33px;
   background: #fff;
@@ -272,15 +280,20 @@
   pointer-events: none;
 }
 .mq-import .floatlabel .tick { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; background: var(--soft); color: var(--deep); }
-.mq-import .drop.compact { min-height: 0; padding: 20px 28px; grid-template-columns: minmax(0, 1fr) 240px; border-radius: 16px; }
+.mq-import .drop.compact { min-height: 0; padding: 20px 28px; grid-template-columns: minmax(0, 1fr) 280px; border-radius: 16px; overflow: visible; }
 .mq-import .compact .uploadicon,
 .mq-import .compact .privacy,
 .mq-import .compact .shadowfloor,
-.mq-import .compact .floatlabel,
 .mq-import .compact .pedestal { display: none; }
 .mq-import .compact h3 { font-size: 20px; }
-.mq-import .compact .scene { height: 150px; }
-.mq-import .compact .scene .tilt { top: -75px; bottom: auto; height: 300px; transform: scale(0.53); transform-origin: center center; }
+.mq-import .compact .scene { height: 176px; overflow: visible; }
+.mq-import .compact .scene .tilt { top: -62px; bottom: auto; height: 300px; transform: scale(0.5); transform-origin: center center; }
+.mq-import .compact .floatlabel {
+  display: flex;
+  right: 4px;
+  bottom: 8px;
+  z-index: 8;
+}
 .mq-import .filesec { margin-top: 28px; }
 .mq-import .surface { background: #fff; border: 1px solid var(--line); border-radius: 14px; }
 .mq-import .filerow {
@@ -485,6 +498,11 @@
 .mq-import .draftnote { display: flex; gap: 12px; padding: 16px 24px; background: var(--th-bg); border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
 .mq-import .saverow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: center; }
 .mq-import .paste { padding: 20px; }
+.mq-import .paste label { display: block; font-weight: 650; margin-bottom: 10px; }
+.mq-import .paste textarea { width: 100%; min-height: 220px; resize: vertical; border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: #fff; }
+.mq-import .imagetext { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+.mq-import .imagepane { min-height: 260px; padding: 16px; display: grid; place-items: center; background: #f8fafc; }
+.mq-import .imagepane img { width: 100%; max-height: 420px; object-fit: contain; border-radius: 10px; }
 .mq-import .hidden { display: none !important; }
 .mq-import .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
@@ -492,13 +510,18 @@
   .mq-import .drop .tilt { /* tilt is limited to fine pointers on the upload drop zone */ }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 900px) {
   .mq-import .heading { display: block; }
-  .mq-import h1 { font-size: 27px; }
+  .mq-import .tabs { margin-top: 12px; }
   .mq-import .drop, .mq-import .drop.compact { display: flex; flex-direction: column; padding: 24px 16px; min-height: 0; }
-  .mq-import .scene { order: -1; height: 132px; }
-  .mq-import .scene > .tilt { transform: scale(0.48); transform-origin: center top; }
-  .mq-import .dropcopy { max-width: none; text-align: center; }
+  .mq-import .scene { display: none; }
+  .mq-import .dropcopy { max-width: none; }
+  .mq-import .imagetext { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 700px) {
+  .mq-import h1 { font-size: 27px; }
+  .mq-import .dropcopy { text-align: center; }
   .mq-import .uploadicon { display: none; }
   .mq-import .dropactions, .mq-import .privacy { justify-content: center; }
   .mq-import .filerow { grid-template-columns: 36px minmax(0, 1fr) 36px; padding: 16px; }
