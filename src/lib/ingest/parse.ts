@@ -175,6 +175,18 @@ export async function parseIngestPdf(input: ParsePdfInput): Promise<IngestParseR
       const questions = input.existing?.length
         ? reevaluateQuestions(cached.questions, input.existing, input.chapterId ?? "")
         : cached.questions;
+      if (input.renderCrops !== false && questions.some((row) => row.bbox && !row.cropUrl)) {
+        const dir = mkdtempSync(join(tmpdir(), "miqyas-ingest-crop-"));
+        const pdfPath = join(dir, "upload.pdf");
+        try {
+          writeFileSync(pdfPath, input.bytes);
+          writeCachedParse({ ...cached, questions }, input.bytes);
+          writeCropsForResult(hash, profile, pdfPath, questions);
+          writeCachedParse({ ...cached, questions }, input.bytes);
+        } finally {
+          rmSync(dir, { recursive: true, force: true });
+        }
+      }
       return { ...cached, cached: true, questions, summary: summarize(questions), saved: false };
     }
   }
