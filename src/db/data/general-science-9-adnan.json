@@ -1,0 +1,6980 @@
+{
+  "source": "Adnan Sheeraz Test System 9 (General Science)",
+  "subject": "General Science",
+  "grade": "9",
+  "curriculum": "ptb",
+  "total": 364,
+  "expected": 378,
+  "chapters": [
+    {
+      "chapter": 1,
+      "slug": "chapter-1",
+      "pdf": "General-Science/ch1.pdf",
+      "expected": 63,
+      "count": 57,
+      "questions": [
+        {
+          "number": 1,
+          "stemEn": "The name of famous book written by Al-Bairuni is:",
+          "stemUr": "البیرونی کی شہرۂ آفاق کتاب کا نام کیا ہے؟",
+          "optionsEn": [
+            "Kitab-ul-Manazir",
+            "Al-Havi",
+            "Al-Shafa",
+            "Tahreer-ul-Amakin"
+          ],
+          "optionsUr": [
+            "کتاب المناظر",
+            "الحاوی",
+            "المصوری",
+            "تحریر الاماکن"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 2,
+          "stemEn": "The branch of science related to mechanics, heat, light and sound is?",
+          "stemUr": "میکنیکس، حرارت، روشنی اور آواز کا تعلق کس سائنس سے ہے؟",
+          "optionsEn": [
+            "Geology",
+            "Astronomy",
+            "Chemistry",
+            "Physics"
+          ],
+          "optionsUr": [
+            "علم الارض",
+            "فلکیات",
+            "کیمسٹری",
+            "فزکس"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 3,
+          "stemEn": "Ibn-ul-Haitham is related to branch of science.",
+          "stemUr": "ابن الہیثم کا تعلق سائنس کی کس شاخ سے ہے؟",
+          "optionsEn": [
+            "Sound",
+            "Heat",
+            "Light",
+            "Chemistry"
+          ],
+          "optionsUr": [
+            "آواز",
+            "حرارت",
+            "روشنی",
+            "کیمیائی"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 4,
+          "stemEn": "Famous mathematicians have passed:",
+          "stemUr": "مشہور ریاضی دان گزرے ہیں:",
+          "optionsEn": [
+            "Aristotle and Galileo",
+            "Newton and Einstein",
+            "Alexander and Einstein",
+            "Ibn ul-Haitham and Faraday"
+          ],
+          "optionsUr": [
+            "ارسطو اور گلیلیو",
+            "نیوٹن اور آئن سٹائن",
+            "الیگزینڈر اور آئن سٹائن",
+            "ابن الہیثم اور فیراڈے"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 5,
+          "stemEn": "Al-Bairuni's books on mathematical topics are approximately:",
+          "stemUr": "ریاضی کے موضوعات پر البیرونی کی کتب کی تعداد تقریباً ہے:",
+          "optionsEn": [
+            "100",
+            "150",
+            "70",
+            "125"
+          ],
+          "optionsUr": [
+            "100",
+            "150",
+            "70",
+            "125"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 6,
+          "stemEn": "The author of 'Al-Qanoon-fil-Tib' is:",
+          "stemUr": "'القانون فی الطب' کا مصنف ہے:",
+          "optionsEn": [
+            "Jabir bin Hayyan",
+            "Al-Bairuni",
+            "Ibn ul-Haitham",
+            "Bu Ali Sena"
+          ],
+          "optionsUr": [
+            "جابر بن حیان",
+            "البیرونی",
+            "ابن الہیثم",
+            "بو علی سینا"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 7,
+          "stemEn": "The description of the Earth's internal structure and other terrestrial phenomena by the laws of physics is called:",
+          "stemUr": "زمین کی اندرونی سا اور دوسرے ز مظاہر کی فزکس کے قوانین کے تحت وضاحت کہلاتی ہے:ختمینی",
+          "optionsEn": [
+            "Astrophysics",
+            "Geophysics",
+            "Biochemistry",
+            "Biophysics"
+          ],
+          "optionsUr": [
+            "آسٹروفزکس",
+            "جیوفزکس",
+            "بائیوکیمسٹری",
+            "بائیوفزکس"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 8,
+          "stemEn": "When did Pakistan make a nuclear explosion?",
+          "stemUr": "پاکستان نے ایٹمی دھماکہ کب کیا؟",
+          "optionsEn": [
+            "12 April 1999",
+            "28 May 1999",
+            "28 May 1998",
+            "18 January 2000"
+          ],
+          "optionsUr": [
+            "12 اپریل 1999 ء",
+            "28 مئی 1999 ء",
+            "28 مئی 1998 ء",
+            "18 جنوری 2000 ء"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 9,
+          "stemEn": "Who Knew About Distillation:",
+          "stemUr": "کسری کشید کے بارے میں جانتا تھا:",
+          "optionsEn": [
+            "Ibn ul-Haitham",
+            "Al-Bairuni",
+            "Bu Ali Sena",
+            "Jabir bin Hayyan"
+          ],
+          "optionsUr": [
+            "ابن الہیثم",
+            "البیرونی",
+            "بوعلی سینا",
+            "جابر بن حیان"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 10,
+          "stemEn": "The number of research papers of Dr. Atta-ul-Rahman are:",
+          "stemUr": "ڈاکٹر عطاالرٰحمٰن کے ریسرچ پیپرز کی تعداد ہے:",
+          "optionsEn": [
+            "100",
+            "200",
+            "225",
+            "250"
+          ],
+          "optionsUr": [
+            "100",
+            "200",
+            "225",
+            "250"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 12,
+          "stemEn": "In which year Dr. Abdus Salam was awarded the Nobel Prize?",
+          "stemUr": "ڈاکٹر عبدالسلام کو کس سال نوبل انعام سے نوازا گیا؟",
+          "optionsEn": [
+            "In 1969",
+            "In 1979",
+            "In 1981",
+            "In 1983"
+          ],
+          "optionsUr": [
+            "1969 ء میں",
+            "1979 ء میں",
+            "1981 ء میں",
+            "1983 ء میں"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 13,
+          "stemEn": "Astrophysics is concerned with:",
+          "stemUr": "آسٹرو فزکس کا تعلق ہے:",
+          "optionsEn": [
+            "Heat",
+            "Sound",
+            "Electricity",
+            "Astronomical Phenomena"
+          ],
+          "optionsUr": [
+            "حرارت",
+            "آواز",
+            "الیکٹریسٹی",
+            "اجراممِ فلکی"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 14,
+          "stemEn": "Dr. Abdus Salam was an expert in:",
+          "stemUr": "ڈاکٹر عبدالسلام ماہر تھے:",
+          "optionsEn": [
+            "Geography",
+            "Physics",
+            "Chemistry",
+            "Biology"
+          ],
+          "optionsUr": [
+            "جغرافیہ",
+            "فزکس",
+            "کیمسٹری",
+            "بائیولوجی"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 15,
+          "stemEn": "In which era arsenic was discovered?",
+          "stemUr": "کس دور میں آرسینک دریافت ہوا؟",
+          "optionsEn": [
+            "600 to 1400 AD",
+            "700 to 1400 AD",
+            "800 to 1400 AD",
+            "1000 to 1500 AD"
+          ],
+          "optionsUr": [
+            "600 سے 1400 سن عیسوی",
+            "700 سے 1400 سن عیسوی",
+            "800 سے 1400 سن عیسوی",
+            "1000 سے 1500 سن عیسوی"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 16,
+          "stemEn": "Under Geography ...... different regions are graphed.",
+          "stemUr": "جیوگرافی کے تحت ۔۔۔۔۔ کے مختلف علاقوں کی گراف بندی کی جاتی ہے۔",
+          "optionsEn": [
+            "Earth",
+            "Agriculture",
+            "Sun",
+            "Medicine"
+          ],
+          "optionsUr": [
+            "زمین",
+            "زراعت",
+            "سورج",
+            "دوا"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 18,
+          "stemEn": "The place in Pakistan where Al-Bairuni found the radius of the earth:",
+          "stemUr": "پاکستان میں وہ مقام جہاں البیرونی نے زمین کا نصف قطر معلوم کیا:",
+          "optionsEn": [
+            "Karachi",
+            "Lahore",
+            "Jhelum",
+            "Riyadh"
+          ],
+          "optionsUr": [
+            "کراچی",
+            "لاہور",
+            "جہلم",
+            "ریاض"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 19,
+          "stemEn": "Kitab ul-Manazir is the first comprehensive book:",
+          "stemUr": "کتاب المناظر پہلی جامع کتاب ہے:",
+          "optionsEn": [
+            "Heat",
+            "Sound",
+            "Substance",
+            "Light"
+          ],
+          "optionsUr": [
+            "حرارت",
+            "آواز",
+            "مادہ",
+            "روشنی"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 21,
+          "stemEn": "The period of Islamic alchemy is:",
+          "stemUr": "اسلامی کیمیا گری کا دور ہے:",
+          "optionsEn": [
+            "600 to 1400 AD",
+            "400 to 1200 AD",
+            "800 to 1300 AD",
+            "1400 to 2000 AD"
+          ],
+          "optionsUr": [
+            "600 سے 1400 سن عیسوی",
+            "400 سے 1200 سب عیسوی",
+            "800 سے 1300 سن عیسوی",
+            "1400 سے 2000 سن عیسوی"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 22,
+          "stemEn": "A modern scientists is named:",
+          "stemUr": "دوررِ جدید کے سائنسدان کا نام ہے:",
+          "optionsEn": [
+            "Glacio",
+            "Isaac Newton",
+            "Einstein",
+            "All of these"
+          ],
+          "optionsUr": [
+            "گلیکیو",
+            "آئزک نیوٹن",
+            "آئن سٹائن",
+            "یہ تمام"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 23,
+          "stemEn": "The science of plants is called:",
+          "stemUr": "پودوں کے متعلق علم کو کہتے ہیں:",
+          "optionsEn": [
+            "Zoology",
+            "Botany",
+            "Agriculture",
+            "Geography"
+          ],
+          "optionsUr": [
+            "زوالوجی",
+            "باٹنی",
+            "زراعت",
+            "جیوگرافی"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 24,
+          "stemEn": "According to Al-Bairuni the radius of the earth is:",
+          "stemUr": "البیرونی کے مطابق زمین کا نصف قطر ہے:",
+          "optionsEn": [
+            "6353 km",
+            "5353 km",
+            "7353 km",
+            "6338 km"
+          ],
+          "optionsUr": [
+            "6353 کلومیٹر",
+            "5353 کلو میٹر",
+            "7353 کلو میٹر",
+            "6338 کلو میٹر"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 25,
+          "stemEn": "Jabir bin Hayyan was an expert in which subject:",
+          "stemUr": "جابر بن حیان کس مضمون کا ماہر تھا:",
+          "optionsEn": [
+            "Astronomy",
+            "Biology",
+            "Alchemy",
+            "Physics"
+          ],
+          "optionsUr": [
+            "فلکیات",
+            "بیالوجی",
+            "کیمیا",
+            "فزکس"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 26,
+          "stemEn": "The founder of alchemy is considered to be:",
+          "stemUr": "علم کیمیا کا بانی مانا جاتا ہے:",
+          "optionsEn": [
+            "Al-Bairuni",
+            "Ibn ul-Haitham",
+            "Jabir bin Hayyan",
+            "Al-Farabi"
+          ],
+          "optionsUr": [
+            "البیرونی",
+            "ابن الہیثم",
+            "جابر بن حیان",
+            "الفارابی"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 27,
+          "stemEn": "It is obligatory upon every Muslim man and woman to obtain ......:",
+          "stemUr": "ہرمسلمان مردو عورت پر حاصل کرنا فرض ہے۔",
+          "optionsEn": [
+            "Knowledge",
+            "The process",
+            "Wealth",
+            "World"
+          ],
+          "optionsUr": [
+            "علم",
+            "عمل",
+            "دولت",
+            "دنیا"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 28,
+          "stemEn": "The first Muslim experts on the laws of reflection and refraction were:",
+          "stemUr": "رفلیکشن اور ریفریکشن کے قوانین کے پہلے مسلمان ماہر ہیں:",
+          "optionsEn": [
+            "Jabir bin Hayyan",
+            "Ibn ul-Haitham",
+            "Al-Bairuni",
+            "Bu Ali Sena"
+          ],
+          "optionsUr": [
+            "جابر بن حیان",
+            "ابن الہیثم",
+            "البیرونی",
+            "بو علی سینا"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 29,
+          "stemEn": "The word 'Geo' means:",
+          "stemUr": "لفظ 'جیو' کا مطلب ہے:",
+          "optionsEn": [
+            "Star",
+            "Sky",
+            "Earth",
+            "Sun"
+          ],
+          "optionsUr": [
+            "ستارہ",
+            "آسمان",
+            "زمین",
+            "سورج"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 31,
+          "stemEn": "The scientist who proposed the theory that light travels faster than sound:",
+          "stemUr": "سائنسدان جس نے یہ نظریہ پیش کیا کہ روشنی آواز سے زیادہ تیز رفتار ہے:",
+          "optionsEn": [
+            "Ibn ul-Haitham",
+            "Al-Bairuni",
+            "Euclid",
+            "Aristotle"
+          ],
+          "optionsUr": [
+            "ابن الہیثم",
+            "البیرونی",
+            "اقلیدس",
+            "ارسطو"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 32,
+          "stemEn": "Who is the author of the book 'Al-Shifa'?",
+          "stemUr": "کتاب 'الشفاء' کس کی تصنیف ہے؟",
+          "optionsEn": [
+            "Jabir bin Hayyan",
+            "Al-Bairuni",
+            "Ibn ul-Haitham",
+            "Bu Ali Sena"
+          ],
+          "optionsUr": [
+            "جابر بن حیان",
+            "البیرونی",
+            "ابن الہیثم",
+            "بو علی سینا"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 33,
+          "stemEn": "The science of stars and planets is called:",
+          "stemUr": "ستاروں اور سیاروں کے متعلق علم کو کہتے ہیں:",
+          "optionsEn": [
+            "Geography",
+            "Astronomy",
+            "Zoology",
+            "Mathematics"
+          ],
+          "optionsUr": [
+            "جیوگرافی",
+            "علم فلکیات",
+            "زوالوجی",
+            "ریاضی"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 34,
+          "stemEn": "Who translated Alchemy into Latin?",
+          "stemUr": "الکیمیا کا ترجمہ لاطینی میں کس نے کیا؟",
+          "optionsEn": [
+            "Robert Brown",
+            "Robert Hooke",
+            "Robert of Chester",
+            "Robert Fleming"
+          ],
+          "optionsUr": [
+            "رابرٹ براؤن",
+            "رابرٹ ہک",
+            "رابرٹ آف چیسٹر",
+            "رابرٹ فلیمنگ"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 35,
+          "stemEn": "Greek philosophers began to take an interest in science:",
+          "stemUr": "یونانی فلاسفرز نے سائنس میں دلچسپی لینا شروع کی:",
+          "optionsEn": [
+            "200 BC",
+            "300 BC",
+            "400 BC",
+            "500 BC"
+          ],
+          "optionsUr": [
+            "200 قبل مسیح",
+            "300 قبل مسیح",
+            "400 قبل مسیح",
+            "500 قبل مسیح"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 36,
+          "stemEn": "The knowledge about matter and energy is called:",
+          "stemUr": "مادہ اور توانائی سے متعلق علم کو کہتے ہیں:",
+          "optionsEn": [
+            "Chemistry",
+            "Zoology",
+            "Botany",
+            "Physics"
+          ],
+          "optionsUr": [
+            "کیمسٹری",
+            "زوالوجی",
+            "باٹنی",
+            "فزکس"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 37,
+          "stemEn": "Dr. Samar Mubarak Mand's scientific services are:",
+          "stemUr": "ڈاکٹر ثمر مبارک مند کی سائنسی خدمات ہیں:",
+          "optionsEn": [
+            "Botany",
+            "Physics",
+            "Zoology",
+            "Geography"
+          ],
+          "optionsUr": [
+            "باٹنی",
+            "فزکس",
+            "زوالوجی",
+            "جیوگرافی"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 38,
+          "stemEn": "Bu Ali Sina's encyclopedia on the subject of medicine is:",
+          "stemUr": "طب کے موضوع پر بو علی سینا کا انسائیکلوپیڈیا ہے:",
+          "optionsEn": [
+            "Kitab al-Shifa",
+            "Al-Qanoon-fil-Tib",
+            "Al-Khaas",
+            "Kitab-ul-manazar"
+          ],
+          "optionsUr": [
+            "کتاب الشفاء",
+            "القانون فی الطب",
+            "الخاص",
+            "کتاب المناظر"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 39,
+          "stemEn": "Al-Bairuni was born:",
+          "stemUr": "البیرونی پیدا ہوئے:",
+          "optionsEn": [
+            "Basra",
+            "Khwarizam",
+            "Tehran",
+            "Chakwal"
+          ],
+          "optionsUr": [
+            "بصرہ",
+            "خوارزم",
+            "تہران",
+            "چکوال"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 41,
+          "stemEn": "Islam is based on the derivation of ...... .",
+          "stemUr": "اسلام کی بنیاد کے اخذ ہونے پر ہے۔",
+          "optionsEn": [
+            "Arguments",
+            "Observations",
+            "Experiments and results",
+            "All of these"
+          ],
+          "optionsUr": [
+            "دلائل",
+            "مشاہدات",
+            "تجربات اور نتائج",
+            "یہ تمام"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 42,
+          "stemEn": "Astronomy plays a major role in:",
+          "stemUr": "علم فلکیات میں بہت بڑا حصہ ہے:",
+          "optionsEn": [
+            "Of Chemistry and Mathematics",
+            "Of Physics and Geography",
+            "Of Physics and Mathematics",
+            "Of Physics and Chemistry"
+          ],
+          "optionsUr": [
+            "کیمسٹری اور ریاضی کا",
+            "فزکس اور جیوگرافی کا",
+            "فزکس اور ریاضی کا",
+            "فزکس اورکیمسٹری کا"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 43,
+          "stemEn": "Dr. Munir Ahmed Khan was born:",
+          "stemUr": "ڈاکٹر منیر احمد خان پیدا ہوئے:",
+          "optionsEn": [
+            "In 1924",
+            "In 1925",
+            "In 1926",
+            "In 1927"
+          ],
+          "optionsUr": [
+            "1924 ء میں",
+            "1925 ء میں",
+            "1926 ء میں",
+            "1927 ء میں"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 44,
+          "stemEn": "The science of studying living things using scientific methods is called:",
+          "stemUr": "سائنسی طریقوں سے جاندار کا مطالعہ کرنے کے علم کو کہتے ہیں:",
+          "optionsEn": [
+            "Astronomy",
+            "Medicine",
+            "Biology",
+            "Physics"
+          ],
+          "optionsUr": [
+            "علم فلکیات",
+            "میڈیسن",
+            "بائیولوجی",
+            "فزکس"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 45,
+          "stemEn": "Different regions are graphed under Geography:",
+          "stemUr": "جیوگرافی کے تحت مختلف علاقوں کی گراف بندی کی جاتی ہے:",
+          "optionsEn": [
+            "Earth",
+            "Sun",
+            "Agriculture",
+            "Medicine"
+          ],
+          "optionsUr": [
+            "زمین",
+            "سورج",
+            "زراعت",
+            "میڈیسن"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 46,
+          "stemEn": "Which scientist first prepared sulfuric acid, nitric acid and hydrochloric acid?",
+          "stemUr": "سلفیورک ایسڈ، نائٹرک ایسڈ اور ہائڈروکلورک ایسڈ کس سائنس دان نے پہلی مرتبہ تیار کیا؟",
+          "optionsEn": [
+            "Addison",
+            "Galileo",
+            "Al-Bairuni",
+            "Jabir bin Hayyan"
+          ],
+          "optionsUr": [
+            "ایڈیسن",
+            "گلیلیو",
+            "البیرونی",
+            "جابر بن حیان"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 47,
+          "stemEn": "The knowledge of the universe is called:",
+          "stemUr": "کائنات کا علم کہلاتا ہے:",
+          "optionsEn": [
+            "Chemistry",
+            "Biology",
+            "Astronomy",
+            "Zoology"
+          ],
+          "optionsUr": [
+            "کیمسٹری",
+            "بائیولوجی",
+            "فلکیات",
+            "زوالوجی"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 48,
+          "stemEn": "Islam is a religion:",
+          "stemUr": "اسلام دین ہے۔",
+          "optionsEn": [
+            "Half",
+            "Complete",
+            "Worldly",
+            "None of these"
+          ],
+          "optionsUr": [
+            "آدھا",
+            "مکمل",
+            "دنیاوی",
+            "ان میں کوئی نہیں"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 49,
+          "stemEn": "In which century the world of Islam was destroyed by Changez Khan and Halaku Khan:",
+          "stemUr": "کس صدی میں چنگیز خان اور ہلاکو خان کے ہاتھوں عالمِ اسلام پر تباہی آئی:",
+          "optionsEn": [
+            "Eleventh",
+            "Twelfth",
+            "Thirteenth",
+            "Fourteenth"
+          ],
+          "optionsUr": [
+            "گیارھویں",
+            "بارھویں",
+            "تیرھویں",
+            "چودھویں"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 50,
+          "stemEn": "Scientist credited with making Shaheen Missile...... .",
+          "stemUr": "شاہین میزائل بنانے کا سہرا سائنس دان ۔۔۔۔۔ کے سر ہے۔",
+          "optionsEn": [
+            "Dr. Munir Ahmad Khan",
+            "Dr. Atta-ul-Rahman",
+            "Dr. Abdul Qadeer Khan",
+            "Dr. Samar Mubarak Mand"
+          ],
+          "optionsUr": [
+            "ڈاکٹر منیر احمد خان",
+            "ڈاکٹر عطاالرٰحمٰن",
+            "ڈاکٹر عبدالقدیر خان",
+            "ڈاکٹر ثمرمبارک مند"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 51,
+          "stemEn": "Al-Razi classified various chemical compounds into ……… groups.",
+          "stemUr": "الرازی نے مختلف کیمیائی مرکبات کو گروپوں میں تقسیم کیا۔",
+          "optionsEn": [
+            "One",
+            "Two",
+            "Three",
+            "Four"
+          ],
+          "optionsUr": [
+            "ایک",
+            "دو",
+            "تین",
+            "چار"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 52,
+          "stemEn": "The name of Ibn ul-Haitham's famous book is:",
+          "stemUr": "ابن الہیثم کی شہرہ آفاق کتاب کا نام ہے:",
+          "optionsEn": [
+            "Kitab-al-manazar",
+            "Kitab al-Shifa",
+            "Tahrir Alamakin",
+            "Kitab al-Khil"
+          ],
+          "optionsUr": [
+            "کتاب المناظر",
+            "کتاب الشفاء",
+            "تحریر الاماکن",
+            "کتاب الخیل"
+          ],
+          "answer": "A",
+          "page": 4
+        },
+        {
+          "number": 53,
+          "stemEn": "Animal science is called:",
+          "stemUr": "جانوروں کے متعلق علم کو کہتے ہیں:",
+          "optionsEn": [
+            "Botany",
+            "Biology",
+            "Zoology",
+            "Physics"
+          ],
+          "optionsUr": [
+            "باٹنی",
+            "بائیولوجی",
+            "زوالوجی",
+            "فزکس"
+          ],
+          "answer": "C",
+          "page": 4
+        },
+        {
+          "number": 55,
+          "stemEn": "The nature, composition and composition of various substances and its ...... in chemistry is studied.",
+          "stemUr": "کیمسٹری میں مختلف اشیاء کی ماہیت ، ترکیب اور انکی ۔۔۔۔۔ کا مطالعہ کیا جاتا ہے۔",
+          "optionsEn": [
+            "Chemical properties",
+            "Physical properties",
+            "Both A and B",
+            "None of these"
+          ],
+          "optionsUr": [
+            "کیمیائی خواص",
+            "طبعی خواص",
+            "A اور B دونوں",
+            "ان میں کوئی نہیں"
+          ],
+          "answer": "C",
+          "page": 4
+        },
+        {
+          "number": 56,
+          "stemEn": "The scientist who is considered the Aristotle of the Muslim world:",
+          "stemUr": "وہ سائنسدان جسے مسلم دنیا کا ارسطو مانا جاتا ہے:",
+          "optionsEn": [
+            "Jabir bin Hayyan",
+            "Bu Ali Sena",
+            "Ibn ul-Haitham",
+            "Abdul Salam"
+          ],
+          "optionsUr": [
+            "جابر بن حیان",
+            "بو علی سینا",
+            "ابن الہیثم",
+            "عبدالسلام"
+          ],
+          "answer": "B",
+          "page": 4
+        },
+        {
+          "number": 57,
+          "stemEn": "Who invented the pinhole camera:",
+          "stemUr": "پن ہول کیمرہ ایجاد کیا:",
+          "optionsEn": [
+            "Jabir bin Hayyan",
+            "Al-Bairuni",
+            "Ibn ul-Haitham",
+            "Al-Razi"
+          ],
+          "optionsUr": [
+            "جابر بن حیان",
+            "البیرونی",
+            "ابن الہیثم",
+            "الرازی"
+          ],
+          "answer": "C",
+          "page": 4
+        },
+        {
+          "number": 58,
+          "stemEn": "Invented the telescope:",
+          "stemUr": "دور بین ایجاد کی:",
+          "optionsEn": [
+            "Galileo",
+            "Newton",
+            "Roger Bacon",
+            "Marconi"
+          ],
+          "optionsUr": [
+            "گلیلیو",
+            "نیوٹن",
+            "راجربیکن",
+            "مارکونی"
+          ],
+          "answer": "A",
+          "page": 4
+        },
+        {
+          "number": 59,
+          "stemEn": "Science is a word of which language?",
+          "stemUr": "سائنس کس زبان کا لفظ ہے؟",
+          "optionsEn": [
+            "English",
+            "Greek",
+            "Latin",
+            "French"
+          ],
+          "optionsUr": [
+            "انگلش",
+            "یونانی",
+            "لاطینی",
+            "فرانسیسی"
+          ],
+          "answer": "C",
+          "page": 4
+        },
+        {
+          "number": 60,
+          "stemEn": "Dr. Abdul Qadeer was born in the city of Subcontinent:",
+          "stemUr": "ڈاکٹر عبدالقدیر برصغیر کے جس شہر میں پیدا ہوئے:",
+          "optionsEn": [
+            "Delhi",
+            "Agra",
+            "Calcutta",
+            "Bhopal"
+          ],
+          "optionsUr": [
+            "دہلی",
+            "آگرہ",
+            "کلکتہ",
+            "بھوپال"
+          ],
+          "answer": "D",
+          "page": 4
+        },
+        {
+          "number": 61,
+          "stemEn": "Birth Date of Abu Bakr Muhammad bin Zikrya Al-Razi:",
+          "stemUr": "ابوبکر محمد بن زکریا الرازی کا سن پیدائش ہے:",
+          "optionsEn": [
+            "865",
+            "965",
+            "765",
+            "595"
+          ],
+          "optionsUr": [
+            "865 ء",
+            "965 ء",
+            "765 ء",
+            "595 ء"
+          ],
+          "answer": "A",
+          "page": 4
+        },
+        {
+          "number": 62,
+          "stemEn": "The name of Bu Ali Sina's book is:",
+          "stemUr": "بو علی سینا کی شاہکار تصنیف کا نام ہے:",
+          "optionsEn": [
+            "Al-Khaas",
+            "Kitab-al-manazar",
+            "Tahrir Alamakin",
+            "Kitab al-Shifa"
+          ],
+          "optionsUr": [
+            "الخاص",
+            "کتاب المناظر",
+            "تحریر الاماکن",
+            "کتاب الشفاء"
+          ],
+          "answer": "D",
+          "page": 4
+        },
+        {
+          "number": 63,
+          "stemEn": "In the first revelation, Allah Ta'ala gave admonition.",
+          "stemUr": "پہلی وحی میں اللہ تعالیٰ نے تلقین فرمائی۔",
+          "optionsEn": [
+            "On writing",
+            "On thinking",
+            "On reading",
+            "All of these"
+          ],
+          "optionsUr": [
+            "لکھنے پر",
+            "سوچنے پر",
+            "پڑھنے پر",
+            "یہ تمام"
+          ],
+          "answer": "C",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "slug": "chapter-2",
+      "pdf": "General-Science/ch2.pdf",
+      "expected": 63,
+      "count": 61,
+      "questions": [
+        {
+          "number": 1,
+          "stemEn": "The amount of carbon dioxide in the air is increased by:",
+          "stemUr": "ہوا میں کاربن ڈائی آکسائڈ کی مقدار جس عمل سے بڑھتی ہے۔",
+          "optionsEn": [
+            "Photosynthesis",
+            "Respiration",
+            "Burning",
+            "Evaporation"
+          ],
+          "optionsUr": [
+            "ضیائی تالیف",
+            "ریسپریشن",
+            "جلنے سے",
+            "ویپرز بننے سے"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 2,
+          "stemEn": "The contents of sodium in leaf tissues vary from:",
+          "stemUr": "پتوں میں سوڈیم کی مقدار ہوتی ہے۔",
+          "optionsEn": [
+            "0.01 – 10%",
+            "10 – 15%",
+            "16 – 12%",
+            "16 – 20%"
+          ],
+          "optionsUr": [
+            "0.01 سے 10 فیصد",
+            "10 سے 15 فیصد",
+            "12 سے 16 فیصد",
+            "16 سے 20 فیصد"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 3,
+          "stemEn": "The form of carbon which is not crystalline is:",
+          "stemUr": "کاربن کی جو فارم کرسٹلائن نہیں ہے۔",
+          "optionsEn": [
+            "Charcoal",
+            "Graphite",
+            "Bucky Ball",
+            "Diamond"
+          ],
+          "optionsUr": [
+            "چارکول",
+            "گریفائٹ",
+            "بکی بال",
+            "ہیرا"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 4,
+          "stemEn": "The process of converting atmospheric nitrogen to useable form is called:",
+          "stemUr": "فضائی نائٹروجن کو جس عمل سے فائدہ مند بنایا جاتا ہے۔",
+          "optionsEn": [
+            "Nitrogen Cycle",
+            "Carbon Cycle",
+            "Nitrogen fixation",
+            "Water cycle"
+          ],
+          "optionsUr": [
+            "نائٹروجن چکر",
+            "کاربن چکر",
+            "نائٹروجن فکسیسشن",
+            "آبی چکر"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 5,
+          "stemEn": "The deficiency of Iodine in human body cause:",
+          "stemUr": "آئیوڈین کی کمی انسانوں میں جس بیماری کا باعث بنتی ہے۔",
+          "optionsEn": [
+            "Goiter",
+            "Cancer",
+            "Tuberculosis",
+            "Cholera"
+          ],
+          "optionsUr": [
+            "گلہڑ",
+            "کینسر",
+            "ٹیوبرکلاسز",
+            "ہیضہ"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 6,
+          "stemEn": "Oxygen and nitrogen react to form:",
+          "stemUr": "آکسیجن اور نائٹروجن کے کیمیائی عمل سے بنتا ہے۔",
+          "optionsEn": [
+            "Nitric acid",
+            "Nitrogen oxide",
+            "Nitrogen peroxide",
+            "Nitrate"
+          ],
+          "optionsUr": [
+            "نائٹرک ایسڈ",
+            "نائٹروجن آکسائڈ",
+            "نائٹروجن پر آکسائڈ",
+            "نائٹریٹس"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 7,
+          "stemEn": "Coal is heated to obtain coke:",
+          "stemUr": "کوک حاصل کرنے کے لیے کول کو گرم کیا جاتا ہے:",
+          "optionsEn": [
+            "20000C",
+            "13000C",
+            "15000C",
+            "18000C"
+          ],
+          "optionsUr": [
+            "20000C",
+            "13000C",
+            "15000C",
+            "18000C"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 8,
+          "stemEn": "The freezing point of water is:",
+          "stemUr": "پانی کا فریزنگ پوائنٹ ہے:",
+          "optionsEn": [
+            "1000C",
+            "-1000C",
+            "⁰⁰C",
+            "-¹¹⁰C"
+          ],
+          "optionsUr": [
+            "1000C",
+            "-1000C",
+            "⁰⁰C",
+            "-¹¹⁰C"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 9,
+          "stemEn": "The chemistry of carbon compounds is:",
+          "stemUr": "کاربن کے کمپاؤنڈز کی کیمیا ہے:",
+          "optionsEn": [
+            "Organic Chemistry",
+            "In Organic Chemistry",
+            "Biochemistry",
+            "Physical chemistry"
+          ],
+          "optionsUr": [
+            "آرگینک کیمیا",
+            "ااِن آرگینک کیمیا",
+            "بائیو کیمیا",
+            "فزیکل کیمیا"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 10,
+          "stemEn": "Which element is present in the burning sun?",
+          "stemUr": "دہکتے ہوئے سورج میں کو ن سا ایلیمنٹ موجود ہے؟",
+          "optionsEn": [
+            "Oxygen",
+            "Hydrogen",
+            "Nitrogen",
+            "Carbon"
+          ],
+          "optionsUr": [
+            "آکسیجن",
+            "ہائیڈروجن",
+            "نائٹروجن",
+            "کاربن"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 11,
+          "stemEn": "How many liters of air does a person breathe every day?",
+          "stemUr": "ایک آدمی ہر روز کتنے لٹر ہوا سانس کے لیے استعمال کرتا ہے؟",
+          "optionsEn": [
+            "1500 to 2000 litres",
+            "15000 to 20000 litres",
+            "1000 to 1800 litres",
+            "500 to 900 litres"
+          ],
+          "optionsUr": [
+            "1500 سے 2000 لٹر",
+            "15000 سے 20000 لٹر",
+            "1000 سے 1800 لٹر",
+            "500 سے 900 لٹر"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 12,
+          "stemEn": "Magnesium in plants contains:",
+          "stemUr": "پودوں میں میگنیشیم کی مقدار ہوتی ہے:",
+          "optionsEn": [
+            "0.01 to 0.9 percent",
+            "0.1 to 0.7 percent",
+            "0.1 to 0.4 percent",
+            "1 to 4 percent"
+          ],
+          "optionsUr": [
+            "0.01 سے 0.9 فیصد تک",
+            "0.1 سے 0.7 فیصد تک",
+            "0.1 سے 0.4 فیصد تک",
+            "1 سے 4 فیصد تک"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 13,
+          "stemEn": "The allotropic form is not:",
+          "stemUr": "ایلوٹروپک فارم نہیں ہے:",
+          "optionsEn": [
+            "Coal",
+            "Diamond",
+            "Graphite",
+            "Bucky Balls"
+          ],
+          "optionsUr": [
+            "کول",
+            "ہیرا",
+            "گریفائیٹ",
+            "بکی بالز"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 14,
+          "stemEn": "At what temperature does water have maximum density?",
+          "stemUr": "پانی کی زیادہ سے زیادہ ڈیسٹی کس ٹمپریچر پر ہوتی ہے؟",
+          "optionsEn": [
+            "1000C",
+            "⁰⁰C",
+            "⁴⁰⁰C",
+            "⁴⁰C"
+          ],
+          "optionsUr": [
+            "1000C",
+            "⁰⁰C",
+            "⁴⁰⁰C",
+            "⁴⁰C"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 15,
+          "stemEn": "A compound that contains carbon but is not listed as an organic compound:",
+          "stemUr": "ایسا کمپاؤنڈ جن میں کاربن موجود ہوتا ہے لیکن اس کا شمار آرگینک کمپاؤنڈ کی فہرست میں نہیں کیا جاتا:",
+          "optionsEn": [
+            "Carbon monoxide",
+            "Carbon dioxide",
+            "Metal carbonates",
+            "All of these"
+          ],
+          "optionsUr": [
+            "کاربن مونو آکسائیڈ",
+            "کاربن ڈائی آکسائیڈ",
+            "دھاتی کاربونیٹس",
+            "یہ تمام"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 16,
+          "stemEn": "The process of respiration is:",
+          "stemUr": "ریسپیریشن کا عمل ہے:",
+          "optionsEn": [
+            "Anabolic",
+            "Catabolic",
+            "Metabolic",
+            "None of these"
+          ],
+          "optionsUr": [
+            "اینابولک",
+            "کیٹابولک",
+            "میٹابولک",
+            "کوئی بھی نہیں"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 17,
+          "stemEn": "The percentage composition of carbon dioxide in air by volume is:",
+          "stemUr": "ہوا میں کاربن ڈائی آکسائیڈ کی فیصد ترکیب بلحاظ حجم ہے:",
+          "optionsEn": [
+            "0.003%",
+            "78%",
+            "0.03%",
+            "7.8%"
+          ],
+          "optionsUr": [
+            "0.003%",
+            "78%",
+            "0.03%",
+            "7.8%"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 18,
+          "stemEn": "An essential component of cell walls, bones, and shells is:",
+          "stemUr": "سیل وال، ہڈیوں اور شیلز کا لازمی جزو ہے:",
+          "optionsEn": [
+            "Nitrogen",
+            "Calcium",
+            "Potassium",
+            "Sodium"
+          ],
+          "optionsUr": [
+            "نائٹروجن",
+            "کیلسیم",
+            "پوٹاشیم",
+            "سوڈیم"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 19,
+          "stemEn": "Allotropic forms of carbon are:",
+          "stemUr": "کاربن کی ایلوٹروپک فارمز ہیں:",
+          "optionsEn": [
+            "Two",
+            "Three",
+            "Four",
+            "Five"
+          ],
+          "optionsUr": [
+            "دو",
+            "تین",
+            "چار",
+            "پانچ"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 20,
+          "stemEn": "The only compound found in all three states of matter is:",
+          "stemUr": "مادہ کی تینوں حالتوں میں پایا جانے والا واحد کمپاؤنڈ ہے:",
+          "optionsEn": [
+            "Water",
+            "Graphite",
+            "Bucky Balls",
+            "Kajal"
+          ],
+          "optionsUr": [
+            "پانی",
+            "گریفائیٹ",
+            "بکی بالز",
+            "کاجل"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 21,
+          "stemEn": "Hydrocarbons consist of:",
+          "stemUr": "ہائڈروکاربنز مشتمل ہوتے ہیں:",
+          "optionsEn": [
+            "Carbon",
+            "Hydrogen",
+            "Both A and B",
+            "None of these"
+          ],
+          "optionsUr": [
+            "کاربن پر",
+            "ہائڈروجن پر",
+            "A اور B دونوں",
+            "ان میں کوئی نہیں"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 22,
+          "stemEn": "The process by which organisms obtain energy from food is:",
+          "stemUr": "وہ عمل جس سے جاندار خوراک سے انرجی حاصل کرتے ہیں:",
+          "optionsEn": [
+            "Photosynthesis",
+            "Respiration",
+            "Digestion",
+            "Excretion"
+          ],
+          "optionsUr": [
+            "فوٹوسھیسز",
+            "ریسپیریشن",
+            "ڈاجیسشن",
+            "ایکسکریشن"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 23,
+          "stemEn": "The percentage composition of nitrogen in air by volume is:",
+          "stemUr": "ہوا میں نائٹروجن کی فیصد ترکیب بلحاظ حجم ہے:",
+          "optionsEn": [
+            "78%",
+            "87%",
+            "68%",
+            "86%"
+          ],
+          "optionsUr": [
+            "78%",
+            "87%",
+            "68%",
+            "86%"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 25,
+          "stemEn": "A non-crystalline allotropic form of carbon is:",
+          "stemUr": "کاربن کی ایک نان کرسٹلائن ایلوٹروپک فارم ہے:",
+          "optionsEn": [
+            "Diamond",
+            "Bucky Balls",
+            "Charcoal",
+            "Graphite"
+          ],
+          "optionsUr": [
+            "ہیرا",
+            "بکی بالز",
+            "چارکول",
+            "گریفائیٹ"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 26,
+          "stemEn": "The percentage of water in an apple by weight is:",
+          "stemUr": "سیب میں پانی کی فیصد مقدار بلحاظ وزن ہے:",
+          "optionsEn": [
+            "56%",
+            "84%",
+            "76%",
+            "95%"
+          ],
+          "optionsUr": [
+            "56%",
+            "84%",
+            "76%",
+            "95%"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 27,
+          "stemEn": "The number of basic elements of organic compounds is:",
+          "stemUr": "آرگینک کمپاؤنڈ ز کے بنیادی ایلیمنٹس کی تعداد ہے:",
+          "optionsEn": [
+            "Two",
+            "Three",
+            "Four",
+            "Five"
+          ],
+          "optionsUr": [
+            "دو",
+            "تین",
+            "چار",
+            "پانچ"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 28,
+          "stemEn": "Essential for survival:",
+          "stemUr": "زندہ رہنے کیلئے ضروری ہے:",
+          "optionsEn": [
+            "Carbon",
+            "Phosphorus",
+            "Uranium",
+            "Oxygen"
+          ],
+          "optionsUr": [
+            "کاربن",
+            "فاسفورس",
+            "یورینیم",
+            "آکسیجن"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 29,
+          "stemEn": "Medicines used to treat cancer:",
+          "stemUr": "کینسر کے علاج کے لیے استعمال ہوتی ہے:",
+          "optionsEn": [
+            "Helium",
+            "Neon",
+            "Redan",
+            "Krypton"
+          ],
+          "optionsUr": [
+            "ہیلیئم",
+            "نیون",
+            "ریڈان",
+            "کرپٹان"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 30,
+          "stemEn": "A compound of chlorine is:",
+          "stemUr": "کلورین کا مرکب ہے:",
+          "optionsEn": [
+            "PMC",
+            "PAC",
+            "PVC",
+            "PUC"
+          ],
+          "optionsUr": [
+            "PMC",
+            "PAC",
+            "PVC",
+            "PUC"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 31,
+          "stemEn": "Allotropic forms of carbon used as semiconductors:",
+          "stemUr": "کاربن کی ایلوٹروپک فارم جو سیمی کنڈکٹر کے طور پر استعمال ہوتی ہے:",
+          "optionsEn": [
+            "Coke",
+            "Bucky Balls",
+            "Charcoal",
+            "Coal"
+          ],
+          "optionsUr": [
+            "کوک",
+            "بکی بالز",
+            "چارکول",
+            "کول"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 32,
+          "stemEn": "The boiling point of water is:",
+          "stemUr": "پانی کا بوائلنگ پوائنٹ ہے:",
+          "optionsEn": [
+            "1200C",
+            "10000C",
+            "1000C",
+            "⁸²⁰C"
+          ],
+          "optionsUr": [
+            "1200C",
+            "10000C",
+            "1000C",
+            "⁸²⁰C"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 33,
+          "stemEn": "Coal is a mixture of compounds of carbon, hydrogen and ......",
+          "stemUr": "کول کاربن، ہائڈروجن اور ...... کے کمپاؤنڈز کا آمیزہ ہے۔",
+          "optionsEn": [
+            "Nitrogen",
+            "Potassium",
+            "Helium",
+            "Sodium"
+          ],
+          "optionsUr": [
+            "نائٹروجن",
+            "پوٹاشیم",
+            "ہیلیم",
+            "سوڈیم"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 34,
+          "stemEn": "Photosynthesis is a process of:",
+          "stemUr": "فوٹوسنتھیسز ایک عمل ہے:",
+          "optionsEn": [
+            "Anabolic",
+            "Catabolic",
+            "Product",
+            "Respiration"
+          ],
+          "optionsUr": [
+            "اینابولک",
+            "کیٹابولک",
+            "پروڈکٹ",
+            "ریسپیریشن"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 35,
+          "stemEn": "The percentage composition of oxygen in air by volume is:",
+          "stemUr": "ہوا میں آکسیجن کی فیصد ترکیب بلحاظ حجم ہے:",
+          "optionsEn": [
+            "41%",
+            "21%",
+            "8%",
+            "2.1%"
+          ],
+          "optionsUr": [
+            "41%",
+            "21%",
+            "8%",
+            "2.1%"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 36,
+          "stemEn": "Deficiency of which element causes the cell membrane to break down in plants?",
+          "stemUr": "کس عنصر کی کمی کے باعث پودوں میں سیل ممبرین ٹوٹ پھوٹ جاتی ہے؟",
+          "optionsEn": [
+            "Magnesium",
+            "Calcium",
+            "Phosphorus",
+            "Florian"
+          ],
+          "optionsUr": [
+            "میگنیشیم",
+            "کیلشیم",
+            "فاسفورس",
+            "فلورین"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 37,
+          "stemEn": "The allotropic form of carbon is:",
+          "stemUr": "کاربن کی ایلوٹروپک فارم ہے:",
+          "optionsEn": [
+            "Coal",
+            "Charcoal",
+            "Suit",
+            "Graphite"
+          ],
+          "optionsUr": [
+            "کول",
+            "چارکول",
+            "سوٹ",
+            "گریفائیٹ"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 38,
+          "stemEn": "The density of ice is:",
+          "stemUr": "برف کی ڈینسٹی ہوتی ہے:",
+          "optionsEn": [
+            "0.918 g/cm₃",
+            "0.618 g/cm₃",
+            "0.718 g/cm₃",
+            "0.818 g/cm₃"
+          ],
+          "optionsUr": [
+            "0.918 g/cm₃",
+            "0.618 g/cm₃",
+            "0.718 g/cm₃",
+            "0.818 g/cm₃"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 39,
+          "stemEn": "The simplest example of a carbohydrate is:",
+          "stemUr": "کاربوہائیڈریٹ کی سادہ ترین مثال ہے:",
+          "optionsEn": [
+            "Water",
+            "Oil",
+            "Proteins",
+            "Glucose"
+          ],
+          "optionsUr": [
+            "پانی",
+            "آئل",
+            "پروٹینز",
+            "گلوکوز"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 40,
+          "stemEn": "Produced as a byproduct of photosynthesis:",
+          "stemUr": "فوٹوسنتھیسز میں بائی پروڈکٹ کے طور پر پیدا ہوتی ہے:",
+          "optionsEn": [
+            "Hydrogen",
+            "Carbon dioxide",
+            "Oxygen",
+            "Ammonia"
+          ],
+          "optionsUr": [
+            "ہائیڈروجن",
+            "کاربن ڈائی آکسائیڈ",
+            "آکسیجن",
+            "امونیا"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 41,
+          "stemEn": "Ozone gas is formed by:",
+          "stemUr": "اوزون گیس بنتی ہے:",
+          "optionsEn": [
+            "From argan",
+            "From neon",
+            "From carbon",
+            "from oxygen"
+          ],
+          "optionsUr": [
+            "آرگان سے",
+            "نیون سے",
+            "کاربن سے",
+            "آکسیجن سے"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 42,
+          "stemEn": "Which element is the main component of chlorophyll?",
+          "stemUr": "کلوروفل کا بنیادی جزو کون سا ایلیمنٹ ہے؟",
+          "optionsEn": [
+            "Florian",
+            "Phosphorus",
+            "Iron",
+            "Magnesium"
+          ],
+          "optionsUr": [
+            "فلورین",
+            "فاسفورس",
+            "آئرن",
+            "میگنیشیم"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 43,
+          "stemEn": "An element occurring in more than one different physical state is called:",
+          "stemUr": "کسی ایلیمنٹ کا ایک سے زیادہ مختلف طبعی حالتوں میں پایا جانا کہلاتا ہے:",
+          "optionsEn": [
+            "Isomerism",
+            "Allotropy",
+            "Isotopy",
+            "Radioactivity"
+          ],
+          "optionsUr": [
+            "آئسومیرزم",
+            "ایلوٹروپی",
+            "آئسوٹوپی",
+            "0 ریڈیوایکٹویٹی"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 44,
+          "stemEn": "Density of water at 0oC is:",
+          "stemUr": "0⁰0C پرپانی کی ڈینسٹی ہوتی ہے:",
+          "optionsEn": [
+            "0.8880 g/cm₃",
+            "0.9990 g/cm₃",
+            "0.7770 g/cm₃",
+            "0.6660 g/cm₃"
+          ],
+          "optionsUr": [
+            "0.8880 g/cm₃",
+            "0.9990 g/cm₃",
+            "0.7770 g/cm₃",
+            "0.6660 g/cm₃"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 45,
+          "stemEn": "A self-made organic compound of man is:",
+          "stemUr": "انسان کا خود کا بنایا ہوا آرگینک کمپاؤنڈ ہے:",
+          "optionsEn": [
+            "Synthetic fiber",
+            "Plastic",
+            "Medicines",
+            "All of these"
+          ],
+          "optionsUr": [
+            "مصنوعی ریشہ",
+            "پلاسٹک",
+            "دوائیاں",
+            "یہ تمام"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 46,
+          "stemEn": "Respiration is the process by which living organisms obtain from plants:",
+          "stemUr": "ریسپیریشن ایسا عمل ہے جس میں جاندار پودوں سے حاصل کرتے ہیں:",
+          "optionsEn": [
+            "Carbon",
+            "Hydrogen",
+            "Oxygen",
+            "Carbon dioxide"
+          ],
+          "optionsUr": [
+            "کاربن",
+            "ہائیڈروجن",
+            "آکسیجن",
+            "کاربن ڈائی آکسائیڈ"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 47,
+          "stemEn": "A crystalline allotropic form of carbon is:",
+          "stemUr": "کاربن کی ایک کرسٹلائن ایلوٹروپک فارم ہے:",
+          "optionsEn": [
+            "Diamond",
+            "Suit",
+            "Charcoal",
+            "Kajal"
+          ],
+          "optionsUr": [
+            "ہیرا",
+            "سوٹ",
+            "چارکول",
+            "کاجل"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 48,
+          "stemEn": "The percentage of water in tomatoes by weight is:",
+          "stemUr": "ٹماٹر میں پانی کی فیصد مقدار بلحاظ وزن ہے:",
+          "optionsEn": [
+            "85%",
+            "95%",
+            "75%",
+            "55%"
+          ],
+          "optionsUr": [
+            "85%",
+            "95%",
+            "75%",
+            "55%"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 49,
+          "stemEn": "Sodium is:",
+          "stemUr": "سوڈیم ہے:",
+          "optionsEn": [
+            "Organic compound",
+            "In Organic compound",
+            "Both A and B",
+            "None of these"
+          ],
+          "optionsUr": [
+            "آرگینک کمپاؤنڈ",
+            "ااِن آرگینک کمپاؤنڈ",
+            "A اور B دونوں",
+            "ان میں کوئی نہیں"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 51,
+          "stemEn": "One of the hardest things in the universe is:",
+          "stemUr": "کائنات کی سخت ترین چیز وں میں سے ایک ہے:",
+          "optionsEn": [
+            "Diamond",
+            "Graphite",
+            "Silicon",
+            "iron"
+          ],
+          "optionsUr": [
+            "ہیرا",
+            "گریفائیٹ",
+            "سلیکون",
+            "لوہا"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 52,
+          "stemEn": "The water content of milk by weight is:",
+          "stemUr": "دودھ میں پانی کی مقدار بلحاظ وزن ہوتی ہے:",
+          "optionsEn": [
+            "95%",
+            "87%",
+            "60%",
+            "70%"
+          ],
+          "optionsUr": [
+            "95%",
+            "87%",
+            "60%",
+            "70%"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 53,
+          "stemEn": "Petroleum, coal and peat are:",
+          "stemUr": "پٹرولیم، کول اور ِپِیٹ ہیں:",
+          "optionsEn": [
+            "Gases",
+            "Fossil fuels",
+            "Both A and B",
+            "None of these"
+          ],
+          "optionsUr": [
+            "گیسز",
+            "فوسل فیولز",
+            "A اور B دونوں",
+            "ان میں کوئی نہیں"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 54,
+          "stemEn": "An example of a catabolic chemical reaction is:",
+          "stemUr": "کیٹابولک کیمیائی عمل کی ایک مثا ل ہے:",
+          "optionsEn": [
+            "Respiration",
+            "Photosynthesis",
+            "Protein synthesis",
+            "DNA replication"
+          ],
+          "optionsUr": [
+            "ریسپیریشن",
+            "فوٹوسھیسز",
+            "پروٹین فوٹوسھیسز",
+            "ڈی این اے ریپلیکیسشن"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 55,
+          "stemEn": "A young man's body consists of about...... liters of water.",
+          "stemUr": "ایک نوجوان آدمی کا جسم تقریباً...... لٹر پانی پر مشتمل ہوتا ہے۔",
+          "optionsEn": [
+            "40 liters",
+            "20 liters",
+            "35 liters",
+            "25 liters"
+          ],
+          "optionsUr": [
+            "40 لٹر",
+            "20 لٹر",
+            "35 لٹر",
+            "25 لٹر"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 56,
+          "stemEn": "A naturally occurring organic compound other than carbohydrates is:",
+          "stemUr": "کاربوہائیڈریٹس کے علاوہ قدرتی طور پر پایا جانے والا آرگینک مرکب ہے:",
+          "optionsEn": [
+            "Proteins",
+            "Fates",
+            "Oil",
+            "All of these"
+          ],
+          "optionsUr": [
+            "پروٹینز",
+            "فیٹس",
+            "آئلز",
+            "یہ تمام"
+          ],
+          "answer": "D",
+          "page": 4
+        },
+        {
+          "number": 57,
+          "stemEn": "The main component of all living things is:",
+          "stemUr": "تمام جاندار اشیا کا بنیادی جزو ہے:",
+          "optionsEn": [
+            "Carbon",
+            "Nitrogen",
+            "Sodium",
+            "Iron"
+          ],
+          "optionsUr": [
+            "کاربن",
+            "نائٹروجن",
+            "سوڈیم",
+            "آئرن"
+          ],
+          "answer": "A",
+          "page": 4
+        },
+        {
+          "number": 58,
+          "stemEn": "The percentage of water in potatoes by weight is:",
+          "stemUr": "آلو میں پانی کی فیصد مقداربلحاظ وزن ہوتی ہے:",
+          "optionsEn": [
+            "70%",
+            "72%",
+            "74%",
+            "76%"
+          ],
+          "optionsUr": [
+            "70%",
+            "72%",
+            "74%",
+            "76%"
+          ],
+          "answer": "D",
+          "page": 4
+        },
+        {
+          "number": 59,
+          "stemEn": "In organic compound is:",
+          "stemUr": "ااِن آرگینک کمپاؤنڈ ہے:",
+          "optionsEn": [
+            "Sodium",
+            "Calcium",
+            "Magnesium",
+            "All of these"
+          ],
+          "optionsUr": [
+            "سوڈیم",
+            "کیلسیم",
+            "میگیسیم",
+            "یہ تمام"
+          ],
+          "answer": "D",
+          "page": 4
+        },
+        {
+          "number": 60,
+          "stemEn": "Processes that increase the amount of carbon dioxide in the air:",
+          "stemUr": "وہ عمل جو ہوا میں کاربن ڈائی آکسائیڈ کی مقدار بڑھاتا ہے:",
+          "optionsEn": [
+            "Photosynthesis",
+            "Respiration",
+            "Digestion",
+            "Excretion"
+          ],
+          "optionsUr": [
+            "فوٹوسھیسز",
+            "ریسپیریشن",
+            "ڈاجیسشن",
+            "ایکسکریشن"
+          ],
+          "answer": "B",
+          "page": 4
+        },
+        {
+          "number": 61,
+          "stemEn": "All human, animal, bird and fish meat is made of:",
+          "stemUr": "تمام انسانوں، جانوروں، پرندوں اور مچھلیوں کا گوشت بنا ہوتا ہے:",
+          "optionsEn": [
+            "From proteins",
+            "From calcium",
+            "From carbon",
+            "From Fates"
+          ],
+          "optionsUr": [
+            "پروٹینز سے",
+            "کیلشیم سے",
+            "کاربن سے",
+            "فیٹس سے"
+          ],
+          "answer": "A",
+          "page": 4
+        },
+        {
+          "number": 62,
+          "stemEn": "An important class of naturally occurring organic compounds is:",
+          "stemUr": "قدرتی طور پر پائے جانے والے آرگینک مرکبات کی ایک اہم کلاس ہے:",
+          "optionsEn": [
+            "Carbonate",
+            "Carbohydrates",
+            "Carbon",
+            "Oil"
+          ],
+          "optionsUr": [
+            "کاربونیٹ",
+            "کاربوہائیڈریٹ",
+            "کاربن",
+            "آئل"
+          ],
+          "answer": "B",
+          "page": 4
+        },
+        {
+          "number": 63,
+          "stemEn": "Examples of fossil fuels are:",
+          "stemUr": "فوسل فیول کی مثال ہے:",
+          "optionsEn": [
+            "Petroleum",
+            "Commodity",
+            "Business",
+            "Water"
+          ],
+          "optionsUr": [
+            "پٹرولیم",
+            "اجناس",
+            "کاروبار",
+            "پانی"
+          ],
+          "answer": "A",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "slug": "chapter-3",
+      "pdf": "General-Science/ch3.pdf",
+      "expected": 59,
+      "count": 56,
+      "questions": [
+        {
+          "number": 1,
+          "stemEn": "Fats are formed by the combination of:",
+          "stemUr": "وہ کمپاؤنڈز جن کے ملنے سے فیٹس بنتے ہیں۔",
+          "optionsEn": [
+            "Glucose + glucose",
+            "Water + carbon dioxide",
+            "Glycerol + fatty acids",
+            "Amino acids + water"
+          ],
+          "optionsUr": [
+            "گلوکوز",
+            "پانی + کاربن ڈائی آکسائیڈ",
+            "گلیسرول + فیٹی ایسڈز",
+            "امائنو ایسڈز + پانی"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 2,
+          "stemEn": "Penicillin was discovered by:",
+          "stemUr": "پینسلین دریافت کی تھی۔",
+          "optionsEn": [
+            "Robert Brown",
+            "Sir Alexander Fleming and Howard Florey",
+            "Edward Jenner",
+            "Robert Hooke"
+          ],
+          "optionsUr": [
+            "رابرٹ براؤن",
+            "سرالیگزینڈر فلیمنگ اور سر ہاورڈ فلورے",
+            "ایڈورڈ جینر",
+            "رابرٹ ہک"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 3,
+          "stemEn": "Genetic information is transferred by:",
+          "stemUr": "حیاتیاتی اطلاعات منتقل کرتا ہے۔",
+          "optionsEn": [
+            "Nucleus",
+            "Chromosomes",
+            "Genes",
+            "Gametes"
+          ],
+          "optionsUr": [
+            "نیوکلیس",
+            "کروموسومز",
+            "جینز",
+            "گیمیٹس"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 4,
+          "stemEn": "The function of platelets is:",
+          "stemUr": "پلیٹ لیٹس کا کام ہوتا ہے۔",
+          "optionsEn": [
+            "Blood Clotting",
+            "Engulfing the bacteria",
+            "To produce antibiotics",
+            "Transfer of oxygen"
+          ],
+          "optionsUr": [
+            "منجمد خون بنانا",
+            "بیکٹیریا کو نگلنا",
+            "اینٹی باڈیز پیدا کرنا",
+            "آکسیجن کی ترسیل"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 5,
+          "stemEn": "The antibiotic cephalosporin was discovered in:",
+          "stemUr": "اینٹی بائیوٹکس کی قسم سیفلوسپورنز دریافت ہوئی تھی۔",
+          "optionsEn": [
+            "1848",
+            "1948",
+            "1928",
+            "1998"
+          ],
+          "optionsUr": [
+            "1848",
+            "1948",
+            "1928",
+            "1998"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 6,
+          "stemEn": "Sometimes these herbicides destroy weeds as well as the actual crop:",
+          "stemUr": "بعض اوقات یہ ہربی سائڈ جڑی بوٹیوں کے ساتھ ساتھ اصل فصل کو بھی تباہ کر دیتے ہیں:",
+          "optionsEn": [
+            "BT Jane",
+            "Cynamide",
+            "Penicillin",
+            "Tetracycline"
+          ],
+          "optionsUr": [
+            "بی ٹی جین",
+            "سائنا مائڈ",
+            "پینسلین",
+            "ٹیٹراسائیکلین"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 7,
+          "stemEn": "Types of antibiotics are:",
+          "stemUr": "اینٹی بائیوٹکس کی اقسام ہیں:",
+          "optionsEn": [
+            "Hundreds",
+            "Thousands",
+            "Millions",
+            "Crores"
+          ],
+          "optionsUr": [
+            "سینکڑوں",
+            "ہزاروں",
+            "لاکھوں",
+            "کروڑوں"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 8,
+          "stemEn": "The process of protein digestion begins:",
+          "stemUr": "پروٹین کے انہضام کا عمل شروع ہوتاہے:",
+          "optionsEn": [
+            "In the large intestine",
+            "In the small intestine",
+            "In the stomach",
+            "In the mouth"
+          ],
+          "optionsUr": [
+            "بڑی آنت میں",
+            "چھوٹی آنت میں",
+            "معدے میں",
+            "منہ میں"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 9,
+          "stemEn": "If the clotting protein fibrinogen is separated from plasma, what remains is:",
+          "stemUr": "پلازما سے اگر خون جمانے والی پروٹین فبرینوجن الگ کر لیں تو باقی رہ جاتا ہے:",
+          "optionsEn": [
+            "Serum",
+            "Plasma",
+            "Body fluid",
+            "Lymph"
+          ],
+          "optionsUr": [
+            "سیرم",
+            "پلازما",
+            "باڈی فلوئڈ",
+            "لمف"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 10,
+          "stemEn": "How many types of nucleotides does DNA contain?",
+          "stemUr": "DNA کتنی قسم کے نیو کلیوٹائڈز پر مشتمل ہوتا ہے؟",
+          "optionsEn": [
+            "Two",
+            "Three",
+            "Four",
+            "Six"
+          ],
+          "optionsUr": [
+            "دو",
+            "تین",
+            "چار",
+            "چھ"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 11,
+          "stemEn": "In which province the wheat crop was badly damaged by aphid attack in the year 2002-2003?",
+          "stemUr": "کس صوبے میں سال 2003-2002 میں ایفڈ کے حملے سے گندم کی فصل ُبُری طرح تباہ ہو گئی؟",
+          "optionsEn": [
+            "Punjab",
+            "KPK",
+            "Balochistan",
+            "Sindh"
+          ],
+          "optionsUr": [
+            "پنجاب",
+            "سرحد",
+            "بلوچستان",
+            "سندھ"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 12,
+          "stemEn": "Antibiotics do not harm ...... .",
+          "stemUr": "اینٹی بائیوٹکس ...... کو کوئی نقصان نہیں پہنچاتے۔",
+          "optionsEn": [
+            "Bacteria",
+            "Virus",
+            "Algae",
+            "Fungi"
+          ],
+          "optionsUr": [
+            "بیکٹیریا",
+            "وائرس",
+            "الجی",
+            "فنجائی"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 13,
+          "stemEn": "The chemical factors present in all living organisms are collectively called:",
+          "stemUr": "تمام جانداروں کے اندر ہونے والے کیمیائی عوامل کو مجموعی طور پر کہتے ہیں:",
+          "optionsEn": [
+            "Catabolism",
+            "Anabolism",
+            "Metabolism",
+            "Assimilation"
+          ],
+          "optionsUr": [
+            "کیٹابولزم",
+            "اینابولزم",
+            "میٹابولزم",
+            "اسیمیلیسشن"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 14,
+          "stemEn": "If a person has both A and B antigens in their blood without any antibodies, the blood group will be:",
+          "stemUr": "اگر ایک شخص کے خون میں A اور B اینٹی جینز بغیر کسی اینٹی باڈی ہوں تو بلڈ گروپ ہو گا:",
+          "optionsEn": [
+            "A group",
+            "O group",
+            "AB group",
+            "B group"
+          ],
+          "optionsUr": [
+            "A گروپ",
+            "O گروپ",
+            "AB گروپ",
+            "B گروپ"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 15,
+          "stemEn": "Chromosomes are part of:",
+          "stemUr": "کروموسومز کا حصہ ہے:",
+          "optionsEn": [
+            "Protein",
+            "DNA",
+            "Carbohydrate",
+            "Enzyme"
+          ],
+          "optionsUr": [
+            "پروٹین",
+            "ڈی این اے",
+            "کاربوہائڈریٹ",
+            "اینزائم"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 16,
+          "stemEn": "Builds immunity in plants:",
+          "stemUr": "پودوں میں قوت مدافعت پیدا کرتا ہے:",
+          "optionsEn": [
+            "Penicillin",
+            "Tetracycline",
+            "Erythromycenes",
+            "BT Jene"
+          ],
+          "optionsUr": [
+            "پینسلین",
+            "ٹیٹرا سائیکلین",
+            "اریتھرومائی سینز",
+            "بی ٹی جین"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 17,
+          "stemEn": "Penicillin is obtained from a fungus:",
+          "stemUr": "پینسلین ایک فنگس سے حاصل کی جاتی ہے:",
+          "optionsEn": [
+            "Amino acid",
+            "Bucaltic acid",
+            "Penicillium",
+            "The genome"
+          ],
+          "optionsUr": [
+            "امائنو ایسڈ",
+            "بیوکلٹیک ایسڈ",
+            "پیسیلیئم",
+            "جینوم"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 18,
+          "stemEn": "Fats are absorbed by:",
+          "stemUr": "فیٹس جذب ہوتے ہیں:",
+          "optionsEn": [
+            "In the liver",
+            "In the stomach",
+            "In the small intestine",
+            "In the large intestine"
+          ],
+          "optionsUr": [
+            "جگر میں",
+            "معدہ میں",
+            "چھوٹی آنت میں",
+            "بڑی آنت میں"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 19,
+          "stemEn": "Blood clotting requires:",
+          "stemUr": "خون کے انجماد کے لیے ضروری ہیں:",
+          "optionsEn": [
+            "White cells",
+            "Red cells",
+            "Platelets",
+            "Serum"
+          ],
+          "optionsUr": [
+            "وائٹ سیلز",
+            "ریڈ سیلز",
+            "پلیٹ لیٹس",
+            "سیرم"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 20,
+          "stemEn": "All the genes inside a cell are called:",
+          "stemUr": "ایک سیل کے اندر موجود تمام جینز کہلاتی ہیں:",
+          "optionsEn": [
+            "Antigens",
+            "Nucleotides",
+            "The genome",
+            "Chromosomes"
+          ],
+          "optionsUr": [
+            "اینٹی جینز",
+            "نیوکلیوٹائڈز",
+            "جینوم",
+            "کروموسومز"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 21,
+          "stemEn": "Builds resistance in plants against insects and small animals:",
+          "stemUr": "کیڑے مکوڑوں اور چھوٹے جانوروں کے خلاف پودوں میں مزاحمت پیدا کرتا ہے:",
+          "optionsEn": [
+            "B.T-Gene",
+            "A.B-Gene",
+            "A.T-Gene",
+            "A.C-Gene"
+          ],
+          "optionsUr": [
+            "B.T-Gene",
+            "A.B-Gene",
+            "A.T-Gene",
+            "A.C-Gene"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 22,
+          "stemEn": "Compounds that kill or inhibit the growth of bacteria are called:",
+          "stemUr": "ایسے مرکبات جو بیکٹیریا کو مار دیں یا ان کی نشوونما روک دیں، کہلاتے ہیں:",
+          "optionsEn": [
+            "Antibiotics",
+            "Drugs",
+            "Painkillers",
+            "All of these"
+          ],
+          "optionsUr": [
+            "اینٹی بائیوٹکس",
+            "ڈرگز",
+            "پین ِکِلرز",
+            "یہ تمام"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 23,
+          "stemEn": "Absorption and absorption of food components into the body is called:",
+          "stemUr": "خوراک کے اجزاء کا جسم میں جذب ہونا اور جزو بدن بننا، کہلاتا ہے:",
+          "optionsEn": [
+            "Assimilation",
+            "Digestion",
+            "Photosynthesis",
+            "Respiration"
+          ],
+          "optionsUr": [
+            "اسیمیلیسشن",
+            "ڈاجیسشن",
+            "فوٹوسھیسز",
+            "ریسپیریشن"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 24,
+          "stemEn": "If the blood cells are separated from the blood, what remains is:",
+          "stemUr": "خون سے اگر بلڈ سیلز الگ کر لیے جائیں تو باقی رہ جاتا ہے:",
+          "optionsEn": [
+            "Serum",
+            "Plasma",
+            "Body fluid",
+            "Lymph"
+          ],
+          "optionsUr": [
+            "سیرم",
+            "پلازما",
+            "باڈی فلوئڈ",
+            "لمف"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 25,
+          "stemEn": "Small units of DNA are called:",
+          "stemUr": "ڈی۔این۔اے کی چھوٹی اکائیاں کہلاتی ہیں:",
+          "optionsEn": [
+            "Nuclides",
+            "Substrates",
+            "Nucleic acids",
+            "Nucleotides"
+          ],
+          "optionsUr": [
+            "نیوکلائیڈز",
+            "سبسٹریٹس",
+            "نیوکلیئک ایسڈز",
+            "نیوکلیوٹائیڈز"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 26,
+          "stemEn": "In which year the wheat crop was severely destroyed by aphid attack in Sindh province?",
+          "stemUr": "کس سال میں صوبہ سندھ میں ایفڈ کے حملے سے گندم کی فصل ُبُری طرح تباہ ہو گئی؟",
+          "optionsEn": [
+            "2001",
+            "2002",
+            "2002-2003",
+            "2003-2004"
+          ],
+          "optionsUr": [
+            "2001",
+            "2002",
+            "2002-2003",
+            "2003-2004"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 27,
+          "stemEn": "Examples of antibiotics are:",
+          "stemUr": "اینٹی بائیوٹکس کی مثال ہے:",
+          "optionsEn": [
+            "Penicillin",
+            "Tetracycline",
+            "Erythromycin",
+            "All of these"
+          ],
+          "optionsUr": [
+            "پینسلین",
+            "ٹیٹراسائیکلین",
+            "اریتھرو مائی سین",
+            "یہ تمام"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 28,
+          "stemEn": "The process in which plants produce glucose is called:",
+          "stemUr": "ایسا عمل جس میں پودے گلوکوز تیار کرتے ہیں، کہلاتا ہے:",
+          "optionsEn": [
+            "Respiration",
+            "Photosynthesis",
+            "Oxidation",
+            "Metabolism"
+          ],
+          "optionsUr": [
+            "ریسپریشن",
+            "فوٹوسھیسز",
+            "آکسیڈیشن",
+            "میٹا بولزم"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 29,
+          "stemEn": "Blood groups discovered:",
+          "stemUr": "خون کے گروپ دریافت کیے گئے:",
+          "optionsEn": [
+            "1900",
+            "1901",
+            "1902",
+            "1903"
+          ],
+          "optionsUr": [
+            "1900 ءمیں",
+            "1901 ء میں",
+            "1902 ء میں",
+            "1903 ء میں"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 30,
+          "stemEn": "Any organism that receives a foreign gene is called:",
+          "stemUr": "کوئی بھی جاندار جو کہ ایک بیرونی جین وصول کرتا ہے، کہلاتاہے:",
+          "optionsEn": [
+            "Pathogenic organisms",
+            "Heterotrophic organisms",
+            "Transgenic organisms",
+            "Autotrophic organisms"
+          ],
+          "optionsUr": [
+            "پیتھوجینک جاندار",
+            "ہیٹروٹروفک جاندار",
+            "ٹراسجینک جاندار",
+            "آٹوٹروفک جاندار"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 31,
+          "stemEn": "What are Herbicides?",
+          "stemUr": "ہربی سائیڈز کیا ہیں؟",
+          "optionsEn": [
+            "Chemical compounds",
+            "Insects",
+            "Waste plants",
+            "Medicines"
+          ],
+          "optionsUr": [
+            "کیمیائی کمپاؤنڈز",
+            "کیڑے مکوڑے",
+            "فضول پودے",
+            "ادویات"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 32,
+          "stemEn": "Tetracycline is also known as ...... .",
+          "stemUr": "ٹیٹرا سائیکلین کو ...... بھی کہا جاتا ہے۔",
+          "optionsEn": [
+            "Syphilosporins",
+            "Erythromycin",
+            "Broad spectrum antibiotics",
+            "None of these"
+          ],
+          "optionsUr": [
+            "سیفیلو سپورنز",
+            "اریتھرو مائی سین",
+            "براڈ سپیکٹرم اینٹی بائیوٹکس",
+            "ان میں کوئی نہیں"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 33,
+          "stemEn": "How many components does metabolism consist of?",
+          "stemUr": "میٹابولزم کتنےاجزا پر مشتمل ہوتا ہے؟",
+          "optionsEn": [
+            "Five",
+            "Four",
+            "Two",
+            "One"
+          ],
+          "optionsUr": [
+            "پانچ",
+            "چار",
+            "دو",
+            "ایک"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 34,
+          "stemEn": "Blood clotting proteins in plasma are:",
+          "stemUr": "پلازما میں خون جمانے والی پروٹین ہے:",
+          "optionsEn": [
+            "Fibrinogen",
+            "Substrate",
+            "Myoglobin",
+            "Hemoglobin"
+          ],
+          "optionsUr": [
+            "فبرینوجن",
+            "سبسٹریٹ",
+            "مائیوگلوبن",
+            "ہیموگلوبن"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 35,
+          "stemEn": "The number of base pairs in the human genome is:",
+          "stemUr": "انسانی جینوم میں بیس پیئر کی تعداد ہوتی ہے:",
+          "optionsEn": [
+            "4.2 billion",
+            "2.4 billion",
+            "3.2 billion",
+            "5.2 billion"
+          ],
+          "optionsUr": [
+            "4.2 بلین",
+            "2.4 بلین",
+            "3.2 بلین",
+            "5.2 بلین"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 38,
+          "stemEn": "Apart from the ABO system, which is the other blood group system?",
+          "stemUr": "بلڈ گروپ ABO سسٹم کے علاوہ ایک دوسرا سسٹم کون سا ہے؟",
+          "optionsEn": [
+            "Rh",
+            "RHO",
+            "BHO",
+            "ARh"
+          ],
+          "optionsUr": [
+            "Rh",
+            "RHO",
+            "BHO",
+            "ARh"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 39,
+          "stemEn": "The term vaccine is derived from the ...... word vika.",
+          "stemUr": "ویکسین کی اصطلاح ...... لفظ ویکا سے اخذ کی گئی ہے۔",
+          "optionsEn": [
+            "English",
+            "Latin",
+            "Arabic",
+            "Persian"
+          ],
+          "optionsUr": [
+            "انگریزی",
+            "لاطینی",
+            "عربی",
+            "فارسی"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 40,
+          "stemEn": "Metabolism consists of types:",
+          "stemUr": "میٹابولز م اقسام پر مشتمل ہے:",
+          "optionsEn": [
+            "Two",
+            "Three",
+            "Four",
+            "Five"
+          ],
+          "optionsUr": [
+            "دو",
+            "تین",
+            "چار",
+            "پانچ"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 41,
+          "stemEn": "Functions of white blood cells",
+          "stemUr": "وائٹ بلڈ سیلز کا کام ہوتا ہے:",
+          "optionsEn": [
+            "Clotting blood",
+            "Oxygen delivery",
+            "Controlling the immune system",
+            "Ingestion of bacteria"
+          ],
+          "optionsUr": [
+            "منجمد خون بنانا",
+            "آکسیجن کی ترسیل",
+            "مدافعاتی نظام کنٹرول کرنا",
+            "بیکٹیریا کو نگلنا"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 42,
+          "stemEn": "Antibiotics effective against:",
+          "stemUr": "اینٹی بائیوٹک ادویات جن کے خلاف مؤثر ثابت ہوتی ہیں:",
+          "optionsEn": [
+            "HIV",
+            "Diazepam",
+            "Bacteria",
+            "Virus"
+          ],
+          "optionsUr": [
+            "ایچ آئی وی",
+            "ڈائی زیپام",
+            "بیکٹیریا",
+            "وائرس"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 43,
+          "stemEn": "The building blocks of proteins are:",
+          "stemUr": "پروٹینز کے تعمیری اجزا ہیں:",
+          "optionsEn": [
+            "Fatty acids",
+            "Aminoacids",
+            "Simple sugars",
+            "Vitamins"
+          ],
+          "optionsUr": [
+            "فیٹی ایسڈز",
+            "امائنوایسڈز",
+            "سادہ شوگرز",
+            "وٹامنز"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 44,
+          "stemEn": "People of which blood group are called universal donors?",
+          "stemUr": "کس خون گروپ کے افراد عالمی ڈونرز کہلاتے ہیں؟",
+          "optionsEn": [
+            "Of the O group",
+            "Of the A group",
+            "Of the B group",
+            "Of the AB group"
+          ],
+          "optionsUr": [
+            "O گروپ کے",
+            "A گروپ کے",
+            "AB گروپ کے",
+            "B گروپ کے"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 45,
+          "stemEn": "Vicca means:",
+          "stemUr": "ویکا کا مطلب ہے:",
+          "optionsEn": [
+            "Cow",
+            "Buffalo",
+            "Goat",
+            "Horse"
+          ],
+          "optionsUr": [
+            "گائے",
+            "بھینس",
+            "بکری",
+            "گھوڑا"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 46,
+          "stemEn": "The study of biological and chemical factors in living organisms is called:",
+          "stemUr": "جانداروں میں ہونے والے بائیو لوجیکل اور کیمیائی عوامل کے مطالعہ کوکہتے ہیں:",
+          "optionsEn": [
+            "Physical Chemistry",
+            "Organic Chemistry",
+            "Biochemistry",
+            "Inorganic Chemistry"
+          ],
+          "optionsUr": [
+            "فزیکل کیمسٹری",
+            "آرگینک کیمسٹری",
+            "بائیوکیمسٹری",
+            "ااِن آرگینک کیمسٹری"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 47,
+          "stemEn": "Persons of which blood group are called universal recipients?",
+          "stemUr": "کس بلڈ گروپ کے اشخاص عالمی وصول کنندہ کہلاتے ہیں؟",
+          "optionsEn": [
+            "A group",
+            "B group",
+            "AB group",
+            "O group"
+          ],
+          "optionsUr": [
+            "A گروپ",
+            "B گروپ",
+            "AB گروپ",
+            "O گروپ"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 48,
+          "stemEn": "In which year penicillin was discovered?",
+          "stemUr": "پینسلین کس سال دریافت ہوئی؟",
+          "optionsEn": [
+            "1918",
+            "1928",
+            "1938",
+            "1931"
+          ],
+          "optionsUr": [
+            "1918 ء",
+            "1928 ء",
+            "1938 ء",
+            "1931 ء"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 49,
+          "stemEn": "An example of catabolism is:",
+          "stemUr": "کیٹابولزم کی مثال ہے:",
+          "optionsEn": [
+            "Assimilation",
+            "Breading",
+            "Respiration",
+            "Photosynthesis"
+          ],
+          "optionsUr": [
+            "اسیمیلیسشن",
+            "بریڈنگ",
+            "ریسپیریشن",
+            "فوٹوسھیسز"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 50,
+          "stemEn": "If a person has blood type A, the antigen on their red cells will be:",
+          "stemUr": "اگر کسی شخص کا بلڈ گروپ A ہوتو اس کے ریڈ سیلز پر اینٹی جن ہو گی:",
+          "optionsEn": [
+            "Antigen A",
+            "Antigen B",
+            "Antigen A+B",
+            "None of these"
+          ],
+          "optionsUr": [
+            "اینٹی جن A",
+            "اینٹی جن B",
+            "اینٹی جن A+B",
+            "کوئی بھی نہیں"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 51,
+          "stemEn": "Vaccination to the body's immune system:",
+          "stemUr": "ویکسی نیشن جسم کے مدافعتی سسٹم کو:",
+          "optionsEn": [
+            "Stop it",
+            "Reduces",
+            "Increases",
+            "Activates"
+          ],
+          "optionsUr": [
+            "روک دیتا ہے",
+            "کم کر دیتا ہے",
+            "بڑھا دیتا ہے",
+            "متحرک کر دیتا ہے"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 52,
+          "stemEn": "Glucose is:",
+          "stemUr": "گلوکوز ہے:",
+          "optionsEn": [
+            "Carbohydrate",
+            "Protein",
+            "Vitamin",
+            "Fates"
+          ],
+          "optionsUr": [
+            "کاربوہائڈریٹ",
+            "پروٹین",
+            "وٹامن",
+            "گیسوفیٹس"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 53,
+          "stemEn": "Transport gases in the blood:",
+          "stemUr": "خون میں گیسوں کی ترسیل کرتے ہیں:",
+          "optionsEn": [
+            "White cells",
+            "Red cells",
+            "Platelets",
+            "Plasma"
+          ],
+          "optionsUr": [
+            "وائٹ سیلز",
+            "ریڈ سیلز",
+            "پلیٹ لیٹس",
+            "پلازما"
+          ],
+          "answer": "B",
+          "page": 4
+        },
+        {
+          "number": 55,
+          "stemEn": "A degradative chemical process that results in the breakdown of complex organic compounds into simpler compounds:",
+          "stemUr": "ایک تخریبی کیمیائی عمل جس کے نتیجے میں پیچیدہ نامیاتی مرکبات سادہ مرکبات میں ٹوٹتے ہیں:",
+          "optionsEn": [
+            "Catabolism",
+            "Anabolism",
+            "Metabolism",
+            "Transpiration"
+          ],
+          "optionsUr": [
+            "کیٹابولزم",
+            "اینابولزم",
+            "میٹابولزم",
+            "ٹرانسپائریشن"
+          ],
+          "answer": "A",
+          "page": 4
+        },
+        {
+          "number": 56,
+          "stemEn": "Glycerol and fatty acids are digested and absorbed by:",
+          "stemUr": "گلیسرول اور فیٹی ایسڈز ہضم اور جذب ہوتے ہیں:",
+          "optionsEn": [
+            "In the large intestine",
+            "In the small intestine",
+            "In the stomach",
+            "in the mouth"
+          ],
+          "optionsUr": [
+            "بڑی آنت میں",
+            "چھوٹی آنت میں",
+            "معدے میں",
+            "منہ میں"
+          ],
+          "answer": "B",
+          "page": 4
+        },
+        {
+          "number": 57,
+          "stemEn": "The term biotechnology was introduced:",
+          "stemUr": "بائیوٹیکنالوجی کی اصطلاح متعارف کرائی گئی:",
+          "optionsEn": [
+            "1960",
+            "1970",
+            "1980",
+            "1990"
+          ],
+          "optionsUr": [
+            "1960",
+            "1970",
+            "1980",
+            "1990"
+          ],
+          "answer": "B",
+          "page": 4
+        },
+        {
+          "number": 58,
+          "stemEn": "The process of breaking down or dividing food components into smaller molecules is called:",
+          "stemUr": "خوراک کے اجزاء کو چھوٹے مالیکیولز میں توڑنے یا تقسیم کرنےکےعمل کو کہتے ہیں:",
+          "optionsEn": [
+            "Respiration",
+            "Photosynthesis",
+            "Digestion",
+            "Assimilation"
+          ],
+          "optionsUr": [
+            "ریسپیریشن",
+            "فوٹوسھیسز",
+            "ڈاجیسشن",
+            "اسیمیلیسشن"
+          ],
+          "answer": "C",
+          "page": 4
+        },
+        {
+          "number": 59,
+          "stemEn": "The end result of digestion of proteins are:",
+          "stemUr": "پروٹینز کے انہضام کا حتمی حاصل ہیں:",
+          "optionsEn": [
+            "Fatty acids",
+            "Glycerol",
+            "Glucose",
+            "Aminoacids"
+          ],
+          "optionsUr": [
+            "فیٹی ایسڈز",
+            "گلیسرول",
+            "گلوکوز",
+            "امائنوایسڈز"
+          ],
+          "answer": "D",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "slug": "chapter-4",
+      "pdf": "General-Science/ch4.pdf",
+      "expected": 75,
+      "count": 73,
+      "questions": [
+        {
+          "number": 1,
+          "stemEn": "The compound which is required in very small amount is:",
+          "stemUr": "مندرجہ ذیل میں سے جس غذائی جز کی سب سے کم مقدار میں جسم کو ضرورت ہے۔",
+          "optionsEn": [
+            "Carbohydrate",
+            "Proteins",
+            "Fats",
+            "Vitamins"
+          ],
+          "optionsUr": [
+            "کاربوہائیڈریٹ",
+            "پروٹین",
+            "فیٹس",
+            "وٹامنز"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 2,
+          "stemEn": "The hormone which controls involuntary action of body is:",
+          "stemUr": "وہ ہارمون جو جسم کے غیر ارادی افعال کو کنٹرول کرتا ہے۔",
+          "optionsEn": [
+            "Thyroxin",
+            "Epinephrine",
+            "Adrenal",
+            "Insulin"
+          ],
+          "optionsUr": [
+            "تھائی روکسن",
+            "اپی نیفرین",
+            "ایڈرینل",
+            "انسولین"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 3,
+          "stemEn": "The amount of energy gained from one gram of fats is:",
+          "stemUr": "ایک گرام فیٹس سے انرجی کی جو مقدار حاصل ہوتی ہے۔",
+          "optionsEn": [
+            "9.3 Kcal",
+            "18 Kcal",
+            "27 Kcal",
+            "36 Kcal"
+          ],
+          "optionsUr": [
+            "9 کلوکیلوریز",
+            "18 کلوکیلوریز",
+            "27 کلوکیلوریز",
+            "36 کلوکیلوریز"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 4,
+          "stemEn": "The disease which is caused in children due to vitamin D deficiency is:",
+          "stemUr": "وہ بیماری جو وٹامن ڈی کی کمی کے باعث پیدا ہوتی ہے۔",
+          "optionsEn": [
+            "Scurvy",
+            "T.B.",
+            "Rickets",
+            "Anaemia"
+          ],
+          "optionsUr": [
+            "سکروی",
+            "ٹی بی",
+            "رکٹس",
+            "اینیمیا"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 5,
+          "stemEn": "The disease caused by deficiency of iodine is:",
+          "stemUr": "آئیوڈین کی کمی سے جو بیماری لاحق ہوتی ہے۔",
+          "optionsEn": [
+            "Goiter",
+            "Night blindness",
+            "Malaria",
+            "Cough"
+          ],
+          "optionsUr": [
+            "گلہڑ",
+            "نائٹ بلائنڈنس",
+            "ملیریا",
+            "کھانسی"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 6,
+          "stemEn": "Carbohydrate found in liver is:",
+          "stemUr": "جگر میں پائی جانے وا لی کاربوہائیڈریٹ ہے:",
+          "optionsEn": [
+            "Lactose",
+            "Glycogen",
+            "Fructose",
+            "Scrooge"
+          ],
+          "optionsUr": [
+            "لیکٹوز",
+            "گلائیکوجن",
+            "فرکٹوز",
+            "سکروز"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 7,
+          "stemEn": "An increase in the size of the thyroid gland is called:",
+          "stemUr": "تھائی رائڈ گلینڈ کے جسامت میں بڑھنے کو کہتے ہیں:",
+          "optionsEn": [
+            "Goiter",
+            "Rickets",
+            "Diabetic",
+            "Ostomalacia"
+          ],
+          "optionsUr": [
+            "گلہڑ",
+            "رکٹس",
+            "ذیا بیطس",
+            "اوسٹوملیشیا"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 8,
+          "stemEn": "Who does the aging process profoundly affect?",
+          "stemUr": "بڑھاپے کا عمل کس پر گہرا اثر ڈالتا ہے؟",
+          "optionsEn": [
+            "On the kidneys",
+            "On blood vessels",
+            "On the heart",
+            "Both B and C"
+          ],
+          "optionsUr": [
+            "گردوں پر",
+            "بلڈ ویسلز پر",
+            "دل پر",
+            "B اور C دونوں"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 9,
+          "stemEn": "14kcal per 100g is available in:",
+          "stemUr": "14 کلو کیلوری کی مقدار فی 100 گرام موجود ہوتی ہے:",
+          "optionsEn": [
+            "In eggs",
+            "In peas",
+            "In cucumber",
+            "In potatoes"
+          ],
+          "optionsUr": [
+            "انڈہ میں",
+            "مٹر میں",
+            "کھیرا میں",
+            "آلو میں"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 10,
+          "stemEn": "Vitamin A deficiency can lead to:",
+          "stemUr": "وٹامن A کی کمی سے بیماری لاحق ہو سکتی ہے:",
+          "optionsEn": [
+            "Rickets",
+            "Night blindness",
+            "Berry Berry",
+            "Blood flow"
+          ],
+          "optionsUr": [
+            "رکٹس",
+            "نائٹ بلائنڈینس",
+            "بیری بیری",
+            "جریان خون"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 11,
+          "stemEn": "A hormone that increases the amount of glucose in the blood:",
+          "stemUr": "وہ ہارمون جو خون میں گلو کوز کی مقدار کو بڑھاتا ہے:",
+          "optionsEn": [
+            "Adrenal hormone",
+            "Insulin",
+            "Thyroid",
+            "Glucagon"
+          ],
+          "optionsUr": [
+            "ایڈرینل ہارمون",
+            "انسولین",
+            "تھائی رائڈ",
+            "گلوکوگون"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 12,
+          "stemEn": "In what period do baby teeth come out?",
+          "stemUr": "بچے کے دانت کس عرصہ میں نکلتے ہیں؟",
+          "optionsEn": [
+            "Infancy",
+            "Childhood",
+            "Adolescence",
+            "Youth and old age"
+          ],
+          "optionsUr": [
+            "شیر خوارگی",
+            "بچپن",
+            "نوجوانی",
+            "جوانی اور بڑھاپا"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 13,
+          "stemEn": "One gram of carbohydrate provides energy from:",
+          "stemUr": "ایک گرام کاربوہائیڈریٹ کی تکسید سے انرجی حاصل ہوتی ہے:",
+          "optionsEn": [
+            "6.2 kcal or 6200 calories",
+            "3.8 kcal or 3800 calories",
+            "5.7 kcal or 5700 calories",
+            "9.3 kcal or 9300 calories"
+          ],
+          "optionsUr": [
+            "ٍ6.2 کلو کیلوری یا 6200 کیلوری",
+            "3.8 کلو کیلوری یا 3800 کیلوری",
+            "5.7 کلو کیلوری یا 5700 کیلوری",
+            "9.3 کلو کیلوری یا 9300 کیلوری"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 14,
+          "stemEn": "Fats occur at normal temperatures:",
+          "stemUr": "فیٹس عام ٹمپریچر پر ہوتی ہیں:",
+          "optionsEn": [
+            "Solid",
+            "Liquid",
+            "Gas",
+            "All of these"
+          ],
+          "optionsUr": [
+            "ٹھوس",
+            "مائع",
+            "گیس",
+            "یہ تمام"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 15,
+          "stemEn": "The pituitary gland is connected to:",
+          "stemUr": "پچوٹری گلینڈ جڑا ہوتا ہے:",
+          "optionsEn": [
+            "With brain",
+            "With throat",
+            "With stomach",
+            "With entrails"
+          ],
+          "optionsUr": [
+            "دماغ سے",
+            "گلے سے",
+            "معدے سے",
+            "انتڑیوں سے"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 16,
+          "stemEn": "An average baby starts walking at......months of age:",
+          "stemUr": "ایک اوسط بچہ...... ماہ کی عمر میں چلنا شروع کرتا ہے:",
+          "optionsEn": [
+            "9-10",
+            "11-12",
+            "13-15",
+            "14-18"
+          ],
+          "optionsUr": [
+            "9-10",
+            "11-12",
+            "13-15",
+            "14-18"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 17,
+          "stemEn": "Children aged 1 to 3 years need energy from:",
+          "stemUr": "1 سے3 سال کے عمر کے بچوں کو انرجی درکار ہوتی ہے:",
+          "optionsEn": [
+            "800 kilocalories",
+            "1000 kilocalories",
+            "1200 kilocalories",
+            "600 kilocalories"
+          ],
+          "optionsUr": [
+            "800 کلو کیلوریز",
+            "1000 کلو کیلوریز",
+            "1200 کلو کیلوریز",
+            "600 کلو کیلوریز"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 18,
+          "stemEn": "The human body requires very small amounts of:",
+          "stemUr": "انسانی جسم کو بہت قلیل مقدار میں ضرورت ہوتی ہے:",
+          "optionsEn": [
+            "Of vitamins",
+            "Of proteins",
+            "Of carbohydrates",
+            "Of hormones"
+          ],
+          "optionsUr": [
+            "وٹامنز کی",
+            "پروٹینز کی",
+            "کاربوہائیڈریٹس کی",
+            "ہارمونز کی"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 19,
+          "stemEn": "It makes two types of hormones:",
+          "stemUr": "یہ دو قسم کے ہارمون بناتا ہے:",
+          "optionsEn": [
+            "Pituitary gland",
+            "Adrenal gland",
+            "Gonads",
+            "Thyroid gland"
+          ],
+          "optionsUr": [
+            "پچوٹری گلینڈ",
+            "ایڈرینل گلینڈ",
+            "گونیڈز",
+            "تھائی رائڈ گلینڈ"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 20,
+          "stemEn": "A child's physical and emotional development are the most important features of this stage:",
+          "stemUr": "بچے کی جسمانی اور جذباتی نشوونما اس مرحلہ کی سب سے اہم خصوصیات ہیں:",
+          "optionsEn": [
+            "Infancy",
+            "Childhood",
+            "Adolescence",
+            "Youth and old age"
+          ],
+          "optionsUr": [
+            "شیر خوارگی",
+            "بچپن",
+            "نوجوانی",
+            "جوانی اور بڑھاپا"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 21,
+          "stemEn": "Humans can survive without food:",
+          "stemUr": "خوراک کے بغیر انسان زندہ رہ سکتا ہے:",
+          "optionsEn": [
+            "Two months",
+            "One month",
+            "Three months",
+            "Fifteen months"
+          ],
+          "optionsUr": [
+            "دو ماہ",
+            "ایک ماہ",
+            "تین ماہ",
+            "پندرہ ماہ"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 22,
+          "stemEn": "A person suffering from vitamin C deficiency suffers from:",
+          "stemUr": "وٹامن C کی کمی کا شکار انسان جس مرض میں مبتلا ہو جاتا ہے:",
+          "optionsEn": [
+            "Berry Berry",
+            "Rickets",
+            "Scurvy",
+            "Heart disease"
+          ],
+          "optionsUr": [
+            "بیری بیری",
+            "رکٹس",
+            "سکروی",
+            "امراض قلب"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 23,
+          "stemEn": "Who secretes hormones to produce male reproductive organs:",
+          "stemUr": "مردانہ اجزائے تولید کے لیے کون ہارمون خارج کرتا ہے:",
+          "optionsEn": [
+            "Testis",
+            "Overies",
+            "The gonads",
+            "Sex cells"
+          ],
+          "optionsUr": [
+            "ٹیسٹز",
+            "اووریز",
+            "گونیڈز",
+            "سیکس سیلز"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 24,
+          "stemEn": "How long does the post-infant phase last?",
+          "stemUr": "بچپن کے بعد کا مرحلہ کتنے عرصہ تک محیط ہوتا ہے؟",
+          "optionsEn": [
+            "Two to five years",
+            "Three to six years",
+            "Five to ten years",
+            "Six to twelve years"
+          ],
+          "optionsUr": [
+            "دو سے پانچ سال",
+            "تین سے چھ سال",
+            "پانچ سے دس سال",
+            "چھ سے بارہ سال"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 25,
+          "stemEn": "Egg provide us with energy ...... in kilocalories per 100 grams:",
+          "stemUr": "انڈہ ہمیں انرجی مہیا کرتا ہے ...... کلو کیلوریز فی 100 گرام میں:",
+          "optionsEn": [
+            "65",
+            "106",
+            "348",
+            "180"
+          ],
+          "optionsUr": [
+            "65",
+            "106",
+            "348",
+            "180"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 26,
+          "stemEn": "The major sources of energy for the cell are:",
+          "stemUr": "سیل کے لیے انرجی کا سب سے بڑا ذریعہ ہیں:",
+          "optionsEn": [
+            "Proteins",
+            "Carbohydrates",
+            "Vitamins",
+            "None of these"
+          ],
+          "optionsUr": [
+            "پروٹینز",
+            "کاربوہائیڈریٹس",
+            "وٹامنز",
+            "ان میں سے کوئی نہیں"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 27,
+          "stemEn": "Insulin deficiency can lead to:",
+          "stemUr": "انسولین کی کمی سے بیماری لاحق ہو سکتی ہے:",
+          "optionsEn": [
+            "Scurvy",
+            "Goiter",
+            "Anemia",
+            "Diabetes"
+          ],
+          "optionsUr": [
+            "سکروی",
+            "گلہڑ",
+            "انیمیا",
+            "ذیابیطس"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 28,
+          "stemEn": "Adolescence is a period of approximately:",
+          "stemUr": "نوجوانی کی عمر کا دورانیہ ہے قریباً:",
+          "optionsEn": [
+            "Thirteen to fifteen years",
+            "Thirteen to nineteen years",
+            "Thirteen to twenty years",
+            "Fifteen to twenty-five years"
+          ],
+          "optionsUr": [
+            "تیرہ سے پندرہ سال",
+            "تیرہ سے ااُنیس سال",
+            "تیرہ سے بیس سال",
+            "پندرہ سے پچیس سال"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 29,
+          "stemEn": "Energy per gram of fat is:",
+          "stemUr": "ایک گرام روغنیات کی تکسید سے انرجی حاصل ہوتی ہے:",
+          "optionsEn": [
+            "9.3 kcal or 9300 calories",
+            "3.9 kcal or 3900 calories",
+            "7.2 kcal or 7200 calories",
+            "4.8 kcal or 4800 calories"
+          ],
+          "optionsUr": [
+            "9.3 کلو کیلوری یا 9300 کیلوری",
+            "3.9 کلو کیلوری یا 3900 کیلوری",
+            "7.2 کلو کیلوری یا 7200 کیلوری",
+            "4.8 کلو کیلوری یا 4800 کیلوری"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 30,
+          "stemEn": "Vitamin helps in blood clotting:",
+          "stemUr": "وٹامن خون کے جمنے میں مددگار ہے:",
+          "optionsEn": [
+            "Vitamin E",
+            "Vitamin B",
+            "Vitamin K",
+            "Vitamin A"
+          ],
+          "optionsUr": [
+            "وٹامن E",
+            "وٹامن B",
+            "وٹامن K",
+            "وٹامن A"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 31,
+          "stemEn": "The master gland is:",
+          "stemUr": "ماسٹر گلینڈ ہے:",
+          "optionsEn": [
+            "Thyroid gland",
+            "Adrenal gland",
+            "Pancreas",
+            "Pituitary gland"
+          ],
+          "optionsUr": [
+            "تھائی رائڈ گلینڈ",
+            "ایڈرینل گلینڈ",
+            "پینکریاز",
+            "پچوٹری گلینڈ"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 32,
+          "stemEn": "The period of infancy covers the first ...... of a child's life:",
+          "stemUr": "شیر خوارگی کا عرصہ بچے کی زندگی کے پہلے ...... پر محیط ہے:",
+          "optionsEn": [
+            "One year",
+            "Two years",
+            "Three years",
+            "Four years"
+          ],
+          "optionsUr": [
+            "ایک سال",
+            "دو سال",
+            "تین سال",
+            "چار سال"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 33,
+          "stemEn": "A unit of dietary energy is:",
+          "stemUr": "غذائی انرجی کی اکائی ہے:",
+          "optionsEn": [
+            "Joule",
+            "Newton meter",
+            "Diopter",
+            "Calorie"
+          ],
+          "optionsUr": [
+            "جول",
+            "نیوٹن میٹر",
+            "ڈائی آپٹر",
+            "کیلوری"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 34,
+          "stemEn": "Amino acid building blocks are:",
+          "stemUr": "امائنو ایسڈ بلڈنگ بلاکس ہیں:",
+          "optionsEn": [
+            "Of carbohydrates",
+            "Of fats",
+            "Of proteins",
+            "Of vitamins"
+          ],
+          "optionsUr": [
+            "کاربوہائیڈریٹس کے",
+            "فیٹس کے",
+            "پروٹینز کے",
+            "وٹامنز کے"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 35,
+          "stemEn": "The reproductive organs in humans are called:",
+          "stemUr": "انسان میں جنسی اعضائے تولید کو کہتے ہیں:",
+          "optionsEn": [
+            "Testis",
+            "Overies",
+            "Gonads",
+            "Sex sales"
+          ],
+          "optionsUr": [
+            "ٹیسٹز",
+            "اووریز",
+            "گونیڈز",
+            "سیکس سیلز"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 36,
+          "stemEn": "The period in which the signs of puberty appear in a child is commonly called:",
+          "stemUr": "جس عرصے میں بچے میں بلوغت کے آثار نمودار ہوتے ہیں، عرففِ عام میں اسے کہتے ہیں:",
+          "optionsEn": [
+            "Puberty",
+            "old age",
+            "Bridge",
+            "Childhood"
+          ],
+          "optionsUr": [
+            "پیوبرٹی",
+            "بڑھاپا",
+            "پُل",
+            "بچپن"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 37,
+          "stemEn": "100 grams of rice provides energy:",
+          "stemUr": "100 گرام چاول سے انرجی حاصل ہوتی ہے:",
+          "optionsEn": [
+            "324 kcal",
+            "348 kcal",
+            "372 kcal",
+            "396 kcal"
+          ],
+          "optionsUr": [
+            "324 کلو کیلوری",
+            "348 کلو کیلوری",
+            "372 کلو کیلوری",
+            "396 کلو کیلوری"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 38,
+          "stemEn": "Hormones and enzymes are chemically:",
+          "stemUr": "ہارمونز اور انزائمز کیمیائی طور پر ہوتے ہیں:",
+          "optionsEn": [
+            "Proteins",
+            "Fates",
+            "Fatty acids",
+            "Carbohydrates"
+          ],
+          "optionsUr": [
+            "پروٹینز",
+            "فیٹس",
+            "فیٹی ایسڈز",
+            "کاربوہائیڈریٹس"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 39,
+          "stemEn": "The gland located at the front of the neck is:",
+          "stemUr": "گردن کی اگلی جانب واقع گلینڈ ہے:",
+          "optionsEn": [
+            "Pituitary",
+            "Thyroid",
+            "Adrenal",
+            "Pancreas"
+          ],
+          "optionsUr": [
+            "پچوٹری",
+            "تھائی رائڈ",
+            "ایڈرینل",
+            "پینکریاز"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 40,
+          "stemEn": "The early childhood stage is:",
+          "stemUr": "ابتدائی بچپن کا مرحلہ ہے:",
+          "optionsEn": [
+            "2 to 6 years",
+            "4 to 9 years",
+            "10 to 15 years",
+            "16 to 20 years"
+          ],
+          "optionsUr": [
+            "2 سے 6 سال",
+            "4 سے 9 سال",
+            "10 سے 15 سال",
+            "16 سے20 سال"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 41,
+          "stemEn": "At what month does a baby begin to distinguish between colors and shapes?",
+          "stemUr": "بچہ کتنے ماہ میں رنگ اور شکل میں تمیز کرنا شروع کر دیتا ہے؟",
+          "optionsEn": [
+            "One",
+            "Two",
+            "Three",
+            "Four"
+          ],
+          "optionsUr": [
+            "ایک",
+            "دو",
+            "تین",
+            "چار"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 42,
+          "stemEn": "The largest component of the human body is:",
+          "stemUr": "انسانی جسم کا سب سے بڑا جزو ہے:",
+          "optionsEn": [
+            "Water",
+            "Blood",
+            "Air",
+            "Protein"
+          ],
+          "optionsUr": [
+            "پانی",
+            "خون",
+            "ہوا",
+            "پروٹین"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 43,
+          "stemEn": "It helps the thyroid gland make thyroxine, a hormone that:",
+          "stemUr": "یہ تھائی رائڈگلینڈ میں ایک ہارمون تھائی راکسن بنانے میں مدد دیتا ہے:",
+          "optionsEn": [
+            "Calcium",
+            "Iron",
+            "Iodine",
+            "Fluoride"
+          ],
+          "optionsUr": [
+            "کیلشیم",
+            "آئرن",
+            "آئیوڈین",
+            "فلارائیڈ"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 44,
+          "stemEn": "The age of reasoning, social intelligence and self-awareness is:",
+          "stemUr": "دلائل پیش کرنے کی صلاحیت، سماجی سوجھ ُبُوجھ اور خود آگاہی کی عمر ہے:",
+          "optionsEn": [
+            "Two to five years",
+            "Three to six years",
+            "Six to twelve years",
+            "Ten to fifteen years"
+          ],
+          "optionsUr": [
+            "دو سے پانچ سال",
+            "تین سے چھ سال",
+            "چھ سے بارہ سال",
+            "دس سے پندرہ سال"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 45,
+          "stemEn": "Vitamins found in the liver of animals:",
+          "stemUr": "جانوروں کے جگر میں وٹامن پایا جاتا ہے:",
+          "optionsEn": [
+            "C",
+            "B-1",
+            "B-12",
+            "K"
+          ],
+          "optionsUr": [
+            "C",
+            "B-1",
+            "B-12",
+            "K"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 46,
+          "stemEn": "How many hormones does the pancreas secrete?",
+          "stemUr": "پینکریاز کتنی ہارمونز خارج کرتا ہے؟",
+          "optionsEn": [
+            "One",
+            "Two",
+            "Three",
+            "Four"
+          ],
+          "optionsUr": [
+            "ایک",
+            "دو",
+            "تین",
+            "چار"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 47,
+          "stemEn": "Insulin is obtained from the Joss Gland:",
+          "stemUr": "انسولین جواس گلینڈ سے حاصل ہوتی ہے:",
+          "optionsEn": [
+            "Pituitary gland",
+            "Pancreas",
+            "Thyroid gland",
+            "Overies"
+          ],
+          "optionsUr": [
+            "پچوٹری گلینڈ",
+            "پینکر یاز",
+            "تھائی رائڈ گلینڈ",
+            "اووریز"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 49,
+          "stemEn": "Which gland controls the amount of glucose in the blood?",
+          "stemUr": "کونسا گلینڈ خون میں گلوکوز کی مقدار کو کنٹرول کرتا ہے؟",
+          "optionsEn": [
+            "Adrenal gland",
+            "Pituitary gland",
+            "Pancreas",
+            "Thyroid gland"
+          ],
+          "optionsUr": [
+            "ایڈرینل گلینڈ",
+            "پچوٹری گلینڈ",
+            "پینکریاز",
+            "تھائی رائیڈ گلینڈ"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 50,
+          "stemEn": "Hormones are structurally......:",
+          "stemUr": "ہارمونز ساخت کے لحاظ سے ......ہوتے ہیں:",
+          "optionsEn": [
+            "Carbohydrates",
+            "Proteins",
+            "Fates",
+            "Vitamins"
+          ],
+          "optionsUr": [
+            "کاربوہائیڈریٹس",
+            "پروٹینز",
+            "فیٹس",
+            "وٹامنز"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 51,
+          "stemEn": "How many amino acids does the human body need?",
+          "stemUr": "انسانی جسم کو کتنے امائنوایسڈز کی ضرورت ہوتی ہے؟",
+          "optionsEn": [
+            "200",
+            "120",
+            "20",
+            "40"
+          ],
+          "optionsUr": [
+            "200",
+            "120",
+            "20",
+            "40"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 52,
+          "stemEn": "Maintains body temperature:",
+          "stemUr": "جسمانی ٹمپریچر کو برقرار رکھتا ہے:",
+          "optionsEn": [
+            "Blood",
+            "Water",
+            "Salt",
+            "Iron"
+          ],
+          "optionsUr": [
+            "خون",
+            "پانی",
+            "نمک",
+            "آئرن"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 53,
+          "stemEn": "Vitamins that cause bones to become soft, hollow and crooked due to deficiency:",
+          "stemUr": "وہ وٹامن جس کی کمی سے جسم کی ہڈیاں نرم، کھوکھلی اور ٹیڑھی ہو جاتی ہیں:",
+          "optionsEn": [
+            "Vitamin K",
+            "Vitamin C",
+            "Vitamin D",
+            "Vitamin B"
+          ],
+          "optionsUr": [
+            "وٹامن K",
+            "وٹامن C",
+            "وٹامن D",
+            "وٹامن B"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 54,
+          "stemEn": "Fats are chemically:",
+          "stemUr": "فیٹس کیمیائی طور پر ہوتے ہیں:",
+          "optionsEn": [
+            "Cellulose+Glycerol",
+            "Lactose+fatty acids",
+            "Glycerol+fatty acids",
+            "Glycerol + Glycogen"
+          ],
+          "optionsUr": [
+            "سیلولوز+گلیسرول",
+            "لیکٹوز+فیٹی ایسڈز",
+            "گلیسرول+فیٹی ایسڈز",
+            "گلیسرول +گلائیکوجن"
+          ],
+          "answer": "C",
+          "page": 4
+        },
+        {
+          "number": 55,
+          "stemEn": "Deficiency of which vitamin causes anemia?",
+          "stemUr": "کس وٹامن کی کمی سے خون کی کمی کا مرض لاحق ہو جاتاہے؟",
+          "optionsEn": [
+            "B₁",
+            "B₂",
+            "B₆",
+            "B₁₂"
+          ],
+          "optionsUr": [
+            "B₁",
+            "B₂",
+            "B₆",
+            "B₁₂"
+          ],
+          "answer": "D",
+          "page": 4
+        },
+        {
+          "number": 56,
+          "stemEn": "What percentage of the human body's weight consists of water?",
+          "stemUr": "انسانی جسم کا کتنے فیصد وزن پانی پر مشتمل ہے؟",
+          "optionsEn": [
+            "80%",
+            "90%",
+            "60%",
+            "30%"
+          ],
+          "optionsUr": [
+            "80%",
+            "90%",
+            "60%",
+            "30%"
+          ],
+          "answer": "C",
+          "page": 4
+        },
+        {
+          "number": 57,
+          "stemEn": "Fat soluble vitamins are:",
+          "stemUr": "چربی میں حل پذیر وٹامن ہے:",
+          "optionsEn": [
+            "C",
+            "B₁₂",
+            "B",
+            "D"
+          ],
+          "optionsUr": [
+            "C",
+            "B₁₂",
+            "B",
+            "D"
+          ],
+          "answer": "D",
+          "page": 4
+        },
+        {
+          "number": 58,
+          "stemEn": "Night blindness is caused by deficiency of which vitamin?",
+          "stemUr": "نائٹ بلائنڈینس کس وٹامن کی کمی کی وجہ سے ہوتی ہے؟",
+          "optionsEn": [
+            "Vitamin B",
+            "Vitamin C",
+            "Vitamin A",
+            "Vitamin D"
+          ],
+          "optionsUr": [
+            "وٹامن B",
+            "وٹامن C",
+            "وٹامن A",
+            "وٹامن D"
+          ],
+          "answer": "C",
+          "page": 4
+        },
+        {
+          "number": 60,
+          "stemEn": "From what sources are fats usually obtained?",
+          "stemUr": "فیٹس عموماَماََ کن ذرائع سے حاصل ہوتے ہیں؟",
+          "optionsEn": [
+            "Botany",
+            "Animal",
+            "Chemical",
+            "Derived compounds"
+          ],
+          "optionsUr": [
+            "نباتاتی",
+            "حیواناتی",
+            "کیمیائی",
+            "ماخوز مرکبات"
+          ],
+          "answer": "B",
+          "page": 4
+        },
+        {
+          "number": 61,
+          "stemEn": "Water soluble vitamins are:",
+          "stemUr": "پانی میں حل پذیر وٹامن ہیں:",
+          "optionsEn": [
+            "B",
+            "C",
+            "Both A and B",
+            "D"
+          ],
+          "optionsUr": [
+            "B",
+            "C",
+            "A اور B دونوں",
+            "D"
+          ],
+          "answer": "C",
+          "page": 4
+        },
+        {
+          "number": 62,
+          "stemEn": "Glycogen is found in:",
+          "stemUr": "گلائیکوجن جس شے میں پایا جاتا ہے:",
+          "optionsEn": [
+            "Wood",
+            "Food stuffs",
+            "Milk",
+            "Liver of animals"
+          ],
+          "optionsUr": [
+            "لکڑی",
+            "غذائی اجناس",
+            "دودھ",
+            "جانوروں کا جگر"
+          ],
+          "answer": "D",
+          "page": 4
+        },
+        {
+          "number": 63,
+          "stemEn": "Iodine deficiency causes:",
+          "stemUr": "آئیوڈین کی کمی سے بیماری لاحق ہو جاتی ہے:",
+          "optionsEn": [
+            "Goiter",
+            "Scurvy",
+            "Hemophilia",
+            "Flu"
+          ],
+          "optionsUr": [
+            "گلہڑ",
+            "سکروی",
+            "ہیموفیلیا",
+            "زکام"
+          ],
+          "answer": "A",
+          "page": 4
+        },
+        {
+          "number": 64,
+          "stemEn": "A fat soluble vitamin is not a ...... .",
+          "stemUr": "چربی میں حل پذیر وٹامن ...... نہیں ہے۔",
+          "optionsEn": [
+            "All of these",
+            "Vitamin E",
+            "Vitamin K",
+            "Vitamin D"
+          ],
+          "optionsUr": [
+            "یہ تمام",
+            "وٹامن E",
+            "وٹامن K",
+            "وٹامن D"
+          ],
+          "answer": "A",
+          "page": 4
+        },
+        {
+          "number": 65,
+          "stemEn": "Vitamins are divided into groups based on solubility:",
+          "stemUr": "وٹامنز کو حل پذیر ی کی بنیاد پر گروپوں میں تقسیم کیا جاتا ہے:",
+          "optionsEn": [
+            "Two",
+            "Three",
+            "Four",
+            "Five"
+          ],
+          "optionsUr": [
+            "دو",
+            "تین",
+            "چار",
+            "پانچ"
+          ],
+          "answer": "A",
+          "page": 4
+        },
+        {
+          "number": 66,
+          "stemEn": "Vitamin D deficiency can cause disease in adults:",
+          "stemUr": "وٹامن D کی کمی سے بڑوں میں بیماری لاحق ہو سکتی ہے:",
+          "optionsEn": [
+            "Berry Berry",
+            "Osteomalacia",
+            "Rickets",
+            "Scurvy"
+          ],
+          "optionsUr": [
+            "بیری بیری",
+            "اوسٹیو ملیشیا",
+            "رکٹس",
+            "سکروی"
+          ],
+          "answer": "B",
+          "page": 4
+        },
+        {
+          "number": 67,
+          "stemEn": "Energy from one gram of carbohydrate is:",
+          "stemUr": "ایک گرام کا ربوہائیڈریٹ سے انرجی حاصل ہوتی ہے:",
+          "optionsEn": [
+            "4.1kilo calories",
+            "9.3 kilo calories",
+            "3.2 kilo calories",
+            "4.8 kilo calories"
+          ],
+          "optionsUr": [
+            "4.1 کلو کیلوریز",
+            "9.3 کلو کیلوریز",
+            "3.2 کلو کیلوریز",
+            "4.8 کلو کیلوریز"
+          ],
+          "answer": "A",
+          "page": 4
+        },
+        {
+          "number": 68,
+          "stemEn": "Examples of carbohydrates are:",
+          "stemUr": "کاربوہائیڈریٹس کی مثالیں ہیں:",
+          "optionsEn": [
+            "Glucose, fats, fatty acids, sucrose",
+            "Meat, glycerol, aminoacids, starch",
+            "Glucose, lactose, sucrose, cellulose, starch, glycogen",
+            "Pulses, lipids, starches, amino acids"
+          ],
+          "optionsUr": [
+            "گلوکوز، فیٹس، فیٹی ایسڈز، سکروز",
+            "گوشت، گلیسرول، امائنوایسڈز، سٹارچ",
+            "گلائیکوجنگلوکوز، لیکٹوز، سکروز، سیلولوز، سٹارچ،",
+            "دالیں، لپڈز، سٹارچ، امائینوایسڈز"
+          ],
+          "answer": "C",
+          "page": 4
+        },
+        {
+          "number": 69,
+          "stemEn": "Diseases caused by iron deficiency:",
+          "stemUr": "آئرن کی کمی سے جو بیماری لگ جاتی ہے:",
+          "optionsEn": [
+            "Anemia",
+            "Night blindness",
+            "Blood flow",
+            "Scurvy"
+          ],
+          "optionsUr": [
+            "انیمیا",
+            "نائٹ بلائنڈینس",
+            "جریان خون",
+            "سکروی"
+          ],
+          "answer": "A",
+          "page": 4
+        },
+        {
+          "number": 70,
+          "stemEn": "Scurvy is caused by a deficiency of the vitamin:",
+          "stemUr": "سکروی کی بیماری جس وٹامن کی کمی سے پیدا ہوتی ہے:",
+          "optionsEn": [
+            "Vitamin A",
+            "Vitamin B",
+            "Vitamin C",
+            "None of these"
+          ],
+          "optionsUr": [
+            "وٹامن A",
+            "وٹامن B",
+            "وٹامن C",
+            "کوئی نہیں"
+          ],
+          "answer": "C",
+          "page": 4
+        },
+        {
+          "number": 71,
+          "stemEn": "The most abundant substance in the body after water is:",
+          "stemUr": "جسم میں پانی کے بعد سب سے زیادہ مقدار میں پایا جانے والا مادہ ہے:",
+          "optionsEn": [
+            "Carbohydrates",
+            "Proteins",
+            "Vitamins",
+            "Fates"
+          ],
+          "optionsUr": [
+            "کاربوہائیڈریٹس",
+            "پروٹینز",
+            "وٹامنز",
+            "فیٹس"
+          ],
+          "answer": "B",
+          "page": 4
+        },
+        {
+          "number": 72,
+          "stemEn": "Vitamin deficiency in childhood causes rickets:",
+          "stemUr": "بچپن میں وٹامن کی کمی سے رکٹس ہوتی ہے:",
+          "optionsEn": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "optionsUr": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": "D",
+          "page": 4
+        },
+        {
+          "number": 73,
+          "stemEn": "The best sources of vitamin A are:",
+          "stemUr": "وٹامن A کا سب سے بڑا ماخذ ہے:",
+          "optionsEn": [
+            "Lubricants",
+            "Vegetables",
+            "Grain",
+            "Sunlight"
+          ],
+          "optionsUr": [
+            "روغنیات",
+            "سبزیاں",
+            "اناج",
+            "سورج کی روشنی"
+          ],
+          "answer": "B",
+          "page": 4
+        },
+        {
+          "number": 74,
+          "stemEn": "Types of lubricants are:",
+          "stemUr": "روغنیات کی اقسام ہیں:",
+          "optionsEn": [
+            "Five",
+            "Four",
+            "Three",
+            "Two"
+          ],
+          "optionsUr": [
+            "پانچ",
+            "چار",
+            "تین",
+            "دو"
+          ],
+          "answer": "D",
+          "page": 5
+        },
+        {
+          "number": 75,
+          "stemEn": "Which vitamin deficiency causes night blindness?",
+          "stemUr": "کس وٹامن کی کمی سے نائٹ بلائنڈینس کی بیماری ہوتی ہے؟",
+          "optionsEn": [
+            "A",
+            "C",
+            "B",
+            "D"
+          ],
+          "optionsUr": [
+            "A",
+            "C",
+            "B",
+            "D"
+          ],
+          "answer": "A",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "slug": "chapter-5",
+      "pdf": "General-Science/ch5.pdf",
+      "expected": 80,
+      "count": 79,
+      "questions": [
+        {
+          "number": 2,
+          "stemEn": "The chemical present in smoke of cigarette which makes the person addict is:",
+          "stemUr": "وہ کیمیکل جو سگریٹ کے دھوئیں میں موجود ہے اور سگریٹ کا عادی بناتا ہے۔",
+          "optionsEn": [
+            "Tar",
+            "Nicotine",
+            "Carbon monoxide",
+            "Nitrogen dioxide"
+          ],
+          "optionsUr": [
+            "ٹار",
+            "نکوٹین",
+            "کاربن مونو آکسائیڈ",
+            "نائٹروجن ڈائی آکسائیڈ"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 3,
+          "stemEn": "The drinks which can be used more in hepatitis are:",
+          "stemUr": "وہ مشروبات جو ہیپاٹائٹس میں زیادہ استعمال کیے جا سکتے ہیں۔",
+          "optionsEn": [
+            "Water",
+            "Sugarcane juice",
+            "Juices",
+            "All"
+          ],
+          "optionsUr": [
+            "پانی",
+            "گنے کا رس",
+            "جوس",
+            "تمام"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 4,
+          "stemEn": "BCG saves the child from:",
+          "stemUr": "وہ بیماری جس سے بی سی جی بچوں کو بچاتا ہے وہ ہے۔",
+          "optionsEn": [
+            "Measles",
+            "Whooping cough",
+            "T.B.",
+            "Hepatitis"
+          ],
+          "optionsUr": [
+            "خسرہ",
+            "وہوپنگ کف",
+            "تپ دق",
+            "یرقان"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 5,
+          "stemEn": "The age of the child in which he is given first injection of BCG is:",
+          "stemUr": "بی سی جی کا پہلا ٹیکہ بچوں کو جس عمر میں لگایا جاتا ہے وہ ہے۔",
+          "optionsEn": [
+            "First month",
+            "At birth",
+            "Third month",
+            "Ninth month"
+          ],
+          "optionsUr": [
+            "ایک ماہ",
+            "پیدائش",
+            "3 ماہ",
+            "9 ماہ"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 6,
+          "stemEn": "The age of child in which the child is injected with measles is:",
+          "stemUr": "خسرہ کا ٹیکہ بچوں کو کس عمر میں لگتا ہے؟",
+          "optionsEn": [
+            "At birth",
+            "First month",
+            "3rd month",
+            "9th month"
+          ],
+          "optionsUr": [
+            "پیدائش کے وقت",
+            "ایک ماہ",
+            "تین ماہ",
+            "9 ماہ"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 7,
+          "stemEn": "Diseases like bronchitis and emphysema are very common:",
+          "stemUr": "برونکائیٹس اور ایمفی سیما جیسی بیماریاں ہوتی ہیں بہت زیادہ:",
+          "optionsEn": [
+            "From sleeping",
+            "From drinking wine",
+            "From smoking",
+            "From spicy food"
+          ],
+          "optionsUr": [
+            "سونے سے",
+            "شراب نوشی سے",
+            "سگریٹ نوشی سے",
+            "مصالحے دار کھانے سے"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 8,
+          "stemEn": "Organisms that cause smallpox:",
+          "stemUr": "جاندار جو سمال پوکس کا سبب بنتے ہیں:",
+          "optionsEn": [
+            "Fungi",
+            "Worms",
+            "Bacteria",
+            "Viruses"
+          ],
+          "optionsUr": [
+            "فنجائی",
+            "ورمز",
+            "بیکٹیریا",
+            "وائرسز"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 9,
+          "stemEn": "An essential ingredient for human health and life is:",
+          "stemUr": "انسانی صحت اور زندگی کے لیے ایک لازمی جزو ہے:",
+          "optionsEn": [
+            "Clean water",
+            "House",
+            "Fresh air",
+            "Fresh food"
+          ],
+          "optionsUr": [
+            "صاف پانی",
+            "گھر",
+            "تازہ ہوا",
+            "تازہ خوراک"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 10,
+          "stemEn": "Medicines that induce sleep, drowsiness and narcotics are called:",
+          "stemUr": "ایسی ادوایت جو نیند، غنودگی اور نشہ طاری کرتی ہیں، کہلاتی ہیں:",
+          "optionsEn": [
+            "Pain killer",
+            "Narcotics",
+            "Sedato",
+            "Hallucinogens"
+          ],
+          "optionsUr": [
+            "پین کلرز",
+            "نارکوٹکس",
+            "سیڈیٹو",
+            "ہیلوسینوجینز"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 11,
+          "stemEn": "The germs of the disease from the feces of the patient that enter the body through water and food, this mode of spread of the disease is called:",
+          "stemUr": "مریض کے پاخانے سے کلنے والی بیماری کے جراثیم جو پانی اور خوراک کے ذریعے جسم میں داخل ہوتے ہیں، بیماری کے پھیلنے کا یہ طریقہ کہلاتا ہے:",
+          "optionsEn": [
+            "Oropheical root",
+            "Touch",
+            "Air sickness",
+            "Bacterial disease"
+          ],
+          "optionsUr": [
+            "اوروفیکل روٹ",
+            "ٹچ",
+            "ہوائی بیماری",
+            "بیکٹیریل بیماری"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 12,
+          "stemEn": "Diseases of the respiratory tract and lungs:",
+          "stemUr": "سانس کی نالیوں اور پھیپھڑوں کی بیماری ہے:",
+          "optionsEn": [
+            "Amphitheatre",
+            "Bronchitis",
+            "Cancer",
+            "Aids"
+          ],
+          "optionsUr": [
+            "ایمفی سیما",
+            "برونکائیٹس",
+            "کینسر",
+            "ایڈز"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 13,
+          "stemEn": "The polio virus attacks the body's ...... Part:",
+          "stemUr": "پولیو وائرس جسم کے ...... پر حملہ کرتا ہے:",
+          "optionsEn": [
+            "Management system",
+            "Circulatory system",
+            "Nervous system",
+            "Reproductive system"
+          ],
+          "optionsUr": [
+            "نظاممِ انہظام",
+            "نظاممِ دوران خون",
+            "عصبی نظام",
+            "تولیدی نظام"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 14,
+          "stemEn": "At least ...... percent of children should be vaccinated.",
+          "stemUr": "کم از کم ...... فیصد بچوں کو حفاظتی اجیکشن لگائے جائیں۔",
+          "optionsEn": [
+            "50",
+            "60",
+            "70",
+            "80"
+          ],
+          "optionsUr": [
+            "50",
+            "60",
+            "70",
+            "80"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 15,
+          "stemEn": "Diazepam and lorazepam are examples of ......:",
+          "stemUr": "ڈائی زیپام اور لورازیپام ...... کی مثالیں ہیں۔",
+          "optionsEn": [
+            "Hallucinogens",
+            "Pain killers",
+            "Narcotics",
+            "Sedatives"
+          ],
+          "optionsUr": [
+            "ہیلوسینوجینز",
+            "پین کلرز",
+            "نارکوٹکس",
+            "سیڈیٹوز"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 16,
+          "stemEn": "Diseases whose germs enter the body through the air are called:",
+          "stemUr": "وہ بیماری جن کے جراثیم ہوا کے ذریعے جسم میں داخل ہوتے ہیں، اسے کہتے ہیں:",
+          "optionsEn": [
+            "Airborne disease",
+            "Water sickness",
+            "Biological disease",
+            "Untouchable disease"
+          ],
+          "optionsUr": [
+            "ہوا سے پھیلنے والی بیماری",
+            "آبی بیماری",
+            "حیاتیاتی بیماری",
+            "اچھوت کی بیماری"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 17,
+          "stemEn": "This is an example of narcotics:",
+          "stemUr": "یہ نارکوٹکس کی ایک مثال ہے:",
+          "optionsEn": [
+            "Aspirin",
+            "Paracetamol",
+            "Opium morphine",
+            "Diazepam"
+          ],
+          "optionsUr": [
+            "اسپرین",
+            "پیراسیٹامول",
+            "اوپیم مارفین",
+            "ڈائی زیپام"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 18,
+          "stemEn": "Nerve cells are destroyed by this disease:",
+          "stemUr": "اس بیماری سے نرو سیلز تباہ ہو جاتے ہیں:",
+          "optionsEn": [
+            "smallpox",
+            "Flu",
+            "Polio",
+            "Measles"
+          ],
+          "optionsUr": [
+            "چیچک",
+            "فلو",
+            "پولیو",
+            "خسرہ"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 19,
+          "stemEn": "How much of the world's population is deprived of clean drinking water?",
+          "stemUr": "دنیا کی کتنی آبادی پینے کے صاف پانی سے محروم ہے؟",
+          "optionsEn": [
+            "Three quarters",
+            "One third",
+            "A half",
+            "One fourth"
+          ],
+          "optionsUr": [
+            "تین چوتھائی",
+            "ایک تہائی",
+            "آدھی",
+            "ایک چوتھائی"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 20,
+          "stemEn": "Opium and morphine are prime examples:",
+          "stemUr": "اوپیم اور مارفین اہم مثالیں ہیں:",
+          "optionsEn": [
+            "Pain colors",
+            "Sedatives",
+            "Narcotics",
+            "Allergic"
+          ],
+          "optionsUr": [
+            "پین کلرز",
+            "سیڈیٹوز",
+            "نارکوٹکس",
+            "الرجک"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 21,
+          "stemEn": "A disease transmitted by the oropharyngeal route is:",
+          "stemUr": "اوروفیکل روٹ کے طریقہ سے پھیلنے والی بیماری ہے:",
+          "optionsEn": [
+            "Polio",
+            "Jaundice",
+            "Both A and B",
+            "None of these"
+          ],
+          "optionsUr": [
+            "پولیو",
+            "یرقان",
+            "A اور B دونوں",
+            "ان میں کوئی نہیں"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 22,
+          "stemEn": "Symptoms of emphysema are the blood......:",
+          "stemUr": "ایمفی سیما بیماری کی علامات ہیں خون میں ......",
+          "optionsEn": [
+            "Low oxygen intake",
+            "More oxygen",
+            "Low iron intake",
+            "High in iron"
+          ],
+          "optionsUr": [
+            "آکسیجن کی مقدار کم",
+            "آکسیجن کی مقدار زیادہ",
+            "آئرن کی مقدار کم",
+            "آئرن کی مقدار زیادہ"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 23,
+          "stemEn": "Organisms that cause polio:",
+          "stemUr": "جاندار جو پولیو کا باعث بنتے ہیں:",
+          "optionsEn": [
+            "Fungi",
+            "Bacteria",
+            "Worms",
+            "Viruses"
+          ],
+          "optionsUr": [
+            "فنجائی",
+            "بیکٹیریا",
+            "ورمز",
+            "وائرسز"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 24,
+          "stemEn": "Examples of antibiotic drugs are:",
+          "stemUr": "اینٹی بائیوٹک ادویات کی مثال ہے:",
+          "optionsEn": [
+            "Penicillin",
+            "Tetracycline",
+            "Both A and B",
+            "None of these"
+          ],
+          "optionsUr": [
+            "پینسلین",
+            "ٹیٹرا سائیکلین",
+            "A اور B دونوں",
+            "ان میں کوئی نہیں"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 25,
+          "stemEn": "Drugs that cause mental disturbances are called:",
+          "stemUr": "ایسی ادویات جو ذہن میں بگاڑ پیدا کرتی ہیں، کہلاتی ہیں:",
+          "optionsEn": [
+            "Sedato",
+            "Medicine",
+            "Hallucinogens",
+            "Pain colors"
+          ],
+          "optionsUr": [
+            "سیڈیٹو",
+            "میڈیسن",
+            "ہیلوسینوجینز",
+            "پین کلرز"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 26,
+          "stemEn": "An airborne disease is:",
+          "stemUr": "ہوا سے پھیلنے والی بیماری ہے:",
+          "optionsEn": [
+            "Flu",
+            "Measles",
+            "Both A and B",
+            "Cholera"
+          ],
+          "optionsUr": [
+            "نزلہ",
+            "خسرہ",
+            "A اور B دونوں",
+            "کالرا"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 27,
+          "stemEn": "A substance that causes lung cancer or carcinogenesis:",
+          "stemUr": "ایسا مادہ جو پھیپھڑوں کا کینسر یا سرطان پیدا کرتا ہے:",
+          "optionsEn": [
+            "Nicotine",
+            "Tar",
+            "Sulphur",
+            "Carbon monoxide"
+          ],
+          "optionsUr": [
+            "نکوٹین",
+            "ٹار",
+            "سلفر",
+            "کاربن مونو آکسائیڈ"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 28,
+          "stemEn": "Diseases spread by female anopheles are:",
+          "stemUr": "مادہ اینوفلیزسے پھیلنے والی بیماری ہے:",
+          "optionsEn": [
+            "Tuberculosis",
+            "Whoopbug Cuff",
+            "Diphtheria",
+            "Malaria"
+          ],
+          "optionsUr": [
+            "ٹیوبر کلوسز",
+            "وہوپبگ کف",
+            "ڈفتھیریا",
+            "ملیریا"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 29,
+          "stemEn": "To what temperature are foods heated in sterilization?",
+          "stemUr": "سٹرلائزیشن میں کھانے کی چیزوں کو کس درجہ حرارت تک گرم کیا جاتا ہے؟",
+          "optionsEn": [
+            "148.9oC",
+            "200oC",
+            "1180.80oC",
+            "109.30C"
+          ],
+          "optionsUr": [
+            "148.9oC",
+            "200oC",
+            "1180.80oC",
+            "109.30C"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 30,
+          "stemEn": "Medicines that reduce pain:",
+          "stemUr": "ایسی ادوایات جو درد کم کرتی ہیں:",
+          "optionsEn": [
+            "Pain killer",
+            "Narcotics",
+            "Sedato",
+            "Hallucinogens"
+          ],
+          "optionsUr": [
+            "پین کلرز",
+            "نارکوٹکس",
+            "سیڈیٹو",
+            "ہیلوسینوجینز"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 31,
+          "stemEn": "Malaria germs are transmitted through the bite of whom?",
+          "stemUr": "ملیریا کے جراثیم کس کے کاٹنے سے منتقل ہوتے ہیں؟",
+          "optionsEn": [
+            "The mosquito",
+            "Dog",
+            "Snake",
+            "Scorpion"
+          ],
+          "optionsUr": [
+            "مچھر",
+            "کتا",
+            "سانپ",
+            "بچھو"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 32,
+          "stemEn": "A smoker becomes addicted to:",
+          "stemUr": "سگریٹ نوشی والا عادی ہو جاتا ہے:",
+          "optionsEn": [
+            "Of tar",
+            "Of carbon monoxide",
+            "Of nicotine",
+            "Oo cough"
+          ],
+          "optionsUr": [
+            "ٹارکا",
+            "کاربن مونو آکسائیڈ کا",
+            "نکوٹین کا",
+            "کھانسنے کا"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 33,
+          "stemEn": "Typhoid is caused by:",
+          "stemUr": "ٹائیفائڈ کا موجب ہے:",
+          "optionsEn": [
+            "Virus",
+            "Bacteria",
+            "Fungi",
+            "The mosquito"
+          ],
+          "optionsUr": [
+            "وائرس",
+            "بیکٹیریا",
+            "فنجائی",
+            "مچھر"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 34,
+          "stemEn": "Which disease can be controlled by eliminating mosquitoes?",
+          "stemUr": "مچھر کو ختم کر دینے سے کس بیماری پر قابو پایا جا سکتا ہے؟",
+          "optionsEn": [
+            "Malaria",
+            "Harzia",
+            "Both A and B",
+            "None of these"
+          ],
+          "optionsUr": [
+            "ملیریا",
+            "ہرزیا",
+            "A اور B دونوں",
+            "تسکینان میں کوئی نہیں"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 35,
+          "stemEn": "Drugs that cause mental sedation are called:",
+          "stemUr": "ایسی ادویات جو ذہنی تسکین کا باعث بنے، ان کو کہتے ہیں:",
+          "optionsEn": [
+            "Hallucinogens",
+            "Narcotics",
+            "Sedatives",
+            "Medicine"
+          ],
+          "optionsUr": [
+            "ہیلوسینوجینز",
+            "نارکوٹکس",
+            "سیڈیٹوز",
+            "میڈیسن"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 36,
+          "stemEn": "Bowel can cause salivary gland disease:",
+          "stemUr": "باؤلے کتے کا سلائیوا بیماری پیدا کرتا ہے:",
+          "optionsEn": [
+            "Polly",
+            "Diarrhea",
+            "Trichoma",
+            "Rabies"
+          ],
+          "optionsUr": [
+            "پولی",
+            "اسہال",
+            "ٹریکوما",
+            "ریبیز"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 37,
+          "stemEn": "Immunization given soon after birth:",
+          "stemUr": "پیدائش کے فورااً بعد ٹیکہ لگایا جاتا ہے:",
+          "optionsEn": [
+            "Of T.B",
+            "Of tetanus",
+            "Of cough",
+            "Of the flu"
+          ],
+          "optionsUr": [
+            "ٹی بی کا",
+            "ٹیٹنس کا",
+            "کھانسی کا",
+            "فلو کا"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 38,
+          "stemEn": "Tetracycline antibiotics are derived from:",
+          "stemUr": "ٹیٹرا سائیکلین اینٹی بائیوٹک سے حاصل ہوتی ہے:",
+          "optionsEn": [
+            "Menlosporium",
+            "Penicillium",
+            "Streptomyces",
+            "The fungus"
+          ],
+          "optionsUr": [
+            "مینلو سپورئیم",
+            "پیسیلیم",
+            "سٹریپٹومائیسز",
+            "پھپھوندی"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 39,
+          "stemEn": "Diarrheal disease is spread by:",
+          "stemUr": "اسہال بیماری پھیلتی ہے:",
+          "optionsEn": [
+            "From touch",
+            "From orophical method",
+            "From air",
+            "From bacteria"
+          ],
+          "optionsUr": [
+            "ٹچ سے",
+            "اوروفیکل طریقہ سے",
+            "ہوا سے",
+            "بیکٹیریا سے"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 40,
+          "stemEn": "A disease caused by bacteria is:",
+          "stemUr": "بیکٹیریا سے پیدا ہونے والی بیماری ہے:",
+          "optionsEn": [
+            "Aids",
+            "T.B",
+            "Small pox",
+            "Polio"
+          ],
+          "optionsUr": [
+            "ایڈز",
+            "ٹی بی",
+            "سمال پوکس",
+            "پولیو"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 41,
+          "stemEn": "Sterilized food can be stored at room temperature without refrigeration for several ......:",
+          "stemUr": "سٹرلائزڈ ُفُوڈ کو فریج کے بغیر عام ٹمپریچر پر کئی ...... تک سٹور کیا جا سکتا ہے۔",
+          "optionsEn": [
+            "Minutes",
+            "Hours",
+            "Weeks",
+            "Months"
+          ],
+          "optionsUr": [
+            "منٹوں",
+            "گھنٹوں",
+            "ہفتوں",
+            "مہینوں"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 42,
+          "stemEn": "A great gift of grace and power to man is:",
+          "stemUr": "انسان کے لیے نعمت اور قدرت کا عظیم عطیہ ہے:",
+          "optionsEn": [
+            "Air",
+            "Flour",
+            "House",
+            "Water"
+          ],
+          "optionsUr": [
+            "ہوا",
+            "آٹا",
+            "گھر",
+            "پانی"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 43,
+          "stemEn": "One out of every ten people in Pakistan is:",
+          "stemUr": "پاکستان میں ہر دس میں سے ایک شخص ہے:",
+          "optionsEn": [
+            "Hepatitis B virus carrier",
+            "Hepatitis C virus carrier",
+            "Hepatitis A virus carrier",
+            "A carrier of the AIDS virus"
+          ],
+          "optionsUr": [
+            "ہیپاٹائٹس بی وائرس کا کیریئر",
+            "ہیپاٹائٹس سی وائرس کا کیریئر",
+            "ہیپاٹائٹس اے وائرس کا کیریئر",
+            "ایڈز کے وائرس کا کیریئر"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 44,
+          "stemEn": "Germs are spread by:",
+          "stemUr": "جراثیم پھیلنے کا ذریعہ ہے:",
+          "optionsEn": [
+            "Air",
+            "Water",
+            "Animals",
+            "All of these"
+          ],
+          "optionsUr": [
+            "ہوا",
+            "پانی",
+            "جانور",
+            "یہ تمام"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 45,
+          "stemEn": "A sudden illness is:",
+          "stemUr": "اچانک لگنے والی بیماری ہے:",
+          "optionsEn": [
+            "Polio",
+            "Tetanus",
+            "Cancer",
+            "Hepatitis"
+          ],
+          "optionsUr": [
+            "پولیو",
+            "ٹیٹنس",
+            "کینسر",
+            "ہیپاٹائٹس"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 46,
+          "stemEn": "...... is a fungal disease:",
+          "stemUr": "...... ایک فنگل مرض ہے:",
+          "optionsEn": [
+            "Ring Worm",
+            "Thread Worm",
+            "Roundworm",
+            "Hook worm"
+          ],
+          "optionsUr": [
+            "رنگ ورم",
+            "تھریڈ ورم",
+            "راؤنڈ ورم",
+            "ہک ورم"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 47,
+          "stemEn": "The types of hepatitis are:",
+          "stemUr": "ہیپاٹائٹس کی اقسام ہیں:",
+          "optionsEn": [
+            "Two",
+            "Three",
+            "Four",
+            "Five"
+          ],
+          "optionsUr": [
+            "دو",
+            "تین",
+            "چار",
+            "پانچ"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 48,
+          "stemEn": "Dengue fever causes:",
+          "stemUr": "ڈینگی بخار ہوتا ہے:",
+          "optionsEn": [
+            "From bacteria",
+            "From funjai",
+            "From the female mosquito",
+            "From the bee"
+          ],
+          "optionsUr": [
+            "بیکٹیریا سے",
+            "فنجائی سے",
+            "مادہ مچھر سے",
+            "مکھی سے"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 49,
+          "stemEn": "Diseases that cause paralysis:",
+          "stemUr": "وہ بیماری جو فالج کا باعث بنتی ہے:",
+          "optionsEn": [
+            "Polio",
+            "Measles",
+            "Aids",
+            "Tetanus"
+          ],
+          "optionsUr": [
+            "پولیو",
+            "خسرہ",
+            "ایڈز",
+            "ٹیٹنس"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 50,
+          "stemEn": "The name of the hepatitis A virus is:",
+          "stemUr": "ہیپاٹائٹس اے وائرس کا نام ہے:",
+          "optionsEn": [
+            "HBV",
+            "HAV",
+            "HIV",
+            "DDT"
+          ],
+          "optionsUr": [
+            "HBV",
+            "HAV",
+            "HIV",
+            "DDT"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 51,
+          "stemEn": "The length of the thread worm is:",
+          "stemUr": "تھریڈ ورم کی لمبائی ہوتی ہے:",
+          "optionsEn": [
+            "2cm",
+            "3cm",
+            "1cm",
+            "4cm"
+          ],
+          "optionsUr": [
+            "2 سینٹی میٹر",
+            "3 سینٹی میٹر",
+            "1 سینٹی میٹر",
+            "4 سینٹی میٹر"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 52,
+          "stemEn": "The types of influenza virus are:",
+          "stemUr": "انفلوئنزا کے وائرس کی اقسام ہیں:",
+          "optionsEn": [
+            "Two",
+            "Three",
+            "Five",
+            "Four"
+          ],
+          "optionsUr": [
+            "دو",
+            "تین",
+            "پانچ",
+            "چار"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 53,
+          "stemEn": "Dog bites cause disease:",
+          "stemUr": "کتے کے کاٹنے سے بیماری پیدا ہوتی ہے:",
+          "optionsEn": [
+            "Small pox",
+            "Polio",
+            "Rabies",
+            "Scurvy"
+          ],
+          "optionsUr": [
+            "سمال پوکس",
+            "پولیو",
+            "ریبیز",
+            "سکروی"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 54,
+          "stemEn": "Inflammatory diseases of the human liver are:",
+          "stemUr": "انسانی جگر کی سوزش کا مرض ہے:",
+          "optionsEn": [
+            "TB",
+            "Aids",
+            "Hepatitis",
+            "Polio"
+          ],
+          "optionsUr": [
+            "ٹی۔بی",
+            "ایڈز",
+            "ہیپاٹائٹس",
+            "ٹیپولیو"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 55,
+          "stemEn": "Leaving TB treatment incomplete is equivalent to:",
+          "stemUr": "ٹی بی کے علاج کوادھورا چھوڑنا برابر ہے:",
+          "optionsEn": [
+            "Of suicide",
+            "Of malaria",
+            "Of polio",
+            "Of aids"
+          ],
+          "optionsUr": [
+            "خودکشی کے",
+            "ملیریا کے",
+            "پولیو کے",
+            "ایڈز کے"
+          ],
+          "answer": "A",
+          "page": 4
+        },
+        {
+          "number": 56,
+          "stemEn": "Which disease is spread by a virus?",
+          "stemUr": "کون سی بیماری وائرس سے پھیلتی ہے؟",
+          "optionsEn": [
+            "T.B",
+            "Polio",
+            "Diphtheria",
+            "Malaria"
+          ],
+          "optionsUr": [
+            "ٹی بی",
+            "پولیو",
+            "ڈفتھیریا",
+            "ملیریا"
+          ],
+          "answer": "B",
+          "page": 4
+        },
+        {
+          "number": 57,
+          "stemEn": "The most dangerous of the influenza viruses are:",
+          "stemUr": "انفلوئنزا کے وائرس میں سب سے خطرناک ہیں:",
+          "optionsEn": [
+            "Viruses B and C",
+            "Viruses A and Viruses B",
+            "Viruses A and C",
+            "Viruses C"
+          ],
+          "optionsUr": [
+            "وائرس B اور C",
+            "وائرس A اور B",
+            "وائرس A اور C",
+            "وائرس C"
+          ],
+          "answer": "B",
+          "page": 4
+        },
+        {
+          "number": 58,
+          "stemEn": "The AIDS virus is called:",
+          "stemUr": "ایڈز کے وائرس کو کہتے ہیں:",
+          "optionsEn": [
+            "HBV",
+            "HIV",
+            "HAV",
+            "DPT"
+          ],
+          "optionsUr": [
+            "HBV",
+            "HIV",
+            "HAV",
+            "DPT"
+          ],
+          "answer": "B",
+          "page": 4
+        },
+        {
+          "number": 59,
+          "stemEn": "Untouchable disease is not:",
+          "stemUr": "اچھوت کی بیماری نہیں ہے:",
+          "optionsEn": [
+            "Aids",
+            "Influenza",
+            "Small pox",
+            "Measles"
+          ],
+          "optionsUr": [
+            "ایڈز",
+            "انفلوئنزا",
+            "سمال پوکس",
+            "خسرہ"
+          ],
+          "answer": "A",
+          "page": 4
+        },
+        {
+          "number": 60,
+          "stemEn": "Malaria is transmitted to humans by:",
+          "stemUr": "ملیریا کا مرض انسان میں پھیلتا ہے:",
+          "optionsEn": [
+            "Becteria",
+            "Virus",
+            "Female Anopheles",
+            "Dengue mosquito"
+          ],
+          "optionsUr": [
+            "بیکٹیریا",
+            "وائرس",
+            "مادہ اینوفلیز",
+            "ڈینگی مچھر"
+          ],
+          "answer": "C",
+          "page": 4
+        },
+        {
+          "number": 61,
+          "stemEn": "Trachoma disease is:",
+          "stemUr": "ٹریکوما بیماری ہے:",
+          "optionsEn": [
+            "Of noise",
+            "Of liver",
+            "Of eyes",
+            "Of heart"
+          ],
+          "optionsUr": [
+            "کان کی",
+            "جگر کی",
+            "آنکھوں کی",
+            "دل کی"
+          ],
+          "answer": "C",
+          "page": 4
+        },
+        {
+          "number": 62,
+          "stemEn": "The BCG vaccine protects children from:",
+          "stemUr": "B.C.G ویکسین بچوں کو بچاتی ہے:",
+          "optionsEn": [
+            "Measles",
+            "TB",
+            "Whooping cough",
+            "Aids"
+          ],
+          "optionsUr": [
+            "خسرہ",
+            "ٹی بی",
+            "کالی کھانسی",
+            "ایڈز"
+          ],
+          "answer": "B",
+          "page": 4
+        },
+        {
+          "number": 63,
+          "stemEn": "Vaccination should be given soon after birth to prevent TB:",
+          "stemUr": "ٹی بی سے بچنے کے لیے پیدائش کے فورااً بعد ٹیکہ لگوانا چاہیے:",
+          "optionsEn": [
+            "B.C.G",
+            "D.P.T",
+            "T.T",
+            "Both A and B"
+          ],
+          "optionsUr": [
+            "B.C.G",
+            "D.P.T",
+            "T.T",
+            "A اور B"
+          ],
+          "answer": "A",
+          "page": 4
+        },
+        {
+          "number": 64,
+          "stemEn": "Organisms that cause AIDS:",
+          "stemUr": "جاندار جو ایڈز کا موجب ہوتے ہیں:",
+          "optionsEn": [
+            "Viruses",
+            "Bacteria",
+            "Fungi",
+            "Worms"
+          ],
+          "optionsUr": [
+            "وائرسز",
+            "بیکٹیریا",
+            "فنجائی",
+            "ورمز"
+          ],
+          "answer": "A",
+          "page": 4
+        },
+        {
+          "number": 65,
+          "stemEn": "Hepatitis is a disease of:",
+          "stemUr": "ہیپاٹائٹس ایک بیماری ہے:",
+          "optionsEn": [
+            "Of the liver",
+            "Of the stomach",
+            "Of the kidney",
+            "Pankar Yaz's"
+          ],
+          "optionsUr": [
+            "جگر کی",
+            "معدے کی",
+            "گردے کی",
+            "پینکر یاز کی"
+          ],
+          "answer": "A",
+          "page": 4
+        },
+        {
+          "number": 66,
+          "stemEn": "The DPT vaccine can protect a child from:",
+          "stemUr": "ڈی پی ٹی کا ٹیکہ بچے کو بچا سکتا ہے:",
+          "optionsEn": [
+            "T.B",
+            "Tetanus",
+            "Cough",
+            "Aids"
+          ],
+          "optionsUr": [
+            "ٹی بی",
+            "ٹیٹنس",
+            "کھانسی",
+            "ایڈز"
+          ],
+          "answer": "B",
+          "page": 4
+        },
+        {
+          "number": 67,
+          "stemEn": "From what source is Hepatitis C acquired?",
+          "stemUr": "ہیپاٹائٹس سی کس ذریعہ سے حاصل ہوتا ہے؟",
+          "optionsEn": [
+            "Through food",
+            "Through blood",
+            "Through urine",
+            "Through saliva"
+          ],
+          "optionsUr": [
+            "خورا ک سے",
+            "خون سے",
+            "پیسشاب سے",
+            "لعاب سے"
+          ],
+          "answer": "B",
+          "page": 4
+        },
+        {
+          "number": 68,
+          "stemEn": "Lung disease is:",
+          "stemUr": "پھیپھڑوں کی بیماری ہے:",
+          "optionsEn": [
+            "Psychosis",
+            "Bronchitis",
+            "Neurosis",
+            "Delirium"
+          ],
+          "optionsUr": [
+            "سائیکوسس",
+            "برونکائٹس",
+            "نیوروسس",
+            "ڈیلیریم"
+          ],
+          "answer": "B",
+          "page": 4
+        },
+        {
+          "number": 69,
+          "stemEn": "Roundworm lives in the human body:",
+          "stemUr": "راؤنڈ ورم انسانی جسم میں رہتا ہے:",
+          "optionsEn": [
+            "In the small intestine",
+            "In mouth",
+            "In liver",
+            "In the large intestine"
+          ],
+          "optionsUr": [
+            "چھوٹی آنت میں",
+            "منہ میں",
+            "جگر میں",
+            "بڑی آنت میں"
+          ],
+          "answer": "A",
+          "page": 4
+        },
+        {
+          "number": 70,
+          "stemEn": "Polio virus attacks the system causing paralysis:",
+          "stemUr": "پولیو وائرس جس سسٹم پر حملہ آور ہو کر فالج کا باعث بنتا ہے:",
+          "optionsEn": [
+            "Digestive system",
+            "Excretory system",
+            "Circulatory system",
+            "Nervous system"
+          ],
+          "optionsUr": [
+            "ڈائجسٹو سسٹم",
+            "ایکسکریٹری سسٹم",
+            "سرکولیٹری سسٹم",
+            "نروس سسٹم"
+          ],
+          "answer": "D",
+          "page": 4
+        },
+        {
+          "number": 71,
+          "stemEn": "Which virus causes hepatitis B:",
+          "stemUr": "کس وائرس کی وجہ سے ہیپاٹائٹس بی ہوتا ہے:",
+          "optionsEn": [
+            "HAV",
+            "HBV",
+            "HIV",
+            "HBM"
+          ],
+          "optionsUr": [
+            "ایچ۔اے۔وی",
+            "ایچ۔بی۔وی",
+            "ایچ۔آئی۔وی",
+            "ایچ۔بی۔ایم"
+          ],
+          "answer": "B",
+          "page": 4
+        },
+        {
+          "number": 72,
+          "stemEn": "The main symptoms of Lock Ja disease are:",
+          "stemUr": "لاک جا بیماری کی اہم علامت ہے:",
+          "optionsEn": [
+            "Measles",
+            "Aids",
+            "Diphtheria",
+            "Tetanus"
+          ],
+          "optionsUr": [
+            "خسرہ",
+            "ایڈز",
+            "ڈفتھیریا",
+            "ٹیٹنس"
+          ],
+          "answer": "D",
+          "page": 4
+        },
+        {
+          "number": 73,
+          "stemEn": "The color of a roundworm is:",
+          "stemUr": "راؤنڈ ورم کا رنگ ہے:",
+          "optionsEn": [
+            "White",
+            "Pink",
+            "Black",
+            "Both A and B"
+          ],
+          "optionsUr": [
+            "سفید",
+            "گلابی",
+            "بلیک",
+            "A اور B دونوں"
+          ],
+          "answer": "D",
+          "page": 4
+        },
+        {
+          "number": 74,
+          "stemEn": "A disease caused by a virus is:",
+          "stemUr": "وائرس کی وجہ سے لاحق ہونے والی بیماری ہے:",
+          "optionsEn": [
+            "Smallpox",
+            "Tetanus",
+            "Malaria",
+            "Cholera"
+          ],
+          "optionsUr": [
+            "چیچک",
+            "ٹیٹنس",
+            "ملیریا",
+            "ہیضہ"
+          ],
+          "answer": "A",
+          "page": 4
+        },
+        {
+          "number": 75,
+          "stemEn": "At what age should a child be given polio drops?",
+          "stemUr": "بچے کو پولیو کے قطرے کس عمر تک پلانے چاہئیں؟",
+          "optionsEn": [
+            "Three Year",
+            "Four years",
+            "Five years",
+            "Six years"
+          ],
+          "optionsUr": [
+            "تین سال",
+            "چار سال",
+            "پانچ سال",
+            "چھ سال"
+          ],
+          "answer": "C",
+          "page": 5
+        },
+        {
+          "number": 76,
+          "stemEn": "Who developed the small pox vaccine?",
+          "stemUr": "سمال پوکس کی ویکسین کس نے تیار کی؟",
+          "optionsEn": [
+            "Alexander Fleming",
+            "Edward Florey",
+            "James Powell",
+            "Edward Janes"
+          ],
+          "optionsUr": [
+            "الیگزینڈر فلیمنگ",
+            "ایڈورڈ فلورے",
+            "جیمز پاول",
+            "ایڈورڈ جینز"
+          ],
+          "answer": "D",
+          "page": 5
+        },
+        {
+          "number": 77,
+          "stemEn": "The spread of dengue fever is caused by:",
+          "stemUr": "ڈینگی بخار کے پھیلاؤ کی وجہ ہے:",
+          "optionsEn": [
+            "Bite of male Anopheles",
+            "Bite of female Anopheles",
+            "Ant bite",
+            "Snake bite"
+          ],
+          "optionsUr": [
+            "نر اینوفلیز کا کاٹنا",
+            "مادہ اینوفلیز کا کاٹنا",
+            "چیونٹی کا کاٹنا",
+            "سانپ کا ڈسنا"
+          ],
+          "answer": "B",
+          "page": 5
+        },
+        {
+          "number": 78,
+          "stemEn": "Diseases in which germs grow very rapidly in milk:",
+          "stemUr": "وہ بیماری جس کے جراثیم دودھ میں بہت تیزی سے بڑھتے ہیں:",
+          "optionsEn": [
+            "Tetanus",
+            "Typhoid",
+            "Whooping cough",
+            "Aids"
+          ],
+          "optionsUr": [
+            "ٹیٹنس",
+            "ٹائیفائڈ",
+            "کالی کھانسی",
+            "ایڈز"
+          ],
+          "answer": "B",
+          "page": 5
+        },
+        {
+          "number": 79,
+          "stemEn": "Hepatitis C causes:",
+          "stemUr": "ہیپاٹائٹس C کا مرض ہوتا ہے:",
+          "optionsEn": [
+            "From HBV",
+            "From HIV",
+            "From HAV",
+            "From virus C"
+          ],
+          "optionsUr": [
+            "HBV سے",
+            "HIV سے",
+            "HAV سے",
+            "وائرس ۔سی سے"
+          ],
+          "answer": "D",
+          "page": 5
+        },
+        {
+          "number": 80,
+          "stemEn": "The name of the hepatitis B virus is:",
+          "stemUr": "ہیپاٹائٹس B کے وائرس کا نام ہے:",
+          "optionsEn": [
+            "HAV",
+            "HBV",
+            "HIV",
+            "BIV"
+          ],
+          "optionsUr": [
+            "HAV",
+            "HBV",
+            "HIV",
+            "BIV"
+          ],
+          "answer": "B",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "slug": "chapter-6",
+      "pdf": "General-Science/ch6.pdf",
+      "expected": 38,
+      "count": 38,
+      "questions": [
+        {
+          "number": 1,
+          "stemEn": "The proportion of carbon dioxide in air is:",
+          "stemUr": "ہوا میں کاربن ڈائی آکسائیڈ کا کتنا تناسب ہے؟",
+          "optionsEn": [
+            "40 percent",
+            "0.4 percent",
+            "0.04 percent",
+            "0.004 percent"
+          ],
+          "optionsUr": [
+            "40 فی صد",
+            "0.4 فی صد",
+            "0.04 فی صد",
+            "0.004 فی صد"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 2,
+          "stemEn": "About ...... percent population of Pakistan is dependent upon agriculture.",
+          "stemUr": "تقریباً ......... فی صد پاکستان کی آبادی زراعت پر منحصر ہے۔",
+          "optionsEn": [
+            "90%",
+            "80%",
+            "60%",
+            "50%"
+          ],
+          "optionsUr": [
+            "90%",
+            "80%",
+            "60%",
+            "50%"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 3,
+          "stemEn": "Thickness of atmosphere is:",
+          "stemUr": "ایٹماسفیئر کی موٹائی کتنی ہے؟",
+          "optionsEn": [
+            "200 km",
+            "1000 km",
+            "1200 km",
+            "1600 km"
+          ],
+          "optionsUr": [
+            "200 کلومیٹر",
+            "1000 کلومیٹر",
+            "1200 کلومیٹر",
+            "1600 کلومیٹر"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 4,
+          "stemEn": "Major cause of depletion of ozone layer is:",
+          "stemUr": "اوزون گیس کی تہہ کی تباہی کی بڑی وجہ ہے۔",
+          "optionsEn": [
+            "Oxygen",
+            "Hydrogen",
+            "Chlorofluorocarbons",
+            "Hydrocarbon"
+          ],
+          "optionsUr": [
+            "آکسیجن",
+            "ہائیڈروجن",
+            "کلوروفلورو کاربن",
+            "ہائیڈرو کاربن"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 5,
+          "stemEn": "Ozone forms a protective layer in:",
+          "stemUr": "اوزون گیس ایٹماسفیئر کی کس تہہ میں حفاظتی غلاف بناتی ہے؟",
+          "optionsEn": [
+            "Troposphere",
+            "Stratosphere",
+            "Mesosphere",
+            "Thermosphere"
+          ],
+          "optionsUr": [
+            "ٹروپوسفیئر",
+            "سٹریٹوسفیئر",
+            "میزوسفیئر",
+            "تھرموسفیئر"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 6,
+          "stemEn": "The types of birds in Pakistan are:",
+          "stemUr": "پاکستان میں پرندوں کی اقسام ہیں:",
+          "optionsEn": [
+            "500",
+            "400",
+            "300",
+            "600"
+          ],
+          "optionsUr": [
+            "500",
+            "400",
+            "300",
+            "600"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 7,
+          "stemEn": "Smog causes diseases:",
+          "stemUr": "سموگ بیماریاں پیدا کرتا ہے:",
+          "optionsEn": [
+            "Of the lungs",
+            "Of the kidneys",
+            "Of the heart",
+            "Of the liver"
+          ],
+          "optionsUr": [
+            "پھیپھڑوں کی",
+            "گردوں کی",
+            "دل کی",
+            "جگر کی"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 8,
+          "stemEn": "Cash crop is:",
+          "stemUr": "نقد آور فصل ہے:",
+          "optionsEn": [
+            "Cotton",
+            "Rice",
+            "Both A and B",
+            "None of these"
+          ],
+          "optionsUr": [
+            "کپاس",
+            "چاول",
+            "A اور B دونوں",
+            "ان میں کوئی نہیں"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 9,
+          "stemEn": "Fishing is called:",
+          "stemUr": "ماہی پروری کو کہتے ہیں:",
+          "optionsEn": [
+            "Agri-culture techniques",
+            "Aquaculture techniques",
+            "Biological techniques",
+            "Medical techniques"
+          ],
+          "optionsUr": [
+            "ایگری کلچر یکیکس",
+            "ایکوا کلچر یکیکس",
+            "بوئیولوجیکل یکیکس",
+            "میڈیکل یکیکس"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 10,
+          "stemEn": "The third layer of the atmosphere is:",
+          "stemUr": "ایٹماسفیئر کی تیسری تہہ ہے:",
+          "optionsEn": [
+            "Thermosphere",
+            "Stratosphere",
+            "Troposphere",
+            "Mesosphere"
+          ],
+          "optionsUr": [
+            "تھرموسفیئر",
+            "سٹریٹوسفیئر",
+            "ٹروپوسفیئر",
+            "میزو سفیئر"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 11,
+          "stemEn": "Herbivores and non-domesticated animals in a region are called:",
+          "stemUr": "کسی علاقے میں خودروپودے اور غیر پالتو جانور کہلاتے ہیں:",
+          "optionsEn": [
+            "Biosphere",
+            "Pollution",
+            "Wildlife",
+            "Hatchery"
+          ],
+          "optionsUr": [
+            "بائیو سفیئر",
+            "پولیوشن",
+            "جنگلی حیات",
+            "ہیچری"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 12,
+          "stemEn": "All the inorganic substances that cause pollution of the environment are called:",
+          "stemUr": "وہ تمام فاسد مادے جو ماحول کی آلودگی کا سبب بنتے ہیں، کہلاتے ہیں:",
+          "optionsEn": [
+            "Substrate",
+            "Smog",
+            "Detergents",
+            "Pollutants"
+          ],
+          "optionsUr": [
+            "سبسٹریٹ",
+            "سموگ",
+            "ڈیٹرجنٹس",
+            "پولوٹینٹس"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 13,
+          "stemEn": "60% of Pakistan's population depends on:",
+          "stemUr": "پاکستان کی 60 فیصد آبادی کا انحصار ہے:",
+          "optionsEn": [
+            "Industry",
+            "Nitrogen",
+            "Agriculture",
+            "Business"
+          ],
+          "optionsUr": [
+            "انڈسٹری",
+            "نائٹروجن",
+            "زراعت",
+            "کاروبار"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 14,
+          "stemEn": "This animal is extinct from Pakistan:",
+          "stemUr": "پاکستان سے یہ جانور معدوم ہو چکا ہے:",
+          "optionsEn": [
+            "Gharial",
+            "Deer",
+            "Marcopolo sheep",
+            "The blind dolphin"
+          ],
+          "optionsUr": [
+            "گھڑیال",
+            "ہرن",
+            "مارکوپولو بھیڑ",
+            "اندھی ڈولفن"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 15,
+          "stemEn": "The gas that causes acid rain is:",
+          "stemUr": "تیزابی بارش کا موجب بننے والی گیس ہے:",
+          "optionsEn": [
+            "Carbon dioxide",
+            "Carbon monoxide",
+            "Sulfur dioxide",
+            "Hydrogen"
+          ],
+          "optionsUr": [
+            "کاربن ڈائی آکسائیڈ",
+            "کاربن مونو آکسائیڈ",
+            "سلفر ڈائی آکسائیڈ",
+            "ہائڈروجن"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 16,
+          "stemEn": "Pakistan is a country:",
+          "stemUr": "پاکستان ایک ملک ہے:",
+          "optionsEn": [
+            "Agricultural",
+            "Developed",
+            "Artificial",
+            "All of these"
+          ],
+          "optionsUr": [
+            "زرعی",
+            "ترقی یافتہ",
+            "مصنوعی",
+            "یہ تمام"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 17,
+          "stemEn": "The uppermost layer of the atmosphere is:",
+          "stemUr": "ایٹماسفیئر کی سب سے اوپر والی تہہ ہے:",
+          "optionsEn": [
+            "Mesosphere",
+            "Stratosphere",
+            "Troposphere",
+            "Thermosphere"
+          ],
+          "optionsUr": [
+            "میزو سفیئر",
+            "سٹریٹو سفیئر",
+            "ٹروپوسفیئر",
+            "تھرموسفیئر"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 18,
+          "stemEn": "The types of mammals in Pakistan are:",
+          "stemUr": "پاکستان میں ممالیہ جانوروں کی اقسام ہیں:",
+          "optionsEn": [
+            "100",
+            "200",
+            "400",
+            "80"
+          ],
+          "optionsUr": [
+            "100",
+            "200",
+            "400",
+            "80"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 19,
+          "stemEn": "Types of pollution are:",
+          "stemUr": "آلودگی کی اقسام ہیں:",
+          "optionsEn": [
+            "Sex",
+            "Five",
+            "Four",
+            "Three"
+          ],
+          "optionsUr": [
+            "چھ",
+            "پانچ",
+            "چار",
+            "تین"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 20,
+          "stemEn": "How many layers is the atmosphere divided into?",
+          "stemUr": "ایٹماسفیئر کو کتنی تہوں میں تقسیم کیا گیا ہے؟",
+          "optionsEn": [
+            "Two",
+            "Three",
+            "Four",
+            "Six"
+          ],
+          "optionsUr": [
+            "دو",
+            "تین",
+            "چار",
+            "چھ"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 21,
+          "stemEn": "Types of fishes found in Pakistan are:",
+          "stemUr": "پاکستان میں مچھلیوں کی اقسام پائی جاتی ہیں:",
+          "optionsEn": [
+            "100",
+            "200",
+            "700",
+            "500"
+          ],
+          "optionsUr": [
+            "100",
+            "200",
+            "700",
+            "500"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 22,
+          "stemEn": "A smog-forming gas is:",
+          "stemUr": "سموگ بنانے والی گیس ہے:",
+          "optionsEn": [
+            "Carbon dioxide",
+            "Carbon monoxide",
+            "Chlorofluoro carbons",
+            "Nitrogen Peroxide"
+          ],
+          "optionsUr": [
+            "کاربن ڈائی آکسائیڈ",
+            "کاربن مونو آکسائیڈ",
+            "کلوروفلوروکاربن",
+            "نائٹروجن پر آکسائیڈ"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 23,
+          "stemEn": "The temperature of the thermosphere is:",
+          "stemUr": "تھرموسفیئر کا ٹمپریچر ہے:",
+          "optionsEn": [
+            "1000C",
+            "20000C",
+            "30000C",
+            "50000C"
+          ],
+          "optionsUr": [
+            "1000C",
+            "20000C",
+            "30000C",
+            "50000C"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 24,
+          "stemEn": "Global warming is caused by:",
+          "stemUr": "گلوبل وارمنگ کی وجہ ہے:",
+          "optionsEn": [
+            "Respiration",
+            "Dehydrogen",
+            "The greenhouse effect",
+            "Nitrogen"
+          ],
+          "optionsUr": [
+            "ریسپریشن",
+            "ڈی ہائیڈروجن",
+            "گرین ہاؤس ایفیکٹ",
+            "نائٹروجن"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 25,
+          "stemEn": "The part of the atmosphere where ozone forms a protective layer:",
+          "stemUr": "اوزون ایٹماسفیئر کے جس حصے میں حفاظتی غلاف بناتی ہے:",
+          "optionsEn": [
+            "Troposphere",
+            "Mesosphere",
+            "Thermosphere",
+            "Stratosphere"
+          ],
+          "optionsUr": [
+            "ٹروپوسفیئر",
+            "میزو سفیئر",
+            "تھرموسفیئر",
+            "سٹریٹوسفیئر"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 26,
+          "stemEn": "Ozone gas is found in which layer of the atmosphere?",
+          "stemUr": "اوزون گیس ایٹماسفیئر کی کس تہہ میں پائی جاتی ہے؟",
+          "optionsEn": [
+            "Thermosphere",
+            "Stratosphere",
+            "Troposphere",
+            "Mesosphere"
+          ],
+          "optionsUr": [
+            "تھرموسفیئر",
+            "سٹریٹوسفیئر",
+            "ٹروپوسفیئر",
+            "میزوسفیئر"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 27,
+          "stemEn": "It helps to maintain the Earth's temperature:",
+          "stemUr": "زمین کا ٹمپریچر برقرار رکھنے میں مدد دیتی ہے:",
+          "optionsEn": [
+            "Oxygen",
+            "Nitrogen",
+            "Carbon dioxide",
+            "Hydrogen"
+          ],
+          "optionsUr": [
+            "آکسیجن",
+            "نائٹروجن",
+            "کاربن ڈائی آکسائیڈ",
+            "ہائیڈروجن"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 28,
+          "stemEn": "How high above the Earth is the troposphere:",
+          "stemUr": "ٹروپوسفیئر کی سطح زمین سے بلندی ہے:",
+          "optionsEn": [
+            "10kM",
+            "18km",
+            "20km",
+            "40km"
+          ],
+          "optionsUr": [
+            "10kM",
+            "18km",
+            "20km",
+            "40km"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 29,
+          "stemEn": "Sun rays have wavelengths of:",
+          "stemUr": "سورج کی شعاعوں میں ویو لینگتھ ہوتی ہے:",
+          "optionsEn": [
+            "Less",
+            "More",
+            "Short",
+            "Long"
+          ],
+          "optionsUr": [
+            "کم",
+            "زیادہ",
+            "مختصر",
+            "طویل"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 30,
+          "stemEn": "The temperature of the mesosphere is:",
+          "stemUr": "میزو سفیئر کا درجہ حرارت ہے:",
+          "optionsEn": [
+            "-10oC",
+            "-100oC",
+            "-60oC",
+            "-80oC"
+          ],
+          "optionsUr": [
+            "-10oC",
+            "-100oC",
+            "-60oC",
+            "-80oC"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 31,
+          "stemEn": "The fourth layer of the atmosphere is:",
+          "stemUr": "ایٹماسفیئر کی چوتھی تہہ ہے:",
+          "optionsEn": [
+            "Thermosphere",
+            "Stratosphere",
+            "Troposphere",
+            "Mesosphere"
+          ],
+          "optionsUr": [
+            "تھرموسفیئر",
+            "سٹریٹوسفیئر",
+            "ٹروپوسفیئر",
+            "میزو سفیئر"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 32,
+          "stemEn": "The gas that blocks ultraviolet rays from reaching the Earth is:",
+          "stemUr": "گیس جو الٹراوائلٹ شعاعوں کو زمین پر آنے سے روکتی ہے:",
+          "optionsEn": [
+            "Hydrogen",
+            "Nitrogen",
+            "Chlorine",
+            "Ozone"
+          ],
+          "optionsUr": [
+            "ہائیڈروجن",
+            "نائٹروجن",
+            "کلورین",
+            "اوزون"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 33,
+          "stemEn": "Percentage of nitrogen in the atmosphere is:",
+          "stemUr": "ایٹماسفیئر میں نائٹروجن کی فیصد مقدار ہے:",
+          "optionsEn": [
+            "56%",
+            "58%",
+            "78%",
+            "34%"
+          ],
+          "optionsUr": [
+            "56%",
+            "58%",
+            "78%",
+            "34%"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 34,
+          "stemEn": "The warmest layer of the atmosphere is called:",
+          "stemUr": "ایٹماسفیئر کی گرم ترین تہہ کا نام ہے:",
+          "optionsEn": [
+            "Troposphere",
+            "Mesosphere",
+            "Thermosphere",
+            "Stratosphere"
+          ],
+          "optionsUr": [
+            "ٹروپوسفیئر",
+            "میزوسفیئر",
+            "تھرموسفیئر",
+            "سٹریٹوسفیئر"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 35,
+          "stemEn": "A room made of glass is called:",
+          "stemUr": "شیشے کے بنے ہوئے کمرے کو کہتے ہیں:",
+          "optionsEn": [
+            "Pollution",
+            "Greenhouse",
+            "Global Warming",
+            "Smog"
+          ],
+          "optionsUr": [
+            "پولیوشن",
+            "گرین ہاؤس",
+            "گلوبل وارمنگ",
+            "کسیجنسموگ"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 36,
+          "stemEn": "The percentage of oxygen in the atmosphere is:",
+          "stemUr": "ایٹماسفیئر میں آکسیجن کی فیصد مقدار ہے:",
+          "optionsEn": [
+            "10%",
+            "15%",
+            "21%",
+            "31%"
+          ],
+          "optionsUr": [
+            "10%",
+            "15%",
+            "21%",
+            "31%"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 37,
+          "stemEn": "Gas which produce greenhouse effect:",
+          "stemUr": "گرین ہاؤس ایفیکٹ پیدا کرنے والی گیس ہے:",
+          "optionsEn": [
+            "Carbon dioxide",
+            "Carbon monoxide",
+            "Nitrogen dioxide",
+            "oxide on nitrogen"
+          ],
+          "optionsUr": [
+            "کاربن ڈائی آکسائیڈ",
+            "کاربن مونو آکسائیڈ",
+            "نائٹروجن ڈائی آکسائیڈ",
+            "نائٹروجن پر آکسائیڈ"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 38,
+          "stemEn": "Ozone layer prevents which radiation from reaching the earth?",
+          "stemUr": "اوزون تہہ کونسی شعاعوں کو زمین تک پہنچنے سے روکتی ہے؟",
+          "optionsEn": [
+            "Ultraviolet",
+            "Infrared",
+            "Light Rays",
+            "X-rays"
+          ],
+          "optionsUr": [
+            "الٹراوائلٹ",
+            "انفراریڈ",
+            "لائٹ ریز",
+            "ایکس ریز"
+          ],
+          "answer": "A",
+          "page": 3
+        }
+      ]
+    }
+  ]
+}
