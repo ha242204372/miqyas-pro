@@ -9,6 +9,7 @@ import { evaluateQuestion } from "../src/lib/ingest/parse";
 import { listProfiles, profileForSubject } from "../src/lib/ingest/profiles";
 import { publicExtractorError, runIngestPython } from "../src/lib/ingest/python";
 import { parseIngestText } from "../src/lib/ingest/text";
+import { pythonCandidates } from "../src/lib/python-bin";
 
 describe("ingest engine profiles", () => {
   it("registers the reviewed subject extractors", () => {
@@ -126,13 +127,32 @@ describe("evaluateQuestion buckets", () => {
 describe("ingest python UTF-8 stdout", () => {
   const pdf = join(process.cwd(), "tests/fixtures/gold/pdfs/maths-ch2.pdf");
 
-  it("keeps extractor JSON as UTF-8 when PYTHONIOENCODING is cp1252", () => {
+  it("keeps extractor JSON as UTF-8 when PYTHONIOENCODING is cp1252", (t) => {
     const env = { ...process.env, PYTHONIOENCODING: "cp1252", PYTHONUTF8: "0" };
-    const result = spawnSync("python3", ["scripts/ingest-engine-extract.py", "--detect", "--pdf", pdf], {
-      encoding: "buffer",
-      env,
-      timeout: 30000,
-    });
+    let result: ReturnType<typeof spawnSync> | null = null;
+    let lastError = "Python was not found.";
+    for (const bin of pythonCandidates()) {
+      const prefix = bin === "py" ? ["-3"] : [];
+      const attempt = spawnSync(bin, [...prefix, "scripts/ingest-engine-extract.py", "--detect", "--pdf", pdf], {
+        encoding: "buffer",
+        env,
+        timeout: 30000,
+      });
+      if (attempt.error && "code" in attempt.error && attempt.error.code === "ENOENT") {
+        lastError = `Python was not found (${bin}).`;
+        continue;
+      }
+      if (attempt.status === 9009) {
+        lastError = `Python launcher ${bin} is the Microsoft Store alias.`;
+        continue;
+      }
+      result = attempt;
+      break;
+    }
+    if (!result) {
+      t.skip(lastError);
+      return;
+    }
     const stderr = result.stderr.toString("utf8");
     assert.equal(result.status, 0, stderr);
     assert.doesNotMatch(stderr, /UnicodeEncodeError/);
