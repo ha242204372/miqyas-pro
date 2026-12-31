@@ -283,7 +283,27 @@ def join_latin_math(spans: list[dict]) -> str:
                 host = line
                 break
             # A log base sits just below and just after "log".
-            host_span = max((item for item in line if item["x1"] <= span["x"] + 1), key=lambda item: item["x1"], default=None)
+            host_span = max((item for item in line if item["x1"] <= span["x"] + 1.5), key=lambda item: item["x1"], default=None)
+            if (
+                host_span is not None
+                and re.fullmatch(r"[0-9+\-−]{1,3}", span["text"].strip())
+                and span["size"] <= 8.6
+                and 2.0 < span["y"] - host_span["y"] <= 7.5
+                and -1 <= span["x"] - host_span["x1"] <= 4
+            ):
+                span = {**span, "script": "sub"}
+                host = line
+                break
+            if (
+                host_span is not None
+                and re.fullmatch(r"[0-9+\-−]{1,3}", span["text"].strip())
+                and span["size"] <= 8.6
+                and 1.0 < host_span["y"] - span["y"] <= 6
+                and -1 <= span["x"] - host_span["x1"] <= 4
+            ):
+                span = {**span, "script": "super"}
+                host = line
+                break
             if (
                 host_span is not None
                 and re.fullmatch(r"\d{1,2}", span["text"].strip())
@@ -585,17 +605,31 @@ def _wide_urdu_line(runs: list[dict], y0: float, y1: float) -> float | None:
 
 
 def content_question_starts(runs: list[dict]) -> list[dict]:
-    # Maths papers paint question numbers in F17; Biology uses F16.
+    # The number font differs by paper. Accept a font only when the same
+    # number is painted on both the left and the right at the same y.
     digits = [
         run
         for run in runs
         if not run.get("urdu")
-        and run.get("font") in {"F16", "F17", "F18"}
         and re.fullmatch(r"\d", run["text"].strip())
+        and (run["x"] < 46 or run["x"] > 700)
     ]
     starts = []
     for side_x, other_min in ((46, 700),):
         pass
+    paired_fonts = set()
+    for left_run in digits:
+        if left_run["x"] >= 46:
+            continue
+        if any(
+            right_run["x"] > 700
+            and right_run["font"] == left_run["font"]
+            and right_run["text"].strip() == left_run["text"].strip()
+            and abs(right_run["y"] - left_run["y"]) <= 4
+            for right_run in digits
+        ):
+            paired_fonts.add(left_run["font"])
+    digits = [run for run in digits if run["font"] in paired_fonts]
     left = [run for run in digits if run["x"] < 46]
     right = [run for run in digits if run["x"] > 700]
     def groups(items: list[dict]) -> list[tuple[int, float]]:
@@ -634,7 +668,7 @@ def pair_urdu_from_content(runs: list[dict], start: dict, next_y: float | None) 
     letter_runs = [
         run
         for run in band_latin
-        if run["text"] in LETTERS and run["font"] in {"F16", "F17", "F18"} and run["y"] > start["y"] + 6
+        if run["text"].strip() in LETTERS and run["x"] < 700 and run["y"] > start["y"] + 6
     ]
     if len(letter_runs) < 4:
         return {"status": "unpaired", "stem": "", "options": ["", "", "", ""]}
@@ -658,11 +692,14 @@ def pair_urdu_from_content(runs: list[dict], start: dict, next_y: float | None) 
             and BIO.in_column(run, col)
             and not (next_y is not None and run["x"] > 390 and run["y"] >= next_y - 2)
         ]
-        options[index] = sanitize_text(BIO.join_urdu_option(chosen)) if chosen else ""
+        text = sanitize_text(BIO.join_urdu_option(chosen)) if chosen else ""
+        # A single leftover glyph is not an option.
+        options[index] = "" if len(urdu_letter_set(text)) < 2 and not re.search(r"[A-Za-z0-9]", text) else text
     if not stem:
         return {"status": "unpaired", "stem": "", "options": ["", "", "", ""]}
-    if any(options) and any(not value for value in options):
-        return {"status": "unpaired", "stem": "", "options": ["", "", "", ""]}
+    # Keep a paired stem even when the Urdu option line is missing or partial.
+    if any(options) and (any(not value for value in options) or len(set(options)) < 4):
+        options = ["", "", "", ""]
     return {"status": "ok", "stem": stem, "options": options}
 
 
