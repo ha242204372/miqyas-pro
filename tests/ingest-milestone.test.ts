@@ -284,6 +284,64 @@ describe("Mathematics Adnan gold set", () => {
   });
 });
 
+describe("Chemistry Adnan gold set", () => {
+  it("matches the reviewed Chemistry gold rows exactly", () => {
+    const fixtureRoot = "/cursor/stores/bot/miqyas-ingest-fixtures-2026-12-31/batch2/chemistry";
+    const gold = JSON.parse(
+      readFileSync(path.join("tests", "fixtures", "gold", "chemistry-9-gold.json"), "utf8"),
+    ) as {
+      rows: {
+        chapter: number;
+        number: number;
+        stemEn: string;
+        stemUr: string;
+        optionsEn: string[];
+        optionsUr: string[];
+        answer: string;
+      }[];
+    };
+    assert.equal(gold.rows.length, 20);
+    const missing = gold.rows.some((row) => {
+      const lower = path.join(fixtureRoot, `ch${row.chapter}.pdf`);
+      const upper = path.join(fixtureRoot, `Ch${row.chapter}.pdf`);
+      return !existsSync(lower) && !existsSync(upper);
+    });
+    if (missing) return;
+    const script = path.join("scripts", "extract-chemistry-mcqs.py");
+    for (const chapter of [...new Set(gold.rows.map((row) => row.chapter))]) {
+      const pdf = existsSync(path.join(fixtureRoot, `ch${chapter}.pdf`))
+        ? path.join(fixtureRoot, `ch${chapter}.pdf`)
+        : path.join(fixtureRoot, `Ch${chapter}.pdf`);
+      const result = spawnSync(pythonCommand(), [script, pdf], {
+        encoding: "utf8",
+        maxBuffer: 20_000_000,
+      });
+      assert.equal(result.status, 0, result.stderr);
+      const extracted = JSON.parse(result.stdout) as {
+        questions: {
+          number: number;
+          stemEn: string;
+          stemUr: string;
+          optionsEn: string[];
+          optionsUr: string[];
+          answer: string;
+          valid: boolean;
+        }[];
+      };
+      for (const row of gold.rows.filter((item) => item.chapter === chapter)) {
+        const found = extracted.questions.find((item) => item.number === row.number);
+        assert.ok(found, `ch${chapter} q${row.number} missing`);
+        assert.equal(found?.valid, true);
+        assert.equal(found?.stemEn, row.stemEn);
+        assert.equal(found?.stemUr, row.stemUr);
+        assert.deepEqual(found?.optionsEn, row.optionsEn);
+        assert.deepEqual(found?.optionsUr, row.optionsUr);
+        assert.equal(found?.answer, row.answer);
+      }
+    }
+  });
+});
+
 describe("Computer Science Adnan gold set", () => {
   it("matches the reviewed Computer Science gold rows exactly", () => {
     const fixtureRoot = "/cursor/stores/bot/miqyas-ingest-fixtures-2026-12-31/batch2/Computer";

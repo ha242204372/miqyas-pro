@@ -1,0 +1,386 @@
+{
+  "subject": "chemistry",
+  "grade": "9",
+  "rows": [
+    {
+      "chapter": 1,
+      "number": 92,
+      "stemEn": "Sand (SiO₂) is a compound that exists as:",
+      "stemUr": "ریت (SiO₂) ایک کمپاؤنڈ ہے جو کس صورت میں پایا جاتا ہے:",
+      "optionsEn": [
+        "Independent molecules",
+        "Network arrangement of atoms",
+        "Monoatomic gas",
+        "Plasma"
+      ],
+      "optionsUr": [
+        "آزاد مالیکیولز",
+        "ایٹموں کی نیٹ ورک ترتیب",
+        "یک ایٹمی گیس",
+        "پلازما"
+      ],
+      "answer": "B"
+    },
+    {
+      "chapter": 2,
+      "number": 58,
+      "stemEn": "Boron has two isotopes ¹⁰B (19.9%) and ¹¹B (80.1%). Its relative atomic mass is:",
+      "stemUr": "بورون کے دو آئسوٹوپس ¹⁰B (19.9%) اور ¹¹B (80.1%) ہیں۔ اس کا ریلیٹو اٹامک ماس ہے:",
+      "optionsEn": [
+        "10.20",
+        "10.50",
+        "10.80",
+        "11.00"
+      ],
+      "optionsUr": [
+        "10.20",
+        "10.50",
+        "10.80",
+        "11.00"
+      ],
+      "answer": "C"
+    },
+    {
+      "chapter": 3,
+      "number": 6,
+      "stemEn": "Why is H₂O a liquid while H₂S is a gas?",
+      "stemUr": "پانی کیوں مائع ہے اور ہائیڈروجن سلفائیڈ کیوں گیس ہے؟",
+      "optionsEn": [
+        "Because in water, the atomic size of oxygen is smaller than that of sulphur",
+        "Because water is a polar compound and there exists strong forces of attraction between its molecules",
+        "Because H₂O molecule is lighter than H₂S",
+        "Because water can easily freeze into ice"
+      ],
+      "optionsUr": [
+        "کیونکہ پانی میں آکسیجن کا ایٹمی سائز سلفر سے بہت چھوٹا ہے",
+        "کیونکہ پانی ایک پولر کمپاؤنڈ ہے اور اس کے مالیکیولز کے درمیان کشش کی مضبوط قوتیں موجود ہیں",
+        "کیونکہ پانی ہائیڈروجن سلفائیڈ سے ہلکا ہے",
+        "کیونکہ پانی آسانی سے منجمد ہو کر برف بنا دیتا ہے"
+      ],
+      "answer": "B"
+    },
+    {
+      "chapter": 4,
+      "number": 4,
+      "stemEn": "Structural formula of 2-hexene is CH₃ – CH = CH – (CH₂)₂ – CH₃. What will be its empirical formula?",
+      "stemUr": "2-ہیکسین (2-Hexene) کا سٹرکچرل فارمولا CH₃ – CH = CH – (CH₂)₂ – CH₃ ہے، اس کا ایمپیریکل فارمولا کیا ہوگا؟",
+      "optionsEn": [
+        "C₂H₂",
+        "CH",
+        "C₆H₁₂",
+        "CH₂"
+      ],
+      "optionsUr": [
+        "C₂H₂",
+        "CH",
+        "C₆H₁₂",
+        "CH₂"
+      ],
+      "answer": "D"
+    },
+    {
+      "chapter": 4,
+      "number": 72,
+      "stemEn": "The reaction N₂ + 3H₂ ⇌ 2NH₃ is an example of a:",
+      "stemUr": "ری ایکشن N₂ + 3H₂ ⇌ 2NH₃ مثال ہے:",
+      "optionsEn": [
+        "Reversible reaction",
+        "Precipitation reaction",
+        "Combustion reaction",
+        "Decomposition reaction"
+      ],
+      "optionsUr": [
+        "ریورسیبل ری ایکشن کی",
+        "پریسیپیٹیشن ری ایکشن کی",
+        "کمبسچن ری ایکشن کی",
+        "ڈی کمپوزیشن ری ایکشن کی"
+      ],
+      "answer": "A"
+    },
+    {
+      "chapter": 4,
+      "number": 94,
+      "stemEn": "The empirical formula of ethene (C₂H₄) is:",
+      "stemUr": "ایتھین (C₂H₄) کا ایمپیریکل فارمولا ہے:",
+      "optionsEn": [
+        "CH",
+        "CH₂",
+        "CH₃",
+        "C₂H₄"
+      ],
+      "optionsUr": [
+        "CH",
+        "CH₂",
+        "CH₃",
+        "C₂H₄"
+      ],
+      "answer": "B"
+    },
+    {
+      "chapter": 5,
+      "number": 2,
+      "stemEn": "The average bond dissociation energy for the C-H bond is 412 kJ mol⁻¹ . Which of the following process will have enthalpy change close to 412 kJ mol⁻¹ ?",
+      "stemUr": "C-H بانڈ کے ٹوٹنے کی اوسط انرجی 412 kJ mol⁻¹ ہے۔ ذیل میں درج کون سے ری ایکشن کی اینتھالپی چینج 412 kJ mol⁻¹ کے قریب ہوگی؟",
+      "optionsEn": [
+        "CH₄(g) → C(g) + 2H₂(g)",
+        "CH₄(g) → C(s) + 2H₂(g)",
+        "CH₄(g) → C(g) + 4H(g)",
+        "CH₄(g) → CH₃(g) + H(g)"
+      ],
+      "optionsUr": [
+        "CH₄(g) → C(g) + 2H₂(g)",
+        "CH₄(g) → C(s) + 2H₂(g)",
+        "CH₄(g) → C(g) + 4H(g)",
+        "CH₄(g) → CH₃(g) + H(g)"
+      ],
+      "answer": "D"
+    },
+    {
+      "chapter": 5,
+      "number": 4,
+      "stemEn": "Which of the following reactions has the least value of activation energy?",
+      "stemUr": "ذیل میں درج ری ایکشنز میں سے کس ری ایکشن کی ایکٹیویشن انرجی سب سے کم ہوگی؟",
+      "optionsEn": [
+        "H₂(g) + ½O₂(g) → H₂O(g)",
+        "C(s) + O₂(g) → CO₂(g)",
+        "NaCl(aq) + AgNO₃(aq) → AgCl(s) + NaNO₃(aq)",
+        "H₂(g) + I₂(s) → 2HI(g)"
+      ],
+      "optionsUr": [
+        "H₂(g) + ½O₂(g) → H₂O(g)",
+        "C(s) + O₂(g) → CO₂(g)",
+        "NaCl(aq) + AgNO₃(aq) → AgCl(s) + NaNO₃(aq)",
+        "H₂(g) + I₂(s) → 2HI(g)"
+      ],
+      "answer": "C"
+    },
+    {
+      "chapter": 5,
+      "number": 32,
+      "stemEn": "The enthalpy change for C(s) + O₂(g) → CO₂(g) is:",
+      "stemUr": "C(s) + O₂(g) → CO₂(g) کے لیے اینتھالپی تبدیلی ہے:",
+      "optionsEn": [
+        "+393.5 kJ mol⁻¹",
+        "-571.6 kJ mol⁻¹",
+        "-393.5 kJ mol⁻¹",
+        "+180.6 kJ mol⁻¹"
+      ],
+      "optionsUr": [
+        "+393.5 kJ mol⁻¹",
+        "-571.6 kJ mol⁻¹",
+        "-393.5 kJ mol⁻¹",
+        "+180.6 kJ mol⁻¹"
+      ],
+      "answer": "C"
+    },
+    {
+      "chapter": 6,
+      "number": 50,
+      "stemEn": "When CaCO₃ is heated in an open container, the reaction goes to completion because:",
+      "stemUr": "جب CaCO₃ کو کھلے برتن میں گرم کیا جاتا ہے تو ری ایکشن مکمل ہو جاتا ہے کیونکہ:",
+      "optionsEn": [
+        "CaO escapes into the atmosphere",
+        "CO₂ escapes into the atmosphere as soon as it is formed",
+        "CaCO₃ melts",
+        "Pressure increases"
+      ],
+      "optionsUr": [
+        "CaO فضا میں نکل جاتا ہے",
+        "CO₂ بنتے ہی فضا میں نکل جاتی ہے",
+        "CaCO₃ پگھل جاتا ہے",
+        "پریشر بڑھ جاتا ہے"
+      ],
+      "answer": "B"
+    },
+    {
+      "chapter": 6,
+      "number": 56,
+      "stemEn": "The change of blue CuSO₄ ·5H₂O into white CuSO₄ on heating is described in the chapter as a:",
+      "stemUr": "گرم کرنے پر نیلے CuSO₄·5H₂O کی سفید CuSO₄ میں تبدیلی کو باب میں بیان کیا گیا ہے:",
+      "optionsEn": [
+        "Reversible physical change",
+        "Irreversible chemical change",
+        "Nuclear change",
+        "Combustion"
+      ],
+      "optionsUr": [
+        "ریورسیبل فزیکل تبدیلی",
+        "اِری ورس ایبل کیمیکل تبدیلی",
+        "نیوکلیئر تبدیلی",
+        "کمبسچن"
+      ],
+      "answer": "A"
+    },
+    {
+      "chapter": 7,
+      "number": 18,
+      "stemEn": "Which of the following is an example of a Bronsted Lowry acid base reaction?",
+      "stemUr": "مندرجہ ذیل میں سے کون سا برانسٹیڈ لوری ایسڈ بیس ری ایکشن کی مثال ہے؟",
+      "optionsEn": [
+        "HCl + NaOH → NaCl + H₂O",
+        "H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O",
+        "CH₃COOH + NH₃ → CH₃COO⁻ + NH₄⁺",
+        "All of above"
+      ],
+      "optionsUr": [
+        "HCl + NaOH → NaCl + H₂O",
+        "H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O",
+        "CH₃COOH + NH₃ → CH₃COO⁻ + NH₄⁺",
+        "یہ تمام"
+      ],
+      "answer": "D"
+    },
+    {
+      "chapter": 7,
+      "number": 25,
+      "stemEn": "According to Arrhenius, neutralization is the reaction of H₃O⁺ and OH⁻ ions to form:",
+      "stemUr": "ارہینیس کے مطابق نیوٹرلائزیشن H₃O⁺ اور OH⁻ آئنز کا ری ایکشن ہے جس سے بنتا ہے:",
+      "optionsEn": [
+        "Salt only",
+        "Hydrogen gas",
+        "Water with evolution of heat",
+        "Oxygen gas"
+      ],
+      "optionsUr": [
+        "صرف نمک",
+        "ہائیڈروجن گیس",
+        "ہیٹ کے اخراج کے ساتھ پانی",
+        "آکسیجن گیس"
+      ],
+      "answer": "C"
+    },
+    {
+      "chapter": 7,
+      "number": 42,
+      "stemEn": "In the reaction NH₃ + H₂O → NH₄⁺ + OH⁻, the conjugate acid is:",
+      "stemUr": "ری ایکشن NH₃ + H₂O → NH₄⁺ + OH⁻ میں کونجوگیٹ ایسڈ ہے:",
+      "optionsEn": [
+        "NH₃",
+        "H₂O",
+        "OH⁻",
+        "NH₄⁺"
+      ],
+      "optionsUr": [
+        "NH₃",
+        "H₂O",
+        "OH⁻",
+        "NH₄⁺"
+      ],
+      "answer": "D"
+    },
+    {
+      "chapter": 7,
+      "number": 50,
+      "stemEn": "What is the conjugate acid of NH₃ ?",
+      "stemUr": "NH₃ کا کانجوگیٹ ایسڈ کیا ہے؟",
+      "optionsEn": [
+        "NH₄⁺",
+        "NH₂⁻",
+        "N₃H",
+        "None of these"
+      ],
+      "optionsUr": [
+        "NH₄⁺",
+        "NH₂⁻",
+        "N₃H",
+        "ان میں سے کوئی بھی نہیں"
+      ],
+      "answer": "A"
+    },
+    {
+      "chapter": 7,
+      "number": 89,
+      "stemEn": "When: Mg + .................. → MgCl₂ + H₂:",
+      "stemUr": "جب: Mg + .................. → MgCl₂ + H₂:",
+      "optionsEn": [
+        "2Cl",
+        "2H₂O",
+        "HCl",
+        "2HCl"
+      ],
+      "optionsUr": [
+        "2Cl",
+        "2H₂O",
+        "HCl",
+        "2HCl"
+      ],
+      "answer": "D"
+    },
+    {
+      "chapter": 9,
+      "number": 52,
+      "stemEn": "The product of the reaction N₂ + 3H₂ → (Fe) is:",
+      "stemUr": "N₂ + 3H₂ → (Fe) کے ری ایکشن کی پروڈکٹ ہے:",
+      "optionsEn": [
+        "2NH₃",
+        "N₂H₄",
+        "NH₄⁺",
+        "2HNO₃"
+      ],
+      "optionsUr": [
+        "2NH₃",
+        "N₂H₄",
+        "NH₄⁺",
+        "2HNO₃"
+      ],
+      "answer": "A"
+    },
+    {
+      "chapter": 9,
+      "number": 72,
+      "stemEn": "In the change Na → Na⁺ + e⁻, sodium acts as:",
+      "stemUr": "Na → Na⁺ + e⁻ کی تبدیلی میں سوڈیم کام کرتا ہے:",
+      "optionsEn": [
+        "Reducing agent",
+        "Oxidising agent",
+        "Catalyst",
+        "Acid"
+      ],
+      "optionsUr": [
+        "ریڈیوسنگ ایجنٹ",
+        "آکسیڈائزنگ ایجنٹ",
+        "کیٹالسٹ",
+        "ایسڈ"
+      ],
+      "answer": "A"
+    },
+    {
+      "chapter": 11,
+      "number": 26,
+      "stemEn": "Ther hydrocarbons which contain carbon to carbon single bonds only are called:",
+      "stemUr": "وہ ہائڈروکاربنز جو کاربن سے کاربن تک سنگل بانڈز رکھتے ہیں، کہلاتے ہیں:",
+      "optionsEn": [
+        "Alkanes",
+        "Alkenes",
+        "Alkynes",
+        "None of these"
+      ],
+      "optionsUr": [
+        "الکینز",
+        "ایلکینز",
+        "الکائنز",
+        "ان میں کوئی نہیں"
+      ],
+      "answer": "A"
+    },
+    {
+      "chapter": 11,
+      "number": 35,
+      "stemEn": "General formula of alkanes is:",
+      "stemUr": "الکینز کا جنرل فارمولا ہے:",
+      "optionsEn": [
+        "CₙH₂ₙ₋₂",
+        "CₙH₂ₙ",
+        "CₙH₂ₙ₊₂",
+        "CₙH₂ₙ₊₁"
+      ],
+      "optionsUr": [
+        "CₙH₂ₙ₋₂",
+        "CₙH₂ₙ",
+        "CₙH₂ₙ₊₂",
+        "CₙH₂ₙ₊₁"
+      ],
+      "answer": "C"
+    }
+  ]
+}
