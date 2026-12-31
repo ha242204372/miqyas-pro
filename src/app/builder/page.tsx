@@ -8,6 +8,15 @@ import { BidiMath } from "@/components/BidiMath";
 import { englishCopy } from "@/lib/english-copy";
 import type { CatalogCurriculum, Medium, QuestionDTO } from "@/lib/types";
 import { MCQ_MAX, MCQ_MIN } from "@/lib/builder-limits";
+import {
+  chapterCounts,
+  emptyTypeCounts,
+  formatChapterCountChip,
+  mcqsExceedAvailable,
+  setsPossibleWithoutRepeating,
+  sumSelectedChapterCounts,
+  type ChapterAvailability,
+} from "@/lib/builder-availability";
 import { buildPaperSet, SET_LABELS, type PaperSetLabel } from "@/lib/paper-sets";
 import { formatPaperDuration, paperDurationMinutes } from "@/lib/paper-duration";
 import { downloadResponseFile, readErrorMessage } from "@/lib/download-file";
@@ -63,6 +72,7 @@ function BuilderInner() {
   const [pinned, setPinned] = useState<string[]>([]);
   const [counts, setCounts] = useState({ mcq: 20, short: 0, long: 0 });
   const [poolCounts, setPoolCounts] = useState({ mcq: 0, short: 0, long: 0 });
+  const [chapterAvailability, setChapterAvailability] = useState<ChapterAvailability>({});
   const mcqOutOfRange = counts.mcq < MCQ_MIN || counts.mcq > MCQ_MAX;
   const [title, setTitle] = useState("Untitled paper");
   const [medium, setMedium] = useState<Medium>("dual_en_ur");
@@ -218,7 +228,6 @@ function BuilderInner() {
       .then((r) => r.json())
       .then((d) => {
         const fetched = (d.questions ?? []) as QuestionDTO[];
-        if (d.counts) setPoolCounts(d.counts);
         setBank((prev) => {
           if (!paperId) return fetched;
           const map = new Map(fetched.map((q) => [q.id, q]));
@@ -229,6 +238,37 @@ function BuilderInner() {
         });
       });
   }, [chapterIds, subjectId, paperId]);
+
+  useEffect(() => {
+    if (!curriculumId || !subjectId) {
+      setChapterAvailability({});
+      return;
+    }
+    const qs = new URLSearchParams({ curriculumId, subjectId, medium });
+    let cancelled = false;
+    fetch(`/api/builder/availability?${qs}`)
+      .then((r) => r.json())
+      .then((data) => {
+        if (!cancelled) setChapterAvailability((data.chapters ?? {}) as ChapterAvailability);
+      })
+      .catch(() => {
+        if (!cancelled) setChapterAvailability({});
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [curriculumId, subjectId, medium]);
+
+  const selectedAvailability = useMemo(
+    () => (chapterIds.length ? sumSelectedChapterCounts(chapterAvailability, chapterIds) : emptyTypeCounts()),
+    [chapterAvailability, chapterIds],
+  );
+  const setsPossible = setsPossibleWithoutRepeating(selectedAvailability.mcq, counts.mcq);
+  const mcqExceedsAvailable = mcqsExceedAvailable(counts.mcq, selectedAvailability.mcq);
+
+  useEffect(() => {
+    setPoolCounts(selectedAvailability);
+  }, [selectedAvailability]);
 
   useEffect(() => {
     if (!chapterIds.length) return;
@@ -645,6 +685,21 @@ function BuilderInner() {
           <div>
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
               <p className="text-sm font-medium">Chapters</p>
+              <label className="flex items-center gap-2 text-xs text-[var(--th-text-2)]">
+                Medium
+                <select
+                  className="rounded-xl px-2 py-1 text-sm text-[var(--th-text)]"
+                  value={medium}
+                  aria-label="Paper medium"
+                  onChange={(e) => { setMedium(e.target.value as Medium); markDirty(); }}
+                >
+                  <option value="en">English</option>
+                  <option value="ur">Urdu</option>
+                  <option value="ar">Arabic</option>
+                  <option value="dual_en_ur">Dual EN + UR</option>
+                  <option value="dual_en_ar">Dual EN + AR</option>
+                </select>
+              </label>
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
@@ -670,17 +725,27 @@ function BuilderInner() {
                 </button>
               </div>
             </div>
-            <div className="grid max-h-56 gap-1 overflow-auto rounded-xl border p-2 md:grid-cols-2">
+            <div className="grid max-h-72 gap-1 overflow-auto rounded-xl border p-2 md:grid-cols-2">
               {subject?.chapters.map((ch) => (
-                <label key={ch.id} className="flex items-center gap-2 text-sm">
-                  <input type="checkbox" checked={chapterIds.includes(ch.id)} onChange={(e) => setChapterIds((prev) => e.target.checked ? [...prev, ch.id] : prev.filter((id) => id !== ch.id))} />
-                  {ch.nameEn}
-                  <span className={`rounded-full px-2 py-0.5 text-[10px] ${ch.smartSyllabusStatus === "excluded" ? "smart-badge-excluded" : ch.smartSyllabusStatus === "partial" ? "smart-badge-partial" : "smart-badge-included"}`}>
-                    {ch.smartSyllabusStatus === "excluded" ? "Excluded" : ch.smartSyllabusStatus === "partial" ? "Partial" : "In 2027"}
+                <label key={ch.id} className="flex items-start gap-2 text-sm">
+                  <input className="mt-1" type="checkbox" checked={chapterIds.includes(ch.id)} onChange={(e) => setChapterIds((prev) => e.target.checked ? [...prev, ch.id] : prev.filter((id) => id !== ch.id))} />
+                  <span className="min-w-0">
+                    <span className="flex flex-wrap items-center gap-2">
+                      {ch.nameEn}
+                      <span className={`rounded-full px-2 py-0.5 text-[10px] ${ch.smartSyllabusStatus === "excluded" ? "smart-badge-excluded" : ch.smartSyllabusStatus === "partial" ? "smart-badge-partial" : "smart-badge-included"}`}>
+                        {ch.smartSyllabusStatus === "excluded" ? "Excluded" : ch.smartSyllabusStatus === "partial" ? "Partial" : "In 2027"}
+                      </span>
+                    </span>
+                    <span className="mt-0.5 inline-flex rounded-full bg-[var(--th-surface-2)] px-2 py-0.5 text-[10px] text-[var(--th-text-2)]">
+                      {formatChapterCountChip(chapterCounts(chapterAvailability, ch.id))}
+                    </span>
                   </span>
                 </label>
               ))}
             </div>
+            <p className="mt-2 text-xs text-[var(--th-text-2)]">
+              Selected chapters · {formatChapterCountChip(selectedAvailability)}
+            </p>
           </div>
           <div className="grid gap-3 md:grid-cols-3">
             {(["mcq", "short", "long"] as const).map((key) => {
@@ -702,14 +767,24 @@ function BuilderInner() {
                   />
                   <span className="mt-1 block text-[11px] normal-case text-[var(--th-text-2)]">
                     {key === "mcq"
-                      ? `Available ${poolCounts.mcq} · MCQs must be between 20 and 100`
-                      : `Available ${poolCounts[key]} · paper max ${PAPER_MAX[key]} · use 0–${max}`}
+                      ? `Available ${selectedAvailability.mcq} · MCQs must be between 20 and 100`
+                      : `Available ${selectedAvailability[key]} · paper max ${PAPER_MAX[key]} · use 0–${max}`}
                   </span>
+                  {key === "mcq" ? (
+                    <span className="mt-1 block text-[11px] normal-case text-[var(--th-text-2)]">
+                      Sets possible without repeating: {setsPossible}
+                    </span>
+                  ) : null}
                 </label>
               );
             })}
           </div>
           {mcqOutOfRange ? <p className="th-pop-pill px-3 py-1 text-xs">MCQs must be between 20 and 100</p> : null}
+          {mcqExceedsAvailable ? (
+            <p className="th-pop-pill px-3 py-1 text-xs">
+              Requested {counts.mcq} MCQs, but the selected chapters have only {selectedAvailability.mcq} available.
+            </p>
+          ) : null}
           <button
             type="button"
             className="btn-primary px-4 py-2 text-sm"

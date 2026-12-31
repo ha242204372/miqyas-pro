@@ -4,6 +4,7 @@ import { chapters, countries, curricula, grades, questionAnswers, questions, que
 import { marketRegionSql, questionTypeId } from "./catalog-refs";
 import { resolveAnswer } from "./question-answers";
 import type { QuestionDTO, QuestionType } from "./types";
+import { mediumNeedsArabicText, mediumNeedsUrduText, type TypeCounts } from "./builder-availability";
 
 export function mapQuestion(row: {
   question: typeof questions.$inferSelect;
@@ -152,6 +153,46 @@ function questionConditions(filters: QuestionFilters) {
     );
   }
   return conditions;
+}
+
+function mediumTextCondition(medium?: string | null) {
+  if (mediumNeedsUrduText(medium)) {
+    return sql`nullif(btrim(${questions.stemUr}), '') is not null`;
+  }
+  if (mediumNeedsArabicText(medium)) {
+    return sql`nullif(btrim(${questions.stemAr}), '') is not null`;
+  }
+  return null;
+}
+
+export async function countChapterAvailability(filters: {
+  curriculumId: string;
+  subjectId: string;
+  medium?: string | null;
+}) {
+  const conditions = [eq(questions.curriculumId, filters.curriculumId), eq(subjects.id, filters.subjectId)];
+  const medium = mediumTextCondition(filters.medium);
+  if (medium) conditions.push(medium);
+
+  const rows = await db
+    .select({
+      chapterId: questions.chapterId,
+      mcq: sql<number>`count(*) filter (where ${questionTypes.code} = 'mcq')::int`,
+      short: sql<number>`count(*) filter (where ${questionTypes.code} = 'short')::int`,
+      long: sql<number>`count(*) filter (where ${questionTypes.code} = 'long')::int`,
+    })
+    .from(questions)
+    .innerJoin(questionTypes, eq(questions.questionTypeId, questionTypes.id))
+    .innerJoin(chapters, eq(questions.chapterId, chapters.id))
+    .innerJoin(subjects, eq(chapters.subjectId, subjects.id))
+    .where(and(...conditions))
+    .groupBy(questions.chapterId);
+
+  const chaptersById: Record<string, TypeCounts> = {};
+  for (const row of rows) {
+    chaptersById[row.chapterId] = { mcq: row.mcq, short: row.short, long: row.long };
+  }
+  return chaptersById;
 }
 
 export async function countQuestions(filters: QuestionFilters) {
