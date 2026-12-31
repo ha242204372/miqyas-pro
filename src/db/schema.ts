@@ -269,6 +269,7 @@ export const questions = pgTable(
       .notNull()
       .default("included"),
     smartSyllabus2027: boolean("smart_syllabus_2027").notNull().default(false),
+    importBatchId: uuid("import_batch_id").references(() => importBatches.id, { onDelete: "set null" }),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   },
   (t) => [
@@ -278,6 +279,34 @@ export const questions = pgTable(
     index("questions_difficulty_idx").on(t.difficulty),
     uniqueIndex("questions_chapter_stem_uidx").on(t.chapterId, t.stemEn),
     index("questions_slo_idx").on(t.sloId),
+    index("questions_import_batch_idx").on(t.importBatchId),
+  ],
+);
+
+export const importBatches = pgTable(
+  "import_batches",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    fileName: text("file_name").notNull(),
+    subjectId: uuid("subject_id")
+      .notNull()
+      .references(() => subjects.id, { onDelete: "restrict" }),
+    chapterId: uuid("chapter_id")
+      .notNull()
+      .references(() => chapters.id, { onDelete: "restrict" }),
+    kind: text("kind").notNull(),
+    rowCount: integer("row_count").notNull().default(0),
+    createdBy: uuid("created_by")
+      .notNull()
+      .references(() => users.id, { onDelete: "restrict" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    removedAt: timestamp("removed_at", { withTimezone: true }),
+    removedBy: uuid("removed_by").references(() => users.id, { onDelete: "set null" }),
+  },
+  (t) => [
+    index("import_batches_created_at_idx").on(t.createdAt),
+    index("import_batches_chapter_idx").on(t.chapterId),
+    index("import_batches_created_by_idx").on(t.createdBy),
   ],
 );
 
