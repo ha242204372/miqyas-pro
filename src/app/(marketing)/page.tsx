@@ -29,6 +29,7 @@ export default async function LandingPage() {
   const homeCards = BENTO_CARDS.filter((item) => item.href !== "/import" || role === null || canImportQuestions(role));
   const dashboardHref = signedIn ? "/dashboard" : "/login?next=/dashboard";
   const dashboardLabel = signedIn ? "Dashboard" : "Sign in";
+  const signupHref = signedIn ? "/dashboard" : "/signup";
   const base = siteUrl();
 
   return (
@@ -181,9 +182,14 @@ export default async function LandingPage() {
             <Link href="/practice" className="btn-emerald inline-flex min-h-11 items-center px-4 py-2.5 text-sm">
               Take a Timed Mock
             </Link>
-            <Link href={dashboardHref} className="btn-ghost landing-hero-secondary inline-flex min-h-11 items-center px-4 py-2.5 text-sm">
-              {dashboardLabel}
+            <Link href={signupHref} className="btn-ghost landing-hero-secondary inline-flex min-h-11 items-center px-4 py-2.5 text-sm">
+              {signedIn ? "Dashboard" : "Create academy"}
             </Link>
+            {!signedIn ? (
+              <Link href={dashboardHref} className="btn-ghost landing-hero-secondary inline-flex min-h-11 items-center px-4 py-2.5 text-sm">
+                {dashboardLabel}
+              </Link>
+            ) : null}
           </div>
         </div>
       </section>

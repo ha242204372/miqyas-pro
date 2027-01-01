@@ -118,7 +118,11 @@ export function HeroSlider({ signedIn }: { signedIn: boolean }) {
               <Link href="/dashboard" className="btn-ghost inline-flex min-h-11 items-center px-4 py-2.5 text-sm">
                 Dashboard
               </Link>
-            ) : null}
+            ) : (
+              <Link href="/signup" className="btn-ghost inline-flex min-h-11 items-center px-4 py-2.5 text-sm">
+                Create academy
+              </Link>
+            )}
           </div>
           <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm">
             {HERO_SAMPLE_LINKS.map((item) => (

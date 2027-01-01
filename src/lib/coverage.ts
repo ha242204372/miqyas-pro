@@ -1,6 +1,6 @@
 import { and, count, eq, isNull, or } from "drizzle-orm";
 import { db } from "@/db";
-import { chapters, curricula, grades, questions, subjects } from "@/db/schema";
+import { academyClasses, chapters, curricula, grades, questions, subjects } from "@/db/schema";
 import type { SessionUser } from "@/lib/auth";
 import { loadQuestionViewer, visibleQuestionsFilter } from "@/lib/question-visibility";
 
@@ -18,9 +18,14 @@ export async function loadClassShelf(user: SessionUser | null) {
       curriculumSlug: curricula.slug,
       curriculumName: curricula.nameEn,
       sortOrder: grades.sortOrder,
+      academyClassId: academyClasses.id,
+      academyBoard: academyClasses.board,
+      academyLevel: academyClasses.level,
+      archivedAt: academyClasses.archivedAt,
     })
     .from(grades)
     .innerJoin(curricula, eq(grades.curriculumId, curricula.id))
+    .leftJoin(academyClasses, eq(academyClasses.gradeId, grades.id))
     .where(
       user
         ? or(isNull(grades.ownerInstituteId), eq(grades.ownerInstituteId, user.instituteId))
@@ -50,6 +55,7 @@ export async function loadClassShelf(user: SessionUser | null) {
     .from(subjects);
 
   return gradeRows
+    .filter((grade) => !grade.archivedAt)
     .sort((a, b) => a.curriculumSlug.localeCompare(b.curriculumSlug) || a.sortOrder - b.sortOrder)
     .map((grade) => {
       const subjectsForGrade = subjectRows.filter((row) => row.gradeId === grade.gradeId);
@@ -67,8 +73,10 @@ export async function loadClassShelf(user: SessionUser | null) {
         name: grade.gradeName,
         curriculumId: grade.curriculumId,
         curriculumSlug: grade.curriculumSlug,
-        board: grade.curriculumName,
+        board: grade.academyBoard ?? grade.curriculumName,
         own,
+        academyClassId: grade.academyClassId,
+        level: grade.academyLevel,
         coming,
         selectable: total > 0,
         questions: total,

@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { desc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { chapters, importFiles, importJobs } from "@/db/schema";
+import { chapterAllowedForInstitute } from "@/lib/chapter-access";
 import { error, isUuid, json, withImporter } from "@/lib/http";
 import { SMART_IMPORT_MAX_REQUEST_BYTES, SMART_IMPORT_TOO_LARGE } from "@/lib/smart-import/limits";
 import { getObjectStore } from "@/lib/smart-import/object-store";
@@ -60,6 +61,9 @@ export async function POST(request: Request) {
 
   const chapter = (await db.select().from(chapters).where(eq(chapters.id, chapterId)).limit(1))[0];
   if (!chapter || chapter.subjectId !== subjectId) return error("Choose a chapter that belongs to the selected subject.");
+  if (!(await chapterAllowedForInstitute(chapterId, auth.user.instituteId))) {
+    return error("Choose a class that belongs to your academy, or a shared PTB class.", 403);
+  }
 
   for (const file of files) {
     if (!accepted(file)) return error(`${file.name} is not supported. Use ${ALLOWED_TYPES}.`);

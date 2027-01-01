@@ -122,6 +122,7 @@
 .gap .reasons button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;text-align:start;font-weight:700;color:var(--ink);min-height:44px}
 .gap .reasons button[aria-pressed=true]{border:2px solid var(--navy);background:#eef2fa;padding:9px 11px}
 .gap .report-cards{display:none;flex-direction:column;gap:10px}
+.gap .signup-wrap{max-width:560px}
 .gap .tbl{width:100%;border-collapse:collapse;background:#fff;font-size:13px}
 .gap .tbl th{text-align:start;color:var(--muted);font-size:12px;padding:10px 12px;border-bottom:1px solid var(--line)}
 .gap .tbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
