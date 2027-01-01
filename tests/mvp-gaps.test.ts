@@ -114,6 +114,18 @@ describe("mvp gap rules", () => {
     assert.equal(guideResumeVisible(hidden), true);
   });
 
+  it("un-hides the guide from the top-bar chip and caps the selection tray", async () => {
+    const source = readFileSync(new URL("../src/components/guide/SetupGuide.tsx", import.meta.url), "utf8");
+    const css = readFileSync(new URL("../src/app/gap-screens.css", import.meta.url), "utf8");
+    const { manualContinueMessage } = await import("../src/lib/manual-selection");
+    assert.match(source, /action: "resume"/);
+    assert.match(source, /publishGuideChange/);
+    assert.match(source, /Setup \{label\}/);
+    assert.match(css, /\.gap \.tray\{[^}]*max-height:calc\(100vh - 88px\)/);
+    assert.match(css, /\.gap \.traylist\{overflow-y:auto/);
+    assert.equal(manualContinueMessage(25), "Selected 25 questions by hand.");
+  });
+
   it("disables the question-bank sheen transition under reduced motion", () => {
     const css = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
     assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.glass-sheen \{\s*transition: none !important;/);

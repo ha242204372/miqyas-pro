@@ -9,6 +9,10 @@ import {
   type GuideSnapshot,
 } from "@/lib/guide-events";
 
+function scrollToGuide() {
+  document.getElementById("setup-guide")?.scrollIntoView({ block: "start" });
+}
+
 export function GuideResumeChip() {
   const [data, setData] = useState<GuideSnapshot | null>(null);
   useEffect(() => {
@@ -26,10 +30,28 @@ export function GuideResumeChip() {
     return () => window.removeEventListener(GUIDE_CHANGE_EVENT, onChange);
   }, []);
   if (!guideResumeVisible(data) || !data) return null;
+  const label = `${Math.min(data.progress.currentStep, data.total)}/${data.total}`;
+  async function resumeGuide() {
+    const res = await fetch("/api/guide", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ action: "resume" }),
+    });
+    if (!res.ok) return;
+    const next = (await res.json()) as GuideSnapshot;
+    publishGuideChange(next);
+    setData(next);
+    if (window.location.pathname !== "/dashboard") {
+      window.location.assign("/dashboard#setup-guide");
+      return;
+    }
+    requestAnimationFrame(scrollToGuide);
+  }
   return (
-    <Link className="resumechip" href="/dashboard#setup-guide">
-      Continue setup {Math.min(data.progress.currentStep, data.total)}/{data.total}
-    </Link>
+    <button type="button" className="resumechip" onClick={() => void resumeGuide()}>
+      <span className="resumechip-full">Continue setup {label}</span>
+      <span className="resumechip-short">Setup {label}</span>
+    </button>
   );
 }
 
@@ -48,6 +70,12 @@ export function SetupGuide() {
 
   useEffect(() => {
     load();
+    function onChange(event: Event) {
+      const next = (event as CustomEvent<GuideSnapshot>).detail;
+      if (next) setData(next);
+    }
+    window.addEventListener(GUIDE_CHANGE_EVENT, onChange);
+    return () => window.removeEventListener(GUIDE_CHANGE_EVENT, onChange);
     // Load once on mount; later updates come from act() and the shared guide event.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

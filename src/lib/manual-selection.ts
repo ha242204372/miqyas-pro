@@ -38,6 +38,10 @@ export function canContinueManual(count: number) {
   return count >= MCQ_MIN && count <= MCQ_MAX;
 }
 
+export function manualContinueMessage(count: number) {
+  return `Selected ${count} questions by hand.`;
+}
+
 export function sumMarks(items: { marks: number }[]) {
   return items.reduce((sum, item) => sum + (Number.isFinite(item.marks) ? item.marks : 0), 0);
 }

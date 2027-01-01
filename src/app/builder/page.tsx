@@ -11,6 +11,7 @@ import { BidiMath } from "@/components/BidiMath";
 import { englishCopy } from "@/lib/english-copy";
 import type { CatalogCurriculum, Medium, QuestionDTO } from "@/lib/types";
 import { MCQ_MAX, MCQ_MIN } from "@/lib/builder-limits";
+import { manualContinueMessage } from "@/lib/manual-selection";
 import {
   chapterCounts,
   emptyTypeCounts,
@@ -925,6 +926,7 @@ function BuilderInner() {
                   return;
                 }
                 setCounts((prev) => ({ ...prev, mcq: manualItems.length }));
+                setMessage(manualContinueMessage(manualItems.length));
                 setStep(3);
               }}
             />

@@ -170,30 +170,32 @@ export function ManualPickPanel({
                 <input className="inp" style={{ width: 64, minHeight: 34 }} type="number" min={1} max={selected.length} value={Math.min(attemptN, Math.max(1, selected.length))} onChange={(event) => onAttemptN(Math.min(selected.length, Math.max(1, Number(event.target.value) || 1)))} />
                 of {selected.length}
               </label>
-              {selected.map((question, index) => (
-                <div className="titem" key={question.id}>
-                  <span className="num">{index + 1}</span>
-                  <span className="txt" title={question.stemEn}>{question.stemEn}</span>
-                  <input
-                    aria-label={`Marks for question ${index + 1}`}
-                    type="number"
-                    min={0}
-                    value={question.marks}
-                    onChange={(event) => {
-                      const value = Number(event.target.value);
-                      onChange(selected.map((item) => (item.id === question.id ? { ...item, marks: Number.isFinite(value) ? value : 0 } : item)));
-                    }}
-                  />
-                  <span style={{ display: "flex", gap: 4 }}>
-                    <button type="button" className="iconbtn" aria-label="Move up" disabled={index === 0} onClick={() => move(index, -1)}>↑</button>
-                    <button type="button" className="iconbtn" aria-label="Move down" disabled={index === selected.length - 1} onClick={() => move(index, 1)}>↓</button>
-                    <button type="button" className="iconbtn" aria-label="Remove question" onClick={() => onChange(selected.filter((item) => item.id !== question.id))}>×</button>
-                  </span>
-                </div>
-              ))}
+              <div className="traylist">
+                {selected.map((question, index) => (
+                  <div className="titem" key={question.id}>
+                    <span className="num">{index + 1}</span>
+                    <span className="txt" title={question.stemEn}>{question.stemEn}</span>
+                    <input
+                      aria-label={`Marks for question ${index + 1}`}
+                      type="number"
+                      min={0}
+                      value={question.marks}
+                      onChange={(event) => {
+                        const value = Number(event.target.value);
+                        onChange(selected.map((item) => (item.id === question.id ? { ...item, marks: Number.isFinite(value) ? value : 0 } : item)));
+                      }}
+                    />
+                    <span style={{ display: "flex", gap: 4 }}>
+                      <button type="button" className="iconbtn" aria-label="Move up" disabled={index === 0} onClick={() => move(index, -1)}>↑</button>
+                      <button type="button" className="iconbtn" aria-label="Move down" disabled={index === selected.length - 1} onClick={() => move(index, 1)}>↓</button>
+                      <button type="button" className="iconbtn" aria-label="Remove question" onClick={() => onChange(selected.filter((item) => item.id !== question.id))}>×</button>
+                    </span>
+                  </div>
+                ))}
+              </div>
             </>
           )}
-          <div className="racts" style={{ justifyContent: "flex-end" }}>
+          <div className="trayfoot">
             <button type="button" className="btn primary" disabled={!canContinueManual(selected.length)} onClick={onContinue}>
               Continue to paper
             </button>
