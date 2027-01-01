@@ -12,7 +12,7 @@ type Exam = {
   language: string;
   durationMinutes: number;
   totalMarks: number;
-  accessCode: string;
+  accessCode?: string;
   questionCount: number;
   curriculumName: string;
   region: string;
@@ -75,27 +75,31 @@ export default function MockListPage() {
                 <dt className="text-[var(--th-text-2)]">Marks</dt>
                 <dd className="font-medium text-[var(--th-text)]">{exam.totalMarks}</dd>
               </div>
-              <div>
-                <dt className="text-[var(--th-text-2)]">Access code</dt>
-                <dd className="font-mono font-medium text-[var(--th-text)]">{exam.accessCode}</dd>
-              </div>
+              {exam.accessCode ? (
+                <div>
+                  <dt className="text-[var(--th-text-2)]">Access code</dt>
+                  <dd className="font-mono font-medium text-[var(--th-text)]">{exam.accessCode}</dd>
+                </div>
+              ) : null}
             </dl>
             <div className="mt-4 flex flex-wrap gap-2">
-              <Link href={mockSharePath(exam.id, exam.accessCode)} className="btn-primary px-4 py-2 text-sm">
+              <Link href={exam.accessCode ? mockSharePath(exam.id, exam.accessCode) : `/mock/${exam.id}`} className="btn-primary px-4 py-2 text-sm">
                 Start exam
               </Link>
               <button type="button" className="btn-ghost px-4 py-2 text-sm" onClick={() => loadAttempts(exam.id)}>
                 {openId === exam.id ? "Hide attempts" : "Attempts & scores"}
               </button>
-              <WhatsAppShareButton
-                share={{
-                  title: exam.title,
-                  subject: exam.curriculumName,
-                  marks: exam.totalMarks,
-                  url: mockSharePath(exam.id, exam.accessCode),
-                  mockUrl: mockSharePath(exam.id, exam.accessCode),
-                }}
-              />
+              {exam.accessCode ? (
+                <WhatsAppShareButton
+                  share={{
+                    title: exam.title,
+                    subject: exam.curriculumName,
+                    marks: exam.totalMarks,
+                    url: mockSharePath(exam.id, exam.accessCode),
+                    mockUrl: mockSharePath(exam.id, exam.accessCode),
+                  }}
+                />
+              ) : null}
             </div>
             {openId === exam.id ? (
               <div className="mt-4 space-y-2 text-sm">
