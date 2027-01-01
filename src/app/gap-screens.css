@@ -60,7 +60,7 @@
 .gap .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;color:var(--navy);white-space:nowrap;text-decoration:none}
 .gap .btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
 .gap .btn.small{min-height:34px;padding:4px 12px;font-size:13px;border-radius:10px}
-.gap .btn.ghost{border-color:transparent;background:transparent}
+.gap .btn.ghost,.mq .gap .btn.ghost{border-color:var(--line);background:#fff;color:var(--navy)}
 .gap .btn:disabled{opacity:.55;cursor:not-allowed}
 .gap .btn.block{width:100%}
 .gap .seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}

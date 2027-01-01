@@ -770,6 +770,10 @@ bdi {
     transition: none !important;
     transform: none !important;
   }
+  /* Question-bank cards use a 180ms sheen fade; skip it when the user asks for reduced motion. */
+  .glass-sheen {
+    transition: none !important;
+  }
 }
 
 @media screen and (max-width: 800px) {

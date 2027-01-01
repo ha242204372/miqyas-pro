@@ -119,7 +119,7 @@
 @keyframes spin{to{transform:rotate(360deg)}}
 .div{display:flex;align-items:center;gap:12px;margin:20px 0 12px;color:var(--muted);font-size:13px}
 .div::before,.div::after{content:"";flex:1;height:1px;background:var(--line)}
-.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .mq .role{min-height:64px;border-radius:16px;border:1px solid #c3cede;background:rgba(255,255,255,.65);color:var(--navy);font-weight:600;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:background .15s,transform .15s,border-color .15s}
 .mq .role:hover:not(:disabled){background:#fff;border-color:var(--aqua);transform:translateY(-1px)}
 .mq .role:disabled{opacity:.55;cursor:not-allowed}
@@ -250,6 +250,7 @@
   .brand{font-size:16px}
   .lead,.build,.storysky{display:none}
   .lgp{width:100%;padding:24px 18px 22px;border-radius:26px}
+  .roles{grid-template-columns:repeat(2,1fr)}
   .lgp h1{font-size:28px}
   .db{--dash-header:72px}
   .top{margin:12px 12px 0;padding:8px 16px;gap:8px;flex-wrap:wrap}

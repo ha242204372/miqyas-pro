@@ -101,6 +101,33 @@ describe("mvp gap rules", () => {
     assert.match(css, /\.gap \.gstep\{[^}]*background:transparent/);
   });
 
+  it("keeps Hide guide readable as a navy secondary button", () => {
+    const css = readFileSync(new URL("../src/app/gap-screens.css", import.meta.url), "utf8");
+    assert.match(css, /\.gap \.btn\.ghost[^{]*\{[^}]*color:var\(--navy\)/);
+  });
+
+  it("shows the resume chip only while the guide is hidden", async () => {
+    const { guideResumeVisible } = await import("../src/lib/guide-events");
+    const open = { progress: { currentStep: 1, completedSteps: [], hidden: false }, steps: [], total: 4 };
+    const hidden = { progress: { currentStep: 1, completedSteps: [], hidden: true }, steps: [], total: 4 };
+    assert.equal(guideResumeVisible(open), false);
+    assert.equal(guideResumeVisible(hidden), true);
+  });
+
+  it("disables the question-bank sheen transition under reduced motion", () => {
+    const css = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
+    assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.glass-sheen \{\s*transition: none !important;/);
+  });
+
+  it("lets demo sign-in cover sub_admin and gates platform outside production", async () => {
+    const { demoRoleAllowed, isDemoRole, platformDemoEnabled } = await import("../src/lib/demo-login");
+    assert.equal(isDemoRole("sub_admin"), true);
+    assert.equal(demoRoleAllowed("sub_admin"), true);
+    assert.equal(isDemoRole("platform"), true);
+    if (platformDemoEnabled()) assert.equal(demoRoleAllowed("platform"), true);
+    else assert.equal(demoRoleAllowed("platform"), false);
+  });
+
   it("shows placeholder pricing when config is unset", () => {
     const pricing = loadPilotPricing();
     assert.equal(PLACEHOLDER_TAG, "Placeholder, Adnan to set");

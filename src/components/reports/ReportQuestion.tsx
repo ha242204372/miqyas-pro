@@ -1,8 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { REPORT_REASONS, type ReportReason } from "@/lib/report-reasons";
+import { lockPageScroll } from "@/lib/scroll-lock";
+
+const FOCUSABLE = "button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])";
 
 export function ReportQuestionButton({
   questionId,
@@ -16,9 +19,10 @@ export function ReportQuestionButton({
   sourceScreen: string;
 }) {
   const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   return (
     <>
-      <button type="button" className="reportbtn" onClick={() => setOpen(true)}>
+      <button ref={triggerRef} type="button" className="reportbtn" onClick={() => setOpen(true)}>
         Report this question
       </button>
       {open ? (
@@ -27,6 +31,7 @@ export function ReportQuestionButton({
           stem={stem}
           meta={meta}
           sourceScreen={sourceScreen}
+          trigger={triggerRef.current}
           onClose={() => setOpen(false)}
         />
       ) : null}
@@ -39,12 +44,14 @@ export function ReportDialog({
   stem,
   meta,
   sourceScreen,
+  trigger,
   onClose,
 }: {
   questionId: string;
   stem: string;
   meta?: string;
   sourceScreen: string;
+  trigger?: HTMLElement | null;
   onClose: () => void;
 }) {
   const [reason, setReason] = useState<ReportReason>("wrong_answer");
@@ -52,6 +59,48 @@ export function ReportDialog({
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const lastFocus = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    lastFocus.current = trigger ?? (document.activeElement as HTMLElement | null);
+    const root = dialogRef.current;
+    const items = () => [...(root?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? [])].filter((el) => !el.hasAttribute("disabled"));
+    items()[0]?.focus();
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const focusable = items();
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+    document.addEventListener("keydown", onKeyDown);
+    const unlock = lockPageScroll({
+      documentElement: document.documentElement,
+      body: document.body,
+      innerWidth: window.innerWidth,
+      direction: getComputedStyle(document.documentElement).direction,
+    });
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      unlock();
+      (trigger ?? lastFocus.current)?.focus();
+    };
+  }, [trigger, sent]);
 
   async function submit() {
     setBusy(true);
@@ -75,15 +124,16 @@ export function ReportDialog({
     <div className="gap">
     <div className="overlay" onClick={onClose}>
       <div
+        ref={dialogRef}
         className="dialog"
         role="dialog"
         aria-modal="true"
-        aria-label="Report this question"
+        aria-labelledby="report-dialog-title"
         onClick={(event) => event.stopPropagation()}
       >
         {sent ? (
           <>
-            <h2 className="h2">Thanks, your report was sent</h2>
+            <h2 className="h2" id="report-dialog-title">Thanks, your report was sent</h2>
             <p className="sub">The academy admin will check this question. You can keep working; nothing on your paper changes.</p>
             <div className="racts" style={{ justifyContent: "flex-end" }}>
               <button type="button" className="btn primary" onClick={onClose}>Back to questions</button>
@@ -92,7 +142,7 @@ export function ReportDialog({
         ) : (
           <>
             <div>
-              <h2 className="h2">Report this question</h2>
+              <h2 className="h2" id="report-dialog-title">Report this question</h2>
               <p className="sub">“{stem}”{meta ? ` · ${meta}` : ""}</p>
             </div>
             <div className="reasons" role="group" aria-label="What is wrong?">

@@ -2,26 +2,30 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-
-type Step = { id: number; title: string; body: string; href: string; cta: string };
-type GuideState = {
-  progress: { currentStep: number; completedSteps: number[]; hidden: boolean };
-  steps: Step[];
-  total: number;
-};
+import {
+  GUIDE_CHANGE_EVENT,
+  guideResumeVisible,
+  publishGuideChange,
+  type GuideSnapshot,
+} from "@/lib/guide-events";
 
 export function GuideResumeChip() {
-  const [data, setData] = useState<GuideState | null>(null);
+  const [data, setData] = useState<GuideSnapshot | null>(null);
   useEffect(() => {
+    function apply(next: GuideSnapshot | null) {
+      setData(next);
+    }
     fetch("/api/guide", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
-      .then(setData)
-      .catch(() => setData(null));
+      .then(apply)
+      .catch(() => apply(null));
+    function onChange(event: Event) {
+      apply((event as CustomEvent<GuideSnapshot>).detail ?? null);
+    }
+    window.addEventListener(GUIDE_CHANGE_EVENT, onChange);
+    return () => window.removeEventListener(GUIDE_CHANGE_EVENT, onChange);
   }, []);
-  if (!data) return null;
-  const done = data.progress.completedSteps.length >= data.total;
-  if (done) return null;
-  if (!data.progress.hidden && data.progress.completedSteps.length === 0 && data.progress.currentStep === 1) return null;
+  if (!guideResumeVisible(data) || !data) return null;
   return (
     <Link className="resumechip" href="/dashboard#setup-guide">
       Continue setup {Math.min(data.progress.currentStep, data.total)}/{data.total}
@@ -30,15 +34,22 @@ export function GuideResumeChip() {
 }
 
 export function SetupGuide() {
-  const [data, setData] = useState<GuideState | null>(null);
+  const [data, setData] = useState<GuideSnapshot | null>(null);
+
+  function apply(next: GuideSnapshot) {
+    setData(next);
+    publishGuideChange(next);
+  }
 
   async function load() {
     const res = await fetch("/api/guide", { cache: "no-store" });
-    if (res.ok) setData(await res.json());
+    if (res.ok) apply(await res.json());
   }
 
   useEffect(() => {
     load();
+    // Load once on mount; later updates come from act() and the shared guide event.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   async function act(action: string, step?: number) {
@@ -47,7 +58,7 @@ export function SetupGuide() {
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ action, step }),
     });
-    if (res.ok) setData(await res.json());
+    if (res.ok) apply(await res.json());
   }
 
   if (!data) return null;
