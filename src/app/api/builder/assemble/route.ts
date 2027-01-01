@@ -2,7 +2,8 @@ import { MCQ_MAX, mcqCountInRange } from "@/lib/builder-limits";
 import { getSessionUser } from "@/lib/auth";
 import { loadQuestionViewer } from "@/lib/question-visibility";
 import { error, json, readJson } from "@/lib/http";
-import { countQuestions, queryQuestions } from "@/lib/questions";
+import { loadAssemblePool } from "@/lib/builder-assemble-pool";
+import { countQuestions } from "@/lib/questions";
 import { stripQuestionAnswers } from "@/lib/strip-answers";
 import type { QuestionDTO } from "@/lib/types";
 const PAPER_MAX = { short: 24, long: 10 } as const;
@@ -64,21 +65,12 @@ export async function POST(request: Request) {
   if (!body.subjectId || !body.chapterIds?.length) return error("subjectId and chapterIds are required");
 
   const chapterIds = [...new Set(body.chapterIds)];
-  let pool = await queryQuestions({
+  const { pool, syllabusFallback, syllabusTag } = await loadAssemblePool({
     subjectId: body.subjectId,
     chapterIds,
     syllabusTag: body.syllabusTag || null,
-    limit: 5000,
     viewer,
   });
-  if (!pool.length) {
-    pool = await queryQuestions({
-      subjectId: body.subjectId,
-      chapterIds,
-      limit: 5000,
-      viewer,
-    });
-  }
 
   const available = await countQuestions({
     subjectId: body.subjectId,
@@ -147,6 +139,8 @@ export async function POST(request: Request) {
       long: unique.filter((q) => q.questionType === "long").length,
     },
     poolSize: pool.length,
+    syllabusFallback,
+    syllabusTag,
     chapterCounts: Object.fromEntries(
       chapterIds.map((chapterId) => [
         chapterId,
