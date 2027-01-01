@@ -23,7 +23,7 @@ import { BrandMark } from "@/components/BrandMark";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 
 const NAV = [
-  { href: "/", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/builder", label: "Paper Builder", icon: FileStack },
   { href: "/text-to-paper", label: "Text-to-Paper", icon: ScanText },
   { href: "/papers", label: "Saved Papers", icon: ClipboardList },
@@ -47,7 +47,7 @@ const NAV = [
 const PRIMARY = NAV.slice(0, 6);
 
 function isActive(pathname: string, href: string) {
-  return pathname === href || (href !== "/" && pathname.startsWith(href));
+  return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -95,7 +95,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             >
               <Menu size={18} />
             </button>
-            <BrandMark compact />
+            <BrandMark href="/" compact />
           </div>
           <nav className="hidden min-w-0 flex-1 items-center justify-center gap-1 2xl:flex">
             {PRIMARY.map((item) => {
@@ -136,7 +136,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <button className="absolute inset-0 bg-[color-mix(in_srgb,var(--th-text)_28%,transparent)]" onClick={() => setOpen(false)} aria-label="Close menu" />
           <aside className="glass-drawer absolute start-0 top-0 flex h-full w-[min(100%,20rem)] flex-col">
             <div className="flex items-center justify-between border-b border-[var(--th-border)] px-4 py-3">
-              <BrandMark compact />
+              <BrandMark href="/" compact />
               <button type="button" className="btn-ghost rounded-full p-2" onClick={() => setOpen(false)} aria-label="Close menu">
                 <X size={18} />
               </button>

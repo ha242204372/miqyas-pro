@@ -32,9 +32,9 @@ const nastaliq = Noto_Nastaliq_Urdu({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"),
-  title: "Miqyas Pro — Exam Paper Generator & Mock Exams",
+  title: "Miqyas Pro — Exam papers, mocks, and academic tools for schools",
   description:
-    "Pakistan and GCC exam paper builder with dual-medium KaTeX rendering and timed online mock exams.",
+    "Exam and academic platform for Pakistani and GCC schools, coaching academies, and teachers: board-pattern papers, ready papers, timed mocks, and academic planners.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

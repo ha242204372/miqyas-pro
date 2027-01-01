@@ -14,7 +14,10 @@ export function PublicAuthLink() {
   }, []);
 
   return (
-    <Link href={signedIn ? "/" : "/login"} className="btn-primary whitespace-nowrap px-3 py-1.5">
+    <Link
+      href={signedIn ? "/dashboard" : "/login?next=/dashboard"}
+      className="btn-ghost inline-flex min-h-11 items-center justify-center whitespace-nowrap px-3 py-2 text-sm"
+    >
       {signedIn ? "Dashboard" : "Sign in"}
     </Link>
   );

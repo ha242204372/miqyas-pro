@@ -33,20 +33,26 @@ export default function PakistanLandingPage() {
           </div>
         </section>
 
-        <section className="grid gap-4 md:grid-cols-3">
-          <a className="glass-panel block p-5" href="/api/public/samples/paper?region=pk&set=A">
-            <p className="text-xs uppercase text-[var(--th-accent)]">No login</p>
-            <h2 className="mt-1 text-lg font-semibold text-[var(--th-text)]">Download Set A paper PDF</h2>
-            <p className="mt-2 text-sm text-[var(--th-text-2)]">PTB Class 9 Physics dual-medium sample.</p>
-          </a>
-          <a className="glass-panel block p-5" href="/api/public/samples/paper?region=pk&set=B">
-            <p className="text-xs uppercase text-[var(--th-accent)]">No login</p>
-            <h2 className="mt-1 text-lg font-semibold text-[var(--th-text)]">Download Set B paper PDF</h2>
-            <p className="mt-2 text-sm text-[var(--th-text-2)]">The same sample paper with Set B order.</p>
-          </a>
+        <section className="space-y-4">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--th-accent)]">Sample papers</p>
+            <h2 className="mt-1 text-2xl font-bold text-[var(--th-text)]">Download Sets A–D paper PDFs</h2>
+            <p className="mt-2 max-w-2xl text-sm text-[var(--th-text-2)]">
+              PTB Class 9 Physics dual-medium samples in Set A, Set B, Set C, and Set D order. No login required.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {(["A", "B", "C", "D"] as const).map((setLabel) => (
+              <a key={setLabel} className="glass-panel block p-5" href={`/api/public/samples/paper?region=pk&set=${setLabel}`}>
+                <p className="text-xs uppercase text-[var(--th-accent)]">No login</p>
+                <h3 className="mt-1 text-lg font-semibold text-[var(--th-text)]">Download Set {setLabel} paper PDF</h3>
+                <p className="mt-2 text-sm text-[var(--th-text-2)]">The same sample paper with Set {setLabel} order.</p>
+              </a>
+            ))}
+          </div>
           <a className="glass-panel block p-5" href="/api/public/samples/e-sheet">
             <p className="text-xs uppercase text-[var(--th-accent)]">No login</p>
-            <h2 className="mt-1 text-lg font-semibold text-[var(--th-text)]">Download E-Sheet PDF</h2>
+            <h3 className="mt-1 text-lg font-semibold text-[var(--th-text)]">Download E-Sheet PDF</h3>
             <p className="mt-2 text-sm text-[var(--th-text-2)]">Punjab Boards E-Sheet 2027 sample sheet.</p>
           </a>
         </section>

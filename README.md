@@ -2,7 +2,7 @@
 
 Production-grade Pakistan + GCC exam paper generator and online timed mock exam platform.
 
-Phase 1 rebuilds the PakTestSolutions workflow and adds GCC curricula (Saudi Qudurat, Saudi Tahsili, Cambridge IGCSE / O & A Levels, UAE EmSAT) plus interactive auto-graded mock exams.
+Phase 1 rebuilds the PakTestSolutions workflow and adds GCC curricula (Saudi Qudurat, Saudi Tahsili, Cambridge IGCSE / O & A Levels) plus interactive auto-graded mock exams.
 
 Phase 2 adds SLOs, ALP / pairing / GCC blueprint profiles, book-image-text ingestion, and a review queue. Extraction uses `AI_API_KEY` / `AI_BASE_URL` / `AI_MODEL` when configured, otherwise a local structured parser.
 
@@ -45,7 +45,7 @@ npm run dev
 
 `requirements.txt` installs PyMuPDF, which the PDF MCQ ingest parser uses for table-layout papers and Nastaleeq text. If PyMuPDF is missing, ingest falls back to pdfjs and shows a warning.
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000) for the public business website. The institute console lives at [http://localhost:3000/dashboard](http://localhost:3000/dashboard).
 
 ### Demo admin login
 
@@ -54,7 +54,7 @@ After `npm run db:setup`:
 - Email: `admin@miqyas.local`
 - Password: `MiqyasPro-Admin-2026`
 
-The `/login` page also offers **1-click demo admin sign-in**. Console pages and admin APIs require a signed-in session. After pulling question-bank data fixes, apply them to an existing local database with `npm run db:setup`.
+The `/login` page also offers **1-click demo admin sign-in**. After sign-in, the app opens `/dashboard`. The public landing page at `/` stays available while signed in. Console pages and admin APIs require a signed-in session. After pulling question-bank data fixes, apply them to an existing local database with `npm run db:setup`.
 
 ### Adnan Class 9 Biology MCQ bank
 

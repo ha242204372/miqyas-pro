@@ -51,7 +51,7 @@ export function LanguageSwitch({ compact = false }: { compact?: boolean }) {
             type="button"
             aria-pressed={active}
             onClick={() => choose(item.id)}
-            className={`rounded-full px-2 py-0.5 ${
+            className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-2 py-0.5 ${
               active ? "bg-[var(--th-accent)] text-white" : "text-[var(--th-text-2)]"
             }`}
           >

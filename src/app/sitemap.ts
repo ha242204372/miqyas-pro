@@ -6,6 +6,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();
   const catalog = await listReadyCatalog();
   const entries: MetadataRoute.Sitemap = [
+    { url: `${base}/`, changeFrequency: "weekly", priority: 1 },
     { url: `${base}/ready-papers`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/pakistan`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/resources`, changeFrequency: "weekly", priority: 0.8 },
