@@ -42,21 +42,24 @@ export function ReadySubjectCatalog({
   return (
     <div className="space-y-5">
       <section className="glass-panel overflow-hidden p-5">
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-indigo-200">{boardLabel} · {gradeName}</p>
-        <h1 className="mt-1 text-3xl font-bold text-white">{subjectName} ready papers</h1>
-        <p className="mt-2 max-w-2xl text-sm text-slate-300">Built from the verified question bank. Preview, brand, print, and download without signing in.</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--th-accent)]">{boardLabel} · {gradeName}</p>
+          <span className="th-pop-pill px-2.5 py-0.5 text-xs">Ready papers</span>
+        </div>
+        <h1 className="mt-1 text-3xl font-bold text-[var(--th-text)]">{subjectName} ready papers</h1>
+        <p className="mt-2 max-w-2xl text-sm text-[var(--th-text-2)]">Built from the verified question bank. Preview, brand, print, and download without signing in.</p>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
-            <p className="text-xs uppercase text-slate-400">Question bank</p>
-            <p className="text-2xl font-semibold text-white">{bankCount}</p>
+          <div className="rounded-2xl border border-[var(--th-border)] bg-[var(--th-surface)] px-4 py-3">
+            <p className="text-xs uppercase text-[var(--th-text-2)]">Question bank</p>
+            <p className="text-2xl font-semibold text-[var(--th-text)]">{bankCount}</p>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
-            <p className="text-xs uppercase text-slate-400">Chapters</p>
-            <p className="text-2xl font-semibold text-white">{chapterCount}</p>
+          <div className="rounded-2xl border border-[var(--th-border)] bg-[var(--th-surface)] px-4 py-3">
+            <p className="text-xs uppercase text-[var(--th-text-2)]">Chapters</p>
+            <p className="text-2xl font-semibold text-[var(--th-text)]">{chapterCount}</p>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
-            <p className="text-xs uppercase text-slate-400">Ready papers</p>
-            <p className="text-2xl font-semibold text-white">{papers.length}</p>
+          <div className="rounded-2xl border border-[var(--th-border)] bg-[var(--th-surface)] px-4 py-3">
+            <p className="text-xs uppercase text-[var(--th-text-2)]">Ready papers</p>
+            <p className="text-2xl font-semibold text-[var(--th-text)]">{papers.length}</p>
           </div>
         </div>
       </section>
@@ -75,23 +78,23 @@ export function ReadySubjectCatalog({
         if (!items.length) return null;
         return (
           <section key={section.id} id={section.id} className="space-y-3">
-            <h2 className="text-lg font-semibold text-white">{section.label}</h2>
+            <h2 className="text-lg font-semibold text-[var(--th-text)]">{section.label}</h2>
             <div className="grid gap-3 lg:grid-cols-2">
               {items.map((paper) => (
                 <article key={paper.slug} className="glass-panel flex flex-col gap-3 p-4">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="text-xs uppercase tracking-wide text-emerald-200">{section.label}</p>
-                      <h3 className="text-lg font-semibold text-white">{paper.title}</h3>
+                      <p className="text-xs uppercase tracking-wide text-[var(--th-accent-2)]">{section.label}</p>
+                      <h3 className="text-lg font-semibold text-[var(--th-text)]">{paper.title}</h3>
                     </div>
-                    <span className="rounded-full bg-indigo-400/15 px-2 py-1 text-xs font-semibold text-indigo-100">{paper.marks} marks</span>
+                    <span className="rounded-full bg-[var(--th-highlight-soft)] px-2 py-1 text-xs font-semibold text-[var(--th-accent)]">{paper.marks} marks</span>
                   </div>
                   <div className="flex flex-wrap gap-2 text-xs">
-                    <span className="rounded-full border border-white/15 px-2 py-1 text-slate-200">{paper.questionCount} questions</span>
-                    <span className="rounded-full border border-white/15 px-2 py-1 text-slate-200">{paper.durationMinutes} min</span>
-                    <span className="rounded-full border border-emerald-300/30 px-2 py-1 text-emerald-100">Dual EN + UR</span>
+                    <span className="rounded-full border border-[var(--th-border)] px-2 py-1 text-[var(--th-text-2)]">{paper.questionCount} questions</span>
+                    <span className="rounded-full border border-[var(--th-border)] px-2 py-1 text-[var(--th-text-2)]">{paper.durationMinutes} min</span>
+                    <span className="rounded-full border border-[var(--th-accent-2)] px-2 py-1 text-[var(--th-accent-2)]">Dual EN + UR</span>
                     {paper.chapters.map((chapter) => (
-                      <span key={chapter.id} className="rounded-full border border-white/10 px-2 py-1 text-slate-300">Ch. {chapter.number} {chapter.name}</span>
+                      <span key={chapter.id} className="rounded-full border border-[var(--th-border)] px-2 py-1 text-[var(--th-text-2)]">Ch. {chapter.number} {chapter.name}</span>
                     ))}
                   </div>
                   <div className="mt-auto flex flex-wrap gap-2">
@@ -105,7 +108,7 @@ export function ReadySubjectCatalog({
           </section>
         );
       })}
-      {!visible.length ? <p className="text-sm text-slate-300">No papers match this filter.</p> : null}
+      {!visible.length ? <p className="text-sm text-[var(--th-text-2)]">No papers match this filter.</p> : null}
     </div>
   );
 }

@@ -9,7 +9,7 @@ export default function QuduratGuidePage() {
         For Saudi schools and centers, Miqyas Pro is positioned for teachers and institutions, in English and Arabic, with recommended SAR planning prices.
         Student prep apps in the 24 Dec 2026 scan sell mainly to students. This page quotes only those dated public claims.
       </p>
-      <h2 className="text-lg font-semibold text-white">Dated public claims</h2>
+      <h2 className="text-lg font-semibold text-[var(--th-text)]">Dated public claims</h2>
       <ul className="list-disc space-y-2 pl-5">
         <li>Qader (24 Dec 2026) describes “منصة تعليمية ذكية تساعد الطالب على الاستعداد لاختبارات القدرات والتحصيلي وSTEP” and lists student, parent, teacher, and school roles. Pricing was not public.</li>
         <li>Najmy (24 Dec 2026) says “Free Qudrat & Tahsili mock exams — no sign-up needed” and lists Starter SAR 64/month, Star Pass SAR 259/month, and Galaxy SAR 649/month.</li>

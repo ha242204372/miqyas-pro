@@ -57,21 +57,21 @@ export default function SchoolPage() {
     await load();
   }
 
-  if (error && !data) return <p className="text-rose-200">{error}</p>;
-  if (!data) return <p className="text-slate-200">Loading school portal…</p>;
+  if (error && !data) return <p className="text-[var(--th-danger)]">{error}</p>;
+  if (!data) return <p className="text-[var(--th-text-2)]">Loading school portal…</p>;
 
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-200">School console</p>
-        <h1 className="text-2xl font-bold text-white">Teachers, students and class analytics</h1>
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--th-accent)]">School console</p>
+        <h1 className="text-2xl font-bold text-[var(--th-text)]">Teachers, students and class analytics</h1>
       </div>
-      {error ? <p className="text-rose-200">{error}</p> : null}
+      {error ? <p className="text-[var(--th-danger)]">{error}</p> : null}
 
       <div className="grid gap-4 xl:grid-cols-2">
         <GlassCard3D className="p-5" tilt={false}>
-          <h2 className="font-semibold text-white">Teachers</h2>
-          <ul className="mt-2 space-y-1 text-sm text-slate-200">
+          <h2 className="font-semibold text-[var(--th-text)]">Teachers</h2>
+          <ul className="mt-2 space-y-1 text-sm text-[var(--th-text-2)]">
             {data.teachers.map((t) => (
               <li key={t.id}>
                 {t.fullName} · {t.email} · {t.role}
@@ -80,8 +80,8 @@ export default function SchoolPage() {
           </ul>
         </GlassCard3D>
         <GlassCard3D className="p-5" tilt={false}>
-          <h2 className="font-semibold text-white">Students by class / section</h2>
-          <ul className="mt-2 space-y-2 text-sm text-slate-200">
+          <h2 className="font-semibold text-[var(--th-text)]">Students by class / section</h2>
+          <ul className="mt-2 space-y-2 text-sm text-[var(--th-text-2)]">
             {data.students.map((s) => (
               <li key={s.id} className="flex flex-wrap items-center justify-between gap-2">
                 <span>
@@ -120,7 +120,7 @@ export default function SchoolPage() {
       </GlassCard3D>
 
       <GlassCard3D className="p-5" tilt={false}>
-        <h2 className="font-semibold text-white">Test assignments</h2>
+        <h2 className="font-semibold text-[var(--th-text)]">Test assignments</h2>
         <div className="mt-3 grid gap-2 md:grid-cols-4">
           <input className="rounded-xl px-3 py-2" placeholder="Assignment title" value={assign.title} onChange={(e) => setAssign({ ...assign, title: e.target.value })} />
           <select className="rounded-xl px-3 py-2" value={assign.mockExamId} onChange={(e) => setAssign({ ...assign, mockExamId: e.target.value })}>
@@ -135,7 +135,7 @@ export default function SchoolPage() {
             Assign to class
           </button>
         </div>
-        <ul className="mt-3 space-y-1 text-sm text-slate-200">
+        <ul className="mt-3 space-y-1 text-sm text-[var(--th-text-2)]">
           {data.assignments.map((a) => (
             <li key={a.id}>
               {a.title} · {a.examTitle} · {a.accessCode} · due {a.dueAt ? a.dueAt.slice(0, 10) : "—"}
@@ -145,11 +145,11 @@ export default function SchoolPage() {
       </GlassCard3D>
 
       <GlassCard3D className="p-5" tilt={false}>
-        <h2 className="font-semibold text-white">Class-wide weak SLO analytics</h2>
+        <h2 className="font-semibold text-[var(--th-text)]">Class-wide weak SLO analytics</h2>
         <div className="mt-3 space-y-2">
           {data.analytics.map((row) => (
             <div key={row.code}>
-              <div className="flex justify-between text-sm text-slate-100">
+              <div className="flex justify-between text-sm text-[var(--th-text)]">
                 <span>
                   {row.code} · {row.title}
                 </span>
@@ -160,7 +160,7 @@ export default function SchoolPage() {
               </div>
             </div>
           ))}
-          {!data.analytics.length ? <p className="text-sm text-slate-300">No submitted class attempts yet.</p> : null}
+          {!data.analytics.length ? <p className="text-sm text-[var(--th-text-2)]">No submitted class attempts yet.</p> : null}
         </div>
       </GlassCard3D>
     </div>

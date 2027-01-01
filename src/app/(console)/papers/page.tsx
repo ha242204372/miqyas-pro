@@ -49,8 +49,12 @@ export default function PapersPage() {
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-200">Library</p>
-        <h1 className="text-2xl font-bold text-white">Saved papers</h1>
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--th-accent)]">Library</p>
+          <span className="th-aqua-pill px-2.5 py-0.5 text-xs">Print ready</span>
+          <span className="th-pop-pill px-2.5 py-0.5 text-xs">Saved drafts</span>
+        </div>
+        <h1 className="text-2xl font-bold text-[var(--th-text)]">Saved papers</h1>
       </div>
       <div className="glass-panel grid gap-3 p-3 md:grid-cols-3">
         <input
@@ -73,16 +77,17 @@ export default function PapersPage() {
           <option value="dual_en_ar">Dual EN+AR</option>
         </select>
       </div>
-      {message ? <p className="text-sm text-emerald-200">{message}</p> : null}
+      {message ? <p className="text-sm text-[var(--th-accent-2)]">{message}</p> : null}
       <div className="grid gap-4">
         {filtered.map((p) => (
           <GlassCard3D key={p.id} className="p-4" tilt={false}>
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               <div>
-                <h2 className="font-semibold text-white">{p.title}</h2>
-                <p className="text-sm text-slate-300">
-                  {p.curriculumName} · {p.subjectName} · {p.medium} · {p.totalMarks} marks · {p.status}
+                <h2 className="font-semibold text-[var(--th-text)]">{p.title}</h2>
+                <p className="text-sm text-[var(--th-text-2)]">
+                  {p.curriculumName} · {p.subjectName} · {p.medium} · {p.totalMarks} marks
                 </p>
+                <span className={`mt-2 px-2.5 py-0.5 text-xs ${p.status === "published" ? "th-aqua-pill" : "th-pop-pill"}`}>{p.status}</span>
               </div>
               <div className="flex flex-wrap gap-2 text-sm">
                 <Link href={`/builder?paperId=${p.id}`} className="btn-ghost px-3 py-1.5">
@@ -100,14 +105,14 @@ export default function PapersPage() {
                 <button type="button" onClick={() => publish(p.id)} className="btn-emerald px-3 py-1.5">
                   Publish mock
                 </button>
-                <button type="button" onClick={() => remove(p.id)} className="btn-ghost px-3 py-1.5 text-rose-200">
+                <button type="button" onClick={() => remove(p.id)} className="btn-ghost px-3 py-1.5 text-[var(--th-danger)]">
                   Delete
                 </button>
               </div>
             </div>
           </GlassCard3D>
         ))}
-        {!filtered.length ? <p className="text-sm text-slate-300">No papers match these filters.</p> : null}
+        {!filtered.length ? <p className="text-sm text-[var(--th-text-2)]">No papers match these filters.</p> : null}
       </div>
     </div>
   );

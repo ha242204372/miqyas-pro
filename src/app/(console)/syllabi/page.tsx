@@ -182,9 +182,13 @@ export default function SyllabiPage() {
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-200">Syllabus engine</p>
-        <h1 className="text-2xl font-bold text-white">Smart Syllabus 2027 and pairing scheme upload</h1>
-        <p className="text-sm text-slate-300">اسمارٹ نصاب اور پیئرنگ اسکیم — upload, paste, or import an official preset.</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--th-accent)]">Syllabus engine</p>
+          <span className="th-aqua-pill px-2.5 py-0.5 text-xs">ALP profiles</span>
+          <span className="th-pop-pill px-2.5 py-0.5 text-xs">Smart Syllabus 2027</span>
+        </div>
+        <h1 className="text-2xl font-bold text-[var(--th-text)]">Smart Syllabus 2027 and pairing scheme upload</h1>
+        <p className="text-sm text-[var(--th-text-2)]">اسمارٹ نصاب اور پیئرنگ اسکیم — upload, paste, or import an official preset.</p>
       </div>
 
       <GlassCard3D className="p-5" tilt={false}>
@@ -223,7 +227,7 @@ export default function SyllabiPage() {
 
         {tab === "file" ? (
           <div
-            className={`rounded-2xl border border-dashed p-6 text-center ${dragOver ? "border-emerald-300 bg-emerald-400/10" : "border-white/20"}`}
+            className={`rounded-2xl border border-dashed p-6 text-center ${dragOver ? "border-emerald-300 bg-[var(--th-surface-2)]" : "border-[var(--th-border)]"}`}
             onDragOver={(e) => {
               e.preventDefault();
               setDragOver(true);
@@ -236,7 +240,7 @@ export default function SyllabiPage() {
               if (file) onFile(file);
             }}
           >
-            <p className="text-white">Drag and drop PNG, JPG, WEBP, PDF, CSV or JSON</p>
+            <p className="text-[var(--th-text)]">Drag and drop PNG, JPG, WEBP, PDF, CSV or JSON</p>
             <input className="mt-3 w-full text-sm" type="file" accept=".png,.jpg,.jpeg,.webp,.pdf,.csv,.json" onChange={(e) => e.target.files?.[0] && onFile(e.target.files[0])} />
             <div className="mt-3 flex flex-wrap justify-center gap-2">
               <button type="button" className="btn-ghost px-3 py-2 text-sm" onClick={() => downloadCsv("smart")}>
@@ -292,10 +296,10 @@ export default function SyllabiPage() {
             </button>
             <div className="grid gap-2 md:grid-cols-2">
               {SYLLABUS_PRESETS.filter((preset) => (presetGroup === "all" || preset.group === presetGroup) && preset.name.toLowerCase().includes(presetQuery.toLowerCase())).map((preset) => (
-                <button key={preset.id} type="button" className="btn-ghost px-3 py-3 text-left text-sm" onClick={() => importPreset(preset.id)}>
-                  <span className="block text-xs uppercase text-emerald-200">{preset.group} · {preset.academicYear}</span>
+                <button key={preset.id} type="button" className="preset-card text-sm" onClick={() => importPreset(preset.id)}>
+                  <span className="block text-xs uppercase text-[var(--th-accent-2)]">{preset.group} · {preset.academicYear}</span>
                   {preset.name}
-                  <span className="mt-1 block text-xs text-slate-400">{preset.notification || preset.sourceUrl}</span>
+                  <span className="mt-1 block text-xs text-[var(--th-text-2)]">{preset.notification || preset.sourceUrl}</span>
                 </button>
               ))}
             </div>
@@ -305,18 +309,18 @@ export default function SyllabiPage() {
         {tab === "pdfs" ? (
           <div className="space-y-3">
             <div>
-              <h2 className="font-semibold text-white">Official PDF Library (Grades 9–12)</h2>
-              <p className="text-sm text-slate-300">PECTAA pairing schemes and Smart Syllabus / ALP PDFs hosted in Miqyas Pro.</p>
+              <h2 className="font-semibold text-[var(--th-text)]">Official PDF Library (Grades 9–12)</h2>
+              <p className="text-sm text-[var(--th-text-2)]">PECTAA pairing schemes and Smart Syllabus / ALP PDFs hosted in Miqyas Pro.</p>
             </div>
             <div className="grid gap-3 md:grid-cols-2">
               {OFFICIAL_PDF_LIBRARY.map((pdf) => (
-                <div key={pdf.filename} className="rounded-2xl border border-white/15 bg-white/5 p-4">
+                <div key={pdf.filename} className="rounded-2xl border border-[var(--th-border)] bg-[var(--th-surface)] p-4">
                   <div className="mb-2 flex flex-wrap items-center gap-2">
-                    <span className="rounded-full bg-indigo-400/20 px-2 py-0.5 text-xs text-indigo-100">Grade {pdf.grade}</span>
-                    <span className="rounded-full bg-emerald-400/15 px-2 py-0.5 text-xs text-emerald-100">{pdf.category}</span>
+                    <span className="rounded-full bg-[var(--th-highlight-soft)] px-2 py-0.5 text-xs text-[var(--th-accent)]">Grade {pdf.grade}</span>
+                    <span className="rounded-full bg-[var(--th-highlight-soft)] px-2 py-0.5 text-xs text-[var(--th-accent-2)]">{pdf.category}</span>
                   </div>
-                  <p className="break-all text-sm font-medium text-white">{pdf.filename}</p>
-                  <p className="mt-1 text-xs text-slate-400">{pdf.pages} pages · {(pdf.sizeBytes / (1024 * 1024)).toFixed(2)} MB</p>
+                  <p className="break-all text-sm font-medium text-[var(--th-text)]">{pdf.filename}</p>
+                  <p className="mt-1 text-xs text-[var(--th-text-2)]">{pdf.pages} pages · {(pdf.sizeBytes / (1024 * 1024)).toFixed(2)} MB</p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <a className="btn-primary px-3 py-1.5 text-sm" href={pdf.href} target="_blank" rel="noreferrer">
                       View PDF
@@ -331,20 +335,20 @@ export default function SyllabiPage() {
           </div>
         ) : null}
 
-        {hint ? <p className="mt-3 text-sm text-amber-200">{hint}</p> : null}
+        {hint ? <p className="mt-3 text-sm text-[var(--th-warn)]">{hint}</p> : null}
       </GlassCard3D>
 
       {tab !== "pdfs" ? (
       <GlassCard3D className="overflow-x-auto p-5" tilt={false}>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-semibold text-white">Editable preview</h2>
-          <span className="smart-badge-included rounded-full px-2 py-0.5 text-xs">Smart Syllabus 2027</span>
+          <h2 className="font-semibold text-[var(--th-text)]">Editable preview</h2>
+          <span className="th-pop-pill px-2 py-0.5 text-xs">Smart Syllabus 2027</span>
         </div>
-        <h3 className="mb-2 text-sm font-semibold text-slate-200">Smart Syllabus rows</h3>
+        <h3 className="mb-2 text-sm font-semibold text-[var(--th-text-2)]">Smart Syllabus rows</h3>
         <div className="mb-4 overflow-x-auto">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead>
-            <tr className="text-slate-300">
+            <tr className="text-[var(--th-text-2)]">
               <th className="p-2">Chapter #</th>
               <th className="p-2">Chapter Title</th>
               <th className="p-2">Status</th>
@@ -375,11 +379,11 @@ export default function SyllabiPage() {
           Add smart syllabus row
         </button>
 
-        <h3 className="mb-2 text-sm font-semibold text-slate-200">Pairing Scheme rows</h3>
+        <h3 className="mb-2 text-sm font-semibold text-[var(--th-text-2)]">Pairing Scheme rows</h3>
         <div className="overflow-x-auto">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead>
-            <tr className="text-slate-300">
+            <tr className="text-[var(--th-text-2)]">
               <th className="p-2">Chapter #</th>
               <th className="p-2">Title</th>
               <th className="p-2">MCQs</th>
@@ -402,7 +406,7 @@ export default function SyllabiPage() {
           </tbody>
         </table>
         </div>
-        <p className="mt-2 text-sm text-slate-200">
+        <p className="mt-2 text-sm text-[var(--th-text-2)]">
           Live total: {totals.mcq} MCQ · {totals.short} Short · {totals.long} Long · {totals.marks} marks
         </p>
         <button type="button" className="btn-ghost mt-2 px-3 py-1 text-xs" onClick={() => setPairingRows((prev) => [...prev, { chapterNo: prev.length + 1, chapterTitle: "", mcq: 0, short: 0, longSlot: "", marks: 0 }])}>
@@ -411,16 +415,16 @@ export default function SyllabiPage() {
         <button type="button" className="btn-primary mt-4 px-4 py-2 text-sm" onClick={() => saveScheme(tab)}>
           Save & Sync to System
         </button>
-        {message ? <p className="mt-2 text-sm text-emerald-200">{message}</p> : null}
+        {message ? <p className="mt-2 text-sm text-[var(--th-accent-2)]">{message}</p> : null}
       </GlassCard3D>
       ) : null}
 
       <div className="grid gap-4 xl:grid-cols-2">
         {schemes.map((scheme) => (
           <GlassCard3D key={scheme.id} className="p-5">
-            <p className="text-xs uppercase text-emerald-200">{scheme.kind} · {scheme.academicYear}</p>
-            <h2 className="text-lg font-semibold text-white">{scheme.nameEn}</h2>
-            <p className="text-sm text-slate-300">{scheme.slug}</p>
+            <p className="text-xs uppercase text-[var(--th-accent-2)]">{scheme.kind} · {scheme.academicYear}</p>
+            <h2 className="text-lg font-semibold text-[var(--th-text)]">{scheme.nameEn}</h2>
+            <p className="text-sm text-[var(--th-text-2)]">{scheme.slug}</p>
             <div className="mt-3 flex gap-2">
               <button type="button" className="btn-ghost px-3 py-1 text-xs" onClick={() => editScheme(scheme)}>
                 Edit
@@ -436,12 +440,12 @@ export default function SyllabiPage() {
       <div className="grid gap-4 xl:grid-cols-3">
         {profiles.filter((profile) => !schemes.some((scheme) => scheme.slug === profile.slug)).map((profile) => (
           <GlassCard3D key={profile.id} className="p-5">
-            <p className="text-xs font-semibold uppercase text-emerald-200">
+            <p className="text-xs font-semibold uppercase text-[var(--th-accent-2)]">
               {profile.profileType.replace("_", " ")} · {profile.academicYear}
             </p>
-            <h2 className="mt-1 text-lg font-semibold text-white">{profile.nameEn}</h2>
-            <p className="text-sm text-slate-300">{profile.curriculumName}</p>
-            <p className="mt-2 text-sm text-slate-300">{profile.descriptionEn}</p>
+            <h2 className="mt-1 text-lg font-semibold text-[var(--th-text)]">{profile.nameEn}</h2>
+            <p className="text-sm text-[var(--th-text-2)]">{profile.curriculumName}</p>
+            <p className="mt-2 text-sm text-[var(--th-text-2)]">{profile.descriptionEn}</p>
           </GlassCard3D>
         ))}
       </div>

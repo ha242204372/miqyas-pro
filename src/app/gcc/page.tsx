@@ -58,9 +58,9 @@ export default function GccLandingPage() {
 
   return (
     <div className="app-canvas min-h-screen" dir={rtl ? "rtl" : "ltr"} lang={lang}>
-      <header className="border-b border-white/10 px-4 py-4">
+      <header className="app-header sticky top-0 z-30 px-4 py-4">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
-          <Link href="/gcc" className="font-bold text-white">{t.brand}</Link>
+          <Link href="/gcc" className="font-bold text-[var(--th-text)]">{t.brand}</Link>
           <nav className="flex flex-wrap gap-2 text-sm">
             <button type="button" className="btn-ghost px-3 py-1.5" onClick={() => setLang(rtl ? "en" : "ar")}>
               {rtl ? "English" : "العربية"}
@@ -74,12 +74,12 @@ export default function GccLandingPage() {
 
       <main className="mx-auto max-w-6xl space-y-8 px-4 py-8">
         <section className="glass-panel p-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-200">{t.kicker}</p>
-          <h1 className="mt-2 text-3xl font-bold text-white">{t.title}</h1>
-          <p className="mt-3 max-w-3xl text-sm text-slate-300">{t.body}</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--th-accent-2)]">{t.kicker}</p>
+          <h1 className="mt-2 text-3xl font-bold text-[var(--th-text)]">{t.title}</h1>
+          <p className="mt-3 max-w-3xl text-sm text-[var(--th-text-2)]">{t.body}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {t.tracks.map((track) => (
-              <span key={track} className="rounded-full border border-white/15 px-3 py-1 text-xs text-slate-100">{track}</span>
+              <span key={track} className="rounded-full border border-[var(--th-border)] px-3 py-1 text-xs text-[var(--th-text)]">{track}</span>
             ))}
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -89,33 +89,33 @@ export default function GccLandingPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-white">{t.pricing}</h2>
-          <p className="mt-2 text-sm text-amber-200">{rtl ? t.note : PRICING_NOTE}</p>
-          <h3 className="mt-4 text-lg font-semibold text-white">{t.ksa}</h3>
+          <h2 className="text-2xl font-bold text-[var(--th-text)]">{t.pricing}</h2>
+          <p className="mt-2 text-sm text-[var(--th-warn)]">{rtl ? t.note : PRICING_NOTE}</p>
+          <h3 className="mt-4 text-lg font-semibold text-[var(--th-text)]">{t.ksa}</h3>
           <div className="mt-3 grid gap-4 md:grid-cols-2">
             {KSA_PLANS.map((plan) => (
               <article key={plan.name} className="glass-panel p-5">
-                <p className="text-xs uppercase text-emerald-200">{rtl ? COPY.ar.plans[plan.name as keyof typeof COPY.ar.plans].name : plan.name}</p>
+                <p className="text-xs uppercase text-[var(--th-accent-2)]">{rtl ? COPY.ar.plans[plan.name as keyof typeof COPY.ar.plans].name : plan.name}</p>
                 <ul className="mt-2 space-y-1">
                   {plan.prices.map((price) => (
-                    <li key={price} className="text-xl font-bold text-white">{rtl ? COPY.ar.prices[price as keyof typeof COPY.ar.prices] : price}</li>
+                    <li key={price} className="text-xl font-bold text-[var(--th-text)]">{rtl ? COPY.ar.prices[price as keyof typeof COPY.ar.prices] : price}</li>
                   ))}
                 </ul>
-                <p className="mt-2 text-sm text-slate-200">{rtl ? COPY.ar.plans[plan.name as keyof typeof COPY.ar.plans].audience : plan.audience}</p>
+                <p className="mt-2 text-sm text-[var(--th-text-2)]">{rtl ? COPY.ar.plans[plan.name as keyof typeof COPY.ar.plans].audience : plan.audience}</p>
               </article>
             ))}
           </div>
-          <h3 className="mt-6 text-lg font-semibold text-white">{t.uae}</h3>
+          <h3 className="mt-6 text-lg font-semibold text-[var(--th-text)]">{t.uae}</h3>
           <div className="mt-3 grid gap-4 md:grid-cols-2">
             {UAE_PLANS.map((plan) => (
               <article key={plan.name} className="glass-panel p-5">
-                <p className="text-xs uppercase text-emerald-200">{rtl ? COPY.ar.plans[plan.name as keyof typeof COPY.ar.plans].name : plan.name}</p>
+                <p className="text-xs uppercase text-[var(--th-accent-2)]">{rtl ? COPY.ar.plans[plan.name as keyof typeof COPY.ar.plans].name : plan.name}</p>
                 <ul className="mt-2 space-y-1">
                   {plan.prices.map((price) => (
-                    <li key={price} className="text-xl font-bold text-white">{rtl ? COPY.ar.prices[price as keyof typeof COPY.ar.prices] : price}</li>
+                    <li key={price} className="text-xl font-bold text-[var(--th-text)]">{rtl ? COPY.ar.prices[price as keyof typeof COPY.ar.prices] : price}</li>
                   ))}
                 </ul>
-                <p className="mt-2 text-sm text-slate-200">{rtl ? COPY.ar.plans[plan.name as keyof typeof COPY.ar.plans].audience : plan.audience}</p>
+                <p className="mt-2 text-sm text-[var(--th-text-2)]">{rtl ? COPY.ar.plans[plan.name as keyof typeof COPY.ar.plans].audience : plan.audience}</p>
               </article>
             ))}
           </div>

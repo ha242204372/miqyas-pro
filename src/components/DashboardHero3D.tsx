@@ -6,21 +6,30 @@ export function DashboardHero3D({
   scoreValue?: string;
 }) {
   return (
-    <div className="hero-scene" aria-hidden="true">
-      <div className="hero-stack hero-float">
-        <div className="hero-layer hero-layer-back" />
-        <div className="hero-layer hero-layer-mid" />
-        <div className="hero-layer hero-layer-front">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-indigo-200">
-            Miqyas Pro
-          </p>
-          <p className="mt-2 text-sm font-semibold text-white">Dual-medium exam paper</p>
-          <p className="mt-1 text-xs text-slate-200">PTB Physics · EN / UR · KaTeX</p>
-          <div className="mt-4 rounded-xl border border-white/15 bg-slate-950/35 px-3 py-2">
-            <p className="text-[11px] text-emerald-200">{scoreLabel}</p>
-            <p className="text-2xl font-black text-white">{scoreValue}</p>
-            <p className="text-[11px] text-slate-300">Live auto-grade preview</p>
+    <div className="th-hero-panel p-4 sm:p-5" aria-hidden="true">
+      <p className="text-sm font-semibold">Dual-medium paper</p>
+      <p className="mt-1 text-xs text-white/80">Example: three outputs from one bank</p>
+      <div className="mt-4 space-y-2">
+        <div className="th-bid flex items-center justify-between px-3 py-2.5">
+          <div>
+            <p className="text-sm font-semibold">A4 Paper</p>
+            <p className="text-xs text-[var(--th-text-2)]">EN / UR · KaTeX</p>
           </div>
+          <p className="text-sm font-bold text-[var(--th-accent)]">Print</p>
+        </div>
+        <div className="th-bid th-bid-active flex items-center justify-between px-3 py-2.5">
+          <div>
+            <p className="text-sm font-semibold">{scoreLabel}</p>
+            <p className="text-xs text-[var(--th-text-2)]">Live auto-grade preview</p>
+          </div>
+          <p className="text-sm font-bold text-[var(--th-accent-2)]">{scoreValue}</p>
+        </div>
+        <div className="th-bid th-bid-coral flex items-center justify-between px-3 py-2.5">
+          <div>
+            <p className="text-sm font-semibold">OMR Sheet</p>
+            <p className="text-xs text-[var(--th-text-2)]">Board-ready bubbles</p>
+          </div>
+          <p className="text-sm font-bold text-[var(--th-pop-ink)]">A4</p>
         </div>
       </div>
     </div>

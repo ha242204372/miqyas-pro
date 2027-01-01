@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { useState } from "react";
+import { BrandMark } from "@/components/BrandMark";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 
 const NAV = [
@@ -33,6 +34,12 @@ const NAV = [
   { href: "/settings", label: "White-Label", icon: ClipboardList },
 ];
 
+const PRIMARY = NAV.slice(0, 6);
+
+function isActive(pathname: string, href: string) {
+  return pathname === href || (href !== "/" && pathname.startsWith(href));
+}
+
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -46,15 +53,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const nav = (
     <nav className="flex flex-col gap-1 p-3">
       {NAV.map((item) => {
-        const active = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
+        const active = isActive(pathname, item.href);
         const Icon = item.icon;
         return (
           <Link
             key={item.href}
             href={item.href}
             onClick={() => setOpen(false)}
-            className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
-              active ? "nav-pill-active" : "text-slate-200 hover:bg-white/8"
+            className={`nav-link flex items-center gap-3 px-3 py-2.5 text-sm ${
+              active ? "nav-link-active" : ""
             }`}
           >
             <Icon size={18} />
@@ -67,59 +74,82 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="app-canvas">
-      <header className="no-print sticky top-0 z-30 flex items-center justify-between border-b border-white/10 bg-slate-950/45 px-4 py-3 backdrop-blur-xl lg:hidden">
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            className="rounded-lg border border-white/15 p-2 text-white"
-            onClick={() => setOpen(true)}
-            aria-label="Open menu"
-          >
-            <Menu size={18} />
-          </button>
-          <span className="font-semibold text-white">Miqyas Pro</span>
+      <header className="app-header app-shell-chrome no-print sticky top-0 z-30">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <button
+              type="button"
+              className="btn-ghost rounded-full p-2 lg:hidden"
+              onClick={() => setOpen(true)}
+              aria-label="Open menu"
+            >
+              <Menu size={18} />
+            </button>
+            <BrandMark compact />
+          </div>
+          <nav className="hidden min-w-0 flex-1 items-center justify-center gap-1 2xl:flex">
+            {PRIMARY.map((item) => {
+              const active = isActive(pathname, item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`nav-link px-3 py-1.5 text-sm ${active ? "nav-link-active" : ""}`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+          <div className="flex items-center gap-2">
+            <LanguageSwitch compact />
+            <button type="button" onClick={logout} className="btn-ghost hidden whitespace-nowrap px-3 py-1.5 text-sm md:inline-flex">
+              Sign out
+            </button>
+            <Link href="/builder" className="btn-primary hidden whitespace-nowrap px-3 py-1.5 text-sm md:inline-flex">
+              Build paper
+            </Link>
+            <button
+              type="button"
+              className="btn-ghost hidden rounded-full px-3 py-1.5 text-sm lg:inline-flex 2xl:hidden"
+              onClick={() => setOpen(true)}
+              aria-label="Open menu"
+            >
+              Menu
+            </button>
+          </div>
         </div>
-        <LanguageSwitch compact />
       </header>
 
       {open && (
-        <div className="fixed inset-0 z-40 lg:hidden">
-          <button className="absolute inset-0 bg-slate-950/70" onClick={() => setOpen(false)} />
-          <aside className="glass-drawer absolute start-0 top-0 h-full w-[min(100%,18rem)]">
-            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-              <strong>Miqyas Pro</strong>
-              <button type="button" onClick={() => setOpen(false)} aria-label="Close menu">
+        <div className="fixed inset-0 z-40">
+          <button className="absolute inset-0 bg-[color-mix(in_srgb,var(--th-text)_28%,transparent)]" onClick={() => setOpen(false)} aria-label="Close menu" />
+          <aside className="glass-drawer absolute start-0 top-0 flex h-full w-[min(100%,20rem)] flex-col">
+            <div className="flex items-center justify-between border-b border-[var(--th-border)] px-4 py-3">
+              <BrandMark compact />
+              <button type="button" className="btn-ghost rounded-full p-2" onClick={() => setOpen(false)} aria-label="Close menu">
                 <X size={18} />
               </button>
             </div>
-            {nav}
+            <div className="min-h-0 flex-1 overflow-y-auto">{nav}</div>
+            <div className="space-y-1 border-t border-[var(--th-border)] p-3">
+              <Link href="/builder" onClick={() => setOpen(false)} className="btn-primary w-full px-3 py-2 text-sm">
+                Build paper
+              </Link>
+              <button
+                type="button"
+                onClick={logout}
+                className="nav-link flex w-full items-center gap-2 px-3 py-2 text-sm"
+              >
+                <LogOut size={16} />
+                Sign out
+              </button>
+            </div>
           </aside>
         </div>
       )}
 
-      <div className="lg:grid lg:grid-cols-[250px_1fr]">
-        <aside className="no-print sticky top-0 hidden h-screen border-e border-white/10 bg-slate-950/35 backdrop-blur-xl lg:flex lg:flex-col">
-          <div className="border-b border-white/10 px-5 py-5">
-            <div className="text-lg font-bold tracking-tight text-white">Miqyas Pro</div>
-            <p className="mt-1 text-xs text-slate-300">Pakistan + GCC assessment suite</p>
-            <div className="mt-3">
-              <LanguageSwitch />
-            </div>
-          </div>
-          {nav}
-          <div className="mt-auto p-3">
-            <button
-              type="button"
-              onClick={logout}
-              className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm text-slate-200 hover:bg-white/8"
-            >
-              <LogOut size={16} />
-              Sign out
-            </button>
-          </div>
-        </aside>
-        <main className="min-w-0 px-4 py-5 sm:px-6 lg:px-8">{children}</main>
-      </div>
+      <main className="mx-auto min-w-0 max-w-7xl px-4 py-5 sm:px-6 lg:px-8">{children}</main>
     </div>
   );
 }

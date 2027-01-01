@@ -91,8 +91,8 @@ export default function ESheetPage() {
   return (
     <div className="space-y-5">
       <div className="no-print">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-200">BISE / Punjab Board 2027</p>
-        <h1 className="text-2xl font-bold text-white">Authentic practice E-Sheet answer book</h1>
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--th-accent)]">BISE / Punjab Board 2027</p>
+        <h1 className="text-2xl font-bold text-[var(--th-text)]">Authentic practice E-Sheet answer book</h1>
         <div className="glass-panel mt-4 grid min-w-0 gap-3 overflow-hidden p-4 md:grid-cols-3">
           <select className="rounded-xl px-3 py-2" value={klass} onChange={(e) => setKlass(e.target.value)}>
             {Object.keys(CLASS_SUB).map((c) => (
@@ -107,7 +107,7 @@ export default function ESheetPage() {
             <option>Morning</option>
             <option>Evening</option>
           </select>
-          <label className="text-sm text-slate-200">
+          <label className="text-sm text-[var(--th-text-2)]">
             MCQ count
             <input type="number" min={12} max={20} className="mt-1 w-full rounded-xl px-3 py-2" value={mcqCount} onChange={(e) => setMcqCount(Math.min(20, Math.max(12, Number(e.target.value))))} />
           </label>
@@ -115,27 +115,27 @@ export default function ESheetPage() {
             <option value="A-D">MCQ A–D</option>
             <option value="A-E">MCQ A–E</option>
           </select>
-          <label className="text-sm text-slate-200">
+          <label className="text-sm text-[var(--th-text-2)]">
             Q2 parts
             <input type="number" min={1} max={12} className="mt-1 w-full rounded-xl px-3 py-2" value={q2Parts} onChange={(e) => setQ2Parts(Number(e.target.value))} />
           </label>
-          <label className="text-sm text-slate-200">
+          <label className="text-sm text-[var(--th-text-2)]">
             Q3 parts
             <input type="number" min={1} max={12} className="mt-1 w-full rounded-xl px-3 py-2" value={q3Parts} onChange={(e) => setQ3Parts(Number(e.target.value))} />
           </label>
-          <label className="text-sm text-slate-200">
+          <label className="text-sm text-[var(--th-text-2)]">
             Q4 parts
             <input type="number" min={1} max={12} className="mt-1 w-full rounded-xl px-3 py-2" value={q4Parts} onChange={(e) => setQ4Parts(Number(e.target.value))} />
           </label>
-          <label className="text-sm text-slate-200">
+          <label className="text-sm text-[var(--th-text-2)]">
             Long questions
             <input type="number" min={1} max={5} className="mt-1 w-full rounded-xl px-3 py-2" value={longCount} onChange={(e) => setLongCount(Number(e.target.value))} />
           </label>
-          <label className="text-sm text-slate-200">
+          <label className="text-sm text-[var(--th-text-2)]">
             Pages per long question
             <input type="number" min={1} max={4} className="mt-1 w-full rounded-xl px-3 py-2" value={longPages} onChange={(e) => setLongPages(Number(e.target.value))} />
           </label>
-          <label className="flex items-center gap-2 text-sm text-slate-100">
+          <label className="flex items-center gap-2 text-sm text-[var(--th-text)]">
             <input type="checkbox" checked={duplex} onChange={(e) => setDuplex(e.target.checked)} />
             Duplex separator pages
           </label>
@@ -144,7 +144,7 @@ export default function ESheetPage() {
           <button type="button" className="btn-ghost px-3 py-2 text-sm" onClick={() => { setPrintAll(false); setActive((n) => Math.max(0, n - 1)); }}>
             Previous page
           </button>
-          <span className="text-sm text-slate-200">
+          <span className="text-sm text-[var(--th-text-2)]">
             Page {String(Math.min(active, total - 1) + 1).padStart(2, "0")} of {String(total).padStart(2, "0")}
           </span>
           <button type="button" className="btn-ghost px-3 py-2 text-sm" onClick={() => { setPrintAll(false); setActive((n) => Math.min(total - 1, n + 1)); }}>

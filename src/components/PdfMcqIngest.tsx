@@ -265,15 +265,15 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
   return (
     <GlassCard3D className="p-4" tilt={false}>
       <div className="mb-3">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-200">AI-less PDF MCQ entry</p>
-        <h2 className="text-xl font-bold text-white">Parse locally, review by hand, then save</h2>
-        <p className="mt-1 text-sm text-slate-300">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--th-accent)]">AI-less PDF MCQ entry</p>
+        <h2 className="text-xl font-bold text-[var(--th-text)]">Parse locally, review by hand, then save</h2>
+        <p className="mt-1 text-sm text-[var(--th-text-2)]">
           No model calls. Ambiguous stems, options, and keys stay blank until you fill them.
         </p>
       </div>
 
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
-        <label className="text-xs text-slate-300">
+        <label className="text-xs text-[var(--th-text-2)]">
           Board / Curriculum
           <select
             className="mt-1 w-full rounded-xl px-3 py-2"
@@ -295,7 +295,7 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
             ))}
           </select>
         </label>
-        <label className="text-xs text-slate-300">
+        <label className="text-xs text-[var(--th-text-2)]">
           Class
           <select
             className="mt-1 w-full rounded-xl px-3 py-2"
@@ -315,7 +315,7 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
             ))}
           </select>
         </label>
-        <label className="text-xs text-slate-300">
+        <label className="text-xs text-[var(--th-text-2)]">
           Subject
           <select
             className="mt-1 w-full rounded-xl px-3 py-2"
@@ -333,7 +333,7 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
             ))}
           </select>
         </label>
-        <label className="text-xs text-slate-300">
+        <label className="text-xs text-[var(--th-text-2)]">
           Chapter
           <select className="mt-1 w-full rounded-xl px-3 py-2" value={chapterId} onChange={(e) => setChapterId(e.target.value)}>
             {chapters.map((item) => (
@@ -343,7 +343,7 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
             ))}
           </select>
         </label>
-        <label className="text-xs text-slate-300">
+        <label className="text-xs text-[var(--th-text-2)]">
           Smart Syllabus
           <select className="mt-1 w-full rounded-xl px-3 py-2" value={smartSyllabus} onChange={(e) => setSmartSyllabus(e.target.value)}>
             <option value="ptb-alp-2026">ptb-alp-2026</option>
@@ -353,15 +353,15 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
         </label>
       </div>
 
-      <div className="mt-4 rounded-2xl border border-dashed border-white/20 p-4">
-        <p className="text-sm text-slate-200">Upload a PDF only. Maximum size 20 MB.</p>
+      <div className="mt-4 rounded-2xl border border-dashed border-[var(--th-border)] p-4">
+        <p className="text-sm text-[var(--th-text-2)]">Upload a PDF only. Maximum size 20 MB.</p>
         <input
           className="mt-3 block w-full text-sm"
           type="file"
           accept="application/pdf,.pdf"
           onChange={(e) => onPdf(e.target.files?.[0] ?? null)}
         />
-        <label className="mt-3 block text-xs text-slate-300">
+        <label className="mt-3 block text-xs text-[var(--th-text-2)]">
           Optional companion answer key PDF
           <input
             className="mt-1 block w-full text-sm"
@@ -376,10 +376,10 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
       </div>
 
       {message ? (
-        <p className={`mt-3 text-sm ${messageTone === "error" ? "text-amber-200" : "text-emerald-200"}`}>{message}</p>
+        <p className={`mt-3 text-sm ${messageTone === "error" ? "text-[var(--th-warn)]" : "text-[var(--th-accent-2)]"}`}>{message}</p>
       ) : null}
       {summary ? (
-        <p className="mt-2 rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-100">
+        <p className="mt-2 rounded-xl border border-[var(--th-accent-2)] bg-[var(--th-surface-2)] px-3 py-2 text-sm text-[var(--th-accent-2)]">
           Save summary: inserted {summary.inserted}, updated {summary.updated}, skipped {summary.skipped}.
         </p>
       ) : null}
@@ -387,14 +387,14 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
       {pdfUrl && parsedOk ? (
         <div className="mt-4 space-y-3">
           {parseEngine === "pdfjs" ? (
-            <div className="rounded-xl border border-amber-400/60 bg-amber-500/15 px-3 py-2 text-sm text-amber-100">
+            <div className="rounded-xl border border-[var(--th-pop)] bg-[#fff4e5] px-3 py-2 text-sm text-[var(--th-warn)]">
               Fallback pdfjs engine was used because Python PyMuPDF was unavailable. Table-layout PDFs and Urdu Nastaleeq text may lose formatting. Install PyMuPDF with `python -m pip install pymupdf`.
             </div>
           ) : null}
         <div className="grid gap-4 xl:grid-cols-[minmax(280px,0.9fr)_minmax(0,1.2fr)]">
           <div className="xl:sticky xl:top-4 xl:self-start">
             <div className="mb-2 flex items-center justify-between gap-2">
-              <h3 className="font-semibold text-white">Original PDF</h3>
+              <h3 className="font-semibold text-[var(--th-text)]">Original PDF</h3>
               <div className="flex items-center gap-2 text-sm">
                 <button type="button" className="btn-ghost px-2 py-1" onClick={() => setPage((n) => Math.max(1, n - 1))}>
                   Prev
@@ -415,7 +415,7 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
               key={`${pdfUrl}-${page}`}
               title="Uploaded PDF preview"
               src={`${pdfUrl}#page=${page}&view=FitH`}
-              className="h-[720px] w-full rounded-xl border border-white/10 bg-white"
+              className="h-[720px] w-full rounded-xl border border-[var(--th-border)] bg-white"
             />
           </div>
 
@@ -433,7 +433,7 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
                   key={id}
                   type="button"
                   onClick={() => setFilter(id)}
-                  className={`rounded-full px-3 py-1 text-xs ${filter === id ? "bg-indigo-500 text-white" : "bg-white/10 text-slate-100"}`}
+                  className={`rounded-full px-3 py-1 text-xs ${filter === id ? "bg-[var(--th-accent)] text-white" : "bg-[var(--th-highlight-soft)] text-[var(--th-text)]"}`}
                 >
                   {label} ({counts[id]})
                 </button>
@@ -447,7 +447,7 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
               </button>
             </div>
             <div className="flex flex-wrap items-end gap-2">
-              <label className="min-w-[240px] flex-1 text-xs text-slate-300">
+              <label className="min-w-[240px] flex-1 text-xs text-[var(--th-text-2)]">
                 Bulk paste answer key: 1-B, 2-A, ...
                 <input
                   className="mt-1 w-full rounded-xl px-2 py-1.5 text-sm"
@@ -468,13 +468,13 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
             {visible.map(({ row, errors, invalid }) => (
               <div
                 key={row.localId}
-                className={`rounded-2xl border p-3 ${invalid ? "border-amber-400/70 bg-amber-500/10" : "border-white/10 bg-white/5"}`}
+                className={`rounded-2xl border p-3 ${invalid ? "border-[var(--th-pop)] bg-[#fff8ee]" : "border-[var(--th-border)] bg-[var(--th-surface)]"}`}
               >
                 <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
-                  {row.needsReview ? <span className="rounded-full bg-amber-500/20 px-2 py-1 text-amber-100">Needs review</span> : null}
-                  {invalid ? <span className="rounded-full bg-rose-500/20 px-2 py-1 text-rose-100">Invalid</span> : null}
+                  {row.needsReview ? <span className="rounded-full bg-[#fff4e5] px-2 py-1 text-[var(--th-warn)]">Needs review</span> : null}
+                  {invalid ? <span className="rounded-full bg-[#ffe8e4] px-2 py-1 text-[var(--th-danger)]">Invalid</span> : null}
                   {row.duplicateMatch ? (
-                    <span className="rounded-full bg-sky-500/20 px-2 py-1 text-sky-100">Duplicate of existing question</span>
+                    <span className="th-pop-pill px-2 py-1 text-xs">Duplicate of existing question</span>
                   ) : null}
                   <button
                     type="button"
@@ -485,14 +485,14 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
                   </button>
                 </div>
                 {row.reviewReasons.length ? (
-                  <ul className="mb-2 list-disc pl-5 text-xs text-amber-100">
+                  <ul className="mb-2 list-disc pl-5 text-xs text-[var(--th-warn)]">
                     {row.reviewReasons.map((reason, reasonIndex) => (
                       <li key={`${row.localId}-${reasonIndex}-${reason}`}>{reason}</li>
                     ))}
                   </ul>
                 ) : null}
                 {row.duplicateMatch ? (
-                  <div className="mb-2 rounded-xl border border-sky-400/30 p-2 text-xs text-sky-50">
+                  <div className="mb-2 rounded-xl border border-[var(--th-accent)] p-2 text-xs text-[var(--th-text)]">
                     <p>Matches existing stem: {row.duplicateMatch.stemEn}</p>
                     <div className="mt-2 flex gap-3">
                       {(["skip", "update"] as DuplicateAction[]).map((action) => (
@@ -510,34 +510,34 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
                   </div>
                 ) : null}
 
-                <label className="block text-xs text-slate-300">
+                <label className="block text-xs text-[var(--th-text-2)]">
                   Stem EN
                   <textarea
-                    className={`mt-1 w-full rounded-xl p-2 text-sm ${errors.stemEn ? "border border-amber-300" : ""}`}
+                    className={`mt-1 w-full rounded-xl p-2 text-sm ${errors.stemEn ? "border border-[var(--th-pop)]" : ""}`}
                     rows={2}
                     value={row.stemEn}
                     onChange={(e) => updateRow(row.localId, { stemEn: e.target.value })}
                   />
-                  {errors.stemEn ? <span className="text-amber-200">{errors.stemEn}</span> : null}
+                  {errors.stemEn ? <span className="text-[var(--th-warn)]">{errors.stemEn}</span> : null}
                 </label>
-                <label className="mt-2 block text-xs text-slate-300">
+                <label className="mt-2 block text-xs text-[var(--th-text-2)]">
                   Stem UR
                   <textarea
                     dir="rtl"
-                    className={`font-urdu mt-1 w-full rounded-xl p-2 text-sm ${errors.stemUr ? "border border-amber-300" : ""}`}
+                    className={`font-urdu mt-1 w-full rounded-xl p-2 text-sm ${errors.stemUr ? "border border-[var(--th-pop)]" : ""}`}
                     rows={2}
                     value={row.stemUr}
                     onChange={(e) => updateRow(row.localId, { stemUr: e.target.value })}
                   />
-                  {errors.stemUr ? <span className="text-amber-200">{errors.stemUr}</span> : null}
+                  {errors.stemUr ? <span className="text-[var(--th-warn)]">{errors.stemUr}</span> : null}
                 </label>
 
                 <div className="mt-2 grid gap-2 md:grid-cols-2">
                   {LETTERS.map((letter, index) => (
-                    <label key={`en-${letter}`} className="text-xs text-slate-300">
+                    <label key={`en-${letter}`} className="text-xs text-[var(--th-text-2)]">
                       Option {letter} EN
                       <input
-                        className={`mt-1 w-full rounded-xl px-2 py-1.5 text-sm ${errors.optionsEn ? "border border-amber-300" : ""}`}
+                        className={`mt-1 w-full rounded-xl px-2 py-1.5 text-sm ${errors.optionsEn ? "border border-[var(--th-pop)]" : ""}`}
                         value={row.optionsEn[index]}
                         onChange={(e) => {
                           const optionsEn = [...row.optionsEn] as PdfMcqRow["optionsEn"];
@@ -548,14 +548,14 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
                     </label>
                   ))}
                 </div>
-                {errors.optionsEn ? <p className="mt-1 text-xs text-amber-200">{errors.optionsEn}</p> : null}
+                {errors.optionsEn ? <p className="mt-1 text-xs text-[var(--th-warn)]">{errors.optionsEn}</p> : null}
                 <div className="mt-2 grid gap-2 md:grid-cols-2">
                   {LETTERS.map((letter, index) => (
-                    <label key={`ur-${letter}`} className="text-xs text-slate-300">
+                    <label key={`ur-${letter}`} className="text-xs text-[var(--th-text-2)]">
                       Option {letter} UR
                       <input
                         dir="rtl"
-                        className={`font-urdu mt-1 w-full rounded-xl px-2 py-1.5 text-sm ${errors.optionsUr ? "border border-amber-300" : ""}`}
+                        className={`font-urdu mt-1 w-full rounded-xl px-2 py-1.5 text-sm ${errors.optionsUr ? "border border-[var(--th-pop)]" : ""}`}
                         value={row.optionsUr[index]}
                         onChange={(e) => {
                           const optionsUr = [...row.optionsUr] as PdfMcqRow["optionsUr"];
@@ -566,13 +566,13 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
                     </label>
                   ))}
                 </div>
-                {errors.optionsUr ? <p className="mt-1 text-xs text-amber-200">{errors.optionsUr}</p> : null}
+                {errors.optionsUr ? <p className="mt-1 text-xs text-[var(--th-warn)]">{errors.optionsUr}</p> : null}
 
                 <div className="mt-2 grid gap-2 md:grid-cols-3">
-                  <label className="text-xs text-slate-300">
+                  <label className="text-xs text-[var(--th-text-2)]">
                     Correct option
                     <select
-                      className={`mt-1 w-full rounded-xl px-2 py-1.5 ${errors.correctOptionIndex ? "border border-amber-300" : ""}`}
+                      className={`mt-1 w-full rounded-xl px-2 py-1.5 ${errors.correctOptionIndex ? "border border-[var(--th-pop)]" : ""}`}
                       value={row.correctOptionIndex ?? ""}
                       onChange={(e) =>
                         updateRow(row.localId, {
@@ -587,13 +587,13 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
                         </option>
                       ))}
                     </select>
-                    {errors.correctOptionIndex ? <span className="text-amber-200">{errors.correctOptionIndex}</span> : null}
+                    {errors.correctOptionIndex ? <span className="text-[var(--th-warn)]">{errors.correctOptionIndex}</span> : null}
                     <div className="mt-1 flex gap-1">
                       {LETTERS.map((letter, index) => (
                         <button
                           key={letter}
                           type="button"
-                          className={`rounded-full px-2 py-0.5 text-xs ${row.correctOptionIndex === index ? "bg-emerald-500 text-white" : "bg-white/10"}`}
+                          className={`rounded-full px-2 py-0.5 text-xs ${row.correctOptionIndex === index ? "bg-[var(--th-accent-2)] text-white" : "bg-[var(--th-highlight-soft)]"}`}
                           onClick={() => updateRow(row.localId, { correctOptionIndex: index })}
                         >
                           {letter}
@@ -601,7 +601,7 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
                       ))}
                     </div>
                   </label>
-                  <label className="text-xs text-slate-300">
+                  <label className="text-xs text-[var(--th-text-2)]">
                     Difficulty
                     <select
                       className="mt-1 w-full rounded-xl px-2 py-1.5"
@@ -613,27 +613,27 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
                       <option value="hard">hard</option>
                     </select>
                   </label>
-                  <label className="text-xs text-slate-300">
+                  <label className="text-xs text-[var(--th-text-2)]">
                     Marks
                     <input
                       type="number"
                       min={1}
-                      className={`mt-1 w-full rounded-xl px-2 py-1.5 ${errors.marks ? "border border-amber-300" : ""}`}
+                      className={`mt-1 w-full rounded-xl px-2 py-1.5 ${errors.marks ? "border border-[var(--th-pop)]" : ""}`}
                       value={row.marks}
                       onChange={(e) => updateRow(row.localId, { marks: Number(e.target.value) })}
                     />
-                    {errors.marks ? <span className="text-amber-200">{errors.marks}</span> : null}
+                    {errors.marks ? <span className="text-[var(--th-warn)]">{errors.marks}</span> : null}
                   </label>
                 </div>
-                <label className="mt-2 block text-xs text-slate-300">
+                <label className="mt-2 block text-xs text-[var(--th-text-2)]">
                   Smart Syllabus tag
                   <input
-                    className={`mt-1 w-full rounded-xl px-2 py-1.5 text-sm ${errors.smartSyllabus ? "border border-amber-300" : ""}`}
+                    className={`mt-1 w-full rounded-xl px-2 py-1.5 text-sm ${errors.smartSyllabus ? "border border-[var(--th-pop)]" : ""}`}
                     value={row.smartSyllabus}
                     onChange={(e) => updateRow(row.localId, { smartSyllabus: e.target.value })}
                   />
                 </label>
-                {errors.row ? <p className="mt-1 text-xs text-amber-200">{errors.row}</p> : null}
+                {errors.row ? <p className="mt-1 text-xs text-[var(--th-warn)]">{errors.row}</p> : null}
               </div>
             ))}
 
@@ -645,7 +645,7 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
             >
               Approve & Save to DB
             </button>
-            {blocking ? <p className="text-sm text-amber-200">Save stays blocked until invalid rows are fixed or deleted.</p> : null}
+            {blocking ? <p className="text-sm text-[var(--th-warn)]">Save stays blocked until invalid rows are fixed or deleted.</p> : null}
           </div>
         </div>
       </div>

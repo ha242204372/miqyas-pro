@@ -104,8 +104,12 @@ export default function QuestionsPage() {
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-200">Question bank</p>
-        <h1 className="text-2xl font-bold text-white">Search, filter, and add items</h1>
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--th-accent)]">Question bank</p>
+          <span className="th-aqua-pill px-2.5 py-0.5 text-xs">Smart Syllabus 2027</span>
+          <span className="th-pop-pill px-2.5 py-0.5 text-xs">Custom items</span>
+        </div>
+        <h1 className="text-2xl font-bold text-[var(--th-text)]">Search, filter, and add items</h1>
       </div>
       <div className="glass-panel grid gap-3 p-3 md:grid-cols-3 xl:grid-cols-6">
         <select className="rounded-xl px-3 py-2" value={region} onChange={(e) => setRegion(e.target.value)}>
@@ -181,10 +185,10 @@ export default function QuestionsPage() {
             onChange={(e) => setStemAr(stripBidiMarks(e.target.value))}
           />
           <button className="btn-primary px-4 py-2 text-sm">Save custom question</button>
-          {message ? <p className="text-sm text-emerald-200">{message}</p> : null}
+          {message ? <p className="text-sm text-[var(--th-accent-2)]">{message}</p> : null}
         </div>
-        <div className="rounded-xl border border-white/10 bg-white/5 p-3 text-slate-100">
-          <p className="mb-2 text-xs font-semibold uppercase text-slate-300">Live KaTeX preview</p>
+        <div className="rounded-xl border border-[var(--th-border)] bg-[var(--th-surface)] p-3 text-[var(--th-text)]">
+          <p className="mb-2 text-xs font-semibold uppercase text-[var(--th-text-2)]">Live KaTeX preview</p>
           <p className="mb-2">
             <BidiMath text={stemEn} />
           </p>
@@ -200,7 +204,7 @@ export default function QuestionsPage() {
       <div className="space-y-3">
         {questions.map((q) => (
           <GlassCard3D key={q.id} className="p-4" tilt={false}>
-            <p className="text-xs text-slate-300">
+            <p className="text-xs text-[var(--th-text-2)]">
               {q.curriculumName} · {q.subjectName} · {q.chapterName} · {q.questionType} · {q.difficulty}
               {q.smartSyllabus2027 ? ` · Smart Syllabus 2027 · ${q.smartSyllabusStatus ?? "included"}` : ""}
             </p>
@@ -208,23 +212,23 @@ export default function QuestionsPage() {
               <BidiMath text={q.stemEn} />
             </p>
             {q.stemUr ? (
-              <p className="font-urdu mt-1 text-right text-slate-100" dir="rtl">
+              <p className="font-urdu mt-1 text-right text-[var(--th-text)]" dir="rtl">
                 <BidiMath text={q.stemUr} dir="rtl" />
               </p>
             ) : null}
             {q.stemAr ? (
-              <p className="font-arabic mt-1 text-right text-slate-100" dir="rtl">
+              <p className="font-arabic mt-1 text-right text-[var(--th-text)]" dir="rtl">
                 <BidiMath text={q.stemAr} dir="rtl" />
               </p>
             ) : null}
           </GlassCard3D>
         ))}
         {loaded && questions.length === 0 ? (
-          <p className="text-sm text-slate-300">No questions match your current filters.</p>
+          <p className="text-sm text-[var(--th-text-2)]">No questions match your current filters.</p>
         ) : null}
         {loaded && questions.length > 0 ? (
           <div className="flex flex-wrap items-center gap-3">
-            <p className="text-sm text-slate-300">
+            <p className="text-sm text-[var(--th-text-2)]">
               Showing {questions.length.toLocaleString()} of {total.toLocaleString()} questions
             </p>
             {questions.length < total ? (
