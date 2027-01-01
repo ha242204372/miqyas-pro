@@ -16,10 +16,15 @@ ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV PYTHONUNBUFFERED=1
 ENV MIQYAS_PYTHON=python3
+COPY requirements.txt ./requirements.txt
 RUN apt-get update \
-  && apt-get install -y --no-install-recommends python3 python3-pip \
-  && pip3 install --no-cache-dir --break-system-packages pymupdf \
-  && python3 -c "import pymupdf" \
+  && apt-get install -y --no-install-recommends \
+    python3 python3-pip \
+    tesseract-ocr tesseract-ocr-eng tesseract-ocr-urd \
+    libglib2.0-0 libgomp1 \
+  && pip3 install --no-cache-dir --break-system-packages -r requirements.txt \
+  && python3 -c "import pymupdf, pytesseract, cv2, PIL, numpy" \
+  && tesseract --version \
   && rm -rf /var/lib/apt/lists/*
 COPY --from=builder /app/package.json ./
 COPY --from=builder /app/package-lock.json ./

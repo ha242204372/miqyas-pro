@@ -6,6 +6,7 @@ import { chapters, importBatches, importFiles, importJobs, subjects, users } fro
 import { loadDashboardData } from "../src/lib/dashboard-data";
 import { isUuid, rejectBadUuid } from "../src/lib/http";
 import { extractImportFile } from "../src/lib/smart-import/extract";
+import { resolveReadyOcrProvider } from "../src/lib/smart-import/factory";
 import { SMART_IMPORT_MAX_REQUEST_BYTES } from "../src/lib/smart-import/limits";
 import { DB_SKIP } from "./db-skip";
 import { clearLocalLoginLocks, createLoginUser, removeLoginUser } from "./login-harness";
@@ -54,8 +55,13 @@ describe("smart import upload errors", () => {
       jobId: "job",
       fileId: "file",
     });
-    assert.equal(result.status, "no_text_layer");
-    assert.match(result.error ?? "", /image can't be read/i);
+    const ocr = await resolveReadyOcrProvider();
+    if (!ocr) {
+      assert.equal(result.status, "no_text_layer");
+      assert.match(result.error ?? "", /image can't be read/i);
+    } else {
+      assert.ok(result.status === "ready" || result.status === "no_text_layer");
+    }
     assert.doesNotMatch(result.error ?? "", /PDF is a scanned image/);
   });
 

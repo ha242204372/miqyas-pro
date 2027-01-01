@@ -1,0 +1,15 @@
+{
+  "fixtures": [
+    "scan-single-col",
+    "scan-two-col",
+    "scan-answer-key",
+    "scan-missing-answer",
+    "photo-perspective",
+    "photo-exif-rotate",
+    "photo-uneven-light",
+    "photo-blurry",
+    "page-blank",
+    "page-watermark",
+    "page-urdu"
+  ]
+}
