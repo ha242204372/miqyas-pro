@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/*.test.ts",
+    "test": "tsx --import ./tests/load-env.ts --test tests/*.test.ts",
     "eval:smart-import": "tsx scripts/eval-smart-import.ts",
     "eval:smart-import-real": "tsx scripts/eval-smart-import-real.ts",
     "fixtures:smart-import": "python3 scripts/smart_import/generate_fixtures.py",

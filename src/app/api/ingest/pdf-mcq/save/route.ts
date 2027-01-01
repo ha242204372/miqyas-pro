@@ -2,7 +2,7 @@ import { db } from "@/db";
 import { error, json, readJson, withImporter } from "@/lib/http";
 import { resolveCatalogNode } from "@/lib/ingest-catalog";
 import { ingestBankMetadata } from "@/lib/ingest-bank-meta";
-import { createImportBatch, finishImportBatch } from "@/lib/import-batch";
+import { recordInsertedBatch } from "@/lib/import-batch";
 import { prepareMcqSave, writeMcqRows, type McqSaveRow } from "@/lib/pdf-mcq-save";
 
 export const runtime = "nodejs";
@@ -53,23 +53,22 @@ export async function POST(request: Request) {
 
   try {
     const counts = await db.transaction(async (tx) => {
-      const batch = await createImportBatch(tx, {
-        fileName: "import.pdf",
-        subjectId,
-        chapterId,
-        kind: "mcq",
-        createdBy: auth.user.id,
-      });
       const saved = await writeMcqRows(tx, {
         curriculumId,
         chapterId,
         prepared,
         ...meta,
         meta,
-        importBatchId: batch.id,
       });
-      await finishImportBatch(tx, batch.id, saved.inserted);
-      return { ...saved, batchId: batch.id };
+      const batch = await recordInsertedBatch(tx, {
+        fileName: "import.pdf",
+        subjectId,
+        chapterId,
+        kind: "mcq",
+        createdBy: auth.user.id,
+        insertedIds: saved.insertedIds,
+      });
+      return { inserted: saved.inserted, updated: saved.updated, skipped: saved.skipped, batchId: batch?.id ?? null };
     });
     return json(counts);
   } catch (err) {

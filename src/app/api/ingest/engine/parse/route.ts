@@ -1,7 +1,7 @@
 import { error, json, withImporter } from "@/lib/http";
 import { readCachedParse } from "@/lib/ingest/cache";
 import { publicIngestError } from "@/lib/ingest/errors";
-import { isScannedPdfError, SCANNED_PDF_CODE, SCANNED_PDF_MESSAGE } from "@/lib/ingest/scanned";
+import { isScannedPdfError, scannedPdfBody } from "@/lib/ingest/scanned";
 import { loadIngestSourceContext } from "@/lib/ingest-catalog";
 import { parseIngestPdf } from "@/lib/ingest/parse";
 import { findSubjectDuplicates } from "@/lib/pdf-mcq-duplicates";
@@ -86,11 +86,11 @@ export async function POST(request: Request) {
           });
           send({ type: "result", result });
         } catch (err) {
-          send({
-            type: "error",
-            error: isScannedPdfError(err) ? SCANNED_PDF_MESSAGE : publicIngestError(err, "The PDF could not be read."),
-            code: isScannedPdfError(err) ? SCANNED_PDF_CODE : undefined,
-          });
+          send(
+            isScannedPdfError(err)
+              ? { type: "result", result: scannedPdfBody() }
+              : { type: "error", error: publicIngestError(err, "The PDF could not be read.") },
+          );
         } finally {
           controller.close();
         }
@@ -101,7 +101,7 @@ export async function POST(request: Request) {
     });
   } catch (err) {
     if (isScannedPdfError(err)) {
-      return json({ error: SCANNED_PDF_MESSAGE, code: SCANNED_PDF_CODE }, 422);
+      return json(scannedPdfBody());
     }
     return error(publicIngestError(err, "The PDF is corrupt or could not be opened."));
   }
