@@ -6,6 +6,8 @@ import { PaperPreview } from "@/components/PaperPreview";
 import { ScaledPreview } from "@/components/ScaledPreview";
 import { WhatsAppShareButton } from "@/components/WhatsAppShareButton";
 import { downloadResponseFile, readErrorMessage } from "@/lib/download-file";
+import { buildEsheetHref } from "@/lib/esheet-query";
+import { validateLogoDataUrl } from "@/lib/logo-data";
 import type { Medium, PaperDTO } from "@/lib/types";
 import type { ReadyPaperSummary, ReadySubjectRef } from "@/lib/ready-papers";
 import { buildPaperSet, SET_LABELS, type PaperSetLabel } from "@/lib/paper-sets";
@@ -83,6 +85,7 @@ export function ReadyPaperStudio({
         omr: omr && mode === "paper",
         institute: brand.institute,
         address: brand.address,
+        logoData: brand.logoData,
       }),
     });
     if (!res.ok) {
@@ -108,6 +111,7 @@ export function ReadyPaperStudio({
         set: setLabel,
         institute: brand.institute,
         address: brand.address,
+        logoData: brand.logoData,
       }),
     });
     if (!res.ok) {
@@ -132,6 +136,7 @@ export function ReadyPaperStudio({
         omr,
         institute: brand.institute,
         address: brand.address,
+        logoData: brand.logoData,
       }),
     });
     if (!res.ok) {
@@ -153,7 +158,35 @@ export function ReadyPaperStudio({
   }
 
   const studioHref = `/builder?readyBoard=${subject.curriculumSlug}&readyClass=${subject.classSlug}&readySubject=${subject.subjectSlug}&readyPaper=${summary.slug}`;
-  const mockHref = `/practice?ready=${subject.curriculumSlug}/${subject.classSlug}/${subject.subjectSlug}/${summary.slug}`;
+  const esheetHref = buildEsheetHref({
+    mcq: summary.counts.mcq,
+    short: summary.counts.short,
+    long: summary.counts.long,
+    subject: subject.subjectName,
+    klass: subject.gradeName,
+    title: summary.title,
+  });
+
+  async function launchTimedMock() {
+    setMessage("Creating timed mock…");
+    const res = await fetch("/api/public/ready-papers/mock", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        board: subject.curriculumSlug,
+        classSlug: subject.classSlug,
+        subjectSlug: subject.subjectSlug,
+        paperSlug: summary.slug,
+        medium,
+      }),
+    });
+    const data = await res.json().catch(() => ({ error: "Could not create mock" }));
+    if (!res.ok) {
+      setMessage(data.error ?? "Could not create mock");
+      return;
+    }
+    window.location.href = data.sharePath ?? data.mockPath;
+  }
 
   return (
     <div className="space-y-4">
@@ -193,14 +226,14 @@ export function ReadyPaperStudio({
               subject: subject.subjectName,
               marks: summary.marks,
               url: summary.href,
-              mockUrl: mockHref,
+              mockUrl: summary.href,
             }}
           />
           <button type="button" className="btn-ghost px-3 py-1.5 text-sm" onClick={printPaper}>Print A4</button>
           <button type="button" className="btn-ghost px-3 py-1.5 text-sm" onClick={() => setBrandOpen((open) => !open)}>School name & logo</button>
           <Link href={studioHref} className="btn-ghost px-3 py-1.5 text-sm">Open in Paper Studio</Link>
-          <Link href="/e-sheet" className="btn-ghost px-3 py-1.5 text-sm">E-Sheet for this paper</Link>
-          <Link href={mockHref} className="btn-emerald px-3 py-1.5 text-sm">Take Timed Mock</Link>
+          <Link href={esheetHref} className="btn-ghost px-3 py-1.5 text-sm">E-Sheet for this paper</Link>
+          <button type="button" className="btn-emerald px-3 py-1.5 text-sm" onClick={() => launchTimedMock()}>Take Timed Mock</button>
         </div>
         {brandOpen ? (
           <div className="grid gap-2 md:grid-cols-3">
@@ -214,12 +247,20 @@ export function ReadyPaperStudio({
               <input
                 className="mt-1 w-full text-sm"
                 type="file"
-                accept="image/*"
+                accept="image/png,image/jpeg,image/webp"
                 onChange={(e) => {
                   const file = e.target.files?.[0];
                   if (!file) return;
                   const reader = new FileReader();
-                  reader.onload = () => saveBrand({ ...brand, logoData: String(reader.result) });
+                  reader.onload = () => {
+                    const parsed = validateLogoDataUrl(String(reader.result));
+                    if (!parsed.ok) {
+                      setMessage(parsed.error);
+                      return;
+                    }
+                    saveBrand({ ...brand, logoData: parsed.dataUrl });
+                    setMessage("School logo saved for downloads.");
+                  };
                   reader.readAsDataURL(file);
                 }}
               />

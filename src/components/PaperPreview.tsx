@@ -215,6 +215,7 @@ export function PaperPreview({
   showAnswerKeySheet = false,
   answerKeyOnly = false,
   durationLabel = "—",
+  freeWatermark = false,
 }: {
   instituteName: string;
   instituteAddress?: string | null;
@@ -239,6 +240,7 @@ export function PaperPreview({
   showAnswerKeySheet?: boolean;
   answerKeyOnly?: boolean;
   durationLabel?: string;
+  freeWatermark?: boolean;
 }) {
   const sections = [
     {
@@ -276,6 +278,11 @@ export function PaperPreview({
           <span className="text-5xl font-black tracking-widest text-slate-700">{watermarkText || instituteName}</span>
         )}
       </div>
+      {freeWatermark ? (
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <span className="rotate-[-28deg] text-4xl font-semibold tracking-wide text-slate-300/80">Made free with Miqyas Pro</span>
+        </div>
+      ) : null}
 
       <header className="relative mb-2">
         <div className="grid grid-cols-[64px_1fr_150px] items-center gap-3">
@@ -362,6 +369,7 @@ export function PaperPreview({
       ) : null}
 
       {showAnswerKeySheet && !answerKeyOnly ? <AnswerKeyGrid questions={questions} /> : null}
+      {freeWatermark ? <p className="relative mt-3 text-center text-[10px] text-slate-400">Made free with Miqyas Pro</p> : null}
     </div>
   );
 }

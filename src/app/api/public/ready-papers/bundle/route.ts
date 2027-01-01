@@ -2,6 +2,7 @@ import { loadReadyPaper } from "@/lib/ready-papers";
 import { error, readJson } from "@/lib/http";
 import { parseMedium } from "@/lib/assemble-builder-paper";
 import { bundleFilename, isZip, renderPaperBundle } from "@/lib/paper-bundle";
+import { validateLogoDataUrl } from "@/lib/logo-data";
 import type { Medium, PaperDTO } from "@/lib/types";
 
 export const runtime = "nodejs";
@@ -16,9 +17,12 @@ async function renderReadyBundle(request: Request, input: {
   omr: boolean;
   institute: string;
   address: string;
+  logoData?: string;
 }) {
   const loaded = await loadReadyPaper(input.board, input.classSlug, input.subject, input.paperSlug, input.medium);
   if (!loaded) return error("Ready paper not found", 404);
+  const logo = validateLogoDataUrl(input.logoData);
+  if (!logo.ok) return error(logo.error);
   const paper: PaperDTO = {
     ...loaded.paper,
     medium: input.medium,
@@ -28,6 +32,7 @@ async function renderReadyBundle(request: Request, input: {
       ...(loaded.paper.headerJson ?? {}),
       institute: input.institute || "Miqyas Demo Academy",
       address: input.address || "Lahore, Pakistan",
+      ...(logo.dataUrl ? { logoData: logo.dataUrl } : {}),
     },
   };
   try {
@@ -36,6 +41,7 @@ async function renderReadyBundle(request: Request, input: {
       origin: new URL(request.url).origin,
       instituteName: input.institute || "Miqyas Demo Academy",
       instituteAddress: input.address || "Lahore, Pakistan",
+      logoData: logo.dataUrl,
       includeOmr: input.omr,
     });
     if (!isZip(bytes)) return error("Bundle export did not produce a valid ZIP", 500);
@@ -78,5 +84,6 @@ export async function POST(request: Request) {
     omr: body.omr !== false,
     institute: String(body.institute ?? "Miqyas Demo Academy"),
     address: String(body.address ?? "Lahore, Pakistan"),
+    logoData: typeof body.logoData === "string" ? body.logoData : undefined,
   });
 }

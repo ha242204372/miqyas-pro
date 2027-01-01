@@ -1,4 +1,4 @@
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import {
   chapters,
@@ -113,6 +113,26 @@ export async function listPapers(instituteId: string) {
     .from(mockExams)
     .where(eq(mockExams.instituteId, instituteId));
   const mockByPaper = new Map(mocks.filter((row) => row.paperId).map((row) => [row.paperId as string, row.id]));
+  const paperIds = rows.map((row) => row.paper.id);
+  const countRows = paperIds.length
+    ? await db
+        .select({
+          paperId: paperQuestions.paperId,
+          questionType: questionTypes.code,
+        })
+        .from(paperQuestions)
+        .innerJoin(questions, eq(paperQuestions.questionId, questions.id))
+        .innerJoin(questionTypes, eq(questions.questionTypeId, questionTypes.id))
+        .where(inArray(paperQuestions.paperId, paperIds))
+    : [];
+  const countsByPaper = new Map<string, { mcq: number; short: number; long: number }>();
+  for (const row of countRows) {
+    const current = countsByPaper.get(row.paperId) ?? { mcq: 0, short: 0, long: 0 };
+    if (row.questionType === "mcq") current.mcq += 1;
+    if (row.questionType === "short") current.short += 1;
+    if (row.questionType === "long") current.long += 1;
+    countsByPaper.set(row.paperId, current);
+  }
 
   return rows.map((r) => ({
     id: r.paper.id,
@@ -133,5 +153,6 @@ export async function listPapers(instituteId: string) {
     subjectName: r.subjectName,
     region: r.region,
     mockExamId: mockByPaper.get(r.paper.id) ?? null,
+    counts: countsByPaper.get(r.paper.id) ?? { mcq: 0, short: 0, long: 0 },
   }));
 }

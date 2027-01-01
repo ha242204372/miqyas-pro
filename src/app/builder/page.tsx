@@ -10,6 +10,7 @@ import { MCQ_MAX, MCQ_MIN } from "@/lib/builder-limits";
 import { buildPaperSet, SET_LABELS, type PaperSetLabel } from "@/lib/paper-sets";
 import { formatPaperDuration, paperDurationMinutes } from "@/lib/paper-duration";
 import { downloadResponseFile, readErrorMessage } from "@/lib/download-file";
+import { buildEsheetHref } from "@/lib/esheet-query";
 import Link from "next/link";
 
 type Profile = {
@@ -88,6 +89,9 @@ function BuilderInner() {
   const [mockLink, setMockLink] = useState("");
   const [busy, setBusy] = useState(false);
   const [filled, setFilled] = useState({ mcq: 0, short: 0, long: 0 });
+  const [signedIn, setSignedIn] = useState(false);
+  const [quotaNote, setQuotaNote] = useState("");
+  const [freeWatermark, setFreeWatermark] = useState(false);
 
   useEffect(() => {
     fetch("/api/catalog")
@@ -140,13 +144,27 @@ function BuilderInner() {
     fetch("/api/syllabi")
       .then((r) => r.json())
       .then((d) => setProfiles(d.profiles ?? []));
-    fetch("/api/branding")
+    fetch("/api/auth/me")
+      .then((r) => r.json())
+      .then((d) => {
+        const user = d.user;
+        setSignedIn(Boolean(user));
+        return fetch(user ? "/api/branding" : "/api/public/branding");
+      })
       .then((r) => r.json())
       .then((d) => {
         if (d.branding?.nameEn) setInstituteName(d.branding.nameEn);
         if (d.branding?.address) setInstituteAddress(d.branding.address);
         if (d.branding?.logoData) setLogoData(d.branding.logoData);
         if (d.branding?.watermarkText) setWatermark(d.branding.watermarkText);
+      })
+      .catch(() => undefined);
+    fetch("/api/builder/quota")
+      .then((r) => r.json())
+      .then((d) => {
+        setFreeWatermark(Boolean(d.watermark));
+        if (d.paidPlan) setQuotaNote("");
+        else if (typeof d.remaining === "number") setQuotaNote(`${d.remaining} free paper${d.remaining === 1 ? "" : "s"} left today`);
       })
       .catch(() => undefined);
   }, [paperId, params]);
@@ -346,6 +364,11 @@ function BuilderInner() {
   }
 
   async function savePaper() {
+    if (!signedIn) {
+      setMessage("Sign in to save this paper.");
+      router.push("/login?next=/builder");
+      return null;
+    }
     if (!curriculumId || !subjectId || !printIds.length) {
       setMessage(selected.length ? "Select at least one question for the final paper." : "Choose curriculum, subject and at least one question.");
       return null;
@@ -399,7 +422,7 @@ function BuilderInner() {
       setMessage(selected.length ? "Select at least one question for the final paper." : "Assemble a paper before downloading a PDF.");
       return;
     }
-    const saved = savedId && !dirty ? { id: savedId, title } : null;
+    const saved = signedIn && savedId && !dirty ? { id: savedId, title } : null;
     setMessage(mode === "key" ? "Preparing answer key PDF…" : "Preparing paper PDF…");
     const omr = showOmr && previewQuestions.some((q) => q.questionType === "mcq") ? "1" : "0";
     const res = saved
@@ -470,7 +493,7 @@ function BuilderInner() {
       setMessage(selected.length ? "Select at least one question for the final paper." : "Assemble a paper before downloading Word.");
       return;
     }
-    const saved = savedId && !dirty ? { id: savedId, title } : null;
+    const saved = signedIn && savedId && !dirty ? { id: savedId, title } : null;
     setMessage(mode === "key" ? "Preparing editable answer key…" : "Preparing editable Word paper…");
     const res = saved
       ? await fetch(`/api/papers/${saved.id}/export/docx?mode=${mode}&set=${activeSet}&medium=${medium}`)
@@ -492,7 +515,7 @@ function BuilderInner() {
       setMessage(selected.length ? "Select at least one question for the final paper." : "Assemble a paper before downloading the bundle.");
       return;
     }
-    const saved = savedId && !dirty ? { id: savedId } : null;
+    const saved = signedIn && savedId && !dirty ? { id: savedId } : null;
     setMessage("Preparing Sets A–D bundle…");
     const omr = showOmr && previewQuestions.some((q) => q.questionType === "mcq") ? "1" : "0";
     const res = saved
@@ -511,6 +534,11 @@ function BuilderInner() {
   }
 
   async function publishMock() {
+    if (!signedIn) {
+      setMessage("Sign in to publish a mock.");
+      router.push("/login?next=/builder");
+      return;
+    }
     if (!printIds.length) {
       setMessage("Select at least one question for the final paper.");
       return;
@@ -546,10 +574,15 @@ function BuilderInner() {
         </div>
         <div className="flex flex-wrap gap-2">
           {dirty ? <span className="th-pop-pill px-3 py-1 text-xs">Unsaved changes</span> : null}
-          <Link href="/text-to-paper" className="btn-ghost px-4 py-2 text-sm">Text-to-Paper</Link>
-          <button type="button" onClick={() => savePaper()} disabled={noneChecked} className="btn-primary px-4 py-2 text-sm disabled:opacity-50">Save Paper</button>
+          {signedIn ? <Link href="/text-to-paper" className="btn-ghost px-4 py-2 text-sm">Text-to-Paper</Link> : null}
+          {signedIn ? (
+            <button type="button" onClick={() => savePaper()} disabled={noneChecked} className="btn-primary px-4 py-2 text-sm disabled:opacity-50">Save Paper</button>
+          ) : (
+            <Link href="/login?next=/builder" className="btn-ghost px-4 py-2 text-sm">Sign in to save</Link>
+          )}
         </div>
       </div>
+      {quotaNote ? <p className="text-sm text-[var(--th-text-2)]">{quotaNote}. Ready papers stay free without an account.</p> : null}
 
       <div className="grid gap-2 md:grid-cols-3">
         {STEPS.map(([id, label]) => (
@@ -806,7 +839,21 @@ function BuilderInner() {
             <button type="button" className={answerKeyOnly ? "btn-primary px-3 py-2 text-sm" : "btn-ghost px-3 py-2 text-sm"} onClick={() => { setAnswerKeyOnly((v) => !v); setShowAnswerKey(true); }}>
               Separate Answer Key
             </button>
-            <a href="/e-sheet" target="_blank" rel="noreferrer" className="btn-ghost px-3 py-2 text-sm">Official PTB 2027 OSM E-Sheet</a>
+            <a
+              href={buildEsheetHref({
+                mcq: printQuestions.filter((q) => q.questionType === "mcq").length,
+                short: printQuestions.filter((q) => q.questionType === "short").length,
+                long: printQuestions.filter((q) => q.questionType === "long").length,
+                subject: subject?.nameEn,
+                klass: grade?.nameEn,
+                title,
+              })}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-ghost px-3 py-2 text-sm"
+            >
+              Official PTB 2027 OSM E-Sheet
+            </a>
             <label className={`flex items-center gap-2 rounded-full border border-[var(--th-border)] px-3 py-2 text-sm text-[var(--th-text)] ${previewQuestions.some((q) => q.questionType === "mcq") ? "" : "opacity-50"}`}>
               <input
                 type="checkbox"
@@ -826,8 +873,22 @@ function BuilderInner() {
                 setMessage("Select at least one question for the final paper.");
                 return;
               }
-              const saved = savedId && !dirty ? { id: savedId } : await savePaper();
-              if (saved?.id) window.open(`/papers/${saved.id}/print`, "_blank");
+              if (signedIn) {
+                const saved = savedId && !dirty ? { id: savedId } : await savePaper();
+                if (saved?.id) window.open(`/papers/${saved.id}/print`, "_blank");
+                return;
+              }
+              const res = await fetch("/api/builder/preview?mode=paper", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(builderExportBody()),
+              });
+              const data = await res.json().catch(() => ({ error: "Print preview failed" }));
+              if (!res.ok) {
+                setMessage(data.error ?? "Print preview failed");
+                return;
+              }
+              window.open(`${data.printPath}?mode=paper&set=${activeSet}&omr=${showOmr ? "1" : "0"}`, "_blank");
             }}>Print A4</button>
             <button type="button" className="btn-emerald px-3 py-2 text-sm disabled:opacity-50" disabled={!printQuestions.length} onClick={publishMock}>Publish as Timed CBT Mock Exam</button>
           </div>
@@ -890,6 +951,7 @@ function BuilderInner() {
                 showAnswerKeySheet={showAnswerKey || answerKeyOnly}
                 answerKeyOnly={answerKeyOnly}
                 durationLabel={formatPaperDuration(durationMinutes)}
+                freeWatermark={freeWatermark}
               />
             </ScaledPreview>
           </div>

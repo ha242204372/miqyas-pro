@@ -2,6 +2,7 @@ import { loadReadyPaper } from "@/lib/ready-papers";
 import { error, readJson } from "@/lib/http";
 import { parseMedium, parseSetLabel } from "@/lib/assemble-builder-paper";
 import { paperDocxFilename, renderPaperDocx } from "@/lib/paper-docx";
+import { validateLogoDataUrl } from "@/lib/logo-data";
 import type { Medium, PaperDTO } from "@/lib/types";
 
 export const runtime = "nodejs";
@@ -16,9 +17,12 @@ async function renderReadyDocx(input: {
   setLabel: "A" | "B" | "C" | "D";
   institute: string;
   address: string;
+  logoData?: string;
 }) {
   const loaded = await loadReadyPaper(input.board, input.classSlug, input.subject, input.paperSlug, input.medium);
   if (!loaded) return error("Ready paper not found", 404);
+  const logo = validateLogoDataUrl(input.logoData);
+  if (!logo.ok) return error(logo.error);
   const paper: PaperDTO = {
     ...loaded.paper,
     medium: input.medium,
@@ -27,6 +31,7 @@ async function renderReadyDocx(input: {
       ...(loaded.paper.headerJson ?? {}),
       institute: input.institute || "Miqyas Demo Academy",
       address: input.address || "Lahore, Pakistan",
+      ...(logo.dataUrl ? { logoData: logo.dataUrl } : {}),
     },
   };
   const bytes = await renderPaperDocx({
@@ -36,6 +41,7 @@ async function renderReadyDocx(input: {
     medium: input.medium,
     instituteName: input.institute || "Miqyas Demo Academy",
     instituteAddress: input.address || "Lahore, Pakistan",
+    logoData: logo.dataUrl,
   });
   return new Response(new Uint8Array(bytes), {
     headers: {
@@ -75,5 +81,6 @@ export async function POST(request: Request) {
     setLabel: parseSetLabel(String(body.set ?? "A")),
     institute: String(body.institute ?? "Miqyas Demo Academy"),
     address: String(body.address ?? "Lahore, Pakistan"),
+    logoData: typeof body.logoData === "string" ? body.logoData : undefined,
   });
 }

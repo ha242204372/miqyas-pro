@@ -1,13 +1,14 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { questions } from "@/db/schema";
-import { error, json, readJson, withUser } from "@/lib/http";
+import { getSessionUser } from "@/lib/auth";
+import { error, json, readJson } from "@/lib/http";
 import { queryQuestions } from "@/lib/questions";
 import { questionTypeCode } from "@/lib/catalog-refs";
+import { stripQuestionAnswers } from "@/lib/strip-answers";
 
 export async function POST(request: Request) {
-  const auth = await withUser();
-  if (auth.response) return auth.response;
+  const user = await getSessionUser();
   const parsed = await readJson<{
     questionId?: string;
     selectedIds?: string[];
@@ -36,5 +37,5 @@ export async function POST(request: Request) {
   }
   const replacement = pool.find((q) => q.id !== current.id && !selected.has(q.id));
   if (!replacement) return error("No unused question left in this chapter and type", 409);
-  return json({ question: replacement });
+  return json({ question: user ? replacement : stripQuestionAnswers(replacement) });
 }

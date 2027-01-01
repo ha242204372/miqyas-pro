@@ -13,10 +13,13 @@ import {
   WidthType,
   Header,
   Footer,
+  ImageRun,
 } from "docx";
 import { chapterHeaderLabel, chaptersFromQuestions } from "@/lib/paper-chapters";
 import { formatPaperDuration, paperDurationMinutes } from "@/lib/paper-duration";
+import { validateLogoDataUrl } from "@/lib/logo-data";
 import { buildPaperSet, type PaperSetLabel } from "@/lib/paper-sets";
+import { FREE_WATERMARK_TEXT } from "@/lib/plans";
 import type { Medium, PaperDTO, QuestionDTO } from "@/lib/types";
 
 export type PaperDocxMode = "paper" | "key";
@@ -129,6 +132,8 @@ export async function renderPaperDocx(input: {
   medium?: Medium;
   instituteName?: string;
   instituteAddress?: string | null;
+  logoData?: string | null;
+  freeWatermark?: boolean;
 }) {
   const medium = input.medium ?? input.paper.medium;
   const paper = { ...input.paper, medium };
@@ -141,6 +146,22 @@ export async function renderPaperDocx(input: {
   const duration = formatPaperDuration(paperDurationMinutes(paper.studioJson));
   const rtl = secondaryLang(medium);
   const children: (Paragraph | Table)[] = [];
+  const logo = validateLogoDataUrl(input.logoData || paper.headerJson?.logoData);
+  if (logo.ok && logo.bytes && (logo.mime === "png" || logo.mime === "jpeg")) {
+    children.push(
+      new Paragraph({
+        alignment: AlignmentType.CENTER,
+        spacing: { after: 80 },
+        children: [
+          new ImageRun({
+            data: logo.bytes,
+            transformation: { width: 56, height: 56 },
+            type: logo.mime === "png" ? "png" : "jpg",
+          }),
+        ],
+      }),
+    );
+  }
 
   children.push(
     new Table({
@@ -297,6 +318,14 @@ export async function renderPaperDocx(input: {
                   new TextRun({ children: [PageNumber.CURRENT], size: 16, font: "Times New Roman", color: "000000" }),
                 ],
               }),
+              ...(input.freeWatermark
+                ? [
+                    new Paragraph({
+                      alignment: AlignmentType.CENTER,
+                      children: [new TextRun({ text: FREE_WATERMARK_TEXT, size: 16, font: "Times New Roman", color: "B0B4BA" })],
+                    }),
+                  ]
+                : []),
             ],
           }),
         },

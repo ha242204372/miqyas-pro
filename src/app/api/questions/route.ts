@@ -5,10 +5,11 @@ import { error, json, readJson, withUser } from "@/lib/http";
 import { countQuestions, queryQuestions } from "@/lib/questions";
 import { upsertQuestionAnswer } from "@/lib/question-answers";
 import { questionTypeId } from "@/lib/catalog-refs";
+import { getSessionUser } from "@/lib/auth";
+import { stripQuestionAnswers } from "@/lib/strip-answers";
 
 export async function GET(request: Request) {
-  const auth = await withUser();
-  if (auth.response) return auth.response;
+  const user = await getSessionUser();
   const url = new URL(request.url);
   const chapterIds = url.searchParams.get("chapterIds")?.split(",").filter(Boolean);
   const filters = {
@@ -29,7 +30,7 @@ export async function GET(request: Request) {
     countQuestions(filters),
   ]);
   return json({
-    questions: items,
+    questions: user ? items : items.map((question) => stripQuestionAnswers(question)),
     total: counts.total,
     limit,
     offset,

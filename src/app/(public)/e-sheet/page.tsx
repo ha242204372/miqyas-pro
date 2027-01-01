@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Bubble, DigitBoxes, OmGrid, OsmPage } from "@/components/OsmPage";
 import { ScaledPreview } from "@/components/ScaledPreview";
+import { parseEsheetQuery } from "@/lib/esheet-query";
 
 type Branding = {
   nameEn: string;
@@ -24,19 +26,21 @@ type PageKind =
   | { kind: "short"; label: string }
   | { kind: "long"; q: number; page: number; pages: number };
 
-export default function ESheetPage() {
-  const [klass, setKlass] = useState("9th");
-  const [subject, setSubject] = useState("Physics");
-  const [examTitle, setExamTitle] = useState("Send-up Examination 2027");
+function ESheetInner() {
+  const search = useSearchParams();
+  const prefill = parseEsheetQuery(search);
+  const [klass, setKlass] = useState(prefill.klass && CLASS_SUB[prefill.klass] ? prefill.klass : "9th");
+  const [subject, setSubject] = useState(prefill.subject || "Physics");
+  const [examTitle, setExamTitle] = useState(prefill.title || "Send-up Examination 2027");
   const [school, setSchool] = useState("Miqyas Demo Academy");
   const [logo, setLogo] = useState<string | null>(null);
   const [shift, setShift] = useState<"Morning" | "Evening">("Morning");
-  const [mcqCount, setMcqCount] = useState(12);
+  const [mcqCount, setMcqCount] = useState(prefill.mcqCount ?? 12);
   const [optionMode, setOptionMode] = useState<"A-D" | "A-E">("A-D");
-  const [q2Parts, setQ2Parts] = useState(6);
-  const [q3Parts, setQ3Parts] = useState(6);
-  const [q4Parts, setQ4Parts] = useState(3);
-  const [longCount, setLongCount] = useState(3);
+  const [q2Parts, setQ2Parts] = useState(prefill.q2Parts ?? 6);
+  const [q3Parts, setQ3Parts] = useState(prefill.q3Parts ?? 6);
+  const [q4Parts, setQ4Parts] = useState(prefill.q4Parts ?? 3);
+  const [longCount, setLongCount] = useState(prefill.longCount ?? 3);
   const [longPages, setLongPages] = useState(3);
   const [duplex, setDuplex] = useState(true);
   const [active, setActive] = useState(0);
@@ -386,5 +390,13 @@ function LongPage({ q, page, pages }: { q: number; page: number; pages: number }
         ))}
       </div>
     </div>
+  );
+}
+
+export default function ESheetPage() {
+  return (
+    <Suspense fallback={<p>Loading e-sheet…</p>}>
+      <ESheetInner />
+    </Suspense>
   );
 }

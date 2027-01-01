@@ -73,6 +73,7 @@ export default function PreviewPrintPage() {
         showAnswerKeySheet={!paperOnly}
         answerKeyOnly={keyOnly}
         durationLabel={formatPaperDuration(paperDurationMinutes(paper.studioJson))}
+        freeWatermark={paper.headerJson?.freeWatermark === "1"}
       />
     </div>
   );

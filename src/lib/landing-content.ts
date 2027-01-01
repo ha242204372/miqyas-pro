@@ -198,7 +198,7 @@ export const LANDING_PRICING = [
     name: "School Network",
     audience: "A school group running papers across more teacher seats",
     pkr: ["PKR 25,000/year (30 teachers)"],
-    gcc: ["SAR 1,800/year (school seats)", "AED 3,500/year (25 seats)"],
+    gcc: ["SAR 3,500/year (school seats)", "AED 3,500/year (25 seats)"],
     features: ["Academy Pro for the listed seats", "White-label institute console", "Academic suite planners"],
   },
 ] as const;
