@@ -75,7 +75,7 @@ export async function loadDashboardData(user: SessionUser) {
         .from(importBatches)
         .where(user.role === "teacher" ? eq(importBatches.createdBy, user.id) : sql`true`)
         .orderBy(desc(importBatches.createdAt))
-        .limit(8);
+        .limit(40);
 
   const split = { pdf: 0, office: 0, scan: 0 };
   for (const batch of batches) split[sourceOf(batch.fileName)] += 1;
@@ -125,7 +125,19 @@ export async function loadDashboardData(user: SessionUser) {
       )[0]?.value ?? 0;
 
   const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
-  const importsThisWeek = batches.filter((batch) => batch.createdAt >= weekAgo && !batch.removedAt).length;
+  const weekBatches = student
+    ? []
+    : await db
+        .select({ id: importBatches.id })
+        .from(importBatches)
+        .where(
+          and(
+            user.role === "teacher" ? eq(importBatches.createdBy, user.id) : sql`true`,
+            gte(importBatches.createdAt, weekAgo),
+            isNull(importBatches.removedAt),
+          ),
+        );
+  const importsThisWeek = weekBatches.length;
 
   const expires = new Date(user.subscriptionExpiresAt);
   const daysRemaining = Math.max(0, Math.ceil((expires.getTime() - Date.now()) / (1000 * 60 * 60 * 24)));

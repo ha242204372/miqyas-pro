@@ -20,24 +20,7 @@ function useReducedMotion() {
 }
 
 function CountUp({ value }: { value: number }) {
-  const reduced = useReducedMotion();
-  const [n, setN] = useState(reduced ? value : 0);
-  useEffect(() => {
-    if (reduced) {
-      setN(value);
-      return;
-    }
-    let raf = 0;
-    const start = performance.now();
-    const tick = (time: number) => {
-      const p = Math.min(1, (time - start) / 900);
-      setN(Math.round(value * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [value, reduced]);
-  return <span>{n.toLocaleString("en-US")}</span>;
+  return <span>{value.toLocaleString("en-US")}</span>;
 }
 
 function Tilt({ children, className }: { children: ReactNode; className?: string }) {
@@ -64,7 +47,24 @@ function Tilt({ children, className }: { children: ReactNode; className?: string
   );
 }
 
-function AreaChart({ data, rtl }: { data: number[]; rtl: boolean }) {
+function questionWord(count: number) {
+  return count === 1 ? "1 question" : `${count} questions`;
+}
+
+function collapseImports(rows: DashboardData["recentImports"]) {
+  const grouped = new Map<string, DashboardData["recentImports"][number] & { copies: number }>();
+  for (const row of rows) {
+    const current = grouped.get(row.fileName);
+    if (!current) grouped.set(row.fileName, { ...row, copies: 1 });
+    else {
+      current.copies += 1;
+      current.rowCount += row.rowCount;
+    }
+  }
+  return [...grouped.values()].slice(0, 5);
+}
+
+function AreaChart({ data, rtl, label }: { data: number[]; rtl: boolean; label: string }) {
   const W = 640, H = 200, P = 12;
   const max = Math.max(...data, 1) * 1.15;
   const pts = data.map((value, index) => {
@@ -76,13 +76,15 @@ function AreaChart({ data, rtl }: { data: number[]; rtl: boolean }) {
   const line = pts.map((point, index) => (index ? "L" : "M") + point[0].toFixed(1) + " " + point[1].toFixed(1)).join(" ");
   const area = line + " L" + pts[pts.length - 1][0].toFixed(1) + " " + (H - P) + " L" + pts[0][0].toFixed(1) + " " + (H - P) + " Z";
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label="Questions added to the bank by month">
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={label}>
       <defs>
         <linearGradient id="mqarea" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#00c2a8" stopOpacity="0.35" />
           <stop offset="1" stopColor="#00c2a8" stopOpacity="0" />
         </linearGradient>
       </defs>
+      <line x1={P} x2={P} y1={P} y2={H - P} stroke="#233d78" strokeWidth="1.5" />
+      <line x1={P} x2={W - P} y1={H - P} y2={H - P} stroke="#233d78" strokeWidth="1.5" />
       {[0.25, 0.5, 0.75].map((g) => (
         <line key={g} x1={P} x2={W - P} y1={P + g * (H - 2 * P)} y2={P + g * (H - 2 * P)} stroke="#d6dfec" strokeDasharray="4 6" />
       ))}
@@ -125,6 +127,9 @@ export default function DashboardPage() {
   const [filter, setFilter] = useState("Class 9");
   const [rtl, setRtl] = useState(false);
   const [lang, setLang] = useState<"en" | "ar" | "ur">("en");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const stored = window.localStorage.getItem("miqyas-lang");
@@ -132,7 +137,7 @@ export default function DashboardPage() {
       setLang(stored);
       setRtl(stored !== "en");
     }
-    fetch("/api/dashboard")
+    fetch("/api/dashboard", { cache: "no-store" })
       .then(async (res) => {
         const json = await res.json();
         if (!res.ok) throw new Error(json.error ?? "Failed to load dashboard");
@@ -164,6 +169,35 @@ export default function DashboardPage() {
     });
   }, [data, filter, months]);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const panel = menuRef.current;
+    const button = menuButtonRef.current;
+    const items = () => [...(panel?.querySelectorAll<HTMLElement>("a, button") ?? [])];
+    items()[0]?.focus();
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        button?.focus();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const focusable = items();
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
   async function logout() {
     await fetch("/api/auth/logout", { method: "POST" });
     router.push("/login");
@@ -186,23 +220,36 @@ export default function DashboardPage() {
     ? [["Dashboard", "/dashboard"], ["Mock Exams", "/mock"], ["Free Practice", "/practice"], ["Results", "/mock"]]
     : [["Dashboard", "/dashboard"], ["Paper Builder", "/builder"], ["Question Bank", "/bank"], ["Mock Exams", "/mock"], ["Import", "/import"]];
   const greet = `Good morning, ${data.name.split(" ")[0]}`;
+  const imports = collapseImports(data.recentImports);
+  const trend = data.studentResults.map((row) => row.score);
 
   return (
     <div className="mq world db" dir={rtl ? "rtl" : "ltr"} lang={lang}>
       <WorldBackdrop />
       <header className="top">
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <Link className="brand" href="/" style={{ fontSize: 18 }}>
+          <Link className="brand latin" href="/" dir="ltr" style={{ fontSize: 18 }}>
             <span className="brandmark" style={{ width: 32, height: 32 }}>م</span>
             <span>Miqyas <span style={{ color: "#7fe6d6" }}>Pro</span></span>
           </Link>
-          <nav className="nav" aria-label="Main">
+          <nav className="nav latin" dir="ltr" aria-label="Main">
             {nav.map(([label, href]) => (
               <Link key={label} href={href} aria-current={href === "/dashboard" && label === "Dashboard" ? "page" : undefined}>
                 {label}
               </Link>
             ))}
           </nav>
+          <button
+            ref={menuButtonRef}
+            type="button"
+            className="menubtn"
+            aria-expanded={menuOpen}
+            aria-controls="dashboard-menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span aria-hidden="true">{menuOpen ? "✕" : "☰"}</span>
+          </button>
         </div>
         <div className="topr">
           <div className="langpill" role="group" aria-label="Language">
@@ -212,10 +259,20 @@ export default function DashboardPage() {
               </button>
             ))}
           </div>
-          <button type="button" className="ghost" onClick={logout}>Sign out</button>
+          <button type="button" className="ghost latin" dir="ltr" onClick={logout}>Sign out</button>
           <span className="avatar" aria-hidden="true">{data.name.slice(0, 1).toUpperCase()}</span>
         </div>
       </header>
+      {menuOpen ? (
+        <nav ref={menuRef} id="dashboard-menu" className="menupanel latin" dir="ltr" aria-label="Main">
+          {nav.map(([label, href]) => (
+            <Link key={label} href={href} aria-current={href === "/dashboard" && label === "Dashboard" ? "page" : undefined} onClick={() => setMenuOpen(false)}>
+              {label}
+            </Link>
+          ))}
+          <button type="button" className="ghost" onClick={logout}>Sign out</button>
+        </nav>
+      ) : null}
       <main className="main">
         <section className="cmd enter">
           <div>
@@ -223,8 +280,8 @@ export default function DashboardPage() {
             <h1>{greet}</h1>
             <p className="ac">{data.institute.name} · {data.institute.city}, {data.institute.country}</p>
             <div className="herometa">
-              <span className="pill"><span className="dot" />{data.institute.plan.toUpperCase()} plan</span>
-              <span className="pill">{data.metrics.daysRemaining} days remaining</span>
+              <span className="pill statuschip"><span className="dot" />{data.institute.plan.toUpperCase()} plan</span>
+              <span className="pill statuschip">{data.metrics.daysRemaining} days left</span>
               {!student ? <span className="pill">Paper quota {data.metrics.quotaUsed} / {data.metrics.quotaMax}</span> : null}
             </div>
             <div className="hcta">
@@ -299,12 +356,17 @@ export default function DashboardPage() {
               ) : null}
             </div>
             {student ? (
-              data.empty.studentResults ? <p className="empty">No scored mocks yet.</p> : <div className="chart"><AreaChart data={data.studentResults.map((row) => row.score)} rtl={rtl} /></div>
+              trend.length < 2 ? <p className="empty">Take 2 mocks to see your trend</p> : (
+                <>
+                  <div className="chart"><AreaChart data={trend} rtl={rtl} label="Your score trend across submitted mocks" /></div>
+                  <div className="xl">{trend.map((_, index) => <span key={index}>{index + 1}</span>)}</div>
+                </>
+              )
             ) : data.empty.chart ? (
               <p className="empty">No questions were added in the last seven months.</p>
             ) : (
               <>
-                <div className="chart" key={filter}><AreaChart data={series} rtl={rtl} /></div>
+                <div className="chart" key={filter}><AreaChart data={series} rtl={rtl} label="Questions added to the bank by month" /></div>
                 <div className="xl">{(rtl ? [...months].reverse() : months).map((month) => <span key={month}>{month}</span>)}</div>
               </>
             )}
@@ -337,8 +399,8 @@ export default function DashboardPage() {
                   <div className="li" key={mock.id}><span className="fic">M</span><div className="t"><b>{mock.title}</b><span>{mock.durationMinutes} min</span></div><span className="tag run">Open</span></div>
                 )) : <p className="empty">No open mocks.</p>
               ) : (
-                data.recentImports.map((batch) => (
-                  <div className="li" key={batch.id}><span className="fic">{batch.source === "pdf" ? "PDF" : batch.source === "office" ? "DOC" : "SCN"}</span><div className="t"><b>{batch.fileName}</b><span>{batch.rowCount} questions</span></div><span className="tag ok">{batch.status}</span></div>
+                imports.map((batch) => (
+                  <div className="li" key={batch.fileName}><span className="fic">{batch.source === "pdf" ? "PDF" : batch.source === "office" ? "DOC" : "SCN"}</span><div className="t"><b>{batch.fileName}{batch.copies > 1 ? ` ×${batch.copies}` : ""}</b><span>{questionWord(batch.rowCount)}</span></div><span className="tag ok">{batch.status}</span></div>
                 ))
               )}
             </div>
@@ -356,8 +418,8 @@ export default function DashboardPage() {
                   {data.recentPapers.slice(0, 2).map((paper) => (
                     <div className="li" key={paper.id}><span className="fic">P</span><div className="t"><b>{paper.mine ? "You saved" : "Saved"} “{paper.title}”</b><span>{new Date(paper.createdAt).toLocaleString()}</span></div></div>
                   ))}
-                  {data.recentImports.slice(0, 2).map((batch) => (
-                    <div className="li" key={batch.id}><span className="fic">I</span><div className="t"><b>{batch.rowCount} questions from {batch.fileName}</b><span>{new Date(batch.createdAt).toLocaleString()}</span></div></div>
+                  {imports.slice(0, 2).map((batch) => (
+                    <div className="li" key={batch.fileName}><span className="fic">I</span><div className="t"><b>{questionWord(batch.rowCount)} from {batch.fileName}{batch.copies > 1 ? ` ×${batch.copies}` : ""}</b><span>{new Date(batch.createdAt).toLocaleString()}</span></div></div>
                   ))}
                 </>
               ) : <p className="empty">No recent activity.</p>}
