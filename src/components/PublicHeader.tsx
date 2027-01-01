@@ -12,7 +12,7 @@ const LINKS = [
   { href: "/e-sheet", label: "E-Sheet 2027" },
   { href: "/practice", label: "Take Mock" },
   { href: "/resources", label: "Resources" },
-  { href: "/#pricing", label: "Pricing" },
+  { href: "/pricing", label: "Pricing" },
 ];
 
 export function PublicHeader() {

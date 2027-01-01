@@ -7,6 +7,7 @@ import {
   Readex_Pro,
 } from "next/font/google";
 import "./globals.css";
+import "./gap-screens.css";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],

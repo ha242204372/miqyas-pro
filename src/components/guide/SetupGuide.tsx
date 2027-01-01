@@ -1,0 +1,107 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+
+type Step = { id: number; title: string; body: string; href: string; cta: string };
+type GuideState = {
+  progress: { currentStep: number; completedSteps: number[]; hidden: boolean };
+  steps: Step[];
+  total: number;
+};
+
+export function GuideResumeChip() {
+  const [data, setData] = useState<GuideState | null>(null);
+  useEffect(() => {
+    fetch("/api/guide", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then(setData)
+      .catch(() => setData(null));
+  }, []);
+  if (!data) return null;
+  const done = data.progress.completedSteps.length >= data.total;
+  if (done) return null;
+  if (!data.progress.hidden && data.progress.completedSteps.length === 0 && data.progress.currentStep === 1) return null;
+  return (
+    <Link className="resumechip" href="/dashboard#setup-guide">
+      Continue setup {Math.min(data.progress.currentStep, data.total)}/{data.total}
+    </Link>
+  );
+}
+
+export function SetupGuide() {
+  const [data, setData] = useState<GuideState | null>(null);
+
+  async function load() {
+    const res = await fetch("/api/guide", { cache: "no-store" });
+    if (res.ok) setData(await res.json());
+  }
+
+  useEffect(() => {
+    load();
+  }, []);
+
+  async function act(action: string, step?: number) {
+    const res = await fetch("/api/guide", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ action, step }),
+    });
+    if (res.ok) setData(await res.json());
+  }
+
+  if (!data) return null;
+  const doneCount = data.progress.completedSteps.length;
+  if (doneCount >= data.total) return null;
+  const step = data.steps.find((item) => item.id === data.progress.currentStep) ?? data.steps[0];
+
+  if (data.progress.hidden) {
+    return (
+      <div className="notice info" id="setup-guide" style={{ justifyContent: "space-between", alignItems: "center", flexWrap: "wrap" }}>
+        <div>
+          <b>Setup guide hidden · {doneCount} of {data.total} steps done</b>
+          <p>Pick up where you left off. Hiding the guide keeps your progress.</p>
+        </div>
+        <button type="button" className="btn small primary" onClick={() => act("resume")}>
+          Continue setup {Math.min(data.progress.currentStep, data.total)}/{data.total}
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="guide" id="setup-guide">
+      <div className="gsteps">
+        <b>Getting started</b>
+        {data.steps.map((item) => {
+          const done = data.progress.completedSteps.includes(item.id);
+          const now = item.id === data.progress.currentStep;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              className={"gstep" + (now ? " now" : "") + (done ? " done" : "")}
+              onClick={() => act("goto", item.id)}
+              style={{ background: "transparent", border: 0, textAlign: "start" }}
+            >
+              <i>{done ? "✓" : item.id}</i>
+              <span>{item.title}</span>
+            </button>
+          );
+        })}
+      </div>
+      <div className="gbody">
+        <span className="kicker">Step {step.id} of {data.total}</span>
+        <h2 className="h1" style={{ fontSize: 24 }}>{step.title}</h2>
+        <p className="sub">{step.body}</p>
+        <div className="racts">
+          <Link className="btn primary" href={step.href}>{step.cta}</Link>
+          <button type="button" className="btn" onClick={() => act("complete", step.id)}>Next step</button>
+          <span style={{ flex: 1 }} />
+          <button type="button" className="btn ghost" onClick={() => act("hide")}>Hide guide</button>
+        </div>
+        <p className="sub" style={{ fontSize: 12 }}>Hiding the guide keeps your progress. “Continue setup” stays in the top bar until every step is done.</p>
+      </div>
+    </div>
+  );
+}

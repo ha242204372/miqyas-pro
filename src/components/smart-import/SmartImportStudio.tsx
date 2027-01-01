@@ -519,7 +519,7 @@ function StudioInner({ instituteName, userName, role }: { instituteName: string;
                         <div className="dropicon" aria-hidden="true">↑</div>
                         <h3>Drop files here or browse</h3>
                         <p>Digital PDF, Word, Excel/CSV · English MCQs · up to 20 MB each (Excel/CSV 10 MB) · up to 10 files at once</p>
-                        <p className="expnote">Scanned PDF and photos: Experimental. OCR is not wired yet, so those files stay unread until you add the questions by hand.</p>
+                        <p className="expnote"><span className="fchip f-exp">Experimental</span> Most text may need fixing. Check every question and option against the original.</p>
                         <div className="fmts">{(["pdf", "scan", "docx", "xlsx", "csv", "photo"] as Fmt[]).map((fmt) => <span key={fmt} className={`fchip f-${fmt}`}>{FMT_LABEL[fmt]}{(fmt === "scan" || fmt === "photo") ? " · Experimental" : ""}</span>)}</div>
                         <div className="dropacts">
                           <button className="btn primary" type="button" onClick={() => fileRef.current?.click()}>Browse files</button>
@@ -531,7 +531,7 @@ function StudioInner({ instituteName, userName, role }: { instituteName: string;
                       <div className="stack" aria-hidden="true">
                         <div className="fmtcard"><span className="fchip">PDF</span><div><b>Digital PDF</b><small>Text is read directly · crop of each question</small></div></div>
                         <div className="fmtcard"><span className="fchip f-docx">Word</span><div><b>Word document</b><small>Source snippet of each question</small></div></div>
-                        <div className="fmtcard"><span className="fchip f-scan">Scanned PDF</span><div><b>Scanned PDF or photo</b><small>Experimental · OCR is not wired yet</small></div></div>
+                        <div className="fmtcard"><span className="fchip f-scan">Scanned PDF</span><div><b>Scanned PDF or photo</b><small>Experimental · Most text may need fixing. Check every question and option against the original.</small></div></div>
                         <div className="fmtcard"><span className="fchip f-xlsx">Excel</span><div><b>Excel or CSV</b><small>Source row with mapped columns</small></div></div>
                       </div>
                     </div>

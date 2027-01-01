@@ -34,9 +34,11 @@ export async function PUT(request: Request, ctx: Ctx) {
   const qRows = questionIds.length
     ? await db.select().from(questions).where(inArray(questions.id, questionIds))
     : [];
+  const marksById = (body.marksById ?? {}) as Record<string, number>;
   const totalMarks = questionIds.reduce((sum, qid) => {
     const q = qRows.find((row) => row.id === qid);
-    return sum + (q?.marks ?? 0);
+    const override = Number(marksById[qid]);
+    return sum + (Number.isFinite(override) ? override : (q?.marks ?? 0));
   }, 0);
 
   let nextTitle = body.title ?? existing.title;
@@ -82,7 +84,9 @@ export async function PUT(request: Request, ctx: Ctx) {
           paperId: id,
           questionId,
           sortOrder: index,
-          marksOverride: qRows.find((q) => q.id === questionId)?.marks ?? 1,
+          marksOverride: Number.isFinite(Number(marksById[questionId]))
+            ? Number(marksById[questionId])
+            : (qRows.find((q) => q.id === questionId)?.marks ?? 1),
         })),
       );
     }

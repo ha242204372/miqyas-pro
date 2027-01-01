@@ -252,8 +252,9 @@
   .lgp{width:100%;padding:24px 18px 22px;border-radius:26px}
   .lgp h1{font-size:28px}
   .db{--dash-header:72px}
-  .top{margin:12px 12px 0;padding:8px 16px;gap:8px}
+  .top{margin:12px 12px 0;padding:8px 16px;gap:8px;flex-wrap:wrap}
   .top > div:first-child{gap:8px !important;min-width:0}
+  .db .brand span:last-child{display:none}
   .nav{display:none}
   .menubtn{display:grid}
   .menupanel{display:flex;flex-direction:column;gap:4px;position:relative;z-index:9;margin:8px 12px 0;padding:8px;border-radius:16px;background:#1d3468;border:1px solid rgba(255,255,255,.2);animation:menuin .2s ease both}

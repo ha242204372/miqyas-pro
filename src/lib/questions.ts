@@ -6,6 +6,7 @@ import { resolveAnswer } from "./question-answers";
 import type { QuestionDTO, QuestionType } from "./types";
 import { mediumNeedsArabicText, mediumNeedsUrduText, type TypeCounts } from "./builder-availability";
 import { visibleQuestionsFilter, type QuestionViewer } from "./question-visibility";
+import { questionSourceLabel } from "./question-source";
 
 export function mapQuestion(row: {
   question: typeof questions.$inferSelect;
@@ -42,6 +43,8 @@ export function mapQuestion(row: {
     explanationAr: answer.explanationAr,
     boardTag: q.boardTag,
     isCustom: q.isCustom,
+    ownerScope: q.ownerScope,
+    sourceLabel: questionSourceLabel(q),
     sloId: q.sloId,
     syllabusTags: q.syllabusTags ?? [],
     chapterName: row.chapterName ?? undefined,

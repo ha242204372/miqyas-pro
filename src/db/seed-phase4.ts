@@ -20,7 +20,7 @@ async function upsertUser(
   instituteId: string,
   email: string,
   fullName: string,
-  role: "teacher" | "student",
+  role: "teacher" | "student" | "platform",
   password: string,
 ) {
   const passwordHash = await bcrypt.hash(password, 12);
@@ -93,6 +93,14 @@ export async function seedPhase4(db: Db, instituteId: string, adminId: string) {
     "Fatima Student",
     "student",
     process.env.DEMO_STUDENT_PASSWORD ?? "MiqyasPro-Student-2026",
+  );
+  await upsertUser(
+    db,
+    instituteId,
+    process.env.DEMO_PLATFORM_EMAIL ?? "platform@miqyas.local",
+    "Miqyas Platform",
+    "platform",
+    process.env.DEMO_PLATFORM_PASSWORD ?? "MiqyasPro-Platform-2026",
   );
 
   let section = (

@@ -20,6 +20,7 @@ export const userRoleEnum = pgEnum("user_role", [
   "sub_admin",
   "teacher",
   "student",
+  "platform",
 ]);
 export const difficultyEnum = pgEnum("difficulty", ["easy", "medium", "hard"]);
 export const paperMediumEnum = pgEnum("paper_medium", [
@@ -77,6 +78,14 @@ export const institutes = pgTable("institutes", {
     withTimezone: true,
   }).notNull(),
   maxPapersQuota: integer("max_papers_quota").notNull().default(50),
+  plan: text("plan"),
+  accountStatus: text("account_status").notNull().default("trial"),
+  trialEndsAt: timestamp("trial_ends_at", { withTimezone: true }),
+  paymentSubmittedAt: timestamp("payment_submitted_at", { withTimezone: true }),
+  paymentReference: text("payment_reference"),
+  paymentAmount: numeric("payment_amount", { precision: 12, scale: 2 }),
+  activatedAt: timestamp("activated_at", { withTimezone: true }),
+  renewsAt: timestamp("renews_at", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
 
@@ -171,10 +180,14 @@ export const grades = pgTable(
     nameAr: text("name_ar").notNull(),
     nameUr: text("name_ur").notNull(),
     sortOrder: integer("sort_order").notNull().default(0),
+    ownerInstituteId: uuid("owner_institute_id").references(() => institutes.id, {
+      onDelete: "set null",
+    }),
   },
   (t) => [
     uniqueIndex("grades_curriculum_slug_uidx").on(t.curriculumId, t.slug),
     index("grades_curriculum_idx").on(t.curriculumId),
+    index("grades_owner_institute_idx").on(t.ownerInstituteId),
   ],
 );
 
@@ -913,3 +926,43 @@ export const importDrafts = pgTable(
     uniqueIndex("import_drafts_job_local_uidx").on(t.jobId, t.localId),
   ],
 );
+
+export const questionReports = pgTable(
+  "question_reports",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    questionId: uuid("question_id")
+      .notNull()
+      .references(() => questions.id, { onDelete: "cascade" }),
+    reporterId: uuid("reporter_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    role: text("role").notNull(),
+    instituteId: uuid("institute_id")
+      .notNull()
+      .references(() => institutes.id, { onDelete: "cascade" }),
+    sourceScreen: text("source_screen").notNull(),
+    reason: text("reason").notNull(),
+    details: text("details"),
+    status: text("status").notNull().default("open"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+    resolvedAt: timestamp("resolved_at", { withTimezone: true }),
+    resolvedBy: uuid("resolved_by").references(() => users.id, { onDelete: "set null" }),
+  },
+  (t) => [
+    index("question_reports_institute_idx").on(t.instituteId),
+    index("question_reports_question_idx").on(t.questionId),
+    index("question_reports_status_idx").on(t.status),
+  ],
+);
+
+export const userGuideProgress = pgTable("user_guide_progress", {
+  userId: uuid("user_id")
+    .primaryKey()
+    .references(() => users.id, { onDelete: "cascade" }),
+  currentStep: integer("current_step").notNull().default(1),
+  completedSteps: integer("completed_steps").array().notNull().default([]),
+  hidden: boolean("hidden").notNull().default(false),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+});

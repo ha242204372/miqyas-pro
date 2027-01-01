@@ -14,10 +14,14 @@ const PROTECTED_PAGES = [
   "/settings",
   "/mock",
   "/dashboard",
+  "/upgrade",
+  "/reports",
+  "/platform",
 ];
 
 const PUBLIC_PREFIXES = [
   "/login",
+  "/pricing",
   "/pakistan",
   "/gcc",
   "/demo",
@@ -37,6 +41,8 @@ const PUBLIC_PREFIXES = [
   "/api/academic",
   "/api/catalog",
   "/api/auth",
+  "/api/pricing",
+  "/api/coverage",
   "/api/mock",
   "/api/public",
   "/api/builder",

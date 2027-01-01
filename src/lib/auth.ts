@@ -13,13 +13,21 @@ export type SessionUser = {
   instituteId: string;
   fullName: string;
   email: string;
-  role: "admin" | "sub_admin" | "teacher" | "student";
+  role: "admin" | "sub_admin" | "teacher" | "student" | "platform";
   instituteName: string;
   instituteCity: string;
   instituteCountry: string;
   subscriptionPlan: string;
   subscriptionExpiresAt: Date;
   maxPapersQuota: number;
+  plan?: string | null;
+  accountStatus?: string;
+  trialEndsAt?: Date | null;
+  paymentSubmittedAt?: Date | null;
+  paymentReference?: string | null;
+  paymentAmount?: string | null;
+  activatedAt?: Date | null;
+  renewsAt?: Date | null;
 };
 
 export function hashToken(token: string) {
@@ -84,6 +92,14 @@ export async function getSessionUser(): Promise<SessionUser | null> {
         subscriptionPlan: institutes.subscriptionPlan,
         subscriptionExpiresAt: institutes.subscriptionExpiresAt,
         maxPapersQuota: institutes.maxPapersQuota,
+        plan: institutes.plan,
+        accountStatus: institutes.accountStatus,
+        trialEndsAt: institutes.trialEndsAt,
+        paymentSubmittedAt: institutes.paymentSubmittedAt,
+        paymentReference: institutes.paymentReference,
+        paymentAmount: institutes.paymentAmount,
+        activatedAt: institutes.activatedAt,
+        renewsAt: institutes.renewsAt,
       })
       .from(sessions)
       .innerJoin(users, eq(sessions.userId, users.id))

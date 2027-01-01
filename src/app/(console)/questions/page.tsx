@@ -3,6 +3,8 @@
 import { FormEvent, useEffect, useState } from "react";
 import { BidiMath } from "@/components/BidiMath";
 import { GlassCard3D } from "@/components/GlassCard3D";
+import { ClassShelf } from "@/components/coverage/ClassShelf";
+import { ReportQuestionButton } from "@/components/reports/ReportQuestion";
 import { englishCopy } from "@/lib/english-copy";
 import { isolateMathForRtl, stripBidiMarks } from "@/lib/rtl-text";
 import type { CatalogCurriculum, QuestionDTO } from "@/lib/types";
@@ -24,6 +26,7 @@ export default function QuestionsPage() {
   const [message, setMessage] = useState("");
   const [loaded, setLoaded] = useState(false);
   const [total, setTotal] = useState(0);
+  const [role, setRole] = useState<string | null>(null);
   const [loadingMore, setLoadingMore] = useState(false);
   const pageSize = 200;
 
@@ -31,6 +34,9 @@ export default function QuestionsPage() {
     fetch("/api/catalog")
       .then((r) => r.json())
       .then((d) => setCatalog(d.catalog ?? []));
+    fetch("/api/auth/me")
+      .then((r) => r.json())
+      .then((d) => setRole(d.user?.role ?? null));
   }, []);
 
   function questionParams(offset: number) {
@@ -116,6 +122,16 @@ export default function QuestionsPage() {
         </div>
         <h1 className="text-2xl font-bold text-[var(--th-text)]">Search, filter, and add items</h1>
       </div>
+      <ClassShelf
+        role={role}
+        selectedId={gradeId}
+        onSelect={(item) => {
+          setCurriculumId(item.curriculumId);
+          setGradeId(item.id);
+          setSubjectId("");
+          setChapterId("");
+        }}
+      />
       <div className="glass-panel grid gap-3 p-3 md:grid-cols-3 xl:grid-cols-6">
         <select className="rounded-xl px-3 py-2" value={region} onChange={(e) => setRegion(e.target.value)}>
           <option value="">All regions</option>
@@ -253,6 +269,14 @@ export default function QuestionsPage() {
                 <BidiMath text={q.stemAr} dir="rtl" />
               </p>
             ) : null}
+            <div className="mt-3">
+              <ReportQuestionButton
+                questionId={q.id}
+                stem={q.stemEn}
+                meta={[q.subjectName, q.chapterName].filter(Boolean).join(" · ")}
+                sourceScreen="bank"
+              />
+            </div>
           </GlassCard3D>
         ))}
         {loaded && questions.length === 0 ? (

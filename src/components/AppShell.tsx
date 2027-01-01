@@ -21,7 +21,10 @@ import {
 import { useEffect, useState } from "react";
 import { BrandMark } from "@/components/BrandMark";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
+import { AccountStatusPill } from "@/components/account/AccountStatusPill";
+import { GuideResumeChip } from "@/components/guide/SetupGuide";
 import { canImportQuestions } from "@/lib/import-roles";
+import { canReviewReports } from "@/lib/roles";
 
 const NAV = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -31,6 +34,8 @@ const NAV = [
   { href: "/mock", label: "Mock Exams", icon: Timer },
   { href: "/bank", label: "Question Bank", icon: BookOpen },
   { href: "/import", label: "Import questions", icon: ScanText },
+  { href: "/reports", label: "Question reports", icon: ClipboardList },
+  { href: "/upgrade", label: "Upgrade", icon: Award },
   { href: "/syllabi", label: "ALP & Blueprints", icon: Library },
   { href: "/resources", label: "Resources Hub", icon: FolderOpen },
   { href: "/syllabus-planner", label: "Syllabus Planner", icon: BookMarked },
@@ -64,7 +69,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   if (pathname === "/dashboard" || pathname === "/import") return <>{children}</>;
 
-  const items = NAV.filter((item) => item.href !== "/import" || (role !== null && canImportQuestions(role)));
+  const items = NAV.filter((item) => {
+    if (item.href === "/import") return role !== null && canImportQuestions(role);
+    if (item.href === "/reports") return role !== null && canReviewReports(role);
+    if (item.href === "/upgrade") return role === "admin" || role === "sub_admin";
+    return true;
+  });
 
   async function logout() {
     await fetch("/api/auth/logout", { method: "POST" });
@@ -96,7 +106,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="app-canvas">
       <header className="app-header app-shell-chrome no-print sticky top-0 z-30">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
@@ -123,6 +133,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             })}
           </nav>
           <div className="flex items-center gap-2">
+            <GuideResumeChip />
+            <AccountStatusPill />
             <LanguageSwitch compact />
             <button type="button" onClick={logout} className="btn-ghost hidden whitespace-nowrap px-3 py-1.5 text-sm md:inline-flex">
               Sign out

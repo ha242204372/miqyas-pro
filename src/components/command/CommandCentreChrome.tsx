@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { WorldBackdrop } from "@/components/command/World";
+import { AccountStatusPill } from "@/components/account/AccountStatusPill";
+import { GuideResumeChip } from "@/components/guide/SetupGuide";
 import { canImportQuestions } from "@/lib/import-roles";
 
 export function CommandCentreChrome({
@@ -120,6 +122,8 @@ export function CommandCentreChrome({
           </button>
         </div>
         <div className="topr">
+          <GuideResumeChip />
+          <AccountStatusPill />
           <div className="langpill" role="group" aria-label="Language">
             {(["en", "ar", "ur"] as const).map((item) => (
               <button key={item} type="button" className={lang === item ? "on" : ""} aria-pressed={lang === item} onClick={() => chooseLang(item)}>
