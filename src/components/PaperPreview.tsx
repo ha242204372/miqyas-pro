@@ -2,6 +2,7 @@
 
 import { BidiMath, optionLabels } from "./BidiMath";
 import { OmrSheet } from "./OmrSheet";
+import { englishCopy, englishOptionCopies, hasEnglishOptions } from "@/lib/english-copy";
 import { chaptersFromQuestions } from "@/lib/paper-chapters";
 import type { Medium, QuestionDTO } from "@/lib/types";
 
@@ -13,13 +14,19 @@ type PreviewQuestion = QuestionDTO & {
 function stemFor(q: PreviewQuestion, lang: "en" | "ur" | "ar") {
   if (lang === "ur") return q.stemUr || q.stemEn;
   if (lang === "ar") return q.stemAr || q.stemEn;
-  return q.stemEn;
+  return englishCopy(q.stemEn, q.stemUr) || q.stemUr || q.stemEn;
 }
 
 function optionsFor(q: PreviewQuestion, lang: "en" | "ur" | "ar") {
   if (lang === "ur") return q.optionsUr || q.optionsEn;
   if (lang === "ar") return q.optionsAr || q.optionsEn;
-  return q.optionsEn;
+  const english = englishOptionCopies(q.optionsEn, q.optionsUr);
+  return hasEnglishOptions(q.optionsEn, q.optionsUr) ? english : q.optionsUr || q.optionsEn;
+}
+
+function stemDir(q: PreviewQuestion, lang: "en" | "ur" | "ar") {
+  if (lang !== "en") return "rtl" as const;
+  return englishCopy(q.stemEn, q.stemUr) ? ("ltr" as const) : ("rtl" as const);
 }
 
 function todayLabel() {
@@ -113,9 +120,9 @@ function McqRow({
       </div>
       <div className="min-w-0 flex-1">
         <div className="text-[12.5px] leading-snug text-[#0f172a]">
-          <BidiMath text={stemFor(q, lang)} dir={lang === "en" ? "ltr" : "rtl"} />
+          <BidiMath text={stemFor(q, lang)} dir={stemDir(q, lang)} />
         </div>
-        {dualUr && q.stemUr ? (
+        {dualUr && q.stemUr && englishCopy(q.stemEn, q.stemUr) ? (
           <div className="font-urdu mt-1 mb-1.5 block w-full pt-1 pb-1 text-right text-[12px] text-[#0f172a]" dir="rtl">
             {q.stemUr}
           </div>
@@ -126,7 +133,12 @@ function McqRow({
           </div>
         ) : null}
         <div className="mt-0.5 grid grid-cols-4 gap-x-2 gap-y-0.5">
-          {(dualUr || dualAr ? q.optionsEn ?? options : options).map((opt, i) => (
+          {(dualUr || dualAr
+            ? hasEnglishOptions(q.optionsEn, q.optionsUr)
+              ? englishOptionCopies(q.optionsEn, q.optionsUr)
+              : q.optionsUr ?? options
+            : options
+          ).map((opt, i) => (
             <div key={i} className="min-w-0 text-[11.5px] leading-snug text-slate-900">
               <bdi className="mr-1 font-bold">({(dualUr || dualAr ? ["A", "B", "C", "D"] : labels)[i] ?? String.fromCharCode(65 + i)})</bdi>
               <span>{opt}</span>
@@ -135,7 +147,7 @@ function McqRow({
         </div>
         {showAnswerKey ? (
           <p className="mt-0.5 text-[10px] text-emerald-800">
-            {answerLetter(q)} · {q.answerKeyEn || "—"}
+            {answerLetter(q)} · {englishCopy(q.answerKeyEn, q.answerKeyUr) || q.answerKeyUr || "—"}
           </p>
         ) : null}
       </div>
@@ -164,9 +176,9 @@ function SubjectiveRow({
       </div>
       <div className="min-w-0 flex-1">
         <div className="text-[12.5px] leading-snug text-[#0f172a]">
-          <BidiMath text={stemFor(q, lang)} dir={lang === "en" ? "ltr" : "rtl"} />
+          <BidiMath text={stemFor(q, lang)} dir={stemDir(q, lang)} />
         </div>
-        {(medium === "dual_en_ur" && q.stemUr) || (medium === "dual_en_ar" && q.stemAr) ? (
+        {(medium === "dual_en_ur" && q.stemUr && englishCopy(q.stemEn, q.stemUr)) || (medium === "dual_en_ar" && q.stemAr) ? (
           <div className="font-urdu mt-1 mb-1 text-right text-[12px] leading-[2.1]" dir="rtl">
             {medium === "dual_en_ar" ? q.stemAr || "" : q.stemUr || ""}
           </div>

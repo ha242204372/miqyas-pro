@@ -1,13 +1,13 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { aiQuestionDrafts, chapters, curricula, grades, knowledgeSources, questions, subjects } from "@/db/schema";
-import { error, json, withUser } from "@/lib/http";
+import { error, json, withImporter } from "@/lib/http";
 import { upsertQuestionAnswer } from "@/lib/question-answers";
 
 type Ctx = { params: Promise<{ id: string }> };
 
 export async function POST(_request: Request, ctx: Ctx) {
-  const auth = await withUser();
+  const auth = await withImporter();
   if (auth.response) return auth.response;
   const { id } = await ctx.params;
   const draft = (await db.select().from(aiQuestionDrafts).where(eq(aiQuestionDrafts.id, id)).limit(1))[0];

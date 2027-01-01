@@ -13,7 +13,14 @@ import re
 import unicodedata
 from pathlib import Path
 
+import sys
+
 import pymupdf
+
+for _stream in (sys.stdout, sys.stderr):
+    _reconfigure = getattr(_stream, "reconfigure", None)
+    if callable(_reconfigure):
+        _reconfigure(encoding="utf-8")
 
 LETTERS = "ABCD"
 OPTION_SET = set(LETTERS)

@@ -2,7 +2,10 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import * as schema from "./schema";
 
-const globalForDb = globalThis as unknown as { miqyasPool?: Pool };
+const globalForDb = globalThis as unknown as {
+  miqyasPool?: Pool;
+  miqyasDb?: ReturnType<typeof drizzle<typeof schema>>;
+};
 
 function getPool() {
   if (!globalForDb.miqyasPool) {
@@ -21,5 +24,17 @@ export const pool = new Proxy({} as Pool, {
   },
 });
 
-export const db = drizzle(getPool(), { schema });
+function getDb() {
+  if (!globalForDb.miqyasDb) {
+    globalForDb.miqyasDb = drizzle(getPool(), { schema });
+  }
+  return globalForDb.miqyasDb;
+}
+
+export const db = new Proxy({} as ReturnType<typeof drizzle<typeof schema>>, {
+  get(_target, prop, receiver) {
+    const value = Reflect.get(getDb(), prop, receiver);
+    return typeof value === "function" ? value.bind(getDb()) : value;
+  },
+});
 export { schema };

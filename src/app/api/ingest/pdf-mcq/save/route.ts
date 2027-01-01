@@ -1,13 +1,14 @@
 import { db } from "@/db";
-import { error, json, readJson, withUser } from "@/lib/http";
+import { error, json, readJson, withImporter } from "@/lib/http";
 import { resolveCatalogNode } from "@/lib/ingest-catalog";
 import { ingestBankMetadata } from "@/lib/ingest-bank-meta";
+import { recordInsertedBatch } from "@/lib/import-batch";
 import { prepareMcqSave, writeMcqRows, type McqSaveRow } from "@/lib/pdf-mcq-save";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
-  const auth = await withUser();
+  const auth = await withImporter();
   if (auth.response) return auth.response;
   const parsed = await readJson<{
     curriculumId?: string;
@@ -35,22 +36,40 @@ export async function POST(request: Request) {
     return error("The selected chapter does not belong to that curriculum, class, and subject.");
   }
 
-  const { prepared, rowErrors } = await prepareMcqSave(subjectId, chapterId, rows);
+  const meta = ingestBankMetadata({
+    curriculumSlug: node.curriculumSlug,
+    subjectSlug: node.subjectSlug,
+    gradeSlug: node.gradeSlug,
+    chapterNumber: node.chapterNumber,
+    boardTag: body.boardTag,
+  });
+  const { prepared, rowErrors } = await prepareMcqSave(subjectId, chapterId, rows, {
+    prefix: meta.sourcePrefix,
+    chapterNumber: meta.chapterNumber,
+  });
   if (rowErrors.length) {
     return json({ error: "Fix or delete every invalid row before saving.", rowErrors }, 400);
   }
 
   try {
-    const meta = ingestBankMetadata({
-      curriculumSlug: node.curriculumSlug,
-      subjectSlug: node.subjectSlug,
-      gradeSlug: node.gradeSlug,
-      chapterNumber: node.chapterNumber,
-      boardTag: body.boardTag,
+    const counts = await db.transaction(async (tx) => {
+      const saved = await writeMcqRows(tx, {
+        curriculumId,
+        chapterId,
+        prepared,
+        ...meta,
+        meta,
+      });
+      const batch = await recordInsertedBatch(tx, {
+        fileName: "import.pdf",
+        subjectId,
+        chapterId,
+        kind: "mcq",
+        createdBy: auth.user.id,
+        insertedIds: saved.insertedIds,
+      });
+      return { inserted: saved.inserted, updated: saved.updated, skipped: saved.skipped, batchId: batch?.id ?? null };
     });
-    const counts = await db.transaction(async (tx) =>
-      writeMcqRows(tx, { curriculumId, chapterId, prepared, ...meta }),
-    );
     return json(counts);
   } catch (err) {
     const message = err instanceof Error ? err.message : "Save failed and the transaction was rolled back.";

@@ -6,10 +6,12 @@ import { countQuestions, queryQuestions } from "@/lib/questions";
 import { upsertQuestionAnswer } from "@/lib/question-answers";
 import { questionTypeId } from "@/lib/catalog-refs";
 import { getSessionUser } from "@/lib/auth";
+import { loadQuestionViewer } from "@/lib/question-visibility";
 import { stripQuestionAnswers } from "@/lib/strip-answers";
 
 export async function GET(request: Request) {
   const user = await getSessionUser();
+  const viewer = await loadQuestionViewer(user);
   const url = new URL(request.url);
   const chapterIds = url.searchParams.get("chapterIds")?.split(",").filter(Boolean);
   const filters = {
@@ -26,8 +28,8 @@ export async function GET(request: Request) {
   const limit = Math.min(2000, Math.max(1, Number(url.searchParams.get("limit") ?? 200) || 200));
   const offset = Math.max(0, Number(url.searchParams.get("offset") ?? 0) || 0);
   const [items, counts] = await Promise.all([
-    queryQuestions({ ...filters, limit, offset }),
-    countQuestions(filters),
+    queryQuestions({ ...filters, limit, offset, viewer }),
+    countQuestions({ ...filters, viewer }),
   ]);
   return json({
     questions: user ? items : items.map((question) => stripQuestionAnswers(question)),

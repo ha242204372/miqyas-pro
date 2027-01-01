@@ -15,9 +15,10 @@ import {
   Footer,
   ImageRun,
 } from "docx";
+import { englishCopy, englishOptionCopies, hasEnglishOptions } from "@/lib/english-copy";
 import { chapterHeaderLabel, chaptersFromQuestions } from "@/lib/paper-chapters";
 import { formatPaperDuration, paperDurationMinutes } from "@/lib/paper-duration";
-import { validateLogoDataUrl } from "@/lib/logo-data";
+import { resolveExportLogo } from "@/lib/export-logo";
 import { buildPaperSet, type PaperSetLabel } from "@/lib/paper-sets";
 import { FREE_WATERMARK_TEXT } from "@/lib/plans";
 import type { Medium, PaperDTO, QuestionDTO } from "@/lib/types";
@@ -71,13 +72,15 @@ function secondaryLang(medium: Medium): "ur" | "ar" | null {
 function stemFor(question: QuestionDTO, lang: "en" | "ur" | "ar") {
   if (lang === "ur") return question.stemUr || question.stemEn;
   if (lang === "ar") return question.stemAr || question.stemEn;
-  return question.stemEn;
+  return englishCopy(question.stemEn, question.stemUr) || question.stemUr || question.stemEn;
 }
 
 function optionsFor(question: QuestionDTO, lang: "en" | "ur" | "ar") {
   if (lang === "ur") return question.optionsUr || question.optionsEn;
   if (lang === "ar") return question.optionsAr || question.optionsEn;
-  return question.optionsEn;
+  return hasEnglishOptions(question.optionsEn, question.optionsUr)
+    ? englishOptionCopies(question.optionsEn, question.optionsUr)
+    : question.optionsUr || question.optionsEn;
 }
 
 function run(text: string, opts?: { bold?: boolean; size?: number; rtl?: boolean }) {
@@ -146,8 +149,8 @@ export async function renderPaperDocx(input: {
   const duration = formatPaperDuration(paperDurationMinutes(paper.studioJson));
   const rtl = secondaryLang(medium);
   const children: (Paragraph | Table)[] = [];
-  const logo = validateLogoDataUrl(input.logoData || paper.headerJson?.logoData);
-  if (logo.ok && logo.bytes && (logo.mime === "png" || logo.mime === "jpeg")) {
+  const logo = await resolveExportLogo(input.logoData || paper.headerJson?.logoData);
+  if (logo) {
     children.push(
       new Paragraph({
         alignment: AlignmentType.CENTER,
@@ -233,11 +236,12 @@ export async function renderPaperDocx(input: {
       for (const question of items) {
         number += 1;
         const primaryLang = medium === "ur" ? "ur" : medium === "ar" ? "ar" : "en";
-        const primaryRtl = primaryLang !== "en";
-        children.push(para(`${number}.  ${stripMath(stemFor(question, primaryLang))}`, { bold: true, rtl: primaryRtl, before: 120 }));
+        const primaryStem = stripMath(stemFor(question, primaryLang));
+        const primaryRtl = primaryLang !== "en" || !englishCopy(question.stemEn, question.stemUr);
+        children.push(para(`${number}.  ${primaryStem}`, { bold: true, rtl: primaryRtl, before: 120 }));
         if ((medium === "dual_en_ur" || medium === "dual_en_ar") && rtl) {
           const secondary = stripMath(stemFor(question, rtl));
-          if (secondary && secondary !== stripMath(question.stemEn)) {
+          if (secondary && secondary !== primaryStem) {
             children.push(para(secondary, { rtl: true }));
           }
         }
@@ -262,7 +266,10 @@ export async function renderPaperDocx(input: {
           );
           if ((medium === "dual_en_ur" || medium === "dual_en_ar") && rtl) {
             const secondaryOptions = optionsFor(question, rtl) ?? [];
-            if (secondaryOptions.some((option, index) => option && option !== (question.optionsEn ?? [])[index])) {
+            if (
+              hasEnglishOptions(question.optionsEn, question.optionsUr) &&
+              secondaryOptions.some((option, index) => option && option !== (question.optionsEn ?? [])[index])
+            ) {
               children.push(
                 new Table({
                   width: { size: 100, type: WidthType.PERCENTAGE },

@@ -1,0 +1,215 @@
+{
+  "subject": "chemistry-tech",
+  "grade": "9",
+  "rows": [
+    {
+      "chapter": 1,
+      "number": 1,
+      "stemEn": "The man-made polymer is:",
+      "stemUr": "انسان کا بنایا ہوا پولیمر ہے:",
+      "optionsEn": [
+        "Starch",
+        "Polystyrene",
+        "Protein",
+        "Cellulose"
+      ],
+      "optionsUr": [
+        "نشاستہ",
+        "پولی سٹائرین",
+        "پروٹین",
+        "سیلولوز"
+      ],
+      "answer": "B"
+    },
+    {
+      "chapter": 1,
+      "number": 10,
+      "stemEn": "The solution of common salt in water is a:",
+      "stemUr": "پانی میں عام نمک کا سلوشن ہے:",
+      "optionsEn": [
+        "Compound",
+        "Element",
+        "Heterogeneous mixture",
+        "Homogeneous mixture"
+      ],
+      "optionsUr": [
+        "کمپاؤنڈ",
+        "ایلیمنٹ",
+        "غیر ہم جنس آمیزہ",
+        "ہم جنس آمیزہ"
+      ],
+      "answer": "D"
+    },
+    {
+      "chapter": 2,
+      "number": 4,
+      "stemEn": "",
+      "stemUr": "ڈسچارج ٹیوب کے تجربات سے کیا معلومات حاصل ہوئیں؟",
+      "optionsEn": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "optionsUr": [
+        "ایٹم کی ساخت دریافت ہوئی",
+        "نیوٹران اور پروٹان دریافت ہوئے",
+        "الیکٹران اور پروٹان دریافت ہوئے",
+        "ایٹم میں نیوکلیئس کی موجودگی دریافت ہوئی"
+      ],
+      "answer": "C"
+    },
+    {
+      "chapter": 2,
+      "number": 21,
+      "stemEn": "",
+      "stemUr": "کیتھوڈ ریز مثبت چارج والی پلیٹ کی طرف مڑ جاتی ہیں۔ اس سے ظاہر ہوتا ہے کہ ان پر ہوتا ہے:",
+      "optionsEn": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "optionsUr": [
+        "کوئی چارج نہیں",
+        "مثبت چارج",
+        "مثبت اور منفی دونوں چارج",
+        "منفی چارج"
+      ],
+      "answer": "D"
+    },
+    {
+      "chapter": 3,
+      "number": 13,
+      "stemEn": "",
+      "stemUr": "جب کیمیکل بانڈ بنتا ہے تو سسٹم کی انرجی:",
+      "optionsEn": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "optionsUr": [
+        "بڑھ جاتی ہے",
+        "یکساں رہتی ہے",
+        "صفر ہو جاتی ہے",
+        "کم ہو جاتی ہے"
+      ],
+      "answer": "D"
+    },
+    {
+      "chapter": 4,
+      "number": 1,
+      "stemEn": "",
+      "stemUr": "ایک گرام H₂O میں کتنے ایٹمز موجود ہیں؟",
+      "optionsEn": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "optionsUr": [
+        "1.002 × 10²³ atoms",
+        "6.022 × 10²³ atoms",
+        "0.334 × 10²³ atoms",
+        "2.004 × 10²³ atoms"
+      ],
+      "answer": "A"
+    },
+    {
+      "chapter": 6,
+      "number": 1,
+      "stemEn": "",
+      "stemUr": "پیش گوئی کریں کہ آسمانی بجلی کی موجودگی میں فضا کے کون سے اجزا ری ایکٹ کرتے ہیں:",
+      "optionsEn": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "optionsUr": [
+        "N₂ اور H₂O",
+        "O₂ اور H₂O",
+        "CO₂ اور O₂",
+        "N₂ اور O₂"
+      ],
+      "answer": "D"
+    },
+    {
+      "chapter": 7,
+      "number": 3,
+      "stemEn": "",
+      "stemUr": "درج ذیل ری ایکشن میں کون سا کمپاؤنڈ کونجوگیٹ بیس کا کردار ادا کر رہا ہے؟ CH₃COOH(aq) + H₂O(l) ⇌ CH₃COO⁻(aq) + H₃O⁺(aq)",
+      "optionsEn": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "optionsUr": [
+        "CH₃COOH",
+        "H₂O",
+        "CH₃COO⁻",
+        "H₃O⁺"
+      ],
+      "answer": "C"
+    },
+    {
+      "chapter": 8,
+      "number": 1,
+      "stemEn": "",
+      "stemUr": "نائٹروجن اپنے بیرونی شیل میں کتنے الیکٹرانز قبول کر سکتی ہے؟",
+      "optionsEn": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "optionsUr": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": "B"
+    },
+    {
+      "chapter": 10,
+      "number": 6,
+      "stemEn": "",
+      "stemUr": "SO₂ اور SO₃ کو مجموعی طور پر کہا جاتا ہے:",
+      "optionsEn": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "optionsUr": [
+        "NOₓ",
+        "H₂SO₄",
+        "SOₓ",
+        "H₂S"
+      ],
+      "answer": "C"
+    },
+    {
+      "chapter": 11,
+      "number": 10,
+      "stemEn": "",
+      "stemUr": "درج ذیل میں سے کون سی الکین ہے؟",
+      "optionsEn": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "optionsUr": [
+        "C₂H₄",
+        "C₃H₈",
+        "C₂H₂",
+        "C₄H₈"
+      ],
+      "answer": "B"
+    }
+  ]
+}

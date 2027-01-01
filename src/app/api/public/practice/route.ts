@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { chapters, curricula, grades, questionAnswers, questions, questionTypes, subjects } from "@/db/schema";
 import { resolveAnswer } from "@/lib/question-answers";
@@ -33,7 +33,7 @@ export async function GET(request: Request) {
     .innerJoin(grades, eq(subjects.gradeId, grades.id))
     .innerJoin(curricula, eq(grades.curriculumId, curricula.id))
     .innerJoin(questionTypes, eq(questions.questionTypeId, questionTypes.id))
-    .where(eq(questionTypes.code, "mcq"));
+    .where(and(eq(questionTypes.code, "mcq"), eq(questions.ownerScope, "global")));
 
   const filtered = rows.filter((q) => {
     if (track === "job") return q.curriculumSlug === "job-tests";

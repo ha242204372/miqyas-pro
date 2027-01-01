@@ -4,6 +4,8 @@ import { chapters, countries, curricula, grades, questionAnswers, questions, que
 import { marketRegionSql, questionTypeId } from "./catalog-refs";
 import { resolveAnswer } from "./question-answers";
 import type { QuestionDTO, QuestionType } from "./types";
+import { mediumNeedsArabicText, mediumNeedsUrduText, type TypeCounts } from "./builder-availability";
+import { visibleQuestionsFilter, type QuestionViewer } from "./question-visibility";
 
 export function mapQuestion(row: {
   question: typeof questions.$inferSelect;
@@ -64,6 +66,7 @@ export async function queryQuestions(filters: {
   syllabusTag?: string | null;
   limit?: number;
   offset?: number;
+  viewer?: QuestionViewer;
 }) {
   const conditions = questionConditions(filters);
 
@@ -87,7 +90,7 @@ export async function queryQuestions(filters: {
     .innerJoin(grades, eq(subjects.gradeId, grades.id))
     .innerJoin(curricula, eq(questions.curriculumId, curricula.id))
     .innerJoin(countries, eq(curricula.countryId, countries.id))
-    .where(conditions.length ? and(...conditions) : sql`true`)
+    .where(and(visibleQuestionsFilter(filters.viewer ?? null), ...(conditions.length ? conditions : [])))
     .orderBy(asc(chapters.sortOrder), asc(questions.stemEn), asc(questions.id))
     .limit(filters.limit ?? 200)
     .offset(Math.max(0, filters.offset ?? 0));
@@ -111,6 +114,7 @@ type QuestionFilters = {
   difficulty?: string | null;
   search?: string | null;
   syllabusTag?: string | null;
+  viewer?: QuestionViewer;
 };
 
 function questionConditions(filters: QuestionFilters) {
@@ -154,6 +158,51 @@ function questionConditions(filters: QuestionFilters) {
   return conditions;
 }
 
+function mediumTextCondition(medium?: string | null) {
+  if (mediumNeedsUrduText(medium)) {
+    return sql`nullif(btrim(${questions.stemUr}), '') is not null`;
+  }
+  if (mediumNeedsArabicText(medium)) {
+    return sql`nullif(btrim(${questions.stemAr}), '') is not null`;
+  }
+  return null;
+}
+
+export async function countChapterAvailability(filters: {
+  curriculumId: string;
+  subjectId: string;
+  medium?: string | null;
+  viewer?: QuestionViewer;
+}) {
+  const conditions = [
+    eq(questions.curriculumId, filters.curriculumId),
+    eq(subjects.id, filters.subjectId),
+    visibleQuestionsFilter(filters.viewer ?? null),
+  ];
+  const medium = mediumTextCondition(filters.medium);
+  if (medium) conditions.push(medium);
+
+  const rows = await db
+    .select({
+      chapterId: questions.chapterId,
+      mcq: sql<number>`count(*) filter (where ${questionTypes.code} = 'mcq')::int`,
+      short: sql<number>`count(*) filter (where ${questionTypes.code} = 'short')::int`,
+      long: sql<number>`count(*) filter (where ${questionTypes.code} = 'long')::int`,
+    })
+    .from(questions)
+    .innerJoin(questionTypes, eq(questions.questionTypeId, questionTypes.id))
+    .innerJoin(chapters, eq(questions.chapterId, chapters.id))
+    .innerJoin(subjects, eq(chapters.subjectId, subjects.id))
+    .where(and(...conditions))
+    .groupBy(questions.chapterId);
+
+  const chaptersById: Record<string, TypeCounts> = {};
+  for (const row of rows) {
+    chaptersById[row.chapterId] = { mcq: row.mcq, short: row.short, long: row.long };
+  }
+  return chaptersById;
+}
+
 export async function countQuestions(filters: QuestionFilters) {
   const conditions = questionConditions(filters);
   const rows = await db
@@ -170,7 +219,7 @@ export async function countQuestions(filters: QuestionFilters) {
     .innerJoin(grades, eq(subjects.gradeId, grades.id))
     .innerJoin(curricula, eq(questions.curriculumId, curricula.id))
     .innerJoin(countries, eq(curricula.countryId, countries.id))
-    .where(conditions.length ? and(...conditions) : sql`true`);
+    .where(and(visibleQuestionsFilter(filters.viewer ?? null), ...(conditions.length ? conditions : [])));
   return rows[0] ?? { total: 0, mcq: 0, short: 0, long: 0 };
 }
 

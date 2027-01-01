@@ -4,6 +4,7 @@ import { tmpdir } from "os";
 import { join } from "path";
 import { inflateSync } from "zlib";
 import { cleanPdfText, emptyOptions, type PdfExtractLine, type PdfMcqRow } from "@/lib/pdf-mcq";
+import { ingestPythonEnv } from "@/lib/ingest/python";
 import { pythonCandidates } from "@/lib/python-bin";
 import {
   answerKeyTextFromPayload,
@@ -30,6 +31,7 @@ function runPython(script: string, pdfPath: string, extraArgs: string[] = []) {
       encoding: "utf8",
       timeout: 60000,
       maxBuffer: 20 * 1024 * 1024,
+      env: ingestPythonEnv(),
     });
     if (result.status === 0 && result.stdout.trim()) return result.stdout;
   }
@@ -288,6 +290,7 @@ function extractTablePdf(pdfPath: string, smartSyllabus: string): ExtractedPdfTe
       encoding: "utf8",
       timeout: 60000,
       maxBuffer: 20 * 1024 * 1024,
+      env: ingestPythonEnv(),
     });
     if (result.status === 3) return null;
     if (result.status === 0 && result.stdout.trim()) {
@@ -339,6 +342,7 @@ function flagIndependentFailures(pdfPath: string, extracted: ExtractedPdfText): 
       input: JSON.stringify(payload),
       timeout: 60000,
       maxBuffer: 20 * 1024 * 1024,
+      env: ingestPythonEnv(),
     });
     if (result.status !== 0 || !result.stdout.trim()) continue;
     const checked = JSON.parse(result.stdout) as { failures: { number: number; reasons: string[] }[] };

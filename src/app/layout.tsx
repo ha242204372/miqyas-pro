@@ -4,6 +4,7 @@ import {
   Noto_Naskh_Arabic,
   Noto_Nastaliq_Urdu,
   Plus_Jakarta_Sans,
+  Readex_Pro,
 } from "next/font/google";
 import "./globals.css";
 
@@ -26,8 +27,14 @@ const naskh = Noto_Naskh_Arabic({
 
 const nastaliq = Noto_Nastaliq_Urdu({
   subsets: ["arabic"],
-  weight: ["400", "700"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-nastaliq",
+});
+
+const readex = Readex_Pro({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-readex",
 });
 
 export const metadata: Metadata = {
@@ -41,7 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body
-        className={`${jakarta.variable} ${ibmArabic.variable} ${naskh.variable} ${nastaliq.variable} antialiased`}
+        className={`${jakarta.variable} ${ibmArabic.variable} ${naskh.variable} ${nastaliq.variable} ${readex.variable} antialiased`}
       >
         {children}
       </body>

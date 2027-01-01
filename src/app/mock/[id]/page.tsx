@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 import { BidiMath, dirFor, fontFor, optionLabels } from "@/components/BidiMath";
+import { englishCopy, englishOptionCopies, hasEnglishOptions } from "@/lib/english-copy";
 import { GlassCard3D } from "@/components/GlassCard3D";
 import { WhatsAppShareButton } from "@/components/WhatsAppShareButton";
 import { mockSharePath, prefillAccessCode } from "@/lib/mock-entry";
@@ -94,21 +95,23 @@ export default function MockRunnerPage() {
 
   const current = questions[index];
   const lang = exam?.language ?? "en";
-  const dir = dirFor(lang);
+  const dir = lang === "en" && current && !englishCopy(current.stemEn, current.stemUr) ? "rtl" : dirFor(lang);
   const labels = optionLabels(lang);
 
   const stem = useMemo(() => {
     if (!current) return "";
     if (lang === "ur") return current.stemUr || current.stemEn;
     if (lang === "ar") return current.stemAr || current.stemEn;
-    return current.stemEn;
+    return englishCopy(current.stemEn, current.stemUr) || current.stemUr || current.stemEn;
   }, [current, lang]);
 
   const options = useMemo(() => {
     if (!current) return [];
     if (lang === "ur") return current.optionsUr || current.optionsEn || [];
     if (lang === "ar") return current.optionsAr || current.optionsEn || [];
-    return current.optionsEn || [];
+    return hasEnglishOptions(current.optionsEn, current.optionsUr)
+      ? englishOptionCopies(current.optionsEn, current.optionsUr)
+      : current.optionsUr || current.optionsEn || [];
   }, [current, lang]);
 
   async function start(e: FormEvent) {
@@ -251,7 +254,11 @@ export default function MockRunnerPage() {
             const reviewLang = result.language;
             const reviewDir = dirFor(reviewLang);
             const reviewStem =
-              reviewLang === "ur" ? item.stemUr || item.stemEn : reviewLang === "ar" ? item.stemAr || item.stemEn : item.stemEn;
+              reviewLang === "ur"
+                ? item.stemUr || item.stemEn
+                : reviewLang === "ar"
+                  ? item.stemAr || item.stemEn
+                  : englishCopy(item.stemEn, item.stemUr) || item.stemUr || item.stemEn;
             return (
               <GlassCard3D key={item.questionId} className={`p-4 ${item.isCorrect ? "ring-1 ring-[var(--th-highlight)]" : "ring-1 ring-[var(--th-pop)]"}`} tilt={false}>
                 <p className="text-xs text-[var(--th-text-2)]">

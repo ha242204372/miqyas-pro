@@ -169,7 +169,8 @@ export async function listReadyCatalog() {
     db.select().from(chapters),
     db
       .select({ chapterId: questions.chapterId })
-      .from(questions),
+      .from(questions)
+      .where(eq(questions.ownerScope, "global")),
   ]);
   const countByChapter = new Map<string, number>();
   for (const row of questionRows) countByChapter.set(row.chapterId, (countByChapter.get(row.chapterId) ?? 0) + 1);
@@ -280,7 +281,7 @@ async function loadSubjectQuestions(subject: ReadySubjectRef) {
     ? await db
         .select({ chapterId: questions.chapterId })
         .from(questions)
-        .where(inArray(questions.chapterId, chapterRows.map((chapter) => chapter.id)))
+        .where(and(inArray(questions.chapterId, chapterRows.map((chapter) => chapter.id)), eq(questions.ownerScope, "global")))
     : [];
   const countByChapter = new Map<string, number>();
   for (const row of countRows) countByChapter.set(row.chapterId, (countByChapter.get(row.chapterId) ?? 0) + 1);
@@ -299,7 +300,7 @@ async function loadSubjectQuestions(subject: ReadySubjectRef) {
     .innerJoin(questionTypes, eq(questions.questionTypeId, questionTypes.id))
     .innerJoin(chapters, eq(questions.chapterId, chapters.id))
     .leftJoin(questionAnswers, eq(questionAnswers.questionId, questions.id))
-    .where(inArray(questions.chapterId, usable.map((chapter) => chapter.id)))
+    .where(and(inArray(questions.chapterId, usable.map((chapter) => chapter.id)), eq(questions.ownerScope, "global")))
     .orderBy(asc(chapters.sortOrder), asc(questions.id));
 
   const mapped = rows.map((row) =>
@@ -332,7 +333,10 @@ export async function loadReadySubject(board: string, classSlug: string, subject
   if (!loaded.questions.length) return null;
   const subjectChapterIds = (await db.select({ id: chapters.id }).from(chapters).where(eq(chapters.subjectId, subject.subjectId))).map((chapter) => chapter.id);
   const bankRows = subjectChapterIds.length
-    ? await db.select({ id: questions.id }).from(questions).where(inArray(questions.chapterId, subjectChapterIds))
+    ? await db
+        .select({ id: questions.id })
+        .from(questions)
+        .where(and(inArray(questions.chapterId, subjectChapterIds), eq(questions.ownerScope, "global")))
     : [];
   const biologyShape = subject.curriculumSlug === "ptb" && subject.gradeSlug === "9" && subject.subjectSlug === "biology";
   const specs = specsForChapters(loaded.chapters.map((chapter) => chapter.number), biologyShape);

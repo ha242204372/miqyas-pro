@@ -1,0 +1,310 @@
+{
+  "subject": "general-science",
+  "grade": "9",
+  "rows": [
+    {
+      "chapter": 1,
+      "number": 1,
+      "stemEn": "The name of famous book written by Al-Bairuni is:",
+      "stemUr": "البیرونی کی شہرۂ آفاق کتاب کا نام کیا ہے؟",
+      "optionsEn": [
+        "Kitab-ul-Manazir",
+        "Al-Havi",
+        "Al-Shafa",
+        "Tahreer-ul-Amakin"
+      ],
+      "optionsUr": [
+        "کتاب المناظر",
+        "الحاوی",
+        "المصوری",
+        "تحریر الاماکن"
+      ],
+      "answer": "D"
+    },
+    {
+      "chapter": 1,
+      "number": 2,
+      "stemEn": "The branch of science related to mechanics, heat, light and sound is?",
+      "stemUr": "میکنیکس، حرارت، روشنی اور آواز کا تعلق کس سائنس سے ہے؟",
+      "optionsEn": [
+        "Geology",
+        "Astronomy",
+        "Chemistry",
+        "Physics"
+      ],
+      "optionsUr": [
+        "علم الارض",
+        "فلکیات",
+        "کیمسٹری",
+        "فزکس"
+      ],
+      "answer": "D"
+    },
+    {
+      "chapter": 2,
+      "number": 1,
+      "stemEn": "The amount of carbon dioxide in the air is increased by:",
+      "stemUr": "ہوا میں کاربن ڈائی آکسائڈ کی مقدار جس عمل سے بڑھتی ہے۔",
+      "optionsEn": [
+        "Photosynthesis",
+        "Respiration",
+        "Burning",
+        "Evaporation"
+      ],
+      "optionsUr": [
+        "ضیائی تالیف",
+        "ریسپریشن",
+        "جلنے سے",
+        "ویپرز بننے سے"
+      ],
+      "answer": "C"
+    },
+    {
+      "chapter": 2,
+      "number": 38,
+      "stemEn": "The density of ice is:",
+      "stemUr": "برف کی ڈینسٹی ہوتی ہے:",
+      "optionsEn": [
+        "0.918 g/cm₃",
+        "0.618 g/cm₃",
+        "0.718 g/cm₃",
+        "0.818 g/cm₃"
+      ],
+      "optionsUr": [
+        "0.918 g/cm₃",
+        "0.618 g/cm₃",
+        "0.718 g/cm₃",
+        "0.818 g/cm₃"
+      ],
+      "answer": "A"
+    },
+    {
+      "chapter": 3,
+      "number": 1,
+      "stemEn": "Fats are formed by the combination of:",
+      "stemUr": "وہ کمپاؤنڈز جن کے ملنے سے فیٹس بنتے ہیں۔",
+      "optionsEn": [
+        "Glucose + glucose",
+        "Water + carbon dioxide",
+        "Glycerol + fatty acids",
+        "Amino acids + water"
+      ],
+      "optionsUr": [
+        "گلوکوز",
+        "پانی + کاربن ڈائی آکسائیڈ",
+        "گلیسرول + فیٹی ایسڈز",
+        "امائنو ایسڈز + پانی"
+      ],
+      "answer": "C"
+    },
+    {
+      "chapter": 3,
+      "number": 2,
+      "stemEn": "Penicillin was discovered by:",
+      "stemUr": "پینسلین دریافت کی تھی۔",
+      "optionsEn": [
+        "Robert Brown",
+        "Sir Alexander Fleming and Howard Florey",
+        "Edward Jenner",
+        "Robert Hooke"
+      ],
+      "optionsUr": [
+        "رابرٹ براؤن",
+        "سرالیگزینڈر فلیمنگ اور سر ہاورڈ فلورے",
+        "ایڈورڈ جینر",
+        "رابرٹ ہک"
+      ],
+      "answer": "B"
+    },
+    {
+      "chapter": 3,
+      "number": 30,
+      "stemEn": "Any organism that receives a foreign gene is called:",
+      "stemUr": "کوئی بھی جاندار جو کہ ایک بیرونی جین وصول کرتا ہے، کہلاتا ہے:",
+      "optionsEn": [
+        "Pathogenic organisms",
+        "Heterotrophic organisms",
+        "Transgenic organisms",
+        "Autotrophic organisms"
+      ],
+      "optionsUr": [
+        "پیتھوجینک جاندار",
+        "ہیٹروٹروفک جاندار",
+        "ٹراسجینک جاندار",
+        "آٹوٹروفک جاندار"
+      ],
+      "answer": "C"
+    },
+    {
+      "chapter": 4,
+      "number": 1,
+      "stemEn": "The compound which is required in very small amount is:",
+      "stemUr": "مندرجہ ذیل میں سے جس غذائی جز کی سب سے کم مقدار میں جسم کو ضرورت ہے۔",
+      "optionsEn": [
+        "Carbohydrate",
+        "Proteins",
+        "Fats",
+        "Vitamins"
+      ],
+      "optionsUr": [
+        "کاربوہائیڈریٹ",
+        "پروٹین",
+        "فیٹس",
+        "وٹامنز"
+      ],
+      "answer": "D"
+    },
+    {
+      "chapter": 4,
+      "number": 4,
+      "stemEn": "The disease which is caused in children due to vitamin D deficiency is:",
+      "stemUr": "وہ بیماری جو وٹامن ڈی کی کمی کے باعث پیدا ہوتی ہے۔",
+      "optionsEn": [
+        "Scurvy",
+        "T.B.",
+        "Rickets",
+        "Anaemia"
+      ],
+      "optionsUr": [
+        "سکروی",
+        "ٹی بی",
+        "رکٹس",
+        "اینیمیا"
+      ],
+      "answer": "C"
+    },
+    {
+      "chapter": 4,
+      "number": 55,
+      "stemEn": "Deficiency of which vitamin causes anemia?",
+      "stemUr": "کس وٹامن کی کمی سے خون کی کمی کا مرض لاحق ہو جاتا ہے؟",
+      "optionsEn": [
+        "B₁",
+        "B₂",
+        "B₆",
+        "B₁₂"
+      ],
+      "optionsUr": [
+        "B₁",
+        "B₂",
+        "B₆",
+        "B₁₂"
+      ],
+      "answer": "D"
+    },
+    {
+      "chapter": 4,
+      "number": 57,
+      "stemEn": "Fat soluble vitamins are:",
+      "stemUr": "چربی میں حل پذیر وٹامن ہے:",
+      "optionsEn": [
+        "C",
+        "B₁₂",
+        "B",
+        "D"
+      ],
+      "optionsUr": [
+        "C",
+        "B₁₂",
+        "B",
+        "D"
+      ],
+      "answer": "D"
+    },
+    {
+      "chapter": 5,
+      "number": 2,
+      "stemEn": "The chemical present in smoke of cigarette which makes the person addict is:",
+      "stemUr": "وہ کیمیکل جو سگریٹ کے دھوئیں میں موجود ہے اور سگریٹ کا عادی بناتا ہے۔",
+      "optionsEn": [
+        "Tar",
+        "Nicotine",
+        "Carbon monoxide",
+        "Nitrogen dioxide"
+      ],
+      "optionsUr": [
+        "ٹار",
+        "نکوٹین",
+        "کاربن مونو آکسائیڈ",
+        "نائٹروجن ڈائی آکسائیڈ"
+      ],
+      "answer": "B"
+    },
+    {
+      "chapter": 5,
+      "number": 40,
+      "stemEn": "A disease caused by bacteria is:",
+      "stemUr": "بیکٹیریا سے پیدا ہونے والی بیماری ہے:",
+      "optionsEn": [
+        "Aids",
+        "T.B",
+        "Small pox",
+        "Polio"
+      ],
+      "optionsUr": [
+        "ایڈز",
+        "ٹی بی",
+        "سمال پوکس",
+        "پولیو"
+      ],
+      "answer": "B"
+    },
+    {
+      "chapter": 6,
+      "number": 1,
+      "stemEn": "The proportion of carbon dioxide in air is:",
+      "stemUr": "ہوا میں کاربن ڈائی آکسائیڈ کا کتنا تناسب ہے؟",
+      "optionsEn": [
+        "40 percent",
+        "0.4 percent",
+        "0.04 percent",
+        "0.004 percent"
+      ],
+      "optionsUr": [
+        "40 فی صد",
+        "0.4 فی صد",
+        "0.04 فی صد",
+        "0.004 فی صد"
+      ],
+      "answer": "C"
+    },
+    {
+      "chapter": 6,
+      "number": 3,
+      "stemEn": "Thickness of atmosphere is:",
+      "stemUr": "ایٹماسفیئر کی موٹائی کتنی ہے؟",
+      "optionsEn": [
+        "200 km",
+        "1000 km",
+        "1200 km",
+        "1600 km"
+      ],
+      "optionsUr": [
+        "200 کلومیٹر",
+        "1000 کلومیٹر",
+        "1200 کلومیٹر",
+        "1600 کلومیٹر"
+      ],
+      "answer": "A"
+    },
+    {
+      "chapter": 6,
+      "number": 20,
+      "stemEn": "How many layers is the atmosphere divided into?",
+      "stemUr": "ایٹماسفیئر کو کتنی تہوں میں تقسیم کیا گیا ہے؟",
+      "optionsEn": [
+        "Two",
+        "Three",
+        "Four",
+        "Six"
+      ],
+      "optionsUr": [
+        "دو",
+        "تین",
+        "چار",
+        "چھ"
+      ],
+      "answer": "C"
+    }
+  ]
+}

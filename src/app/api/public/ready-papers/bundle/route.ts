@@ -2,6 +2,7 @@ import { loadReadyPaper } from "@/lib/ready-papers";
 import { error, readJson } from "@/lib/http";
 import { parseMedium } from "@/lib/assemble-builder-paper";
 import { bundleFilename, isZip, renderPaperBundle } from "@/lib/paper-bundle";
+import { getBranding } from "@/lib/branding";
 import { validateLogoDataUrl } from "@/lib/logo-data";
 import type { Medium, PaperDTO } from "@/lib/types";
 
@@ -21,7 +22,8 @@ async function renderReadyBundle(request: Request, input: {
 }) {
   const loaded = await loadReadyPaper(input.board, input.classSlug, input.subject, input.paperSlug, input.medium);
   if (!loaded) return error("Ready paper not found", 404);
-  const logo = validateLogoDataUrl(input.logoData);
+  const branding = await getBranding();
+  const logo = validateLogoDataUrl(input.logoData || branding.logoData || "/logo.svg");
   if (!logo.ok) return error(logo.error);
   const paper: PaperDTO = {
     ...loaded.paper,

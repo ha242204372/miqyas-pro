@@ -16,6 +16,11 @@ from pathlib import Path
 
 import pymupdf
 
+for _stream in (sys.stdout, sys.stderr):
+    _reconfigure = getattr(_stream, "reconfigure", None)
+    if callable(_reconfigure):
+        _reconfigure(encoding="utf-8")
+
 ROOT = Path(__file__).resolve().parents[1]
 PDF_DIR = ROOT / "Biology"
 OUT_PATH = ROOT / "src" / "db" / "data" / "biology-9-adnan.json"

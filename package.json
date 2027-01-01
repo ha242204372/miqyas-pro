@@ -8,9 +8,15 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/*.test.ts",
+    "test": "node scripts/run-tests.mjs",
     "db:setup": "node scripts/db-setup.mjs",
     "db:extract-biology": "node scripts/run-python.mjs scripts/extract-biology-mcqs.py",
+    "db:extract-physics": "node scripts/run-python.mjs scripts/extract-physics-mcqs.py",
+    "db:extract-computer-science": "node scripts/run-python.mjs scripts/extract-computer-science-mcqs.py",
+    "db:extract-chemistry": "node scripts/run-python.mjs scripts/extract-chemistry-mcqs.py --write-bank",
+    "db:extract-general-science": "node scripts/run-python.mjs scripts/extract-general-science-mcqs.py --write-bank",
+    "db:extract-chemistry-tech": "node scripts/run-python.mjs scripts/extract-chemistry-tech-mcqs.py --write-bank",
+    "db:extract-english": "node scripts/run-python.mjs scripts/extract-english-mcqs.py --write-bank",
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
@@ -22,13 +28,15 @@
     "fflate": "^0.8.4",
     "katex": "^0.19.1",
     "lucide-react": "^1.96.0",
+    "mammoth": "^1.13.1",
     "next": "15.5.31",
     "pdf-lib": "^1.17.1",
     "pdf-parse": "^2.4.5",
     "pg": "^8.23.1",
     "qrcode": "^1.5.4",
     "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "react-dom": "19.1.0",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
@@ -44,6 +52,7 @@
     "drizzle-kit": "^0.31.11",
     "eslint": "^9",
     "eslint-config-next": "15.5.31",
+    "playwright": "^1.66.1",
     "tailwindcss": "^4",
     "tsx": "^4.23.16",
     "typescript": "^5"

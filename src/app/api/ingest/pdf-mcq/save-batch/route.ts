@@ -1,7 +1,8 @@
 import { db } from "@/db";
-import { error, json, readJson, withUser } from "@/lib/http";
+import { error, json, readJson, withImporter } from "@/lib/http";
 import { resolveCatalogNode } from "@/lib/ingest-catalog";
 import { ingestBankMetadata } from "@/lib/ingest-bank-meta";
+import { recordInsertedBatch } from "@/lib/import-batch";
 import { prepareMcqSave, writeMcqRows, type McqSaveRow, type SaveCounts } from "@/lib/pdf-mcq-save";
 
 export const runtime = "nodejs";
@@ -13,7 +14,7 @@ type BatchFile = {
 };
 
 export async function POST(request: Request) {
-  const auth = await withUser();
+  const auth = await withImporter();
   if (auth.response) return auth.response;
   const parsed = await readJson<{
     curriculumId?: string;
@@ -38,6 +39,7 @@ export async function POST(request: Request) {
     chapterId: string;
     prepared: Awaited<ReturnType<typeof prepareMcqSave>>["prepared"];
   }[] = [];
+  const failedRows: { fileName: string; localId: string; error: string }[] = [];
 
   for (const [index, file] of files.entries()) {
     const fileName = String(file.fileName ?? `file-${index + 1}`);
@@ -47,16 +49,31 @@ export async function POST(request: Request) {
     if (!rows.length) return error(`${fileName}: add at least one MCQ row before saving.`);
     const node = await resolveCatalogNode({ curriculumId, gradeId, subjectId, chapterId });
     if (!node) return error(`${fileName}: the selected chapter does not belong to that curriculum, class, and subject.`);
-    const { prepared, rowErrors } = await prepareMcqSave(subjectId, chapterId, rows);
-    if (rowErrors.length) {
-      return json({ error: `${fileName}: fix or delete every invalid row before saving.`, fileName, rowErrors }, 400);
+    const meta = ingestBankMetadata({
+      curriculumSlug: node.curriculumSlug,
+      subjectSlug: node.subjectSlug,
+      gradeSlug: node.gradeSlug,
+      chapterNumber: node.chapterNumber,
+      boardTag: parsed.data.boardTag,
+    });
+    const { prepared, rowErrors } = await prepareMcqSave(subjectId, chapterId, rows, {
+      prefix: meta.sourcePrefix,
+      chapterNumber: meta.chapterNumber,
+    });
+    const invalid = new Set(rowErrors.map((item) => item.localId));
+    for (const item of rowErrors) {
+      failedRows.push({ fileName, localId: item.localId, error: Object.values(item.errors)[0] || "This question still needs a fix." });
     }
-    preparedFiles.push({ fileName, chapterId, prepared });
+    preparedFiles.push({
+      fileName,
+      chapterId,
+      prepared: prepared.filter((row) => row.skip || !invalid.has(row.localId)),
+    });
   }
 
   try {
     const result = await db.transaction(async (tx) => {
-      const perFile: ({ fileName: string } & SaveCounts)[] = [];
+      const perFile: ({ fileName: string; batchId: string | null } & SaveCounts)[] = [];
       const total: SaveCounts = { inserted: 0, updated: 0, skipped: 0 };
       for (const file of preparedFiles) {
         const node = await resolveCatalogNode({
@@ -78,15 +95,37 @@ export async function POST(request: Request) {
           chapterId: file.chapterId,
           prepared: file.prepared,
           ...meta,
+          meta,
         });
-        perFile.push({ fileName: file.fileName, ...counts });
+        const batch = await recordInsertedBatch(tx, {
+          fileName: file.fileName,
+          subjectId,
+          chapterId: file.chapterId,
+          kind: "mcq",
+          createdBy: auth.user.id,
+          insertedIds: counts.insertedIds,
+        });
+        perFile.push({
+          fileName: file.fileName,
+          batchId: batch?.id ?? null,
+          inserted: counts.inserted,
+          updated: counts.updated,
+          skipped: counts.skipped,
+        });
         total.inserted += counts.inserted;
         total.updated += counts.updated;
         total.skipped += counts.skipped;
       }
       return { perFile, total };
     });
-    return json(result);
+    return json({
+      ...result,
+      rowErrors: failedRows,
+      saved: result.total.inserted + result.total.updated,
+      needAttention: failedRows.length,
+      summary: `Saved ${result.total.inserted + result.total.updated} · ${failedRows.length} need attention`,
+      batchIds: result.perFile.map((file) => file.batchId).filter((id): id is string => Boolean(id)),
+    });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Save failed and the transaction was rolled back.";
     return error(message, 400);

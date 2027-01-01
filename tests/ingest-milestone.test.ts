@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { pythonCommand } from "../src/lib/python-bin";
 import { describe, it } from "node:test";
@@ -49,9 +50,25 @@ describe("PTB ingest metadata", () => {
     assert.deepEqual(meta.syllabusTags, [
       "ptb-alp-2026",
       "ptb-pairing-2026",
-      "adnan-mathematics9",
-      "adnan-mathematics9-ch5",
+      "adnan-maths9",
+      "adnan-maths9-ch5",
     ]);
+  });
+
+  it("uses the Chemistry-Tech seed prefix instead of the subject slug", () => {
+    const meta = ingestBankMetadata({
+      curriculumSlug: "ptb",
+      subjectSlug: "chemistry-tech",
+      gradeSlug: "9",
+      chapterNumber: 2,
+    });
+    assert.deepEqual(meta.syllabusTags, [
+      "ptb-alp-2026",
+      "ptb-pairing-2026",
+      "adnan-chemtech9",
+      "adnan-chemtech9-ch2",
+    ]);
+    assert.equal(meta.sourcePrefix, "adnan-chemtech9");
   });
 
   it("keeps the board tag overridable and does not rewrite other boards", () => {
@@ -171,5 +188,379 @@ describe("shared parser fixtures", () => {
       PTB_CLASS9_EXTRA_SUBJECTS.map((item) => item.slug),
       ["chemistry-tech", "general-science", "ethics", "islamiyat-lazmi"],
     );
+  });
+});
+
+describe("Physics Adnan gold set", () => {
+  it("matches the reviewed Physics gold rows exactly", () => {
+    const fixtureRoot = "/cursor/stores/bot/miqyas-ingest-fixtures-2026-12-31/physics";
+    const gold = JSON.parse(
+      readFileSync(path.join("tests", "fixtures", "gold", "physics-9-gold.json"), "utf8"),
+    ) as {
+      rows: {
+        chapter: number;
+        number: number;
+        stemEn: string;
+        stemUr: string;
+        optionsEn: string[];
+        optionsUr: string[];
+        answer: string;
+      }[];
+    };
+    assert.equal(gold.rows.length, 20);
+    const missing = gold.rows.some((row) => !existsSync(path.join(fixtureRoot, `ch${row.chapter}.pdf`)));
+    if (missing) return;
+    const script = path.join("scripts", "extract-physics-mcqs.py");
+    for (const chapter of [...new Set(gold.rows.map((row) => row.chapter))]) {
+      const result = spawnSync(pythonCommand(), [script, path.join(fixtureRoot, `ch${chapter}.pdf`)], {
+        encoding: "utf8",
+        maxBuffer: 20_000_000,
+      });
+      assert.equal(result.status, 0, result.stderr);
+      const extracted = JSON.parse(result.stdout) as {
+        questions: {
+          number: number;
+          stemEn: string;
+          stemUr: string;
+          optionsEn: string[];
+          optionsUr: string[];
+          answer: string;
+          valid: boolean;
+        }[];
+      };
+      for (const row of gold.rows.filter((item) => item.chapter === chapter)) {
+        const found = extracted.questions.find((item) => item.number === row.number);
+        assert.ok(found, `ch${chapter} q${row.number} missing`);
+        assert.equal(found?.valid, true);
+        assert.equal(found?.stemEn, row.stemEn);
+        assert.equal(found?.stemUr, row.stemUr);
+        assert.deepEqual(found?.optionsEn, row.optionsEn);
+        assert.deepEqual(found?.optionsUr, row.optionsUr);
+        assert.equal(found?.answer, row.answer);
+      }
+    }
+  });
+});
+
+describe("Mathematics Adnan gold set", () => {
+  it("matches the reviewed Mathematics gold rows exactly", () => {
+    const fixtureRoot = "/cursor/stores/bot/miqyas-ingest-fixtures-2026-12-31/maths";
+    const gold = JSON.parse(
+      readFileSync(path.join("tests", "fixtures", "gold", "mathematics-9-gold.json"), "utf8"),
+    ) as {
+      rows: {
+        chapter: number;
+        number: number;
+        stemEn: string;
+        stemUr: string;
+        optionsEn: string[];
+        optionsUr: string[];
+        answer: string;
+      }[];
+    };
+    assert.equal(gold.rows.length, 20);
+    const missing = gold.rows.some((row) => {
+      const lower = path.join(fixtureRoot, `ch${row.chapter}.pdf`);
+      const upper = path.join(fixtureRoot, `Ch${row.chapter}.pdf`);
+      return !existsSync(lower) && !existsSync(upper);
+    });
+    if (missing) return;
+    const script = path.join("scripts", "extract-mathematics-mcqs.py");
+    for (const chapter of [...new Set(gold.rows.map((row) => row.chapter))]) {
+      const pdf = existsSync(path.join(fixtureRoot, `ch${chapter}.pdf`))
+        ? path.join(fixtureRoot, `ch${chapter}.pdf`)
+        : path.join(fixtureRoot, `Ch${chapter}.pdf`);
+      const result = spawnSync(pythonCommand(), [script, pdf], {
+        encoding: "utf8",
+        maxBuffer: 20_000_000,
+      });
+      assert.equal(result.status, 0, result.stderr);
+      const extracted = JSON.parse(result.stdout) as {
+        questions: {
+          number: number;
+          stemEn: string;
+          stemUr: string;
+          optionsEn: string[];
+          optionsUr: string[];
+          answer: string;
+          valid: boolean;
+        }[];
+      };
+      for (const row of gold.rows.filter((item) => item.chapter === chapter)) {
+        const found = extracted.questions.find((item) => item.number === row.number);
+        assert.ok(found, `ch${chapter} q${row.number} missing`);
+        assert.equal(found?.valid, true);
+        assert.equal(found?.stemEn, row.stemEn);
+        assert.equal(found?.stemUr, row.stemUr);
+        assert.deepEqual(found?.optionsEn, row.optionsEn);
+        assert.deepEqual(found?.optionsUr, row.optionsUr);
+        assert.equal(found?.answer, row.answer);
+      }
+    }
+  });
+});
+
+describe("Chemistry Adnan gold set", () => {
+  it("matches the reviewed Chemistry gold rows exactly", () => {
+    const fixtureRoot = "/cursor/stores/bot/miqyas-ingest-fixtures-2026-12-31/batch2/chemistry";
+    const gold = JSON.parse(
+      readFileSync(path.join("tests", "fixtures", "gold", "chemistry-9-gold.json"), "utf8"),
+    ) as {
+      rows: {
+        chapter: number;
+        number: number;
+        stemEn: string;
+        stemUr: string;
+        optionsEn: string[];
+        optionsUr: string[];
+        answer: string;
+      }[];
+    };
+    assert.equal(gold.rows.length, 20);
+    const missing = gold.rows.some((row) => {
+      const lower = path.join(fixtureRoot, `ch${row.chapter}.pdf`);
+      const upper = path.join(fixtureRoot, `Ch${row.chapter}.pdf`);
+      return !existsSync(lower) && !existsSync(upper);
+    });
+    if (missing) return;
+    const script = path.join("scripts", "extract-chemistry-mcqs.py");
+    for (const chapter of [...new Set(gold.rows.map((row) => row.chapter))]) {
+      const pdf = existsSync(path.join(fixtureRoot, `ch${chapter}.pdf`))
+        ? path.join(fixtureRoot, `ch${chapter}.pdf`)
+        : path.join(fixtureRoot, `Ch${chapter}.pdf`);
+      const result = spawnSync(pythonCommand(), [script, pdf], {
+        encoding: "utf8",
+        maxBuffer: 20_000_000,
+      });
+      assert.equal(result.status, 0, result.stderr);
+      const extracted = JSON.parse(result.stdout) as {
+        questions: {
+          number: number;
+          stemEn: string;
+          stemUr: string;
+          optionsEn: string[];
+          optionsUr: string[];
+          answer: string;
+          valid: boolean;
+        }[];
+      };
+      for (const row of gold.rows.filter((item) => item.chapter === chapter)) {
+        const found = extracted.questions.find((item) => item.number === row.number);
+        assert.ok(found, `ch${chapter} q${row.number} missing`);
+        assert.equal(found?.valid, true);
+        assert.equal(found?.stemEn, row.stemEn);
+        assert.equal(found?.stemUr, row.stemUr);
+        assert.deepEqual(found?.optionsEn, row.optionsEn);
+        assert.deepEqual(found?.optionsUr, row.optionsUr);
+        assert.equal(found?.answer, row.answer);
+      }
+    }
+  });
+});
+
+describe("General Science Adnan gold set", () => {
+  it("matches the reviewed General Science gold rows exactly", () => {
+    const fixtureRoot = "/cursor/stores/bot/miqyas-ingest-fixtures-2026-12-31/batch2/General-Science";
+    const gold = JSON.parse(
+      readFileSync(path.join("tests", "fixtures", "gold", "general-science-9-gold.json"), "utf8"),
+    ) as {
+      rows: {
+        chapter: number;
+        number: number;
+        stemEn: string;
+        stemUr: string;
+        optionsEn: string[];
+        optionsUr: string[];
+        answer: string;
+      }[];
+    };
+    assert.equal(gold.rows.length, 16);
+    const missing = gold.rows.some((row) => !existsSync(path.join(fixtureRoot, `ch${row.chapter}.pdf`)));
+    if (missing) return;
+    const script = path.join("scripts", "extract-general-science-mcqs.py");
+    for (const chapter of [...new Set(gold.rows.map((row) => row.chapter))]) {
+      const pdf = path.join(fixtureRoot, `ch${chapter}.pdf`);
+      const result = spawnSync(pythonCommand(), [script, pdf], {
+        encoding: "utf8",
+        maxBuffer: 20_000_000,
+      });
+      assert.equal(result.status, 0, result.stderr);
+      const extracted = JSON.parse(result.stdout) as {
+        questions: {
+          number: number;
+          stemEn: string;
+          stemUr: string;
+          optionsEn: string[];
+          optionsUr: string[];
+          answer: string;
+          valid: boolean;
+        }[];
+      };
+      for (const row of gold.rows.filter((item) => item.chapter === chapter)) {
+        const found = extracted.questions.find((item) => item.number === row.number);
+        assert.ok(found, `ch${chapter} q${row.number} missing`);
+        assert.equal(found?.valid, true);
+        assert.equal(found?.stemEn, row.stemEn);
+        assert.equal(found?.stemUr, row.stemUr);
+        assert.deepEqual(found?.optionsEn, row.optionsEn);
+        assert.deepEqual(found?.optionsUr, row.optionsUr);
+        assert.equal(found?.answer, row.answer);
+      }
+    }
+  });
+});
+
+describe("Chemistry-Tech Adnan gold set", () => {
+  it("matches the reviewed Chemistry-Tech gold rows exactly", () => {
+    const fixtureRoot = "/cursor/stores/bot/miqyas-ingest-fixtures-2026-12-31/batch2/Chemistry-Tech";
+    const gold = JSON.parse(
+      readFileSync(path.join("tests", "fixtures", "gold", "chemistry-tech-9-gold.json"), "utf8"),
+    ) as {
+      rows: {
+        chapter: number;
+        number: number;
+        stemEn: string;
+        stemUr: string;
+        optionsEn: string[];
+        optionsUr: string[];
+        answer: string;
+      }[];
+    };
+    assert.equal(gold.rows.length, 11);
+    const missing = gold.rows.some((row) => !existsSync(path.join(fixtureRoot, `ch${row.chapter}.pdf`)));
+    if (missing) return;
+    const script = path.join("scripts", "extract-chemistry-tech-mcqs.py");
+    for (const chapter of [...new Set(gold.rows.map((row) => row.chapter))]) {
+      const pdf = path.join(fixtureRoot, `ch${chapter}.pdf`);
+      const result = spawnSync(pythonCommand(), [script, pdf], {
+        encoding: "utf8",
+        maxBuffer: 20_000_000,
+      });
+      assert.equal(result.status, 0, result.stderr);
+      const extracted = JSON.parse(result.stdout) as {
+        questions: {
+          number: number;
+          stemEn: string;
+          stemUr: string;
+          optionsEn: string[];
+          optionsUr: string[];
+          answer: string;
+          valid: boolean;
+        }[];
+      };
+      for (const row of gold.rows.filter((item) => item.chapter === chapter)) {
+        const found = extracted.questions.find((item) => item.number === row.number);
+        assert.ok(found, `ch${chapter} q${row.number} missing`);
+        assert.equal(found?.valid, true);
+        assert.equal(found?.stemEn, row.stemEn);
+        assert.equal(found?.stemUr, row.stemUr);
+        assert.deepEqual(found?.optionsEn, row.optionsEn);
+        assert.deepEqual(found?.optionsUr, row.optionsUr);
+        assert.equal(found?.answer, row.answer);
+      }
+    }
+  });
+});
+
+describe("English Adnan gold set", () => {
+  it("matches the reviewed English gold rows exactly", () => {
+    const fixtureRoot = "/cursor/stores/bot/miqyas-ingest-fixtures-2026-12-31/batch2/english";
+    const gold = JSON.parse(
+      readFileSync(path.join("tests", "fixtures", "gold", "english-9-gold.json"), "utf8"),
+    ) as {
+      rows: {
+        chapter: number;
+        number: number;
+        stemEn: string;
+        stemUr: string | null;
+        optionsEn: string[];
+        optionsUr: string[] | null;
+        answer: string;
+      }[];
+    };
+    assert.equal(gold.rows.length, 20);
+    const missing = gold.rows.some((row) => !existsSync(path.join(fixtureRoot, `ch${row.chapter}.pdf`)));
+    if (missing) return;
+    const script = path.join("scripts", "extract-english-mcqs.py");
+    for (const chapter of [...new Set(gold.rows.map((row) => row.chapter))]) {
+      const pdf = path.join(fixtureRoot, `ch${chapter}.pdf`);
+      const result = spawnSync(pythonCommand(), [script, pdf], {
+        encoding: "utf8",
+        maxBuffer: 20_000_000,
+      });
+      assert.equal(result.status, 0, result.stderr);
+      const extracted = JSON.parse(result.stdout) as {
+        questions: {
+          number: number;
+          stemEn: string;
+          stemUr: string | null;
+          optionsEn: string[];
+          optionsUr: string[] | null;
+          answer: string;
+          valid: boolean;
+        }[];
+      };
+      for (const row of gold.rows.filter((item) => item.chapter === chapter)) {
+        const found = extracted.questions.find((item) => item.number === row.number);
+        assert.ok(found, `ch${chapter} q${row.number} missing`);
+        assert.equal(found?.valid, true);
+        assert.equal(found?.stemEn, row.stemEn);
+        assert.equal(found?.stemUr, row.stemUr);
+        assert.deepEqual(found?.optionsEn, row.optionsEn);
+        assert.deepEqual(found?.optionsUr, row.optionsUr);
+        assert.equal(found?.answer, row.answer);
+      }
+    }
+  });
+});
+
+describe("Computer Science Adnan gold set", () => {
+  it("matches the reviewed Computer Science gold rows exactly", () => {
+    const fixtureRoot = "/cursor/stores/bot/miqyas-ingest-fixtures-2026-12-31/batch2/Computer";
+    const gold = JSON.parse(
+      readFileSync(path.join("tests", "fixtures", "gold", "computer-science-9-gold.json"), "utf8"),
+    ) as {
+      rows: {
+        chapter: number;
+        number: number;
+        stemEn: string;
+        stemUr: string;
+        optionsEn: string[];
+        optionsUr: string[];
+        answer: string;
+      }[];
+    };
+    assert.equal(gold.rows.length, 20);
+    const missing = gold.rows.some((row) => !existsSync(path.join(fixtureRoot, `ch${row.chapter}.pdf`)));
+    if (missing) return;
+    const script = path.join("scripts", "extract-computer-science-mcqs.py");
+    for (const chapter of [...new Set(gold.rows.map((row) => row.chapter))]) {
+      const result = spawnSync(pythonCommand(), [script, path.join(fixtureRoot, `ch${chapter}.pdf`)], {
+        encoding: "utf8",
+        maxBuffer: 20_000_000,
+      });
+      assert.equal(result.status, 0, result.stderr);
+      const extracted = JSON.parse(result.stdout) as {
+        questions: {
+          number: number;
+          stemEn: string;
+          stemUr: string;
+          optionsEn: string[];
+          optionsUr: string[];
+          answer: string;
+          valid: boolean;
+        }[];
+      };
+      for (const row of gold.rows.filter((item) => item.chapter === chapter)) {
+        const found = extracted.questions.find((item) => item.number === row.number);
+        assert.ok(found, `ch${chapter} q${row.number} missing`);
+        assert.equal(found?.valid, true);
+        assert.equal(found?.stemEn, row.stemEn);
+        assert.equal(found?.stemUr, row.stemUr);
+        assert.deepEqual(found?.optionsEn, row.optionsEn);
+        assert.deepEqual(found?.optionsUr, row.optionsUr);
+        assert.equal(found?.answer, row.answer);
+      }
+    }
   });
 });

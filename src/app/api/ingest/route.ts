@@ -5,10 +5,10 @@ import { questionTypeId } from "@/lib/catalog-refs";
 import { draftIdentity } from "@/lib/draft-identity";
 import { collapseDuplicatePendingDrafts } from "@/lib/ingest-queue";
 import { extractQuestions, extractorBadge, extractorMode, similarity } from "@/lib/ai-extractor";
-import { error, json, readJson, withUser } from "@/lib/http";
+import { error, json, readJson, withImporter } from "@/lib/http";
 
 export async function GET() {
-  const auth = await withUser();
+  const auth = await withImporter();
   if (auth.response) return auth.response;
   await collapseDuplicatePendingDrafts(auth.user.instituteId);
   const sources = await db
@@ -44,7 +44,7 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const auth = await withUser();
+  const auth = await withImporter();
   if (auth.response) return auth.response;
   const parsed = await readJson<{
     title?: string;

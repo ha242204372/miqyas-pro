@@ -19,3 +19,8 @@ export async function guardBuilderExport(paper: PaperDTO, mode: "paper" | "key" 
   };
   return { ok: true as const, paper: next, watermark: quota.watermark, remaining: quota.remaining };
 }
+
+export function freePaperQuotaHeaders(remaining: number | null | undefined): Record<string, string> {
+  if (typeof remaining !== "number") return {};
+  return { "X-Free-Papers-Remaining": String(remaining) };
+}

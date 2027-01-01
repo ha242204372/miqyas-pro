@@ -4,10 +4,11 @@ import fontkit from "@pdf-lib/fontkit";
 import { degrees, PDFDocument, rgb, type PDFFont } from "pdf-lib";
 import { chapterHeaderLabel, chaptersFromQuestions } from "./paper-chapters";
 import { formatPaperDuration, paperDurationMinutes } from "./paper-duration";
-import { validateLogoDataUrl } from "./logo-data";
+import { resolveExportLogo } from "./export-logo";
 import { buildPaperSet, type PaperSetLabel } from "./paper-sets";
 import { FREE_WATERMARK_TEXT } from "./plans";
 import type { PaperDTO, QuestionDTO } from "./types";
+import { englishCopy, hasEnglishOptions } from "./english-copy";
 import { hasArabicScript, shapeUrdu } from "./urdu-pdf";
 
 type PreviewQuestion = QuestionDTO & { marksOverride?: number | null };
@@ -79,15 +80,14 @@ async function loadFonts(pdf: PDFDocument) {
 }
 
 async function embedLogo(pdf: PDFDocument, logoData: string | null | undefined) {
-  const parsed = validateLogoDataUrl(logoData);
-  if (!parsed.ok || !parsed.bytes || !parsed.mime) return null;
+  const logo = await resolveExportLogo(logoData);
+  if (!logo) return null;
   try {
-    if (parsed.mime === "png") return await pdf.embedPng(parsed.bytes);
-    if (parsed.mime === "jpeg") return await pdf.embedJpg(parsed.bytes);
+    if (logo.mime === "png") return await pdf.embedPng(logo.bytes);
+    return await pdf.embedJpg(logo.bytes);
   } catch {
     return null;
   }
-  return null;
 }
 
 function drawFreeWatermark(page: ReturnType<PDFDocument["addPage"]>, font: PDFFont) {
@@ -164,18 +164,35 @@ export async function renderPaperPdfFallback(input: {
     }
   };
 
-  // Header
+  // Header — same 64px logo column, centered name/address, and right-side marks as PaperPreview.
+  const logoSize = 64;
+  const headerTop = y;
   if (logo) {
-    page.drawImage(logo, { x: MARGIN, y: y - 36, width: 36, height: 36 });
+    page.drawImage(logo, { x: MARGIN, y: headerTop - logoSize, width: logoSize, height: logoSize });
   }
-  draw(input.instituteName.toUpperCase(), logo ? MARGIN + 44 : MARGIN, 14, fonts.latin);
-  y -= 18;
-  draw(input.instituteAddress || input.paper.title, MARGIN, 9, fonts.latin, rgb(0.28, 0.33, 0.4));
+  const institute = input.instituteName.toUpperCase();
+  const address = input.instituteAddress || input.paper.title;
+  const nameWidth = fonts.latin.widthOfTextAtSize(institute, 14);
+  const addressWidth = fonts.latin.widthOfTextAtSize(address, 9);
+  page.drawText(institute, {
+    x: (PAGE.width - nameWidth) / 2,
+    y: headerTop - 26,
+    size: 14,
+    font: fonts.latin,
+    color: rgb(0.06, 0.09, 0.16),
+  });
+  page.drawText(address, {
+    x: (PAGE.width - addressWidth) / 2,
+    y: headerTop - 42,
+    size: 9,
+    font: fonts.latin,
+    color: rgb(0.28, 0.33, 0.4),
+  });
   const marks = `MARKS  ${input.paper.totalMarks}`;
   const time = `TIME  ${duration}`;
-  page.drawText(marks, { x: PAGE.width - MARGIN - fonts.latin.widthOfTextAtSize(marks, 10), y: PAGE.height - MARGIN - 12, size: 10, font: fonts.latin });
-  page.drawText(time, { x: PAGE.width - MARGIN - fonts.latin.widthOfTextAtSize(time, 10), y: PAGE.height - MARGIN - 26, size: 10, font: fonts.latin });
-  y -= 16;
+  page.drawText(marks, { x: PAGE.width - MARGIN - fonts.latin.widthOfTextAtSize(marks, 10), y: headerTop - 22, size: 10, font: fonts.latin });
+  page.drawText(time, { x: PAGE.width - MARGIN - fonts.latin.widthOfTextAtSize(time, 10), y: headerTop - 40, size: 10, font: fonts.latin });
+  y = headerTop - logoSize - 8;
   page.drawRectangle({ x: MARGIN, y: y - 18, width: PAGE.width - MARGIN * 2, height: 20, borderColor: rgb(0.12, 0.16, 0.23), borderWidth: 1 });
   page.drawText(classSubject, { x: MARGIN + 8, y: y - 14, size: 10, font: fonts.latin, color: rgb(0.06, 0.09, 0.16) });
   const date = new Date();
@@ -225,11 +242,17 @@ export async function renderPaperPdfFallback(input: {
       drawBanner(section.number, section.instruction, section.items.length, marksEach);
       for (const q of section.items) {
         running += 1;
-        const stem = plain(q.stemEn);
-        const lines = wrap(`${running}. ${stem}`, fonts.latin, 9, PAGE.width - MARGIN * 2 - 8);
-        const urdu = input.paper.medium === "dual_en_ur" || input.paper.medium === "ur" ? plain(q.stemUr) : "";
+        const englishStem = englishCopy(q.stemEn, q.stemUr);
+        const stem = plain(englishStem || q.stemUr || q.stemEn);
+        const lines = englishStem ? wrap(`${running}. ${stem}`, fonts.latin, 9, PAGE.width - MARGIN * 2 - 8) : [];
+        const urdu =
+          input.paper.medium === "dual_en_ur" || input.paper.medium === "ur" || !englishStem ? plain(q.stemUr || (!englishStem ? stem : "")) : "";
         const optionLines = section.type === "mcq" ? 1 : 2;
         ensure(lines.length * 12 + (urdu ? 16 : 0) + optionLines * 12 + 8);
+        if (!englishStem) {
+          draw(`${running}.`, MARGIN, 9, fonts.latin);
+          y -= 12;
+        }
         for (const line of lines) {
           draw(line, MARGIN, 9, fonts.latin);
           y -= 12;
@@ -239,7 +262,7 @@ export async function renderPaperPdfFallback(input: {
           y -= 14;
         }
         if (section.type === "mcq") {
-          const options = q.optionsEn ?? [];
+          const options = hasEnglishOptions(q.optionsEn, q.optionsUr) ? (q.optionsEn ?? []) : (q.optionsUr ?? []);
           const col = (PAGE.width - MARGIN * 2) / 4;
           options.slice(0, 4).forEach((opt, i) => {
             const label = `(${String.fromCharCode(65 + i)}) ${plain(opt)}`;

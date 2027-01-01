@@ -1,0 +1,5619 @@
+{
+  "source": "Adnan Sheeraz Test System 9 (Chemistry-Tech)",
+  "subject": "Chemistry-Tech",
+  "grade": "9",
+  "curriculum": "ptb",
+  "total": 290,
+  "expected": 684,
+  "chapters": [
+    {
+      "chapter": 1,
+      "slug": "chapter-1",
+      "pdf": "Chemistry-Tech/ch1.pdf",
+      "expected": 56,
+      "count": 43,
+      "questions": [
+        {
+          "number": 1,
+          "stemEn": "The man-made polymer is:",
+          "stemUr": "انسان کا بنایا ہوا پولیمر ہے:",
+          "optionsEn": [
+            "Starch",
+            "Polystyrene",
+            "Protein",
+            "Cellulose"
+          ],
+          "optionsUr": [
+            "نشاستہ",
+            "پولی سٹائرین",
+            "پروٹین",
+            "سیلولوز"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 3,
+          "stemEn": "When the tiny visible particles of a substance are dispersed through a medium, the mixture is named as:",
+          "stemUr": "جب کسی مادے کے ننھے نظر آنے والے پارٹیکلز کسی میڈیم میں بکھرے ہوں تو آمیزہ کہلاتا ہے:",
+          "optionsEn": [
+            "True solution",
+            "Colloid",
+            "Suspension",
+            "Saturated solution"
+          ],
+          "optionsUr": [
+            "حقیقی سلوشن",
+            "کولائیڈ",
+            "سسپنسشن",
+            "سیر شدہ سلوشن"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 5,
+          "stemEn": "Which of the following is a heterogeneous mixture?",
+          "stemUr": "درج ذیل میں سے کون سا غیر ہم جنس آمیزہ ہے؟",
+          "optionsEn": [
+            "A solution of calcium hydroxide in water",
+            "A solution of potassium nitrate in water",
+            "Hot chocolate",
+            "Concrete mixture"
+          ],
+          "optionsUr": [
+            "پانی میں کیلشیم ہائیڈرو آکسائیڈ کا سلوشن",
+            "پانی میں پوٹاشیم نائٹریٹ کا سلوشن",
+            "ہاٹ چاکلیٹ",
+            "کنکریٹ کا آمیزہ"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 6,
+          "stemEn": "You are studying the rate of hydrolysis of starch under different conditions of temperature. In which branch of chemistry will this topic fall?",
+          "stemUr": "آپ ٹمپریچر کی مختلف کنڈیشنز میں نشاستے کی ہائیڈرولیسس کے ریٹ کا مطالعہ کر رہے ہیں۔ یہ موضوع کیمسٹری کی کس شاخ میں آئے گا؟",
+          "optionsEn": [
+            "Organic Chemistry",
+            "Analytical Chemistry",
+            "Biochemistry",
+            "Physical Chemistry"
+          ],
+          "optionsUr": [
+            "آرگینک کیمسٹری",
+            "اینالیٹیکل کیمسٹری",
+            "بائیو کیمسٹری",
+            "فزیکل کیمسٹری"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 7,
+          "stemEn": "Noble gases exist as:",
+          "stemUr": "نوبل گیسیں کس صورت میں پائی جاتی ہیں؟",
+          "optionsEn": [
+            "Diatomic molecules",
+            "Monoatomic molecules",
+            "Triatomic molecules",
+            "Network structures"
+          ],
+          "optionsUr": [
+            "ڈائی ایٹامک مالیکیولز",
+            "مونو ایٹامک مالیکیولز",
+            "ٹرائی ایٹامک مالیکیولز",
+            "نیٹ ورک ساخت"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 8,
+          "stemEn": "On filtration, a residue is left on the filter paper in the case of a:",
+          "stemUr": "فلٹر کرنے پر فلٹر پیپر پر ریزیڈیو کس صورت میں رہ جاتا ہے؟",
+          "optionsEn": [
+            "True solution",
+            "Colloidal solution",
+            "Starch solution",
+            "Suspension"
+          ],
+          "optionsUr": [
+            "حقیقی سلوشن",
+            "کولائیڈل سلوشن",
+            "نشاستے کا سلوشن",
+            "سسپسشن"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 9,
+          "stemEn": "Sodium and calcium are represented by the symbols:",
+          "stemUr": "سوڈیم اور کیلشیم کو کن علامات سے ظاہر کیا جاتا ہے؟",
+          "optionsEn": [
+            "S and C",
+            "So and Ca",
+            "Na and Ca",
+            "Na and Cl"
+          ],
+          "optionsUr": [
+            "S and C",
+            "So and Ca",
+            "Na and Ca",
+            "Na and Cl"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 10,
+          "stemEn": "The solution of common salt in water is a:",
+          "stemUr": "پانی میں عام نمک کا سلوشن ہے:",
+          "optionsEn": [
+            "Compound",
+            "Element",
+            "Heterogeneous mixture",
+            "Homogeneous mixture"
+          ],
+          "optionsUr": [
+            "کمپاؤنڈ",
+            "ایلیمنٹ",
+            "غیر ہم جنس آمیزہ",
+            "ہم جنس آمیزہ"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 11,
+          "stemEn": "Separation, identification and determination of the concentration of components present in a material is done in:",
+          "stemUr": "کسی مادے میں موجود اجزاء کی علیحدگی، شناخت اور ان کی کنسنٹریشن کا تعین کیا جاتا ہے:",
+          "optionsEn": [
+            "Organic Chemistry",
+            "Medicinal Chemistry",
+            "Polymer Chemistry",
+            "Analytical Chemistry"
+          ],
+          "optionsUr": [
+            "آرگینک کیمسٹری",
+            "میڈ کیمسٹری",
+            "پولیمر کیمسٹری",
+            "اینالیٹیکل کیمسٹری"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 12,
+          "stemEn": "In water, hydrogen and oxygen are present in a fixed ratio by weight of:",
+          "stemUr": "پانی میں ہائیڈروجن اور آکسیجن وزن کے لحاظ سے کس مقررہ تناسب میں موجود ہوتے ہیں؟",
+          "optionsEn": [
+            "1:2",
+            "1:8",
+            "2:1",
+            "8:1"
+          ],
+          "optionsUr": [
+            "1:2",
+            "1:8",
+            "2:1",
+            "8:1"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 13,
+          "stemEn": "White of an egg forms a:",
+          "stemUr": "انڈے کی سفیدی بناتی ہے:",
+          "optionsEn": [
+            "Suspension",
+            "True solution",
+            "Compound",
+            "Colloidal solution"
+          ],
+          "optionsUr": [
+            "سسپسشن",
+            "حقیقی سلوشن",
+            "کمپاؤنڈ",
+            "کولائیڈل سلوشن"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 14,
+          "stemEn": "Which of the following is a naturally occurring polymer?",
+          "stemUr": "درج ذیل میں سے کون سا قدرتی پولیمر ہے؟",
+          "optionsEn": [
+            "Polystyrene",
+            "Polythene",
+            "Cellulose",
+            "PVC"
+          ],
+          "optionsUr": [
+            "پولی سٹائرین",
+            "پولی تھین",
+            "سیلولوز",
+            "PVC"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 16,
+          "stemEn": "A mixture of chalk in water is an example of:",
+          "stemUr": "پانی میں چاک کا آمیزہ کس کی مثال ہے؟",
+          "optionsEn": [
+            "True solution",
+            "Colloidal solution",
+            "Suspension",
+            "Compound"
+          ],
+          "optionsUr": [
+            "حقیقی سلوشن",
+            "کولائیڈل سلوشن",
+            "سسپسشن",
+            "کمپاؤنڈ"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 17,
+          "stemEn": "Determination of composition of a sample of matter means finding out its:",
+          "stemUr": "مادے کے کسی نمونے کی ترکیب معلوم کرنے سے مراد اس کی کیا معلوم کرنا ہے؟",
+          "optionsEn": [
+            "Colour",
+            "Temperature",
+            "Density",
+            "Percentages of elements and compounds"
+          ],
+          "optionsUr": [
+            "رنگ",
+            "ٹمپریچر",
+            "ڈینسٹی",
+            "ایلیمنٹس اور کمپاؤنڈز کی فیصد مقدار"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 18,
+          "stemEn": "Discovery, delivery, absorption and metabolism of drugs in the human body are studied in:",
+          "stemUr": "انسانی جسم میں ادویات کی دریافت، ترسیل، جذب ہونے اور میٹابولزم کا مطالعہ کیا جاتا ہے:",
+          "optionsEn": [
+            "Medicinal Chemistry",
+            "Geochemistry",
+            "Physical Chemistry",
+            "Nuclear Chemistry"
+          ],
+          "optionsUr": [
+            "میڈ کیمسٹری",
+            "جیو کیمسٹری",
+            "فزیکل کیمسٹری",
+            "نیوکلیئر کیمسٹری"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 19,
+          "stemEn": "The components of a mixture can be separated by:",
+          "stemUr": "آمیزے کے اجزاء کو الگ کیا جا سکتا ہے:",
+          "optionsEn": [
+            "Physical methods",
+            "Chemical reactions only",
+            "Nuclear reactions",
+            "Burning only"
+          ],
+          "optionsUr": [
+            "طبعی طریقوں سے",
+            "صرف کیمیکل ری ایکشنز سے",
+            "نیوکلیئر ری ایکشنز سے",
+            "صرف جلانے سے"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 20,
+          "stemEn": "The particles of a colloidal solution, when kept for some time:",
+          "stemUr": "کولائیڈل سلوشن کے پارٹیکلز کچھ دیر رکھنے پر:",
+          "optionsEn": [
+            "Settle down quickly",
+            "Do not settle down",
+            "Float on the surface",
+            "Change into a compound"
+          ],
+          "optionsUr": [
+            "جلدی تہہ میں بیٹھ جاتے ہیں",
+            "تہہ میں نہیں بیٹھتے",
+            "سطح پر تیرنے لگتے ہیں",
+            "کمپاؤنڈ میں تبدیل ہو جاتے ہیں"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 21,
+          "stemEn": "Studying the physical properties of materials present in a lunar sample is related to:",
+          "stemUr": "چاند کے نمونے میں موجود اشیاء کی طبعی خصوصیات کا مطالعہ تعلق رکھتا ہے:",
+          "optionsEn": [
+            "Biochemistry",
+            "Medicinal Chemistry",
+            "Physical Chemistry",
+            "Polymer Chemistry"
+          ],
+          "optionsUr": [
+            "بائیو کیمسٹری",
+            "میڈ کیمسٹری",
+            "فزیکل کیمسٹری",
+            "پولیمر کیمسٹری"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 23,
+          "stemEn": "Starch solution is an example of:",
+          "stemUr": "نشاستے کا سلوشن کس کی مثال ہے؟",
+          "optionsEn": [
+            "Colloidal solution",
+            "True solution",
+            "Suspension",
+            "Element"
+          ],
+          "optionsUr": [
+            "کولائیڈل سلوشن",
+            "حقیقی سلوشن",
+            "سسپسشن",
+            "ایلیمنٹ"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 25,
+          "stemEn": "The simplest form of matter is:",
+          "stemUr": "مادے کی سب سے سادہ شکل ہے:",
+          "optionsEn": [
+            "Compound",
+            "Mixture",
+            "Element",
+            "Solution"
+          ],
+          "optionsUr": [
+            "کمپاؤنڈ",
+            "آمیزہ",
+            "ایلیمنٹ",
+            "سلوشن"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 26,
+          "stemEn": "The properties of a mixture are:",
+          "stemUr": "آمیزے کی خصوصیات ہوتی ہیں:",
+          "optionsEn": [
+            "Always different from its components",
+            "The sum of those of its components",
+            "Same as those of a compound",
+            "Fixed and definite"
+          ],
+          "optionsUr": [
+            "ہمیشہ اس کے اجزاء سے مختلف",
+            "اس کے اجزاء کی خصوصیات کا مجموعہ",
+            "کمپاؤنڈ جیسی",
+            "مقررہ اور معین"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 27,
+          "stemEn": "Ammonia can be converted back into its constituent elements:",
+          "stemUr": "امونیا کو دوبارہ اس کے اجزائے ترکیبی ایلیمنٹس میں تبدیل کیا جا سکتا ہے:",
+          "optionsEn": [
+            "Oxygen and hydrogen",
+            "Carbon and hydrogen",
+            "Nitrogen and hydrogen",
+            "Nitrogen and oxygen"
+          ],
+          "optionsUr": [
+            "آکسیجن اور ہائیڈروجن",
+            "کاربن اور ہائیڈروجن",
+            "نائٹروجن اور ہائیڈروجن",
+            "نائٹروجن اور آکسیجن"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 29,
+          "stemEn": "Chemistry is the branch of science which deals with the properties, composition and ______ of substances.",
+          "stemUr": "کیمسٹری سائنس کی وہ شاخ ہے جو اشیاء کی خصوصیات، ترکیب اور ______ سے بحث کرتی ہے۔",
+          "optionsEn": [
+            "Motion",
+            "Weight only",
+            "Structure",
+            "Colour only"
+          ],
+          "optionsUr": [
+            "حرکت",
+            "صرف وزن",
+            "ساخت",
+            "صرف رنگ"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 30,
+          "stemEn": "Particles which settle down when the mixture is kept for some time are present in a:",
+          "stemUr": "وہ پارٹیکلز جو آمیزے کو کچھ دیر رکھنے پر تہہ میں بیٹھ جاتے ہیں کس میں موجود ہوتے ہیں؟",
+          "optionsEn": [
+            "True solution",
+            "Suspension",
+            "Colloidal solution",
+            "Compound"
+          ],
+          "optionsUr": [
+            "حقیقی سلوشن",
+            "سسپنسشن",
+            "کولائیڈل سلوشن",
+            "کمپاؤنڈ"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 31,
+          "stemEn": "The structure and function of proteins, carbohydrates, lipids and nucleic acids are studied in:",
+          "stemUr": "پروٹینز، کاربوہائیڈریٹس، لپڈز اور نیوکلیک ایسڈز کی ساخت اور افعال کا مطالعہ کیا جاتا ہے:",
+          "optionsEn": [
+            "Biochemistry",
+            "Geochemistry",
+            "Nuclear Chemistry",
+            "Astrochemistry"
+          ],
+          "optionsUr": [
+            "بائیو کیمسٹری",
+            "جیو کیمسٹری",
+            "نیوکلیئر کیمسٹری",
+            "ایسٹرو کیمسٹری"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 32,
+          "stemEn": "The air we breathe, the fluids in our body and the steel we use are all:",
+          "stemUr": "جس ہوا میں ہم سانس لیتے ہیں، ہمارے جسم کے مائعات اور جو سٹیل ہم استعمال کرتے ہیں سب ہیں:",
+          "optionsEn": [
+            "Elements",
+            "Compounds",
+            "Allotropes",
+            "Mixtures"
+          ],
+          "optionsUr": [
+            "ایلیمنٹس",
+            "کمپاؤنڈز",
+            "ایلوٹروپس",
+            "آمیزے"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 33,
+          "stemEn": "Physical and chemical changes in matter may be brought about by:",
+          "stemUr": "مادے میں طبعی اور کیمیکل تبدیلیاں کس کے ذریعے لائی جا سکتی ہیں؟",
+          "optionsEn": [
+            "Change in colour only",
+            "Absorption or evolution of energy",
+            "Change in shape only",
+            "Change in size only"
+          ],
+          "optionsUr": [
+            "صرف رنگ کی تبدیلی",
+            "انرجی کے جذب یا اخراج",
+            "صرف شکل کی تبدیلی",
+            "صرف جسامت کی تبدیلی"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 34,
+          "stemEn": "In a true solution, the solute particles are:",
+          "stemUr": "حقیقی سلوشن میں سولیوٹ کے پارٹیکلز ہوتے ہیں:",
+          "optionsEn": [
+            "Visible to the naked eye",
+            "Completely homogenized in the solvent",
+            "Settled at the bottom",
+            "Retained by the filter paper"
+          ],
+          "optionsUr": [
+            "کھلی آنکھ سے نظر آنے والے",
+            "محلل میں مکمل طور پر یکساں ملے ہوئے",
+            "تہہ میں بیٹھے ہوئے",
+            "فلٹر پیپر پر رک جانے والے"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 35,
+          "stemEn": "Which of the following is an ionic compound that exists as a network arrangement?",
+          "stemUr": "درج ذیل میں سے کون سا آئیونک کمپاؤنڈ نیٹ ورک ترتیب کی صورت میں پایا جاتا ہے؟",
+          "optionsEn": [
+            "NaCl",
+            "HCl",
+            "NH₃",
+            "H₂O"
+          ],
+          "optionsUr": [
+            "NaCl",
+            "HCl",
+            "NH₃",
+            "H₂O"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 36,
+          "stemEn": "A sample of rock is an example of a:",
+          "stemUr": "چٹان کا نمونہ کس کی مثال ہے؟",
+          "optionsEn": [
+            "Heterogeneous mixture",
+            "Homogeneous mixture",
+            "Element",
+            "Compound"
+          ],
+          "optionsUr": [
+            "غیر ہم جنس آمیزہ",
+            "ہم جنس آمیزہ",
+            "ایلیمنٹ",
+            "کمپاؤنڈ"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 37,
+          "stemEn": "The mass of hydrogen present in 36 g of water is:",
+          "stemUr": "36 g پانی میں موجود ہائیڈروجن کا ماس ہے:",
+          "optionsEn": [
+            "2 g",
+            "8 g",
+            "4 g",
+            "32 g"
+          ],
+          "optionsUr": [
+            "2 g",
+            "8 g",
+            "4 g",
+            "32 g"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 38,
+          "stemEn": "The branch of chemistry used to predict and change the rates of reactions to optimize the conditions on industrial scale is:",
+          "stemUr": "کیمسٹری کی وہ شاخ جو ری ایکشنز کے ریٹ کی پیش گوئی اور تبدیلی کر کے صنعتی پیمانے پر کنڈیشنز کو بہتر بنانے میں استعمال ہوتی ہے:",
+          "optionsEn": [
+            "Organic Chemistry",
+            "Physical Chemistry",
+            "Polymer Chemistry",
+            "Analytical Chemistry"
+          ],
+          "optionsUr": [
+            "آرگینک کیمسٹری",
+            "فزیکل کیمسٹری",
+            "پولیمر کیمسٹری",
+            "اینالیٹیکل کیمسٹری"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 40,
+          "stemEn": "A solution of copper sulphate in water is a:",
+          "stemUr": "پانی میں کاپر سلفیٹ کا سلوشن ہے:",
+          "optionsEn": [
+            "True solution",
+            "Suspension",
+            "Colloidal solution",
+            "Heterogeneous mixture"
+          ],
+          "optionsUr": [
+            "حقیقی سلوشن",
+            "سسپسشن",
+            "کولائیڈل سلوشن",
+            "غیر ہم جنس آمیزہ"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 41,
+          "stemEn": "Inorganic chemistry is the study of elements and compounds that contain:",
+          "stemUr": "ان آرگینک کیمسٹری ایسے ایلیمنٹس اور کمپاؤنڈز کا مطالعہ ہے جن میں ہوتا ہے:",
+          "optionsEn": [
+            "Little or no carbon",
+            "Only carbon and hydrogen",
+            "Only proteins",
+            "Only polymers"
+          ],
+          "optionsUr": [
+            "بہت کم یا بالکل کاربن نہیں",
+            "صرف کاربن اور ہائیڈروجن",
+            "صرف پروٹینز",
+            "صرف پولیمرز"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 42,
+          "stemEn": "The mass of oxygen that combines with 3 g of hydrogen to form water is:",
+          "stemUr": "پانی بنانے کے لیے 3 g ہائیڈروجن کے ساتھ ملنے والی آکسیجن کا ماس ہے:",
+          "optionsEn": [
+            "24 g",
+            "8 g",
+            "16 g",
+            "27 g"
+          ],
+          "optionsUr": [
+            "24 g",
+            "8 g",
+            "16 g",
+            "27 g"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 43,
+          "stemEn": "Chemistry is also described as the study of earth, air, sea and sky. Here the sky represents:",
+          "stemUr": "کیمسٹری کو زمین، ہوا، سمندر اور آسمان کا مطالعہ بھی کہا جاتا ہے۔ یہاں آسمان ظاہر کرتا ہے:",
+          "optionsEn": [
+            "Solids",
+            "Liquids",
+            "Gases",
+            "Plasma"
+          ],
+          "optionsUr": [
+            "ٹھوس",
+            "مائعات",
+            "گیسیں",
+            "پلازما"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 44,
+          "stemEn": "A pure substance formed by the chemical combination of atoms of two or more different elements is:",
+          "stemUr": "دو یا دو سے زیادہ مختلف ایلیمنٹس کے ایٹمز کے کیمیکل ملاپ سے بننے والا خالص مادہ ہے:",
+          "optionsEn": [
+            "Element",
+            "Compound",
+            "Mixture",
+            "Suspension"
+          ],
+          "optionsUr": [
+            "ایلیمنٹ",
+            "کمپاؤنڈ",
+            "آمیزہ",
+            "سسپسشن"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 46,
+          "stemEn": "In the study of earth, air, sea and sky, the sea represents:",
+          "stemUr": "زمین، ہوا، سمندر اور آسمان کے مطالعہ میں سمندر ظاہر کرتا ہے:",
+          "optionsEn": [
+            "Liquids",
+            "Solids",
+            "Gases",
+            "Plasma"
+          ],
+          "optionsUr": [
+            "مائعات",
+            "ٹھوس",
+            "گیسیں",
+            "پلازما"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 47,
+          "stemEn": "Which of the following gaseous elements exists as a diatomic molecule?",
+          "stemUr": "درج ذیل میں سے کون سا گیسی ایلیمنٹ ڈائی ایٹامک مالیکیول کی صورت میں پایا جاتا ہے؟",
+          "optionsEn": [
+            "Helium",
+            "Argon",
+            "Neon",
+            "Chlorine"
+          ],
+          "optionsUr": [
+            "ہیلیم",
+            "آرگون",
+            "نیون",
+            "کلورین"
+          ],
+          "answer": "D",
+          "page": 4
+        },
+        {
+          "number": 52,
+          "stemEn": "The study of molecules and ions occurring in space and interstellar space is:",
+          "stemUr": "خلا اور بین النجومی خلا میں پائے جانے والے مالیکیولز اور آئنز کا مطالعہ ہے:",
+          "optionsEn": [
+            "Geochemistry",
+            "Nuclear Chemistry",
+            "Physical Chemistry",
+            "Astrochemistry"
+          ],
+          "optionsUr": [
+            "جیو کیمسٹری",
+            "نیوکلیئر کیمسٹری",
+            "فزیکل کیمسٹری",
+            "ایسٹرو کیمسٹری"
+          ],
+          "answer": "D",
+          "page": 4
+        },
+        {
+          "number": 53,
+          "stemEn": "Structure of matter means the:",
+          "stemUr": "مادے کی ساخت سے مراد ہے:",
+          "optionsEn": [
+            "Arrangement of atoms in matter",
+            "Percentage of elements in matter",
+            "Mass of matter",
+            "Volume of matter"
+          ],
+          "optionsUr": [
+            "مادے میں ایٹمز کی ترتیب",
+            "مادے میں ایلیمنٹس کی فیصد مقدار",
+            "مادے کا ماس",
+            "مادے کا والیوم"
+          ],
+          "answer": "A",
+          "page": 4
+        },
+        {
+          "number": 55,
+          "stemEn": "A sample brought from the Moon is tested to determine its composition. This experiment is related to:",
+          "stemUr": "چاند سے لائے گئے نمونے کی ترکیب معلوم کی جاتی ہے۔ اس تجربے کا تعلق ہے:",
+          "optionsEn": [
+            "Analytical Chemistry",
+            "Nuclear Chemistry",
+            "Organic Chemistry",
+            "Polymer Chemistry"
+          ],
+          "optionsUr": [
+            "اینالیٹیکل کیمسٹری",
+            "نیوکلیئر کیمسٹری",
+            "آرگینک کیمسٹری",
+            "پولیمر کیمسٹری"
+          ],
+          "answer": "A",
+          "page": 4
+        },
+        {
+          "number": 56,
+          "stemEn": "The branch of chemistry in which we understand life through chemical processes is:",
+          "stemUr": "کیمسٹری کی وہ شاخ جس میں ہم کیمیکل عوامل کے ذریعے زندگی کو سمجھتے ہیں:",
+          "optionsEn": [
+            "Geochemistry",
+            "Biochemistry",
+            "Astrochemistry",
+            "Polymer Chemistry"
+          ],
+          "optionsUr": [
+            "جیو کیمسٹری",
+            "بائیو کیمسٹری",
+            "ایسٹرو کیمسٹری",
+            "پولیمر کیمسٹری"
+          ],
+          "answer": "B",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "slug": "chapter-2",
+      "pdf": "Chemistry-Tech/ch2.pdf",
+      "expected": 98,
+      "count": 43,
+      "questions": [
+        {
+          "number": 4,
+          "stemEn": "",
+          "stemUr": "ڈسچارج ٹیوب کے تجربات سے کیا معلومات حاصل ہوئیں؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "ایٹم کی ساخت دریافت ہوئی",
+            "نیوٹران اور پروٹان دریافت ہوئے",
+            "الیکٹران اور پروٹان دریافت ہوئے",
+            "ایٹم میں نیوکلیئس کی موجودگی دریافت ہوئی"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 6,
+          "stemEn": "",
+          "stemUr": "ایٹمز کو کس کی مدد سے دیکھا جا سکتا ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "کھلی آنکھ",
+            "سادہ مائیکروسکوپ",
+            "ٹرانسمیشن الیکٹران مائیکروسکوپ",
+            "محدب عدسہ"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 8,
+          "stemEn": "",
+          "stemUr": "درج ذیل میں سے کون سی ہلکی میٹل ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "آئرن",
+            "گولڈ",
+            "ایلومینیم",
+            "لیڈ"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 10,
+          "stemEn": "",
+          "stemUr": "الیکٹران کا ماس ہوتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "1.673 × 10⁻²⁷ kg",
+            "1.675 × 10⁻²⁷ kg",
+            "9.109 × 10⁻³¹ kg",
+            "9.109 × 10⁻²⁷ kg"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 16,
+          "stemEn": "",
+          "stemUr": "ماس نمبر کو یہ بھی کہا جاتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "پروٹان نمبر",
+            "الیکٹران نمبر",
+            "نیوکلیون نمبر",
+            "اٹامک نمبر"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 19,
+          "stemEn": "",
+          "stemUr": "وہ بنیادی ذرہ جس پر کوئی چارج نہیں ہوتا:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "الیکٹران",
+            "پروٹان",
+            "نیوٹران",
+            "ہائیڈروجن آئن"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 20,
+          "stemEn": "",
+          "stemUr": "دوسرے شیل کے 8 الیکٹرانز اس کے s اور p سب شیلز میں بالترتیب اس طرح تقسیم ہوتے ہیں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "2 اور 6",
+            "4 اور 4",
+            "6 اور 2",
+            "8 اور 0"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 21,
+          "stemEn": "",
+          "stemUr": "کیتھوڈ ریز مثبت چارج والی پلیٹ کی طرف مڑ جاتی ہیں۔ اس سے ظاہر ہوتا ہے کہ ان پر ہوتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "کوئی چارج نہیں",
+            "مثبت چارج",
+            "مثبت اور منفی دونوں چارج",
+            "منفی چارج"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 22,
+          "stemEn": "",
+          "stemUr": "کینال ریز حرکت کرتی ہیں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "اینوڈ سے کیتھوڈ کی طرف",
+            "کیتھوڈ سے اینوڈ کی طرف",
+            "شیشے کی دیوار سے اینوڈ کی طرف",
+            "ویکیوم پمپ سے کیتھوڈ کی طرف"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 25,
+          "stemEn": "",
+          "stemUr": "کسی ایٹم کے الیکٹرانز کی تعداد بدلنے سے بنتے ہیں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "آئسوٹوپس",
+            "آئنز",
+            "نیوکلیائی",
+            "ایلیمنٹس"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 26,
+          "stemEn": "",
+          "stemUr": "پروٹان، الیکٹران سے تقریباً کتنا گنا بھاری ہوتا ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "18",
+            "183",
+            "1836",
+            "18360"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 28,
+          "stemEn": "",
+          "stemUr": "تینوں بنیادی پارٹیکلز میں سب سے بھاری ذرہ ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "پروٹان",
+            "نیوٹران",
+            "الیکٹران",
+            "سب کا ماس برابر ہے"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 29,
+          "stemEn": "",
+          "stemUr": "کسی شیل میں زیادہ سے زیادہ الیکٹرانز کی تعداد کس فارمولے سے معلوم کی جاتی ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "2n²",
+            "n²",
+            "2n",
+            "n + 1"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 30,
+          "stemEn": "",
+          "stemUr": "کیتھوڈ ریز کس سے مڑ جاتی ہیں؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "صرف الیکٹرک فیلڈ",
+            "صرف میگنیٹک فیلڈ",
+            "الیکٹرک اور میگنیٹک فیلڈ دونوں",
+            "نہ الیکٹرک فیلڈ اور نہ میگنیٹک فیلڈ"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 33,
+          "stemEn": "",
+          "stemUr": "کسی شیل میں موجود سب شیلز کی تعداد برابر ہوتی ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "2n²",
+            "n کی قیمت کے",
+            "n²",
+            "n + 1"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 37,
+          "stemEn": "",
+          "stemUr": "نیوٹران کا ماس تقریباً کس کے ماس کے برابر ہوتا ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "پروٹان",
+            "الیکٹران",
+            "کاربن ایٹم",
+            "گولڈ ایٹم"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 40,
+          "stemEn": "",
+          "stemUr": "گولڈ سٹائن نے کینال ریز کا مشاہدہ کس سال کیا؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "1897",
+            "1886",
+            "1911",
+            "1917"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 44,
+          "stemEn": "",
+          "stemUr": "ڈسچارج ٹیوب کے تجربات میں گیسوں میں سے بجلی کس پریشر پر گزاری گئی؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "بہت زیادہ پریشر",
+            "کم پریشر",
+            "فضائی پریشر",
+            "بدلتے ہوئے زیادہ پریشر"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 47,
+          "stemEn": "",
+          "stemUr": "K شیل میں زیادہ سے زیادہ الیکٹرانز کی تعداد ہوتی ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "8",
+            "18",
+            "2",
+            "1"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 48,
+          "stemEn": "",
+          "stemUr": "جب ڈسچارج ٹیوب میں بہت کم پریشر والی گیس پر بہت زیادہ وولٹیج لگایا جاتا ہے تو مثبت الیکٹروڈ کے پیچھے شیشے کی سطح:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "پگھل جاتی ہے",
+            "چمکنے لگتی ہے",
+            "ٹوٹ جاتی ہے",
+            "سیاہ ہو جاتی ہے"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 53,
+          "stemEn": "",
+          "stemUr": "الیکٹرک فیلڈ میں ڈسچارج ٹیوب کے منفی چارج والے پارٹیکلز کس طرف مڑ جاتے ہیں؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "منفی پلیٹ",
+            "صرف شیشے کی دیوار",
+            "ویکیوم پمپ",
+            "مثبت پلیٹ"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 54,
+          "stemEn": "",
+          "stemUr": "ردرفورڈ کے تجربے میں خاص پارٹیکلز کی ایک بوچھاڑ کو کس کی بہت باریک فوائل پر مارا گیا؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "سلور",
+            "کاپر",
+            "ایلومینیم",
+            "گولڈ"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 55,
+          "stemEn": "",
+          "stemUr": "کس ایٹم میں نیوٹران نہیں ہوتا؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "ہیلیم",
+            "عام ہائیڈروجن",
+            "کاربن",
+            "آکسیجن"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 57,
+          "stemEn": "",
+          "stemUr": "کیتھوڈ ریز کے منفی چارج والے مادی پارٹیکلز کو بعد میں کیا نام دیا گیا؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "پروٹانز",
+            "نیوٹرانز",
+            "آئنز",
+            "الیکٹرانز"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 58,
+          "stemEn": "",
+          "stemUr": "کینال ریز کو یہ بھی کہا جاتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "کیتھوڈ ریز",
+            "ایکس ریز",
+            "گاما ریز",
+            "اینوڈ ریز"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 61,
+          "stemEn": "",
+          "stemUr": "³²₁₆S میں نیوٹرانز کی تعداد ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "32",
+            "48",
+            "8",
+            "16"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 62,
+          "stemEn": "",
+          "stemUr": "ڈیماکریٹس نے مادے کے ننھے ذرے کو ایٹم کا نام دیا جس سے مراد وہ ذرہ ہے جو:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "مزید تقسیم نہیں ہو سکتا",
+            "مثبت چارج رکھتا ہے",
+            "صرف گیسوں میں پایا جاتا ہے",
+            "کھلی آنکھ سے دیکھا جا سکتا ہے"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 64,
+          "stemEn": "",
+          "stemUr": "پروٹان کا ماس ہوتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "1.673 × 10⁻²⁷ kg",
+            "9.109 × 10⁻³¹ kg",
+            "1.6022 × 10⁻¹⁹ kg",
+            "1.673 × 10⁻³¹ kg"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 66,
+          "stemEn": "",
+          "stemUr": "جے جے تھامسن نے کیتھوڈ ریز کی خصوصیات کا مطالعہ کس سال کیا؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "1886",
+            "1911",
+            "1897",
+            "1913"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 72,
+          "stemEn": "",
+          "stemUr": "ایک ایٹم کے K شیل میں 2 ، L شیل میں 8 اور M شیل میں 7 الیکٹرانز ہیں۔ اس کا اٹامک نمبر ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "15",
+            "7",
+            "17",
+            "18"
+          ],
+          "answer": "C",
+          "page": 4
+        },
+        {
+          "number": 73,
+          "stemEn": "",
+          "stemUr": "کیتھوڈ ریز کس سے خارج ہوتی ہیں؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "اینوڈ",
+            "کیتھوڈ",
+            "شیشے کی دیوار",
+            "ویکیوم پمپ"
+          ],
+          "answer": "B",
+          "page": 4
+        },
+        {
+          "number": 76,
+          "stemEn": "",
+          "stemUr": "بوہر کا اٹامک ماڈل کس کے لیے پیش کیا گیا؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "ہائیڈروجن ایٹم",
+            "ہیلیم ایٹم",
+            "کاربن ایٹم",
+            "گولڈ ایٹم"
+          ],
+          "answer": "A",
+          "page": 4
+        },
+        {
+          "number": 78,
+          "stemEn": "",
+          "stemUr": "الیکٹران پر چارج ہوتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "+1.6022 × 10⁻¹⁹",
+            "0",
+            "−1.6022 × 10⁻²⁷",
+            "−1.6022 × 10⁻¹⁹ C"
+          ],
+          "answer": "D",
+          "page": 4
+        },
+        {
+          "number": 79,
+          "stemEn": "",
+          "stemUr": "d سب شیل میں زیادہ سے زیادہ الیکٹرانز کی تعداد ہوتی ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "6",
+            "10",
+            "14",
+            "2"
+          ],
+          "answer": "B",
+          "page": 4
+        },
+        {
+          "number": 80,
+          "stemEn": "",
+          "stemUr": "جب نیوٹرانز کی شعاع کو یکساں الیکٹرک فیلڈ میں سے گزارا جاتا ہے تو نیوٹرانز:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "نہیں مڑتے",
+            "مثبت پلیٹ کی طرف مڑ جاتے ہیں",
+            "منفی پلیٹ کی طرف مڑ جاتے ہیں",
+            "رک جاتے ہیں"
+          ],
+          "answer": "A",
+          "page": 4
+        },
+        {
+          "number": 82,
+          "stemEn": "",
+          "stemUr": "گولڈ سٹائن نے ایسی گیس ڈسچارج ٹیوب سے تجربات کیے جس میں تھا:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "سوراخ دار اینوڈ",
+            "گولڈ فوائل",
+            "سوراخ دار کیتھوڈ",
+            "میگنیٹک کیتھوڈ"
+          ],
+          "answer": "C",
+          "page": 4
+        },
+        {
+          "number": 86,
+          "stemEn": "",
+          "stemUr": "الیکٹران، پروٹان اور نیوٹران کو مجموعی طور پر کہا جاتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "آئنز",
+            "آئسوٹوپس",
+            "بنیادی پارٹیکلز",
+            "مالیکیولز"
+          ],
+          "answer": "C",
+          "page": 4
+        },
+        {
+          "number": 88,
+          "stemEn": "",
+          "stemUr": "پروٹان پر ریلیو چارج ہوتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "−1",
+            "0",
+            "+2",
+            "+1"
+          ],
+          "answer": "D",
+          "page": 4
+        },
+        {
+          "number": 92,
+          "stemEn": "",
+          "stemUr": "¹²₆C میں بالترتیب پروٹانز اور نیوٹرانز کی تعداد ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "12 اور 6",
+            "6 اور 6",
+            "6 اور 12",
+            "12 اور 12"
+          ],
+          "answer": "B",
+          "page": 4
+        },
+        {
+          "number": 93,
+          "stemEn": "",
+          "stemUr": "سب سے بڑا ایٹم سیزیم، سب سے چھوٹے ایٹم ہیلیم سے تقریباً ______ گنا بڑا ہوتا ہے۔",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "دو",
+            "نو",
+            "سو",
+            "ہزار"
+          ],
+          "answer": "B",
+          "page": 4
+        },
+        {
+          "number": 95,
+          "stemEn": "",
+          "stemUr": "چونکہ ہر شیل میں الیکٹرانز کی انرجی مقرر ہوتی ہے اس لیے شیلز کو یہ بھی کہا جاتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "انرجی لیولز",
+            "نیوکلیائی",
+            "آئسوٹوپس",
+            "الیکٹروڈز"
+          ],
+          "answer": "A",
+          "page": 4
+        },
+        {
+          "number": 96,
+          "stemEn": "",
+          "stemUr": "کسی ایٹم کا ماس نمبر اس کے کن پارٹیکلز کی تعداد کا مجموعہ ہوتا ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "پروٹانز اور نیوٹرانز",
+            "پروٹانز اور الیکٹرانز",
+            "الیکٹرانز اور نیوٹرانز",
+            "الیکٹرانز، پروٹانز اور نیوٹرانز"
+          ],
+          "answer": "A",
+          "page": 4
+        },
+        {
+          "number": 97,
+          "stemEn": "",
+          "stemUr": "¹³⁷₅₆Ba میں نیوٹرانز کی تعداد ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "81",
+            "56",
+            "137",
+            "193"
+          ],
+          "answer": "A",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "slug": "chapter-3",
+      "pdf": "Chemistry-Tech/ch3.pdf",
+      "expected": 77,
+      "count": 23,
+      "questions": [
+        {
+          "number": 4,
+          "stemEn": "",
+          "stemUr": "درج ذیل میں سے کون سا بانڈ سب سے کمزور متوقع ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "C–C",
+            "Cl–Cl",
+            "O–O",
+            "F–F"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 9,
+          "stemEn": "",
+          "stemUr": "سوڈیم میٹل میں ہر سوڈیم ایٹم ______ دوسرے سوڈیم ایٹمز سے گھرا ہوتا ہے۔",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "4",
+            "6",
+            "8",
+            "12"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 13,
+          "stemEn": "",
+          "stemUr": "جب کیمیکل بانڈ بنتا ہے تو سسٹم کی انرجی:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "بڑھ جاتی ہے",
+            "یکساں رہتی ہے",
+            "صفر ہو جاتی ہے",
+            "کم ہو جاتی ہے"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 15,
+          "stemEn": "",
+          "stemUr": "کاربن ڈائی آکسائیڈ کے مالیکیول میں کاربن اپنے چار الیکٹرانز شیئر کرتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "ایک آکسیجن ایٹم کے ساتھ",
+            "دو آکسیجن ایٹمز کے ساتھ",
+            "تین آکسیجن ایٹمز کے ساتھ",
+            "چار آکسیجن ایٹمز کے ساتھ"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 17,
+          "stemEn": "",
+          "stemUr": "میٹل میں ایک ______ معلوم ہوتا ہے جس میں ایٹمز کے تمام نیوکلیائی ڈوبے ہوتے ہیں۔",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "پروٹانز کا سمندر",
+            "این آئنز کا لیٹس",
+            "الیکٹرانز کا سمندر",
+            "نیوٹرانز کی تہہ"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 20,
+          "stemEn": "",
+          "stemUr": "ابتدائی کیمیا دان ایٹمز کے بانڈ بنانے کی وجہ کس کی دریافت کے بعد ہی بیان کر سکے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "پروٹانز",
+            "آئسوٹوپس",
+            "نوبل گیسز",
+            "میٹلز"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 24,
+          "stemEn": "",
+          "stemUr": "جو میٹلز آسانی سے الیکٹرانز کھو دیتی ہیں انہیں سمجھا جاتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "زیادہ ری ایکشن پذیر",
+            "کم ری ایکشن پذیر",
+            "غیر عامل",
+            "الیکٹرونیگیٹو"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 27,
+          "stemEn": "",
+          "stemUr": "غیر میٹلز کا رجحان ہوتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "الیکٹرانز کھونے کا",
+            "الیکٹرانز حاصل کرنے کا",
+            "پروٹانز کھونے کا",
+            "پروٹانز حاصل کرنے کا"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 32,
+          "stemEn": "",
+          "stemUr": "الکلی میٹلز ایسڈز کے ساتھ ری ایکشن کر کے بناتی ہیں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "صرف سالٹس اور پانی",
+            "سالٹس اور ہائیڈروجن",
+            "بیسز اور آکسیجن",
+            "آکسائیڈز اور ہائیڈروجن"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 34,
+          "stemEn": "",
+          "stemUr": "NH₃ اور BF₃ کے درمیان ری ایکشن میں الیکٹران پیئر کو قبول کرتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "نائٹروجن",
+            "ہائیڈروجن",
+            "بوران",
+            "فلورین"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 36,
+          "stemEn": "",
+          "stemUr": "ڈوپلیٹ رول کا اطلاق ہوتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "ہائیڈروجن اور ہیلیم پر",
+            "سوڈیم اور کلورین پر",
+            "آکسیجن اور نائٹروجن پر",
+            "نیون اور آرگان پر"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 44,
+          "stemEn": "",
+          "stemUr": "الکلی اور الکلائن ارتھ میٹلز سے توقع کی جاتی ہے کہ وہ ہوں گی:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "الیکٹرونیگیٹو",
+            "غیر عامل",
+            "الیکٹروپازیٹو",
+            "غیر میٹالک"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 48,
+          "stemEn": "",
+          "stemUr": "مثبت چارج والے آئنز کہلاتے ہیں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "این آئنز",
+            "کیٹائنز",
+            "مالیکیولز",
+            "آئسوٹوپس"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 51,
+          "stemEn": "",
+          "stemUr": "نان میٹلز دوسری غیر میٹلز کے ساتھ مل کر مختلف قسم کے ______ بناتی ہیں۔",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "آئیونک کرسٹلز",
+            "مالیکیولر مادے",
+            "بھرت",
+            "میٹالک ٹھوس"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 52,
+          "stemEn": "",
+          "stemUr": "سوڈیم ایٹم استحکام حاصل کرتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "سات الیکٹرانز حاصل کر کے",
+            "ایک الیکٹران کھو کر",
+            "چار الیکٹرانز شیئر کر کے",
+            "ایک الیکٹران حاصل کر کے"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 57,
+          "stemEn": "",
+          "stemUr": "درج ذیل میں سے کس میٹل کا میٹالک بانڈ سب سے مضبوط ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "سوڈیم",
+            "پوٹاشیم",
+            "روبیڈیم",
+            "میگنیشیم"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 58,
+          "stemEn": "",
+          "stemUr": "ہائیڈروکسونیم آئن کا فارمولا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "H₂O",
+            "H₃O⁺",
+            "OH⁻",
+            "H₂O₂"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 59,
+          "stemEn": "",
+          "stemUr": "منفی چارج والے آئنز کہلاتے ہیں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "این آئنز",
+            "کیٹائنز",
+            "پروٹانز",
+            "ایٹمز"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 60,
+          "stemEn": "",
+          "stemUr": "ہیلیم کے سب سے بیرونی شیل میں الیکٹرانز کی تعداد ہوتی ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "1",
+            "8",
+            "2",
+            "18"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 61,
+          "stemEn": "",
+          "stemUr": "ہیلیم کے سوا تمام نوبل گیسز کے سب سے بیرونی شیل میں ______ الیکٹرانز ہوتے ہیں۔",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "2",
+            "4",
+            "6",
+            "8"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 62,
+          "stemEn": "",
+          "stemUr": "کیمیکل ری ایکشن میں حصہ لینے والے الیکٹرانز صرف آتے ہیں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "نیوکلیئس سے",
+            "سب سے اندرونی شیل سے",
+            "کسی بھی شیل سے",
+            "سب سے بیرونی شیل سے"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 68,
+          "stemEn": "",
+          "stemUr": "میگنیشیم میٹل میں ہر میگنیشیم ایٹم آزاد کرتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "ایک الیکٹران",
+            "دو الیکٹرانز",
+            "تین الیکٹرانز",
+            "چار الیکٹرانز"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 70,
+          "stemEn": "",
+          "stemUr": "ایٹمز دوسرے ایٹمز کے ساتھ اس لیے ملتے ہیں تاکہ:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "اپنی انرجی بڑھا سکیں",
+            "اپنی انرجی کم کر سکیں",
+            "اپنا سائز بڑھا سکیں",
+            "اپنا نیوکلیئس کھو دیں"
+          ],
+          "answer": "B",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "slug": "chapter-4",
+      "pdf": "Chemistry-Tech/ch4.pdf",
+      "expected": 51,
+      "count": 18,
+      "questions": [
+        {
+          "number": 1,
+          "stemEn": "",
+          "stemUr": "ایک گرام H₂O میں کتنے ایٹمز موجود ہیں؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "1.002 × 10²³ atoms",
+            "6.022 × 10²³ atoms",
+            "0.334 × 10²³ atoms",
+            "2.004 × 10²³ atoms"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 6,
+          "stemEn": "",
+          "stemUr": "ایک ہار میں 6 g ہیرے ہیں۔ اس میں کاربن ایٹمز کی تعداد کیا ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "6.02 × 10²³",
+            "12.04 × 10²³",
+            "1.003 × 10²³",
+            "3.01 × 10²³"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 10,
+          "stemEn": "",
+          "stemUr": "CO₂ کا مولر ماس ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "44 g mol⁻¹",
+            "28 g mol⁻¹",
+            "32 g mol⁻¹",
+            "60 g mol⁻¹"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 13,
+          "stemEn": "",
+          "stemUr": "کیلشیم فلورائیڈ کا ایمپیریکل فارمولا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "CaF",
+            "CaF₂",
+            "Ca₂F",
+            "CaF₃"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 17,
+          "stemEn": "",
+          "stemUr": "ایلومینیم آکسائیڈ کا کیمیکل فارمولا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "Al₂O₃",
+            "AlO",
+            "Al₃O₂",
+            "AlO₃"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 18,
+          "stemEn": "",
+          "stemUr": "اوزون کا کیمیکل فارمولا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "O",
+            "O₂",
+            "O₃",
+            "3O"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 19,
+          "stemEn": "",
+          "stemUr": "کسی کمپاؤنڈ کا ایمپیریکل فارمولا ظاہر کرتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "مالیکیول میں ایٹمز کی اصل تعداد",
+            "ایٹمز کا سادہ ترین مکمل عددی تناسب",
+            "کمپاؤنڈ کا مولر ماس",
+            "اسپیس میں ایٹمز کی ترتیب"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 22,
+          "stemEn": "",
+          "stemUr": "مول ایک عدد ہے جیسے کہ:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "میٹر",
+            "کلوگرام",
+            "درجن",
+            "لیٹر"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 26,
+          "stemEn": "",
+          "stemUr": "ایووگیڈرو نمبر کی قیمت ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "6.022 × 10²³",
+            "6.022 × 10²²",
+            "6.022 × 10⁻²³",
+            "3.011 × 10²³"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 28,
+          "stemEn": "",
+          "stemUr": "ہائیڈروجن مالیکیولز کا مولر ماس ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "1.008 g",
+            "2.016 g",
+            "4.032 g",
+            "0.504 g"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 29,
+          "stemEn": "",
+          "stemUr": "بیریم نائٹرائیڈ کا کیمیکل فارمولا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "BaN",
+            "Ba₂N₃",
+            "BaN₂",
+            "Ba₃N₂"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 32,
+          "stemEn": "",
+          "stemUr": "ایووگیڈرو ایک ______ سائنس دان تھا۔",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "انگریز",
+            "اطالوی",
+            "فرانسیسی",
+            "جرمن"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 34,
+          "stemEn": "",
+          "stemUr": "NaCl کے . 0.5 مول کا ماس ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "58.5 g",
+            "29.25 g",
+            "117 g",
+            "11.7 g"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 38,
+          "stemEn": "",
+          "stemUr": "24 g کاربن میں کاربن ایٹمز کی تعداد ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "6.022 × 10²³",
+            "3.011 × 10²³",
+            "1.204 × 10²⁴",
+            "1.807 × 10²⁴"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 40,
+          "stemEn": "",
+          "stemUr": "آکسیجن مالیکیولز کے ایک مول کا ماس ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "16 g",
+            "8 g",
+            "64 g",
+            "32 g"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 41,
+          "stemEn": "",
+          "stemUr": "ایلومینیم آئن پر چارج ہوتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "+1",
+            "+2",
+            "+3",
+            "−3"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 45,
+          "stemEn": "",
+          "stemUr": "لیتھیم آکسائیڈ کا کیمیکل فارمولا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "LiO",
+            "Li₂O",
+            "LiO₂",
+            "Li₂O₂"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 47,
+          "stemEn": "",
+          "stemUr": "کس کمپاؤنڈ کے ایمپیریکل اور مالیکیولر فارمولے ایک جیسے ہیں؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "H₂O₂",
+            "C₆H₆",
+            "H₂O",
+            "C₂H₂"
+          ],
+          "answer": "C",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "slug": "chapter-5",
+      "pdf": "Chemistry-Tech/ch5.pdf",
+      "expected": 62,
+      "count": 20,
+      "questions": [
+        {
+          "number": 9,
+          "stemEn": "",
+          "stemUr": "کیمیکل بانڈ کا ٹوٹنا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "ایکسوتھرمک عمل",
+            "اینڈوتھرمک عمل",
+            "نہ ایکسوتھرمک نہ اینڈوتھرمک",
+            "ہمیشہ خود بخود ہونے والا"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 12,
+          "stemEn": "",
+          "stemUr": "وہ حیاتیاتی کیٹالسٹ جو جانداروں میں ری ایکشنز کی ایکٹیویشن انرجی کم کرتے ہیں، کہلاتے ہیں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "انزائمز",
+            "ہارمونز",
+            "وٹامنز",
+            "سالٹس"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 13,
+          "stemEn": "",
+          "stemUr": "ایکٹیویشن انرجی کو ظاہر کیا جاتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "ΔH",
+            "H",
+            "E_k",
+            "Eₐ"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 15,
+          "stemEn": "",
+          "stemUr": "کیمسٹری میں زیرِ مطالعہ کسی بھی طبعی یا کیمیکل تبدیلی کو کہتے ہیں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "سراؤنڈنگ",
+            "باؤنڈری",
+            "سسٹم",
+            "کائنات"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 18,
+          "stemEn": "",
+          "stemUr": "ہیٹ ہمیشہ بہتی ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "گرم جسم سے ٹھنڈے جسم کی طرف",
+            "ٹھنڈے جسم سے گرم جسم کی طرف",
+            "چھوٹے جسم سے بڑے جسم کی طرف",
+            "صرف ٹھوس سے گیس کی طرف"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 21,
+          "stemEn": "",
+          "stemUr": "جب پانی کے 2 مول ہائیڈروجن اور آکسیجن میں ٹوٹتے ہیں تو جذب ہونے والی ہیٹ ہوتی ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "285.8 kJ",
+            "393.5 kJ",
+            "571.6 kJ",
+            "180.6 kJ"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 22,
+          "stemEn": "",
+          "stemUr": "بیکر میں پانی کا ابلنا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "اینڈوتھرمک تبدیلی",
+            "ایکسوتھرمک تبدیلی",
+            "کیمیکل تبدیلی",
+            "نہ ایکسوتھرمک نہ اینڈوتھرمک"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 23,
+          "stemEn": "",
+          "stemUr": "کیمیکل بانڈ کا بننا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "اینڈوتھرمک عمل",
+            "انرجی جذب کرنے والا عمل",
+            "ایکسوتھرمک عمل",
+            "انرجی کی تبدیلی کے بغیر عمل"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 30,
+          "stemEn": "",
+          "stemUr": "اگر بانڈز توڑنے میں 436 kJ جذب ہو اور بانڈز بننے میں 862 kJ خارج ہو تو ری ایکشن کا ΔH ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "+426 kJ",
+            "+1298 kJ",
+            "−1298 kJ",
+            "−426 kJ"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 31,
+          "stemEn": "",
+          "stemUr": "وہ ری ایکشن جس میں ہیٹ خارج ہو، کہلاتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "اینڈوتھرمک ری ایکشن",
+            "ایکسوتھرمک ری ایکشن",
+            "ریورسیبل ری ایکشن",
+            "ڈی کمپوزیشن ری ایکشن"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 32,
+          "stemEn": "",
+          "stemUr": "کسی سسٹم کا کل حرارتی مواد کہلاتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "اینتھالپی",
+            "ایکٹیویشن انرجی",
+            "ٹمپریچر",
+            "ہیٹ آف فیوژن"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 34,
+          "stemEn": "",
+          "stemUr": "انرجی پروفائل ڈایاگرام میں ٹرانزیشن اسٹیٹ کو دکھایا جاتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "کرو کے شروع میں",
+            "کرو کی چوٹی پر",
+            "کرو کے آخر میں",
+            "کرو کے نچلے حصے پر"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 36,
+          "stemEn": "",
+          "stemUr": "جب بیکر میں پانی ابالا جائے تو سسٹم ہوتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "بیکر",
+            "برنر",
+            "بیکر کے ارد گرد کی ہوا",
+            "پانی کے مالیکیولز"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 37,
+          "stemEn": "",
+          "stemUr": "2H₂ + O₂ → 2H₂O ری ایکشن میں بننے والے بانڈز کن کے درمیان ہوتے ہیں؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "H اور H",
+            "O اور O",
+            "H اور O",
+            "H₂ اور O₂"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 42,
+          "stemEn": "",
+          "stemUr": "ΔH 2H₂(g) + O₂(g) → 2H₂O(l) ری ایکشن کے لیے کی قیمت ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "+571.6 kJ",
+            "−393.5 kJ",
+            "+180.6 kJ",
+            "−571.6 kJ"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 46,
+          "stemEn": "",
+          "stemUr": "کتاب کے مطابق حرارتی مواد کے لیے اسٹینڈرڈ حالات ہیں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "25°C اور 1 mm پریشر",
+            "100°C اور 760 mm پریشر",
+            "0°C اور 760 mm پریشر",
+            "0°C اور 1 mm پریشر"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 47,
+          "stemEn": "",
+          "stemUr": "پلاٹینم کس کی تیاری میں کیٹالسٹ کے طور پر کام کرتا ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "NH₃",
+            "HCl",
+            "H₂SO₄",
+            "NaOH"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 55,
+          "stemEn": "",
+          "stemUr": "اینڈوتھرمک ری ایکشن میں برتن کا ٹمپریچر:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "بڑھ جاتا ہے",
+            "مستقل رہتا ہے",
+            "کم ہو جاتا ہے",
+            "پہلے کم پھر زیادہ ہوتا ہے"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 57,
+          "stemEn": "",
+          "stemUr": "درج ذیل میں سے کون سا اینڈوتھرمک ری ایکشن ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "آکسیجن میں کاربن کا جلنا",
+            "ہائیڈروجن اور آکسیجن سے پانی کا بننا",
+            "N₂ اور O₂ سے NO کا بننا",
+            "قدرتی گیس کا جلنا"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 61,
+          "stemEn": "",
+          "stemUr": "کسی مالیکیول میں جس میں ایٹمز ایک دوسرے سے بانڈ کے ذریعے جڑے ہوں، ذخیرہ شدہ انرجی کہلاتی ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "حرارتی انرجی",
+            "کائنیٹک انرجی",
+            "کیمیکل انرجی",
+            "روشنی کی انرجی"
+          ],
+          "answer": "C",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "slug": "chapter-6",
+      "pdf": "Chemistry-Tech/ch6.pdf",
+      "expected": 31,
+      "count": 5,
+      "questions": [
+        {
+          "number": 1,
+          "stemEn": "",
+          "stemUr": "پیش گوئی کریں کہ آسمانی بجلی کی موجودگی میں فضا کے کون سے اجزا ری ایکٹ کرتے ہیں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "N₂ اور H₂O",
+            "O₂ اور H₂O",
+            "CO₂ اور O₂",
+            "N₂ اور O₂"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 11,
+          "stemEn": "",
+          "stemUr": "سفید اینہائیڈرس کاپر سلفیٹ دوبارہ نیلا ہو جاتا ہے جب یہ:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "زور سے گرم کیا جائے",
+            "خلا میں رکھا جائے",
+            "CO₂ سے ری ایکٹ کرے",
+            "فضا سے نمی جذب کرے"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 13,
+          "stemEn": "",
+          "stemUr": "زیادہ تر کیمیکل ری ایکشنز میں ری ایکشن:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "مکمل ہو جاتا ہے",
+            "صرف بیک ورڈ سمت میں چلتا ہے",
+            "شروع ہی نہیں ہوتا",
+            "مکمل نہیں ہوتا"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 16,
+          "stemEn": "",
+          "stemUr": "N₂ + 3H₂ ⇌ 2NH₃ ری ایکشن میں نائٹروجن کا ایک مول ہائیڈروجن کے کتنے مولز سے ری ایکٹ کرتا ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 30,
+          "stemEn": "",
+          "stemUr": "کتاب میں امونیا کی تیاری کے لیے دیے گئے حالات ہیں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "100°C and 1 atm",
+            "200°C and 400 atm",
+            "400°C and 200 atm",
+            "25°C and 200 atm"
+          ],
+          "answer": "C",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "slug": "chapter-7",
+      "pdf": "Chemistry-Tech/ch7.pdf",
+      "expected": 65,
+      "count": 34,
+      "questions": [
+        {
+          "number": 1,
+          "stemEn": "",
+          "stemUr": "کیلشیم ہائیڈروآکسائیڈ پانی میں کتنے ہائیڈروآکسائیڈ آئنز خارج کرے گا؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "1",
+            "2",
+            "صفر",
+            "3"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 3,
+          "stemEn": "",
+          "stemUr": "درج ذیل ری ایکشن میں کون سا کمپاؤنڈ کونجوگیٹ بیس کا کردار ادا کر رہا ہے؟ CH₃COOH(aq) + H₂O(l) ⇌ CH₃COO⁻(aq) + H₃O⁺(aq)",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "CH₃COOH",
+            "H₂O",
+            "CH₃COO⁻",
+            "H₃O⁺"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 4,
+          "stemEn": "",
+          "stemUr": "جب SO₂ کو پانی میں حل کیا جاتا ہے تو کون سا کمپاؤنڈ بنتا ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "SO₃",
+            "H₂SO₃",
+            "H₂SO₄",
+            "H₂S₂O₇"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 6,
+          "stemEn": "",
+          "stemUr": "کون سا ایسڈ بطور غذا استعمال نہیں ہوتا یا غذا میں شامل نہیں کیا جاتا؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "ٹارٹیرک ایسڈ",
+            "ایسکاربک ایسڈ",
+            "سٹرک ایسڈ",
+            "فارمک ایسڈ"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 7,
+          "stemEn": "",
+          "stemUr": "منرل ایسڈز عام طور پر ہوتے ہیں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "بہت طاقتور ایسڈز",
+            "بہت کمزور ایسڈز",
+            "نیوٹرل",
+            "بیسک"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 8,
+          "stemEn": "",
+          "stemUr": "درج ذیل میں سے کون سی ارییس بیس ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "HCN",
+            "HNO₃",
+            "Ba(OH)₂",
+            "H₂SO₄"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 12,
+          "stemEn": "",
+          "stemUr": "ایسڈز اپنے کس ذائقے کی وجہ سے جانے جاتے ہیں؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "کھٹا ذائقہ",
+            "کڑوا ذائقہ",
+            "میٹھا ذائقہ",
+            "نمکین ذائقہ"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 15,
+          "stemEn": "",
+          "stemUr": "ایسڈ اور اس کی کونجوگیٹ بیس ایک دوسرے سے کس فرق کی حامل ہوتی ہیں؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "ایک پروٹان",
+            "ایک الیکٹران",
+            "ایک نیوٹران",
+            "پانی کا ایک مالیکیول"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 16,
+          "stemEn": "",
+          "stemUr": "HCl(g) + H₂O(l) → H₃O⁺(aq) + Cl⁻(aq) ری ایکشن میں پانی کا کردار ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "ایسڈ",
+            "نمک",
+            "کونجوگیٹ ایسڈ",
+            "بیس"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 17,
+          "stemEn": "",
+          "stemUr": "کاسٹک پوٹاش ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "NaOH",
+            "KOH",
+            "Ca(OH)₂",
+            "Mg(OH)₂"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 18,
+          "stemEn": "",
+          "stemUr": "آکزیلک ایسڈ کا کیمیکل فارمولا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "CH₃COOH",
+            "HCOOH",
+            "H₂C₂O₄",
+            "H₂CO₃"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 19,
+          "stemEn": "",
+          "stemUr": "سلفیورک ایسڈ کی آئنائزیشن کے دوسرے مرحلے میں بننے والا این آئن ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "HSO₄⁻",
+            "SO₃²⁻",
+            "H₂SO₃",
+            "SO₄²⁻"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 20,
+          "stemEn": "",
+          "stemUr": "سوانتے ارہییس تھے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "جرمن کیمیادانن",
+            "برطانوی کیمیادان",
+            "سویڈش کیمیادان",
+            "ڈینش کیمیادان"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 22,
+          "stemEn": "",
+          "stemUr": "درج ذیل میں سے کون سی برونسٹڈ لاؤری بیس ہے لیکن ارییس بیس نہیں؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "NaOH",
+            "NH₃",
+            "KOH",
+            "Ba(OH)₂"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 23,
+          "stemEn": "",
+          "stemUr": "وہ بیس جو پانی میں حل ہو جائے، کہلاتی ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "نمک",
+            "ایسڈ",
+            "الکلی",
+            "آکسائیڈ"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 24,
+          "stemEn": "",
+          "stemUr": "منرل ایسڈز کن منرلز سے تیار کیے جاتے ہیں؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "گلوکوز اور نشاستہ",
+            "لیموں اور مالٹا",
+            "سوڈیم کلورائیڈ اور سوڈیم نائٹریٹ",
+            "سرکہ اور دہی"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 25,
+          "stemEn": "",
+          "stemUr": "نائٹرک ایسڈ پانی میں آئنائز ہوتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "دو مراحل میں",
+            "ایک ہی مرحلے میں",
+            "تین مراحل میں",
+            "یہ آئنائز نہیں ہوتا"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 29,
+          "stemEn": "",
+          "stemUr": "درج ذیل میں سے کون سا بیسک آکسائیڈ ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "SO₂",
+            "CO₂",
+            "MgO",
+            "NO₂"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 30,
+          "stemEn": "",
+          "stemUr": "املی میں پایا جاتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "آکزیلک ایسڈ",
+            "ٹارٹیرک ایسڈ",
+            "فارمک ایسڈ",
+            "ایسکاربک ایسڈ"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 31,
+          "stemEn": "",
+          "stemUr": "درج ذیل میں سے کون سی طاقتور بیس ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "NH₄OH",
+            "Al(OH)₃",
+            "KOH",
+            "NH₃"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 32,
+          "stemEn": "",
+          "stemUr": "ہائیڈروکسونیم آئنز ہائیڈروکسل آئنز کے ساتھ ری ایکٹ کر کے پانی بناتے ہیں اور:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "ہیٹ خارج ہوتی ہے",
+            "ہیٹ جذب ہوتی ہے",
+            "ہائیڈروجن گیس خارج ہوتی ہے",
+            "پریسیپیٹیٹ بنتا ہے"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 35,
+          "stemEn": "",
+          "stemUr": "نیوٹرلائزیشن ری ایکشن کی پروڈکٹس ہوتی ہیں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "نمک اور پانی",
+            "نمک اور ہائیڈروجن",
+            "ایسڈ اور پانی",
+            "بیس اور ہائیڈروجن"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 36,
+          "stemEn": "",
+          "stemUr": "سرکہ میں موجود ایسڈ ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "سٹرک ایسڈ",
+            "لیکٹک ایسڈ",
+            "ایسیٹک ایسڈ",
+            "ٹارٹیرک ایسڈ"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 37,
+          "stemEn": "",
+          "stemUr": "درج ذیل میں سے کون سی کمزور بیس ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "NaOH",
+            "KOH",
+            "Ba(OH)₂",
+            "NH₄OH"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 38,
+          "stemEn": "",
+          "stemUr": "درج ذیل میں سے کون سا ارییس ایسڈ ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "HCN",
+            "NaOH",
+            "KOH",
+            "Ba(OH)₂"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 39,
+          "stemEn": "",
+          "stemUr": "وہ کمپاؤنڈ جو ایسڈ اور بیس دونوں کے طور پر عمل کر سکے، کہلاتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "نیوٹرل",
+            "ایمفوٹیرک",
+            "الکلی",
+            "نمک"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 41,
+          "stemEn": "",
+          "stemUr": "بیسز اپنے کس ذائقے کی وجہ سے جانی جاتی ہیں؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "کھٹا ذائقہ",
+            "کڑوا ذائقہ",
+            "نمکین ذائقہ",
+            "میٹھا ذائقہ"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 43,
+          "stemEn": "",
+          "stemUr": "درج ذیل میں سے کون سا کمزور ایسڈ ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "HCl",
+            "HNO₃",
+            "CH₃COOH",
+            "H₂SO₄"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 47,
+          "stemEn": "",
+          "stemUr": "سوڈیم آکسائیڈ پانی کے ساتھ ری ایکٹ کر کے بناتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "Na اور H₂",
+            "NaH اور O₂",
+            "Na₂O₂ اور H₂",
+            "NaOH"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 49,
+          "stemEn": "",
+          "stemUr": "سلفیورک ایسڈ پانی میں آئنائز ہوتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "دو مراحل میں",
+            "ایک مرحلے میں",
+            "تین مراحل میں",
+            "چار مراحل میں"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 58,
+          "stemEn": "",
+          "stemUr": "درج ذیل میں سے کس میں ہائیڈروکسل گروپ نہیں لیکن یہ پانی میں بیس کے طور پر عمل کرتا ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "NaOH",
+            "KOH",
+            "Na₂CO₃",
+            "Ca(OH)₂"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 60,
+          "stemEn": "",
+          "stemUr": "لیکٹک ایسڈ پایا جاتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "املی",
+            "مالٹا",
+            "دودھ اور دہی میں کھٹے",
+            "ٹماٹر"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 61,
+          "stemEn": "",
+          "stemUr": "سلفیورک ایسڈ دو مراحل میں آئنائز ہوتا ہے کیونکہ یہ:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "مونو پروٹک ایسڈ ہے",
+            "کمزور ایسڈ ہے",
+            "آرگینک ایسڈ ہے",
+            "ڈائی پروٹک ایسڈ ہے"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 63,
+          "stemEn": "",
+          "stemUr": "درج ذیل میں سے کون سا منرل ایسڈ ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "سٹرک ایسڈ",
+            "ایسیٹک ایسڈ",
+            "لیکٹک ایسڈ",
+            "نائٹرک ایسڈ"
+          ],
+          "answer": "D",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "slug": "chapter-8",
+      "pdf": "Chemistry-Tech/ch8.pdf",
+      "expected": 84,
+      "count": 27,
+      "questions": [
+        {
+          "number": 1,
+          "stemEn": "",
+          "stemUr": "نائٹروجن اپنے بیرونی شیل میں کتنے الیکٹرانز قبول کر سکتی ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 6,
+          "stemEn": "",
+          "stemUr": "سب سے نرم میٹل کون سی ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "Na",
+            "Ca",
+            "Al",
+            "Zn"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 13,
+          "stemEn": "",
+          "stemUr": "K₂O کا پانی کے ساتھ ری ایکشن دیتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "KOH",
+            "KH",
+            "K₂O₂",
+            "KCl"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 15,
+          "stemEn": "",
+          "stemUr": "اینائنز پر منفی چارج ان الیکٹرانز کی تعداد کے مطابق ہوتا ہے جو درکار ہوں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "بیرونی شیل خالی کرنے کے لیے",
+            "پہلا شیل ُپُر کرنے کے لیے",
+            "آکٹیٹ مکمل کرنے کے لیے",
+            "نیا شیل بنانے کے لیے"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 21,
+          "stemEn": "",
+          "stemUr": "جدید پیریاڈک ٹیبل میں پیریڈز کی کل تعداد ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "پانچ",
+            "چھ",
+            "سات",
+            "آٹھ"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 23,
+          "stemEn": "",
+          "stemUr": "سوڈیم کا ایٹامک ریڈیس ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "152 pm",
+            "227 pm",
+            "265 pm",
+            "186 pm"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 24,
+          "stemEn": "",
+          "stemUr": "آکسیجن جو آئن بناتی ہے وہ ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "O⁺",
+            "O²⁺",
+            "O⁻",
+            "O²⁻"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 31,
+          "stemEn": "",
+          "stemUr": "الکلی میٹلز پانی کے ساتھ شدید ری ایکشن کر کے پیدا کرتی ہیں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "آکسیجن اور ایسڈز",
+            "ہائیڈروجن اور الکلیز",
+            "کلورین اور سالٹس",
+            "نائٹروجن اور بیسز"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 32,
+          "stemEn": "",
+          "stemUr": "اگر دو بانڈڈ کلورین ایٹمز کے نیوکلیائی کے درمیان فاصلہ 198 pm ہو تو کلورین کا ایٹامک ریڈیس ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "198 pm",
+            "99 pm",
+            "396 pm",
+            "49.5 pm"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 36,
+          "stemEn": "",
+          "stemUr": "لیتھیم کی پہلی آئیونائزیشن انرجی ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "377 kJ mol⁻¹",
+            "520 kJ mol⁻¹",
+            "899 kJ mol⁻¹",
+            "496 kJ mol⁻¹"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 38,
+          "stemEn": "",
+          "stemUr": "گروپ 15 کہلاتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "کاربن فیملی",
+            "نائٹروجن فیملی",
+            "آکسیجن فیملی",
+            "بورون فیملی"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 40,
+          "stemEn": "",
+          "stemUr": "گروپ میں نیچے کی طرف ہیلوجنز کی ری ایکٹیویٹی:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "بڑھتی ہے",
+            "کم ہوتی ہے",
+            "یکساں رہتی ہے",
+            "پہلے بڑھتی پھر کم ہوتی ہے"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 45,
+          "stemEn": "",
+          "stemUr": "میگنیشیم کی دوسری آئیونائزیشن انرجی ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "737 kJ mol⁻¹",
+            "1450 kJ mol⁻¹",
+            "496 kJ mol⁻¹",
+            "2081 kJ mol⁻¹"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 49,
+          "stemEn": "",
+          "stemUr": "ہیلوجنز کو نمک بنانے والے کہا جاتا ہے کیونکہ یہ:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "آسانی سے الیکٹرانز خارج کرتے ہیں",
+            "غیر عامل ہیں",
+            "میٹلز ہیں",
+            "میٹلز کے ساتھ سالٹس بناتے ہیں"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 50,
+          "stemEn": "",
+          "stemUr": "Li سے Ne نیوکلیئر چارج بڑھتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "+1 to +8",
+            "+2 to +10",
+            "+3 to +10",
+            "+3 to +18"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 51,
+          "stemEn": "",
+          "stemUr": "مین گروپ میٹلز کے کیٹائنز پر چارج کس کے مطابق ہوتا ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "شیلز کی تعداد",
+            "بیرونی شیل میں الیکٹرانز کی تعداد",
+            "نیوٹرونز کی تعداد",
+            "پیریڈ نمبر"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 54,
+          "stemEn": "",
+          "stemUr": "ایٹامک ریڈیس جتنا کم ہو، آئیونائزیشن انرجی ہوتی ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "زیادہ",
+            "کم",
+            "صفر",
+            "غیر متاثر"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 59,
+          "stemEn": "",
+          "stemUr": "پیریڈ میں بائیں سے دائیں جانب ایٹامک ریڈیس عموماً:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "بڑھتا ہے",
+            "کم ہوتا ہے",
+            "یکساں رہتا ہے",
+            "پہلے کم پھر زیادہ ہوتا ہے"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 60,
+          "stemEn": "",
+          "stemUr": "ایلومینیم گروپ 13 میں ہے۔ یہ جو آئن بناتا ہے وہ ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "Al⁺",
+            "Al²⁺",
+            "Al³⁻",
+            "Al³⁺"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 68,
+          "stemEn": "",
+          "stemUr": "گروپ میں نیچے کی طرف ایٹامک ریڈیس بڑھتا ہے کیونکہ:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "نیوکلیئر چارج کم ہوتا ہے",
+            "پروٹانز کی تعداد کم ہوتی ہے",
+            "ایک نیا شیل شامل ہوتا ہے",
+            "الیکٹرانز خارج ہو جاتے ہیں"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 69,
+          "stemEn": "",
+          "stemUr": "نائٹروجن الیکٹرانز قبول کر کے کون سا آئن بناتی ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "N³⁻",
+            "N²⁻",
+            "N³⁺",
+            "N⁻"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 72,
+          "stemEn": "",
+          "stemUr": "سوڈیم کی پہلی آئیونائزیشن انرجی ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "+520 kJ mol⁻¹",
+            "+737 kJ mol⁻¹",
+            "+419 kJ mol⁻¹",
+            "+496 kJ mol⁻¹"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 73,
+          "stemEn": "",
+          "stemUr": "گروپ میں اوپر سے نیچے کی طرف آئیونائزیشن انرجی:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "بڑھتی ہے",
+            "یکساں رہتی ہے",
+            "کم ہوتی ہے",
+            "پہلے بڑھتی پھر کم ہوتی ہے"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 74,
+          "stemEn": "",
+          "stemUr": "بیریم گروپ 2 اور پیریڈ 6 میں موجود ہے۔ اس کے آکسائیڈ کی نوعیت ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "ایسڈک",
+            "بیسک",
+            "نیوٹرل",
+            "ایمفوٹیرک"
+          ],
+          "answer": "B",
+          "page": 4
+        },
+        {
+          "number": 76,
+          "stemEn": "",
+          "stemUr": "الکلی میٹلز کے آکسائیڈز ہوتے ہیں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "شدید ایسڈک",
+            "نیوٹرل",
+            "شدید بیسک",
+            "ایمفوٹیرک"
+          ],
+          "answer": "C",
+          "page": 4
+        },
+        {
+          "number": 77,
+          "stemEn": "",
+          "stemUr": "1 pm برابر ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "10⁻¹² m",
+            "10⁻⁹ m",
+            "10⁻¹⁰ m",
+            "10⁻¹⁵ m"
+          ],
+          "answer": "A",
+          "page": 4
+        },
+        {
+          "number": 78,
+          "stemEn": "",
+          "stemUr": "ایٹامک ریڈیس کو ظاہر کیا جاتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "kJ mol⁻¹",
+            "g/cm³",
+            "pm",
+            "kg"
+          ],
+          "answer": "C",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "chapter": 9,
+      "slug": "chapter-9",
+      "pdf": "Chemistry-Tech/ch9.pdf",
+      "expected": 56,
+      "count": 31,
+      "questions": [
+        {
+          "number": 1,
+          "stemEn": "",
+          "stemUr": "کون سی ہیلوجن الکلائن ارتھ میٹلز کے ساتھ سب سے کم ری ایکٹیویٹی رکھے گی؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "کلورین",
+            "آیوڈین",
+            "برومین",
+            "فلورین"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 3,
+          "stemEn": "",
+          "stemUr": "کون سا ہیلوجن ایسڈ کمرے کے ٹمپریچر پر غیر مستحکم ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "HBr",
+            "HI",
+            "HCl",
+            "HF"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 4,
+          "stemEn": "",
+          "stemUr": "ایک ہیلوجن اور ایک سوڈیم ہیلائیڈ کے درج ذیل سلوشن آپس میں ملائے جاتے ہیں۔ کون سا سلوشن ری ایکشن کی وجہ سے گہرا ہو جائے گا؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "Br₂ and NaCl",
+            "Br₂ and NaF",
+            "Cl₂ and NaF",
+            "Cl₂ and NaI"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 5,
+          "stemEn": "",
+          "stemUr": "کون سا آکسائیڈ سب سے زیادہ بیسک آکسائیڈ ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "Na₂O",
+            "Li₂O",
+            "MgO",
+            "CO"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 6,
+          "stemEn": "",
+          "stemUr": "آپ کس کمپاؤنڈ کے رنگدار ہونے کی توقع کرتے ہیں؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "KCl",
+            "BaCl₂",
+            "AlCl₃",
+            "NiCl₂"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 9,
+          "stemEn": "",
+          "stemUr": "گروپ 17 میں اوپر سے نیچے کی طرف ہیلوجنز کی ری ایکٹیویٹی:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "کم ہوتی ہے",
+            "بڑھتی ہے",
+            "مستقل رہتی ہے",
+            "پہلے کم پھر زیادہ ہوتی ہے"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 10,
+          "stemEn": "",
+          "stemUr": "کون سی الکلی میٹل پانی سے چھونے پر پھٹ جاتی ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "لیتھیم",
+            "سیزیم",
+            "سوڈیم",
+            "پوٹاشیم"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 11,
+          "stemEn": "",
+          "stemUr": "ہیٹ کے لحاظ سے سب سے زیادہ مستحکم ہائیڈروجن ہیلائیڈ ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "HF",
+            "HCl",
+            "HBr",
+            "HI"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 12,
+          "stemEn": "",
+          "stemUr": "کون سی ہیلوجن سوڈیم برومائیڈ سے برومین کو ہٹا سکتی ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "کلورین",
+            "آیوڈین",
+            "برومین",
+            "ان میں سے کوئی نہیں"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 16,
+          "stemEn": "",
+          "stemUr": "وہ ہائیڈروجن ہیلائیڈ جو عام ٹمپریچر پر مائع ہوتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "HCl",
+            "HBr",
+            "HI",
+            "HF"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 17,
+          "stemEn": "",
+          "stemUr": "آکسیڈیشن اور ریڈکشن ری ایکشنز وقوع پذیر ہوتے ہیں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "ایک کے بعد دوسرا",
+            "صرف گیسوں میں",
+            "بیک وقت",
+            "صرف گرم کرنے پر"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 18,
+          "stemEn": "",
+          "stemUr": "ہیلیم کے علاوہ نوبل گیسز کے بیرونی شیل کی کنفیگریشن ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "s²p⁵",
+            "s²p⁴",
+            "s²p⁶",
+            "s¹"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 20,
+          "stemEn": "",
+          "stemUr": "سوڈیم کا کلورین کے ساتھ گرم کرنے پر ری ایکشن بناتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "NaCl",
+            "NaOH",
+            "Na₂O",
+            "NaClO"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 21,
+          "stemEn": "",
+          "stemUr": "گروپ میں نیچے کی طرف ہائیڈروجن اور ہیلوجن کے درمیان بانڈ کی لمبائی:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "کم ہوتی ہے",
+            "بڑھتی ہے",
+            "یکساں رہتی ہے",
+            "صفر ہو جاتی ہے"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 23,
+          "stemEn": "",
+          "stemUr": "نوبل گیسز کس گروپ میں موجود ہوتی ہیں؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "1",
+            "2",
+            "17",
+            "18"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 24,
+          "stemEn": "",
+          "stemUr": "کمرے کے ٹمپریچر پر برومین ہوتی ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "ہلکی زرد گیس",
+            "سرخی مائل بھورا مائع",
+            "سرمئی سیاہ ٹھوس",
+            "زردی مائل سبز گیس"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 26,
+          "stemEn": "",
+          "stemUr": "سب سے کمزور بانڈ موجود ہوتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "HF",
+            "HCl",
+            "HI",
+            "HBr"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 27,
+          "stemEn": "",
+          "stemUr": "برومین سوڈیم آیوڈائیڈ کے ساتھ ری ایکشن کر کے بناتی ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "NaBr and I₂",
+            "NaI and Br₂",
+            "NaCl and I₂",
+            "کوئی ری ایکشن نہیں"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 29,
+          "stemEn": "",
+          "stemUr": "لفظ ہیلوجن کا مطلب ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "ایسڈ بنانے والا",
+            "نمک بنانے والا",
+            "بیس بنانے والا",
+            "پانی بنانے والا"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 30,
+          "stemEn": "",
+          "stemUr": "کون سی الکلی میٹل پانی میں ڈوب جاتی ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "لیتھیم",
+            "سوڈیم",
+            "پوٹاشیم",
+            "روبیڈیم"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 31,
+          "stemEn": "",
+          "stemUr": "ہائیڈروجن ہیلائیڈز پانی میں کیا رویہ رکھتے ہیں؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "طاقتور بیسز",
+            "نیوٹرل مادے",
+            "طاقتور ایسڈز",
+            "کمزور بیسز"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 33,
+          "stemEn": "",
+          "stemUr": "درج ذیل میں سے کون سی نوبل گیس نہیں ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "نیون",
+            "کرپٹون",
+            "فلورین",
+            "زینون"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 36,
+          "stemEn": "",
+          "stemUr": "ہائیڈروجن ہیلائیڈز کا حرارتی استحکام گروپ میں نیچے کی طرف کم ہوتا ہے کیونکہ H–X بانڈ:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "چھوٹا اور مضبوط ہو جاتا ہے",
+            "آئیونک ہو جاتا ہے",
+            "تبدیل نہیں ہوتا",
+            "لمبا اور کمزور ہو جاتا ہے"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 38,
+          "stemEn": "",
+          "stemUr": "نوبل گیسز پائی جاتی ہیں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "یک ایٹمی گیسیں",
+            "دو ایٹمی گیسیں",
+            "مائعات",
+            "ٹھوس"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 39,
+          "stemEn": "",
+          "stemUr": "ہیلوجنز پائی جاتی ہیں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "یک ایٹمی مالیکیولز",
+            "سہ ایٹمی مالیکیولز",
+            "میٹالک کرسٹلز",
+            "دو ایٹمی مالیکیولز"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 41,
+          "stemEn": "",
+          "stemUr": "ہیلوجنز ہائیڈروجن کے ساتھ ری ایکشن کر کے بناتی ہیں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "میٹل ہیلائیڈز",
+            "ہائیڈروجن ہیلائیڈز",
+            "ہیلوجن آکسائیڈز",
+            "سالٹس"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 48,
+          "stemEn": "",
+          "stemUr": "ہیلوجنز الکلی میٹلز کے ساتھ ری ایکشن کر کے بناتی ہیں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "میٹل آکسائیڈز",
+            "میٹل ہائیڈرو آکسائیڈز",
+            "میٹل ہیلائیڈز",
+            "ہائیڈروجن ہیلائیڈز"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 50,
+          "stemEn": "",
+          "stemUr": "سب سے زیادہ ری ایکٹو ہیلوجن ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "آیوڈین",
+            "برومین",
+            "کلورین",
+            "فلورین"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 53,
+          "stemEn": "",
+          "stemUr": "ہیلوجنز کے بیرونی شیل میں الیکٹرانز کی تعداد ہوتی ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "ایک",
+            "پانچ",
+            "سات",
+            "آٹھ"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 54,
+          "stemEn": "",
+          "stemUr": "لیتھیم پانی کے ساتھ ری ایکشن کر کے لیتھیم ہائیڈرو آکسائیڈ اور کیا بناتی ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "آکسیجن",
+            "ہائیڈروجن",
+            "کلورین",
+            "آبی بخارات"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 55,
+          "stemEn": "",
+          "stemUr": "کلورین گیس ہوتی ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "بے رنگ",
+            "ہلکی زرد",
+            "زردی مائل سبز",
+            "سرخی مائل بھوری"
+          ],
+          "answer": "C",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "slug": "chapter-10",
+      "pdf": "Chemistry-Tech/ch10.pdf",
+      "expected": 57,
+      "count": 31,
+      "questions": [
+        {
+          "number": 1,
+          "stemEn": "",
+          "stemUr": "کون سی گیسیں ایسڈک بارش بننے میں حصہ لیتی ہیں؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "کاربن کے آکسائیڈز",
+            "سلفر کے آکسائیڈز",
+            "نائٹروجن کے آکسائیڈز",
+            "نائٹروجن اور سلفر دونوں کے آکسائیڈز"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 2,
+          "stemEn": "",
+          "stemUr": "کن عمر کے لوگ ہوائی آلودگی سے سب سے زیادہ متاثر ہوتے ہیں؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "نوجوان",
+            "درمیانی عمر کے لوگ",
+            "بچے",
+            "بچے اور بوڑھے دونوں"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 4,
+          "stemEn": "",
+          "stemUr": "کس علاقے میں ایسڈک بارش کا زیادہ امکان ہوتا ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "گاؤں کے ارد گرد",
+            "بڑے شہروں کے ارد گرد",
+            "صنعتی علاقے کے ارد گرد",
+            "آبی ذخائر کے ارد گرد"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 5,
+          "stemEn": "",
+          "stemUr": "پارٹیکولیٹ میٹر حدِ نگاہ کم کر دیتا ہے کیونکہ یہ پیدا کرتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "ہوا میں کہر",
+            "ایسڈک بارش",
+            "اوزون",
+            "آسمانی بجلی"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 6,
+          "stemEn": "",
+          "stemUr": "SO₂ اور SO₃ کو مجموعی طور پر کہا جاتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "NOₓ",
+            "H₂SO₄",
+            "SOₓ",
+            "H₂S"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 7,
+          "stemEn": "",
+          "stemUr": "کاربن ڈائی آکسائیڈ زیادہ تر پیدا ہوتی ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "کاربن والے ایندھن کے نامکمل جلنے سے",
+            "کاربن والے ایندھن کے مکمل جلنے سے",
+            "آسمانی بجلی سے",
+            "ڈی سلفرائزیشن سے"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 9,
+          "stemEn": "",
+          "stemUr": "انسانی سرگرمیوں نے زمین کے ماحول کو شدید نقصان پہنچانا کب سے شروع کیا؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "پتھر کے دور",
+            "زرعی دور",
+            "خلائی دور",
+            "صنعتی انقلاب"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 13,
+          "stemEn": "",
+          "stemUr": "کاربن مونو آکسائیڈ اور پارٹیکویس پیدا ہوتے ہیں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "ضیائی تالیف سےٹ",
+            "ایندھن کے مکمل جلنے سے",
+            "کاربن والے ایندھن کے نامکمل جلنے سے",
+            "نباتات کے گلنے سڑنے سے"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 15,
+          "stemEn": "",
+          "stemUr": "ماحولیاتی کیمسٹری کس کا حصہ ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "نیوکلیئر تعلیم",
+            "طبی تعلیم",
+            "ماحولیاتی تعلیم",
+            "فنی تعلیم"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 16,
+          "stemEn": "",
+          "stemUr": "رابرٹ ایگس اسمتھ نے ایسڈک بارش اور فضائی آلودگی کا تعلق کس سال ظاہر کیا؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "1752",
+            "1952",
+            "1852",
+            "1990"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 20,
+          "stemEn": "",
+          "stemUr": "ایسڈک بارش مٹی سے کون سے زہریلے مادے حل کر دیتی ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "سوڈیم اور پوٹاشیم",
+            "کیلشیم اور میگنیشیم",
+            "ایلومینیم اور مرکری",
+            "کاربن اور نائٹروجن"
+          ],
+          "answer": "C",
+          "page": 1
+        },
+        {
+          "number": 23,
+          "stemEn": "",
+          "stemUr": "نائٹروجن کے آکسائیڈز ایسڈک بارش کا سبب بنتے ہیں جو کس سے بنی عمارتوں اور سموں کو متاثر کرتی ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "شیشے",
+            "پلاسٹک",
+            "چونے کے پتھر",
+            "لکڑی"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 28,
+          "stemEn": "",
+          "stemUr": "آٹوموبائل انجنوں میں O₂ + N₂ کے ری ایکشن سے بننے والی پروڈکٹ ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "NO",
+            "N₂O₅",
+            "NH₃",
+            "HNO₃"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 31,
+          "stemEn": "",
+          "stemUr": "سلفر ڈائی آکسائیڈ ان فوسل فیولز کے جلنے سے پیدا ہوتی ہے جن میں موجود ہوں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "سلفر کے کمپاؤنڈز",
+            "نائٹروجن کے کمپاؤنڈز",
+            "کلوروفل",
+            "کیلشیم آکسائیڈ"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 32,
+          "stemEn": "",
+          "stemUr": "جنگلات کے مقابلے میں فصلیں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "ایسڈک بارش سے زیادہ متاثر ہوتی ہیں",
+            "ایسڈک بارش سے برابر متاثر ہوتی ہیں",
+            "ایسڈک بارش سے کم متاثر ہوتی ہیں",
+            "ایسڈک بارش سے مکمل تباہ ہو جاتی ہیں"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 35,
+          "stemEn": "",
+          "stemUr": "پارٹیکولیٹ میٹر خاص طور پر کن افراد کے لیے سانس کے شدید مسائل پیدا کر سکتا ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "بخار",
+            "دمہ",
+            "ہڈی ٹوٹنا",
+            "دانت درد"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 36,
+          "stemEn": "",
+          "stemUr": "NO اور NO₂ کو مجموعی طور پر کہا جاتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "NOₓ",
+            "SOₓ",
+            "N₂O",
+            "HNO₃"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 37,
+          "stemEn": "",
+          "stemUr": "وہ بڑی انسانی سرگرمی جو ہمارے زیادہ تر ہوائی آلودگی کے مسئلے کی ذمہ دار ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "فوسل فیولز کا جلنا",
+            "درخت لگانا",
+            "شمسی انرجی کا استعمال",
+            "ہوائی انرجی کا استعمال"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 38,
+          "stemEn": "",
+          "stemUr": "ایسڈک بارش مٹی کو متاثر کرتی ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "پودوں کے لیے ضروری غذائی اجزاء بہا کر",
+            "اس میں غذائی اجزاء شامل کر کے",
+            "اسے اساسی بنا کر",
+            "اس کی زرخیزی بڑھا کر"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 41,
+          "stemEn": "",
+          "stemUr": "فضا میں کاربن ڈائی آکسائیڈ کی زیادہ مقدار کا نتیجہ ہوتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "گلوبل وارمنگ میں اضافہ",
+            "سمندر کی سطح میں کمی",
+            "اوزون کی تہہ کا بننا",
+            "زمین کا ٹھنڈا ہونا"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 43,
+          "stemEn": "",
+          "stemUr": "سردیوں میں دھواں دھند کے ساتھ مل کر بناتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "کہر",
+            "ایسڈک بارش",
+            "سموگ",
+            "اوزون"
+          ],
+          "answer": "C",
+          "page": 2
+        },
+        {
+          "number": 45,
+          "stemEn": "",
+          "stemUr": "درج ذیل میں سے کون سے فوسل فیولز ہیں؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "لکڑی، گوبر اور بھوسا",
+            "قدرتی گیس، کوئلہ اور پٹرولیم",
+            "ہائیڈروجن، بائیو گیس اور الکحل",
+            "یورینیم، تھوریم اور ریڈیم"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 47,
+          "stemEn": "",
+          "stemUr": "اوزون میں سانس لینے سے ہو سکتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "بینائی میں اضافہ",
+            "میں درد اور گلے میں خراش سینے",
+            "مضبوط ہڈیاں",
+            "بہتر ہاضمہ"
+          ],
+          "answer": "B",
+          "page": 3
+        },
+        {
+          "number": 48,
+          "stemEn": "",
+          "stemUr": "ہوا میں موجود ہر وہ مادہ جو انسانی صحت اور معیاررِ زندگی پر مضر اثر ڈالے، کہلاتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "ایئر پولیوٹنٹ",
+            "کیٹالسٹ",
+            "گرین ہاؤس",
+            "غذائی جزو"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 49,
+          "stemEn": "",
+          "stemUr": "نائٹروجن کے آکسائیڈز زیادہ تر خارج ہوتے ہیں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "کار انجنوں سے",
+            "چاول کے کھیتوں سے",
+            "سولر پینلز سے",
+            "جنگلات سے"
+          ],
+          "answer": "A",
+          "page": 3
+        },
+        {
+          "number": 50,
+          "stemEn": "",
+          "stemUr": "پاری جسے ایسڈک بارش نقصان پہنچا رہی ہے، کہاں واقع ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "رومتن",
+            "قاہرہ",
+            "آگرہ",
+            "ایتھنز"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 51,
+          "stemEn": "",
+          "stemUr": "ہوا میں موجود گرد، پولن اور میٹالک کمپاؤنڈز کو کس زمرے میں رکھا جاتا ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "ہائیڈرو کاربنز",
+            "سلفر کے آکسائیڈز",
+            "اوزون",
+            "پارٹیکولیٹس"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 52,
+          "stemEn": "",
+          "stemUr": "درج ذیل میں سے کون سی وجہ پاکستان کے شہروں میں سموگ کی وجہ نہیں ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "صنعتی آلودگی",
+            "گاڑیوں کا دھواں",
+            "فصلوں کی باقیات جلانا",
+            "درخت لگانا"
+          ],
+          "answer": "D",
+          "page": 3
+        },
+        {
+          "number": 54,
+          "stemEn": "",
+          "stemUr": "جب NO₂ بارش کے پانی میں حل ہوتی ہے تو کون سے ایسڈز بنتے ہیں؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "H₂SO₄ اور H₂SO₃",
+            "HCl اور HNO₃",
+            "HNO₂ اور HNO₃",
+            "H₂CO₃ اور HNO₂"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 55,
+          "stemEn": "",
+          "stemUr": "کون سی گیس خون کے سرخ خلیوں کو آکسیجن لے جانے سے روکتی ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "CO₂",
+            "O₃",
+            "CO",
+            "CH₄"
+          ],
+          "answer": "C",
+          "page": 3
+        },
+        {
+          "number": 56,
+          "stemEn": "",
+          "stemUr": "جب SO₃ بارش کے پانی میں حل ہوتی ہے تو بنتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "H₂SO₃",
+            "H₂SO₄",
+            "HNO₃",
+            "H₂CO₃"
+          ],
+          "answer": "B",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "chapter": 11,
+      "slug": "chapter-11",
+      "pdf": "Chemistry-Tech/ch11.pdf",
+      "expected": 47,
+      "count": 15,
+      "questions": [
+        {
+          "number": 2,
+          "stemEn": "",
+          "stemUr": "الکائل ہیلائیڈز کی ریڈکشن کے لیے کون سی دوسری میٹل استعمال کی جا سکتی ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "Al",
+            "Mg",
+            "Ni",
+            "Co"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 5,
+          "stemEn": "",
+          "stemUr": "الکیز کو سیر شدہ ہائیڈروکاربنز بھی کہا جاتا ہے کیونکہ ان میں ہوتے ہیں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "صرف سنگل بانڈز",
+            "ڈبل بانڈز",
+            "ٹرپل بانڈز",
+            "آیونک بانڈز"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 6,
+          "stemEn": "",
+          "stemUr": "درج ذیل میں سے کون سا بائیو مالیکیول ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "کاربن ڈائی آکسائیڈ",
+            "سوڈیم سائنائیڈ",
+            "کیلشیم کاربائیڈ",
+            "انزائم"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 8,
+          "stemEn": "",
+          "stemUr": "LPG سے مراد ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "لیکوئیفائیڈ پیٹرولیم گیس",
+            "لیکوئڈ پٹرول گیس",
+            "لائٹ پیٹرولیم گیس",
+            "لو پریشر گیس"
+          ],
+          "answer": "A",
+          "page": 1
+        },
+        {
+          "number": 10,
+          "stemEn": "",
+          "stemUr": "درج ذیل میں سے کون سی الکین ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "C₂H₄",
+            "C₃H₈",
+            "C₂H₂",
+            "C₄H₈"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 13,
+          "stemEn": "",
+          "stemUr": "ہائیڈروکاربنز ایسے کمپاؤنڈز ہیں جن میں ہوتے ہیں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "صرف کاربن اور آکسیجن",
+            "صرف کاربن اور ہائیڈروجن",
+            "کاربن، ہائیڈروجن اور آکسیجن",
+            "صرف کاربن اور نائٹروجن"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 15,
+          "stemEn": "",
+          "stemUr": "الکیز کا جنرل فارمولا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "CₙH₂ₙ",
+            "CₙH₂ₙ₋₂",
+            "CₙHₙ",
+            "CₙH₂ₙ₊₂"
+          ],
+          "answer": "D",
+          "page": 1
+        },
+        {
+          "number": 18,
+          "stemEn": "",
+          "stemUr": "درج ذیل میں سے کون سی ہائیڈروکاربنز کی ساختی قسم ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "الکوحلز",
+            "ایرومیٹک ہائیڈروکاربنز",
+            "الکائل ہیلائیڈز",
+            "کاربو نیٹس"
+          ],
+          "answer": "B",
+          "page": 1
+        },
+        {
+          "number": 23,
+          "stemEn": "",
+          "stemUr": "درج ذیل میں سے کون سا ہائیڈروکاربن ایندھن نہیں ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "سی این جی",
+            "مٹی کا تیل",
+            "ڈیزل",
+            "ہائیڈروجن گیس"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 29,
+          "stemEn": "",
+          "stemUr": "الکائل ہیلائیڈز کی ریڈکشن کے لیے نوزائیدہ ہائیڈروجن کس کے ری ایکشن سے پیدا ہوتی ہے؟",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "Zn اور HCl",
+            "Ni اور H₂",
+            "Na اور H₂O",
+            "Cu اور HCl"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 35,
+          "stemEn": "",
+          "stemUr": "پانچ کاربن ایٹمز والی الکین کا مالیکیولر فارمولا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "C₅H₁₀",
+            "C₅H₁₂",
+            "C₅H₈",
+            "C₅H₁₄"
+          ],
+          "answer": "B",
+          "page": 2
+        },
+        {
+          "number": 37,
+          "stemEn": "",
+          "stemUr": "IUPAC نام کا وہ حصہ جو طویل ترین مسلسل چین میں کاربن ایٹمز کی تعداد بتاتا ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "روٹ",
+            "پری فکس",
+            "سفکس",
+            "برانچ"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 41,
+          "stemEn": "",
+          "stemUr": "آٹھ کاربن ایٹمز والی الکین میں ہائیڈروجن ایٹمز کی تعداد ہوتی ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "18",
+            "16",
+            "14",
+            "20"
+          ],
+          "answer": "A",
+          "page": 2
+        },
+        {
+          "number": 42,
+          "stemEn": "",
+          "stemUr": "وہ کمپاؤنڈز جن میں کاربن دوسرے ایٹمز کے ساتھ صرف سنگل بانڈ بناتا ہے، کہلاتے ہیں:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "غیر سیر شدہ کمپاؤنڈز",
+            "آیونک کمپاؤنڈز",
+            "ایرومیٹک کمپاؤنڈز",
+            "سیر شدہ کمپاؤنڈز"
+          ],
+          "answer": "D",
+          "page": 2
+        },
+        {
+          "number": 43,
+          "stemEn": "",
+          "stemUr": "چھ کاربن ایٹمز کی چین کے لیے استعمال ہونے والا روٹ ہے:",
+          "optionsEn": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "optionsUr": [
+            "Pent-",
+            "Hept-",
+            "Hex-",
+            "Oct-"
+          ],
+          "answer": "C",
+          "page": 2
+        }
+      ]
+    }
+  ]
+}

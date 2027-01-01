@@ -1,0 +1,406 @@
+{
+  "subject": "physics",
+  "grade": "9",
+  "rows": [
+    {
+      "chapter": 9,
+      "number": 67,
+      "stemEn": "A logical explanation of the causes and effects of an issue or event that occurs in nature is called:",
+      "stemUr": "فطرت میں رونما ہونے والے کسی مسئلے یا واقعے کے اسباب اور اثرات کی منطقی وضاحت کہلاتی ہے:",
+      "optionsEn": [
+        "observation",
+        "theory",
+        "experiment",
+        "technology"
+      ],
+      "optionsUr": [
+        "مشاہدہ",
+        "نظریہ",
+        "تجربہ",
+        "ٹیکنالوجی"
+      ],
+      "answer": "B",
+      "page": 5
+    },
+    {
+      "chapter": 3,
+      "number": 93,
+      "stemEn": "Thrust force is a consequence of which law of motion:",
+      "stemUr": "تھرسٹ فورس موشن کی کس حرکت کا نتیجہ ہے:",
+      "optionsEn": [
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ],
+      "optionsUr": [
+        "پہلا",
+        "دوسرا",
+        "تیسرا",
+        "چوتھا"
+      ],
+      "answer": "C",
+      "page": 6
+    },
+    {
+      "chapter": 3,
+      "number": 95,
+      "stemEn": "In the absence of external force, the impulse of a body is:",
+      "stemUr": "بیرونی فورس کی غیر موجودگی میں جسم کا امپلس ہوگا:",
+      "optionsEn": [
+        "Zero",
+        "Constant",
+        "Maximum",
+        "Minimum"
+      ],
+      "optionsUr": [
+        "صفر",
+        "مستقل",
+        "زیادہ سے زیادہ",
+        "کم سے کم"
+      ],
+      "answer": "A",
+      "page": 6
+    },
+    {
+      "chapter": 8,
+      "number": 87,
+      "stemEn": "A bar magnet is broken into 3 pieces. The total number of magnetic poles will be:",
+      "stemUr": "ایک بار میگنٹ کو 3 ٹکڑوں میں توڑا جاتا ہے۔ میگنیٹک قطبوں کی کل تعداد ہوگی:",
+      "optionsEn": [
+        "6",
+        "3",
+        "2",
+        "4"
+      ],
+      "optionsUr": [
+        "6",
+        "3",
+        "2",
+        "4"
+      ],
+      "answer": "A",
+      "page": 6
+    },
+    {
+      "chapter": 8,
+      "number": 29,
+      "stemEn": "A freely suspended piece of lodestone always settles in:",
+      "stemUr": "آزادانہ لٹکایا گیا لوڈ اسٹون کا ٹکڑا ہمیشہ ٹھہرتا ہے:",
+      "optionsEn": [
+        "east-west direction",
+        "vertical direction",
+        "north-south direction",
+        "any direction"
+      ],
+      "optionsUr": [
+        "مشرق مغرب سمت میں",
+        "عمودی سمت میں",
+        "شمال جنوب سمت میں",
+        "کسی بھی سمت میں"
+      ],
+      "answer": "C",
+      "page": 3
+    },
+    {
+      "chapter": 1,
+      "number": 15,
+      "stemEn": "One tonne is equal to:",
+      "stemUr": "ایک ٹن برابر ہے:",
+      "optionsEn": [
+        "100 kg",
+        "10 quintal",
+        "10000 g",
+        "100 quintal"
+      ],
+      "optionsUr": [
+        "100 kg",
+        "10 کوئنٹل",
+        "10000 g",
+        "100 کوئنٹل"
+      ],
+      "answer": "B",
+      "page": 2
+    },
+    {
+      "chapter": 5,
+      "number": 93,
+      "stemEn": "What type of energy source is solar energy?",
+      "stemUr": "سولر انرجی کس قسم کی انرجی کا ذریعہ ہے؟",
+      "optionsEn": [
+        "Non-renewable",
+        "Renewable",
+        "Fossil Fuels",
+        "Nuclear"
+      ],
+      "optionsUr": [
+        "ناقابل تجدید",
+        "قابل تجدید",
+        "فوسل فیول",
+        "نیوکلیئر"
+      ],
+      "answer": "B",
+      "page": 6
+    },
+    {
+      "chapter": 3,
+      "number": 85,
+      "stemEn": "The faster an object falls through air, the air resistance on it:",
+      "stemUr": "کوئی جسم ہوا میں جتنا تیز گرتا ہے، اس پر ہوا کی ریزسٹنس:",
+      "optionsEn": [
+        "decreases",
+        "remains constant",
+        "becomes zero",
+        "increases"
+      ],
+      "optionsUr": [
+        "کم ہو جاتی ہے",
+        "مستقل رہتی ہے",
+        "صفر ہو جاتی ہے",
+        "بڑھ جاتی ہے"
+      ],
+      "answer": "D",
+      "page": 6
+    },
+    {
+      "chapter": 8,
+      "number": 86,
+      "stemEn": "Which one of the following does not demagnetise a magnet?",
+      "stemUr": "مندرجہ ذیل میں سے کون سا عمل میگنیٹ کو غیر میگنیٹک نہیں کرتا؟",
+      "optionsEn": [
+        "Heating strongly",
+        "Hammering",
+        "Placing it inside a solenoid carrying a large direct current",
+        "Pulling it slowly out of a solenoid carrying A.C"
+      ],
+      "optionsUr": [
+        "شدید گرم کرنا",
+        "ہتھوڑے سے پیٹنا",
+        "زیادہ ڈی سی کرنٹ والے سولینائیڈ میں رکھنا",
+        "اے سی والے سولینائیڈ سے آہستہ آہستہ نکالنا"
+      ],
+      "answer": "C",
+      "page": 6
+    },
+    {
+      "chapter": 1,
+      "number": 67,
+      "stemEn": "Ancient Chinese estimated the volume of grains by:",
+      "stemUr": "قدیم چینی اناج کا حجم اندازہ لگاتے تھے:",
+      "optionsEn": [
+        "weighing them",
+        "sounding their containing vessels",
+        "counting them",
+        "using a measuring cylinder"
+      ],
+      "optionsUr": [
+        "انہیں تول کر",
+        "ان کے برتنوں کو بجا کر",
+        "انہیں گن کر",
+        "پیمائشی سلنڈر سے"
+      ],
+      "answer": "B",
+      "page": 4
+    },
+    {
+      "chapter": 7,
+      "number": 32,
+      "stemEn": "The cause of rise in temperature of a body on heating is the:",
+      "stemUr": "گرم کرنے پر کسی جسم کے ٹمپریچر میں اضافے کی وجہ ہے:",
+      "optionsEn": [
+        "decrease in its mass",
+        "thermal energy provided to it",
+        "decrease in its volume",
+        "loss of its molecules"
+      ],
+      "optionsUr": [
+        "اس کی ماس میں کمی",
+        "اسے فراہم کی گئی حرارتی انرجی",
+        "اس کے حجم میں کمی",
+        "اس کے مالیکیولز کا ضائع ہونا"
+      ],
+      "answer": "B",
+      "page": 3
+    },
+    {
+      "chapter": 4,
+      "number": 31,
+      "stemEn": "The moment arm is represented by a sign:",
+      "stemUr": "مومنٹ آرم کو ...... علامت سے ظاہر کرتے ہیں:",
+      "optionsEn": [
+        "T",
+        "𝓁",
+        "F",
+        "N"
+      ],
+      "optionsUr": [
+        "T",
+        "𝓁",
+        "F",
+        "N"
+      ],
+      "answer": "B",
+      "page": 2
+    },
+    {
+      "chapter": 3,
+      "number": 11,
+      "stemEn": "Momentum is the product of mass and:",
+      "stemUr": "مومینٹم ماس اور.......کا حاصل ضرب ہے:",
+      "optionsEn": [
+        "Acceleration",
+        "Velocity",
+        "Force",
+        "Work"
+      ],
+      "optionsUr": [
+        "ایکسلریشن",
+        "ولاسٹی",
+        "فورس",
+        "ورک"
+      ],
+      "answer": "B",
+      "page": 1
+    },
+    {
+      "chapter": 9,
+      "number": 27,
+      "stemEn": "In the scientific method, a hypothesis is made on the basis of:",
+      "stemUr": "سائنسی طریقۂ کار میں مفروضہ قائم کیا جاتا ہے:",
+      "optionsEn": [
+        "data collected through observations or experimentation",
+        "a law",
+        "a prediction",
+        "engineering design"
+      ],
+      "optionsUr": [
+        "مشاہدات یا تجربات سے جمع کردہ ڈیٹا کی بنیاد پر",
+        "کسی قانون کی بنیاد پر",
+        "کسی پیش گوئی کی بنیاد پر",
+        "انجینئرنگ ڈیزائن کی بنیاد پر"
+      ],
+      "answer": "A",
+      "page": 3
+    },
+    {
+      "chapter": 2,
+      "number": 45,
+      "stemEn": "The x-axis of a speed time graph represents:",
+      "stemUr": "سپیڈ-وقت گراف کا x-ایکسز ظاہر کرتا ہے:",
+      "optionsEn": [
+        "Speed",
+        "Time",
+        "Distance",
+        "Velocity"
+      ],
+      "optionsUr": [
+        "سپیڈ",
+        "وقت",
+        "فاصلہ",
+        "ولاسٹی"
+      ],
+      "answer": "B",
+      "page": 3
+    },
+    {
+      "chapter": 2,
+      "number": 36,
+      "stemEn": "On a graph paper, generally every ______ line is a thick line.",
+      "stemUr": "گراف پیپر پر عام طور پر ہر ______ لائن موٹی ہوتی ہے۔",
+      "optionsEn": [
+        "5th",
+        "2nd",
+        "10th",
+        "20th"
+      ],
+      "optionsUr": [
+        "پانچویں",
+        "دوسری",
+        "دسویں",
+        "بیسویں"
+      ],
+      "answer": "C",
+      "page": 3
+    },
+    {
+      "chapter": 1,
+      "number": 19,
+      "stemEn": "In scientific notation, the numerical part of a quantity is written as a number from:",
+      "stemUr": "سائنسی علامتی طریقے میں مقدار کا عددی حصہ لکھا جاتا ہے:",
+      "optionsEn": [
+        "0 to 9",
+        "1 to 9",
+        "1 to 100",
+        "10 to 99"
+      ],
+      "optionsUr": [
+        "0 سے 9 تک",
+        "1 سے 9 تک",
+        "1 سے 100 تک",
+        "10 سے 99 تک"
+      ],
+      "answer": "B",
+      "page": 2
+    },
+    {
+      "chapter": 3,
+      "number": 84,
+      "stemEn": "Which type of force that help us to walk on the ground:",
+      "stemUr": "فورس کی کون سی قسم ہمیں زمین پر چلنے میں مدد کرتی ہے:",
+      "optionsEn": [
+        "Force of friction",
+        "Drag force",
+        "Tension force",
+        "Elastic force"
+      ],
+      "optionsUr": [
+        "فرکشن کی فورس",
+        "ڈریگ فورس",
+        "تناؤ کی فورس",
+        "لچک کی فورس"
+      ],
+      "answer": "A",
+      "page": 6
+    },
+    {
+      "chapter": 5,
+      "number": 5,
+      "stemEn": "The magnitude of momentum of an object is doubled, the kinetic energy of the object will:",
+      "stemUr": "کسی جسم کا مومنٹم اگر دوگنا ہو جائے تو اس کی کائنیٹک انرجی کتنی ہوگی؟",
+      "optionsEn": [
+        "double",
+        "increase to four times",
+        "reduce to one-half",
+        "remain the same"
+      ],
+      "optionsUr": [
+        "دوگنا ہو جائے گی",
+        "چار گنا ہو جائے گی",
+        "آدھی رہ جائے گی",
+        "اتنی ہی رہ جائے گی"
+      ],
+      "answer": "B",
+      "page": 1
+    },
+    {
+      "chapter": 6,
+      "number": 65,
+      "stemEn": "Which unit is commonly used to measure atmospheric pressure?",
+      "stemUr": "فضا کے پریشر کی پیمائش کے لیے عام طور پر کون سا یونٹ استعمال ہوتا ہے؟",
+      "optionsEn": [
+        "Joule",
+        "Pascal",
+        "Watt",
+        "All of these"
+      ],
+      "optionsUr": [
+        "جول",
+        "پاسکل",
+        "واٹ",
+        "یہ تمام"
+      ],
+      "answer": "B",
+      "page": 5
+    }
+  ]
+}

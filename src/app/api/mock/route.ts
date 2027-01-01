@@ -1,5 +1,5 @@
 import { randomBytes } from "crypto";
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { countries, curricula, mockExamQuestions, mockExams, papers } from "@/db/schema";
 import { marketRegionSql } from "@/lib/catalog-refs";
@@ -7,6 +7,8 @@ import { error, json, readJson, withUser } from "@/lib/http";
 import { getPaperById } from "@/lib/papers";
 
 export async function GET() {
+  const auth = await withUser();
+  if (auth.response) return auth.response;
   const rows = await db
     .select({
       exam: mockExams,
@@ -16,8 +18,9 @@ export async function GET() {
     .from(mockExams)
     .innerJoin(curricula, eq(mockExams.curriculumId, curricula.id))
     .innerJoin(countries, eq(curricula.countryId, countries.id))
-    .where(eq(mockExams.isActive, true))
+    .where(and(eq(mockExams.isActive, true), eq(mockExams.instituteId, auth.user.instituteId)))
     .orderBy(desc(mockExams.createdAt));
+  const staff = auth.user.role !== "student";
 
   const exams = [];
   for (const row of rows) {
@@ -31,7 +34,7 @@ export async function GET() {
       language: row.exam.language,
       durationMinutes: row.exam.durationMinutes,
       totalMarks: row.exam.totalMarks,
-      accessCode: row.exam.accessCode,
+      ...(staff ? { accessCode: row.exam.accessCode } : {}),
       questionCount: qs.length,
       curriculumName: row.curriculumName,
       region: row.region,

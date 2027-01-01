@@ -1,11 +1,12 @@
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { chapters, mockExamQuestions, questionTypes, questions } from "@/db/schema";
 import { mapQuestion } from "@/lib/questions";
+import { institutePaperFilter } from "@/lib/question-visibility";
 import { stripQuestionAnswers } from "@/lib/strip-answers";
 import type { QuestionDTO, QuestionType } from "@/lib/types";
 
-export async function loadMockQuestions(mockExamId: string, shuffle = false) {
+export async function loadMockQuestions(mockExamId: string, shuffle = false, instituteId?: string | null) {
   const qRows = await db
     .select({
       question: questions,
@@ -18,7 +19,7 @@ export async function loadMockQuestions(mockExamId: string, shuffle = false) {
     .innerJoin(questions, eq(mockExamQuestions.questionId, questions.id))
     .innerJoin(questionTypes, eq(questions.questionTypeId, questionTypes.id))
     .innerJoin(chapters, eq(questions.chapterId, chapters.id))
-    .where(eq(mockExamQuestions.mockExamId, mockExamId));
+    .where(and(eq(mockExamQuestions.mockExamId, mockExamId), institutePaperFilter(instituteId)));
 
   let items = qRows
     .sort((a, b) => a.sortOrder - b.sortOrder)

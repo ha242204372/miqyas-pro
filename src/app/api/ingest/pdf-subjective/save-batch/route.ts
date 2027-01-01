@@ -1,7 +1,8 @@
 import { db } from "@/db";
-import { error, json, readJson, withUser } from "@/lib/http";
+import { error, json, readJson, withImporter } from "@/lib/http";
 import { resolveCatalogNode } from "@/lib/ingest-catalog";
 import type { SaveCounts } from "@/lib/pdf-mcq-save";
+import { recordInsertedBatch } from "@/lib/import-batch";
 import { prepareSubjectiveSave, writeSubjectiveRows, type SubjectiveSaveRow } from "@/lib/pdf-subjective-save";
 import type { SubjectiveQuestionType } from "@/lib/pdf-subjective";
 
@@ -14,7 +15,7 @@ type BatchFile = {
 };
 
 export async function POST(request: Request) {
-  const auth = await withUser();
+  const auth = await withImporter();
   if (auth.response) return auth.response;
   const parsed = await readJson<{
     curriculumId?: string;
@@ -60,7 +61,7 @@ export async function POST(request: Request) {
 
   try {
     const result = await db.transaction(async (tx) => {
-      const perFile: ({ fileName: string } & SaveCounts)[] = [];
+      const perFile: ({ fileName: string; batchId: string | null } & SaveCounts)[] = [];
       const total: SaveCounts = { inserted: 0, updated: 0, skipped: 0 };
       for (const file of preparedFiles) {
         const counts = await writeSubjectiveRows(tx, {
@@ -69,7 +70,21 @@ export async function POST(request: Request) {
           questionType,
           prepared: file.prepared,
         });
-        perFile.push({ fileName: file.fileName, ...counts });
+        const batch = await recordInsertedBatch(tx, {
+          fileName: file.fileName,
+          subjectId,
+          chapterId: file.chapterId,
+          kind: questionType,
+          createdBy: auth.user.id,
+          insertedIds: counts.insertedIds,
+        });
+        perFile.push({
+          fileName: file.fileName,
+          batchId: batch?.id ?? null,
+          inserted: counts.inserted,
+          updated: counts.updated,
+          skipped: counts.skipped,
+        });
         total.inserted += counts.inserted;
         total.updated += counts.updated;
         total.skipped += counts.skipped;

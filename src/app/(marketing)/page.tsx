@@ -4,6 +4,7 @@ import { HeroSlider } from "@/components/HeroSlider";
 import { PricingPreview } from "@/components/PricingPreview";
 import { ReadyJsonLd, siteUrl } from "@/components/ReadyJsonLd";
 import { getSessionUser } from "@/lib/auth";
+import { canImportQuestions } from "@/lib/import-roles";
 import { BENTO_CARDS, COMPARISON_ROWS, LANDING_FAQS, WORKFLOW_STEPS } from "@/lib/landing-content";
 
 export const dynamic = "force-dynamic";
@@ -17,11 +18,15 @@ export const metadata = {
 
 export default async function LandingPage() {
   let signedIn = false;
+  let role: string | null = null;
   try {
-    signedIn = Boolean(await getSessionUser());
+    const user = await getSessionUser();
+    signedIn = Boolean(user);
+    role = user?.role ?? null;
   } catch {
     signedIn = false;
   }
+  const homeCards = BENTO_CARDS.filter((item) => item.href !== "/import" || role === null || canImportQuestions(role));
   const dashboardHref = signedIn ? "/dashboard" : "/login?next=/dashboard";
   const dashboardLabel = signedIn ? "Dashboard" : "Sign in";
   const base = siteUrl();
@@ -68,7 +73,7 @@ export default async function LandingPage() {
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--th-accent-2)]">Why Miqyas Pro</p>
         <h2 className="mt-2 text-3xl font-bold tracking-tight text-[var(--th-text)]">Built for academy exam weeks</h2>
         <div className="mt-8 grid min-w-0 gap-4 md:grid-cols-2">
-          {BENTO_CARDS.map((item, index) => (
+          {homeCards.map((item, index) => (
             <Link
               key={item.href}
               href={item.href}

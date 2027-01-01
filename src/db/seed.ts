@@ -842,43 +842,75 @@ async function main() {
     totalMarks: igcsePaper.totalMarks,
   });
 
-  const { seedPhase2 } = await import("./seed-phase2");
-  await seedPhase2(db, institute.id);
-  const { seedPhase3 } = await import("./seed-phase3");
-  await seedPhase3(db, institute.id, adminId!);
-  const { seedPhase4 } = await import("./seed-phase4");
-  await seedPhase4(db, institute.id, adminId!);
-  await seedOfficialSchemes(db, institute.id);
-  const { seedPtbClass9Catalog } = await import("./seed-ptb-class9-catalog");
-  await seedPtbClass9Catalog(db);
-  const { seedBio9Chapter2 } = await import("./seed-bio9-ch2");
-  await seedBio9Chapter2(db, institute.id);
-  const { seedBiologyAdnan } = await import("./seed-biology-adnan");
-  await seedBiologyAdnan(db);
-  const typeRows = await db.select().from(questionTypes);
-  const subjectRows = await db.select().from(subjects);
-  for (const subject of subjectRows) {
-    for (const type of typeRows) {
-      const existingLink = await db
-        .select()
-        .from(subjectQuestionTypes)
-        .where(and(eq(subjectQuestionTypes.subjectId, subject.id), eq(subjectQuestionTypes.questionTypeId, type.id)))
-        .limit(1);
-      if (!existingLink[0]) {
-        await db.insert(subjectQuestionTypes).values({ subjectId: subject.id, questionTypeId: type.id });
-      }
+  const failures: string[] = [];
+  async function runStep(name: string, step: () => Promise<unknown>) {
+    try {
+      await step();
+    } catch (error) {
+      failures.push(name);
+      console.error(`Seed step ${name} failed; continuing with the remaining steps.`, error);
     }
   }
-  const { seedPtbNineToTwelve } = await import("./seed-ptb-9-12");
-  await seedPtbNineToTwelve(db);
-  const { backfillMissingQuestionAnswers } = await import("../lib/question-answers");
-  await backfillMissingQuestionAnswers();
-  await applyQaDataFixes(db);
 
-  const qCount = await db.select().from(questions);
-  const tagged = qCount.filter((q) => (q.syllabusTags ?? []).length > 0).length;
-  console.log(`Seed complete. Questions: ${qCount.length}. Tagged: ${tagged}`);
-  await pool.end();
+  try {
+    const { seedPhase2 } = await import("./seed-phase2");
+    await runStep("phase2", () => seedPhase2(db, institute.id));
+    const { seedPhase3 } = await import("./seed-phase3");
+    await runStep("phase3", () => seedPhase3(db, institute.id, adminId!));
+    const { seedPhase4 } = await import("./seed-phase4");
+    await runStep("phase4 demo accounts", () => seedPhase4(db, institute.id, adminId!));
+    await runStep("official schemes", () => seedOfficialSchemes(db, institute.id));
+    const { seedPtbClass9Catalog } = await import("./seed-ptb-class9-catalog");
+    await runStep("ptb class 9 catalog", () => seedPtbClass9Catalog(db));
+    const { seedBio9Chapter2 } = await import("./seed-bio9-ch2");
+    await runStep("biology chapter 2", () => seedBio9Chapter2(db, institute.id));
+    const { seedBiologyAdnan } = await import("./seed-biology-adnan");
+    await runStep("biology bank", () => seedBiologyAdnan(db));
+    const { seedPhysicsAdnan } = await import("./seed-physics-adnan");
+    await runStep("physics bank", () => seedPhysicsAdnan(db));
+    const { seedComputerScienceAdnan } = await import("./seed-computer-science-adnan");
+    await runStep("computer science bank", () => seedComputerScienceAdnan(db));
+    const { seedMathematicsAdnan } = await import("./seed-mathematics-adnan");
+    await runStep("mathematics bank", () => seedMathematicsAdnan(db));
+    const { seedChemistryAdnan } = await import("./seed-chemistry-adnan");
+    await runStep("chemistry bank", () => seedChemistryAdnan(db));
+    const { seedGeneralScienceAdnan } = await import("./seed-general-science-adnan");
+    await runStep("general science bank", () => seedGeneralScienceAdnan(db));
+    const { seedChemistryTechAdnan } = await import("./seed-chemistry-tech-adnan");
+    await runStep("chemistry-tech bank", () => seedChemistryTechAdnan(db));
+    const { seedEnglishAdnan } = await import("./seed-english-adnan");
+    await runStep("english bank", () => seedEnglishAdnan(db));
+    await runStep("subject question types", async () => {
+      const typeRows = await db.select().from(questionTypes);
+      const subjectRows = await db.select().from(subjects);
+      for (const subject of subjectRows) {
+        for (const type of typeRows) {
+          const existingLink = await db
+            .select()
+            .from(subjectQuestionTypes)
+            .where(and(eq(subjectQuestionTypes.subjectId, subject.id), eq(subjectQuestionTypes.questionTypeId, type.id)))
+            .limit(1);
+          if (!existingLink[0]) {
+            await db.insert(subjectQuestionTypes).values({ subjectId: subject.id, questionTypeId: type.id });
+          }
+        }
+      }
+    });
+    const { seedPtbNineToTwelve } = await import("./seed-ptb-9-12");
+    await runStep("ptb 9-12", () => seedPtbNineToTwelve(db));
+    const { backfillMissingQuestionAnswers } = await import("../lib/question-answers");
+    await runStep("question answers", () => backfillMissingQuestionAnswers());
+    await runStep("qa data fixes", () => applyQaDataFixes(db));
+
+    const qCount = await db.select().from(questions);
+    const tagged = qCount.filter((q) => (q.syllabusTags ?? []).length > 0).length;
+    console.log(`Seed complete. Questions: ${qCount.length}. Tagged: ${tagged}`);
+    if (failures.length) {
+      throw new Error(`Seed finished with failed steps: ${failures.join(", ")}`);
+    }
+  } finally {
+    await pool.end();
+  }
 }
 
 main().catch((error) => {

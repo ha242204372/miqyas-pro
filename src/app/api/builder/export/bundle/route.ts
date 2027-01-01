@@ -1,7 +1,8 @@
 import { assembleBuilderPaper, type BuilderExportBody } from "@/lib/assemble-builder-paper";
 import { getSessionUser } from "@/lib/auth";
+import { loadQuestionViewer } from "@/lib/question-visibility";
 import { getBranding } from "@/lib/branding";
-import { guardBuilderExport } from "@/lib/builder-export-guard";
+import { freePaperQuotaHeaders, guardBuilderExport } from "@/lib/builder-export-guard";
 import { error, readJson } from "@/lib/http";
 import { bundleFilename, isZip, renderPaperBundle } from "@/lib/paper-bundle";
 
@@ -11,7 +12,7 @@ export const maxDuration = 120;
 export async function POST(request: Request) {
   const parsed = await readJson<BuilderExportBody>(request);
   if (parsed.response) return parsed.response;
-  const assembled = await assembleBuilderPaper(parsed.data);
+  const assembled = await assembleBuilderPaper(parsed.data, await loadQuestionViewer(await getSessionUser()));
   if ("error" in assembled) return error(assembled.error, assembled.status);
   const guarded = await guardBuilderExport(assembled.paper, "key");
   if (!guarded.ok) return error(guarded.error, guarded.status);
@@ -36,6 +37,7 @@ export async function POST(request: Request) {
         "Content-Type": "application/zip",
         "Content-Disposition": `attachment; filename="${bundleFilename(assembled.paper)}"`,
         "Cache-Control": "no-store",
+        ...freePaperQuotaHeaders(guarded.remaining),
       },
     });
   } catch (err) {

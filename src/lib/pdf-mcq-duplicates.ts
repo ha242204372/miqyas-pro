@@ -15,6 +15,7 @@ export async function findSubjectDuplicates(subjectId: string, questionType?: "m
       chapterId: questions.chapterId,
       stemEn: questions.stemEn,
       stemUr: questions.stemUr,
+      syllabusTags: questions.syllabusTags,
     })
     .from(questions)
     .innerJoin(chapters, eq(questions.chapterId, chapters.id))

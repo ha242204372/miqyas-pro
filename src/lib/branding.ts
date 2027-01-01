@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { brandingSettings, institutes } from "@/db/schema";
+import { brandingSettings } from "@/db/schema";
 
 export type BrandingDTO = {
   nameEn: string;
@@ -48,21 +48,5 @@ export async function getBranding(instituteId?: string | null): Promise<Branding
       };
     }
   }
-  const first = (await db.select().from(brandingSettings).limit(1))[0];
-  if (first) {
-    return {
-      nameEn: first.nameEn,
-      nameUr: first.nameUr,
-      nameAr: first.nameAr,
-      tagline: first.tagline,
-      address: first.address,
-      contactWhatsapp: first.contactWhatsapp,
-      logoData: first.logoData,
-      watermarkText: first.watermarkText,
-      watermarkOpacity: first.watermarkOpacity,
-      headerStyle: first.headerStyle,
-    };
-  }
-  const institute = (await db.select().from(institutes).limit(1))[0];
-  return { ...FALLBACK, nameEn: institute?.name ?? FALLBACK.nameEn };
+  return { ...FALLBACK };
 }

@@ -1,0 +1,386 @@
+{
+  "subject": "mathematics",
+  "grade": "9",
+  "rows": [
+    {
+      "chapter": 1,
+      "number": 2,
+      "stemEn": "The additive inverse of −6 is:",
+      "stemUr": "−6 کا جمعی معکوس ہے:",
+      "optionsEn": [
+        "−6",
+        "1/6",
+        "6",
+        "− 1/6"
+      ],
+      "optionsUr": [
+        "−6",
+        "1/6",
+        "6",
+        "− 1/6"
+      ],
+      "answer": "C"
+    },
+    {
+      "chapter": 1,
+      "number": 4,
+      "stemEn": "The average of 5/2 and 3 is:",
+      "stemUr": "5/2 اور 3 کی اوسط ہے:",
+      "optionsEn": [
+        "11/2",
+        "4",
+        "11/4",
+        "8/2"
+      ],
+      "optionsUr": [
+        "11/2",
+        "4",
+        "11/4",
+        "8/2"
+      ],
+      "answer": "C"
+    },
+    {
+      "chapter": 1,
+      "number": 1,
+      "stemEn": "3.36788542... is a non-terminating, non-recurring decimal, so it is:",
+      "stemUr": "...3.36788542 ایک غیر مختتم غیر متواتر اعشاریہ ہے، اس لیے یہ ہے:",
+      "optionsEn": [
+        "a rational number",
+        "an integer",
+        "an irrational number",
+        "a terminating decimal"
+      ],
+      "optionsUr": [
+        "ناطق عدد",
+        "صحیح عدد",
+        "غیر ناطق عدد",
+        "مختتم اعشاریہ"
+      ],
+      "answer": "C"
+    },
+    {
+      "chapter": 2,
+      "number": 11,
+      "stemEn": "4.5 × 10³ in ordinary notation is:",
+      "stemUr": "4.5 × 10³ عام ترقیم میں ہے:",
+      "optionsEn": [
+        "450",
+        "45,000",
+        "0.0045",
+        "4500"
+      ],
+      "optionsUr": [
+        "450",
+        "45,000",
+        "0.0045",
+        "4500"
+      ],
+      "answer": "D"
+    },
+    {
+      "chapter": 2,
+      "number": 16,
+      "stemEn": "6.6 × 10⁻⁵ in ordinary notation is:",
+      "stemUr": "6.6 × 10⁻⁵ عام ترقیم میں ہے:",
+      "optionsEn": [
+        "0.000066",
+        "0.00066",
+        "0.0000066",
+        "660,000"
+      ],
+      "optionsUr": [
+        "0.000066",
+        "0.00066",
+        "0.0000066",
+        "660,000"
+      ],
+      "answer": "A"
+    },
+    {
+      "chapter": 3,
+      "number": 1,
+      "stemEn": "If A = { } , then P(A) is:",
+      "stemUr": "اگر A = { } ہو تو P(A) برابر ہے:",
+      "optionsEn": [
+        "{ }",
+        "{1}",
+        "({})",
+        "ϕ"
+      ],
+      "optionsUr": [
+        "{ }",
+        "{1}",
+        "({})",
+        "ϕ"
+      ],
+      "answer": "C"
+    },
+    {
+      "chapter": 4,
+      "number": 1,
+      "stemEn": "The HCF of a³ b³ and ab² is:",
+      "stemUr": "a³ b³ اور ab² کا عادِ اعظم ہے:",
+      "optionsEn": [
+        "a³ b³",
+        "ab²",
+        "a⁴ b⁵",
+        "a² b"
+      ],
+      "optionsUr": [
+        "a³ b³",
+        "ab²",
+        "a⁴ b⁵",
+        "a² b"
+      ],
+      "answer": "B"
+    },
+    {
+      "chapter": 5,
+      "number": 1,
+      "stemEn": "The equation formed from the linear inequality is called:",
+      "stemUr": "یک درجی غیر مساوات سے بننے والی مساوات کو کہا جاتا ہے:",
+      "optionsEn": [
+        "Cubic equation",
+        "Associated equation",
+        "Quadratic equation",
+        "Feasible region"
+      ],
+      "optionsUr": [
+        "سہ درجی مساوات",
+        "متعلقہ مساوات",
+        "دو درجی مساوات",
+        "قابل عمل خطہ"
+      ],
+      "answer": "B"
+    },
+    {
+      "chapter": 6,
+      "number": 1,
+      "stemEn": "sec² θ −tan² θ:",
+      "stemUr": "sec² θ −tan² θ:",
+      "optionsEn": [
+        "sin² θ",
+        "1",
+        "cos² θ",
+        "cot² θ"
+      ],
+      "optionsUr": [
+        "sin² θ",
+        "1",
+        "cos² θ",
+        "cot² θ"
+      ],
+      "answer": "B"
+    },
+    {
+      "chapter": 7,
+      "number": 1,
+      "stemEn": "The equation of a line in symmetric form is:",
+      "stemUr": "سمیٹرک شکل میں خط کی مساوات ہے:",
+      "optionsEn": [
+        "x/a + y/b = 1",
+        "(x−x₁)/l+(y−y₁)/m=(z−z₁)/n",
+        "(x−x₁)/cos α=(y−y₁)/sin α= r",
+        "y − y₁ = m(x − x₁ )"
+      ],
+      "optionsUr": [
+        "x/a + y/b = 1",
+        "(x−x₁)/l+(y−y₁)/m=(z−z₁)/n",
+        "(x−x₁)/cos α=(y−y₁)/sin α= r",
+        "y − y₁ = m(x − x₁ )"
+      ],
+      "answer": "C"
+    },
+    {
+      "chapter": 9,
+      "number": 1,
+      "stemEn": "A parallelogram has an area of 64 cm² and a similar parallelogram has an area of 144 cm² , If a side of the smaller parallelogram is 8 cm, the corresponding side of the larger parallelogram is:",
+      "stemUr": "ایک متوازی اضلاع کا رقبہ 64 cm²ہے اور اس کے متشابہ متوازی اضلاع کا رقبہ 144 cm² ہے۔ اگر چھوٹی متوازی الاضلاع کی لمبائی 8 سینٹی میٹر ہوتو بڑی متوازی الاضلاع کے متناظرہ ضلع کی لمبائی ہے:",
+      "optionsEn": [
+        "10 cm",
+        "12 cm",
+        "18 cm",
+        "16 cm"
+      ],
+      "optionsUr": [
+        "10 cm",
+        "12 cm",
+        "18 cm",
+        "16 cm"
+      ],
+      "answer": "B"
+    },
+    {
+      "chapter": 10,
+      "number": 1,
+      "stemEn": "y=5ˣ is ...... function:",
+      "stemUr": "......y = 5ˣ تفاعل ہے:",
+      "optionsEn": [
+        "Linear",
+        "Quadratic",
+        "Cubic",
+        "Exponential"
+      ],
+      "optionsUr": [
+        "یک درجی",
+        "دو درجی",
+        "سہ درجی",
+        "قوت نمائی"
+      ],
+      "answer": "D"
+    },
+    {
+      "chapter": 11,
+      "number": 3,
+      "stemEn": "Locus of all points equidistant from a fixed point is ......:",
+      "stemUr": "تمام نقاط کا لوکس جو کسی معین نقطہ سے برابر فاصلے پر ہو ...... کہلاتا ہے:",
+      "optionsEn": [
+        "Circle",
+        "Perpendicular bisector",
+        "Angle bisector",
+        "Parallel lines"
+      ],
+      "optionsUr": [
+        "دائرہ",
+        "عمودی ناصف",
+        "زاویہ کا ناصف",
+        "متوازی خطوط"
+      ],
+      "answer": "A"
+    },
+    {
+      "chapter": 12,
+      "number": 1,
+      "stemEn": "If the mean of 5,7,8,9 and x is 7.5, what will be the value of x?",
+      "stemUr": "اگر 5,7,8,9 اور x کا حسابی اوسط 7.5 ہو تو x کی قدر کیا ہوگی؟",
+      "optionsEn": [
+        "10",
+        "8",
+        "8.5",
+        "5.8"
+      ],
+      "optionsUr": [
+        "10",
+        "8",
+        "8.5",
+        "5.8"
+      ],
+      "answer": "C"
+    },
+    {
+      "chapter": 13,
+      "number": 1,
+      "stemEn": "Find out the total number of possible sample space when 4 dice are rolled:",
+      "stemUr": "جب چار ڈائس پھینکے جاتے ہیں تو سیمپل اسپیس کی کل تعداد معلوم کریں۔",
+      "optionsEn": [
+        "6²",
+        "6³",
+        "6⁴",
+        "6⁶"
+      ],
+      "optionsUr": [
+        "6²",
+        "6³",
+        "6⁴",
+        "6⁶"
+      ],
+      "answer": "C"
+    },
+    {
+      "chapter": 2,
+      "number": 1,
+      "stemEn": "Log(0) =. . . . . .",
+      "stemUr": "Log(0) =. . . . . .",
+      "optionsEn": [
+        "Positive",
+        "Negative",
+        "Zero",
+        "Undefined"
+      ],
+      "optionsUr": [
+        "مثبت",
+        "منفی",
+        "صفر",
+        "غیر واضح"
+      ],
+      "answer": "D"
+    },
+    {
+      "chapter": 7,
+      "number": 2,
+      "stemEn": "2x + 3y −6 = 0 in the slope-intercept form is:",
+      "stemUr": "2x+3y−6=0 کی ڈھلوان قاطع شکل ہے:",
+      "optionsEn": [
+        "y = (−2/3)x + 2",
+        "y = (2/3)x −2",
+        "y = (2/3)x + 1",
+        "y = (−2/3)x −2"
+      ],
+      "optionsUr": [
+        "y = (−2/3)x + 2",
+        "y = (2/3)x −2",
+        "y = (2/3)x + 1",
+        "y = (−2/3)x −2"
+      ],
+      "answer": "A"
+    },
+    {
+      "chapter": 11,
+      "number": 1,
+      "stemEn": "Locus of points equidistant from two fixed points is ......:",
+      "stemUr": "نقاط کا لوسائی جو دو معین نقاط سے برابر فاصلے پر ہوں ...... کہلاتا ہے:",
+      "optionsEn": [
+        "Circle",
+        "Perpendicular bisector",
+        "Angle bisector",
+        "Parallel lines"
+      ],
+      "optionsUr": [
+        "دائرہ",
+        "عمودی ناصف",
+        "زاویہ کا ناصف",
+        "متوازی خطوط"
+      ],
+      "answer": "B"
+    },
+    {
+      "chapter": 13,
+      "number": 2,
+      "stemEn": "While rolling a pair of dice, what will be the probability of double 2?",
+      "stemUr": "اگر ڈائس کا جوڑا پھنکا جائے تو دوبارہ 2 آنے کا احتمال کیا ہوگا؟",
+      "optionsEn": [
+        "1/6",
+        "1/3",
+        "5/6",
+        "1/36"
+      ],
+      "optionsUr": [
+        "1/6",
+        "1/3",
+        "5/6",
+        "1/36"
+      ],
+      "answer": "D"
+    },
+    {
+      "chapter": 1,
+      "number": 3,
+      "stemEn": "If 2 < 3, then by the reciprocal property:",
+      "stemUr": "اگر 2 < 3 ہو تو معکوسی خاصیت کے مطابق:",
+      "optionsEn": [
+        "1/2 < 1/3",
+        "1/2 > 1/3",
+        "1/2 = 1/3",
+        "2/1 > 3/1"
+      ],
+      "optionsUr": [
+        "1/2 < 1/3",
+        "1/2 > 1/3",
+        "1/2 = 1/3",
+        "2/1 > 3/1"
+      ],
+      "answer": "B"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+import { eq } from "drizzle-orm";
+import { db } from "@/db";
+import { importFiles, importJobs } from "@/db/schema";
+import { error, json, withImporter } from "@/lib/http";
+
+export const runtime = "nodejs";
+
+type Ctx = { params: Promise<{ id: string }> };
+
+export async function GET(_request: Request, ctx: Ctx) {
+  const auth = await withImporter();
+  if (auth.response) return auth.response;
+  const { id } = await ctx.params;
+  const job = (await db.select().from(importJobs).where(eq(importJobs.id, id)).limit(1))[0];
+  if (!job || job.instituteId !== auth.user.instituteId) return error("Import job not found.", 404);
+  const files = await db.select().from(importFiles).where(eq(importFiles.jobId, id));
+  return json({ job, files });
+}

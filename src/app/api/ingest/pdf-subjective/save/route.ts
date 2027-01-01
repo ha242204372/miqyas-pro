@@ -1,13 +1,14 @@
 import { db } from "@/db";
-import { error, json, readJson, withUser } from "@/lib/http";
+import { error, json, readJson, withImporter } from "@/lib/http";
 import { resolveCatalogNode } from "@/lib/ingest-catalog";
+import { recordInsertedBatch } from "@/lib/import-batch";
 import { prepareSubjectiveSave, writeSubjectiveRows, type SubjectiveSaveRow } from "@/lib/pdf-subjective-save";
 import type { SubjectiveQuestionType } from "@/lib/pdf-subjective";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
-  const auth = await withUser();
+  const auth = await withImporter();
   if (auth.response) return auth.response;
   const parsed = await readJson<{
     curriculumId?: string;
@@ -43,9 +44,23 @@ export async function POST(request: Request) {
   }
 
   try {
-    const counts = await db.transaction(async (tx) =>
-      writeSubjectiveRows(tx, { curriculumId, chapterId, questionType, prepared }),
-    );
+    const counts = await db.transaction(async (tx) => {
+      const saved = await writeSubjectiveRows(tx, {
+        curriculumId,
+        chapterId,
+        questionType,
+        prepared,
+      });
+      const batch = await recordInsertedBatch(tx, {
+        fileName: "import.pdf",
+        subjectId,
+        chapterId,
+        kind: questionType,
+        createdBy: auth.user.id,
+        insertedIds: saved.insertedIds,
+      });
+      return { inserted: saved.inserted, updated: saved.updated, skipped: saved.skipped, batchId: batch?.id ?? null };
+    });
     return json(counts);
   } catch (err) {
     const message = err instanceof Error ? err.message : "Save failed and the transaction was rolled back.";
