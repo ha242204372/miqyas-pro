@@ -77,8 +77,9 @@ export default function ReportsPage() {
         ))}
       </div>
       {message ? <p className="sub">{message}</p> : null}
-      <div className="card" style={{ padding: 0, overflowX: "auto" }}>
-        <div className="report-cards stack" style={{ padding: 12 }}>
+      <div className="card report-list" style={{ padding: 0 }}>
+        <div className="report-cards" style={{ padding: 12 }}>
+          {reports.length === 0 ? <p className="sub">No reports in this view.</p> : null}
           {reports.map((row) => (
             <div key={row.id} className="row" style={{ gridTemplateColumns: "1fr" }}>
               <b>{row.stem}</b>

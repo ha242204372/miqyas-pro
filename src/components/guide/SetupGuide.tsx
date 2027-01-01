@@ -82,7 +82,7 @@ export function SetupGuide() {
               type="button"
               className={"gstep" + (now ? " now" : "") + (done ? " done" : "")}
               onClick={() => act("goto", item.id)}
-              style={{ background: "transparent", border: 0, textAlign: "start" }}
+              style={{ textAlign: "start" }}
             >
               <i>{done ? "✓" : item.id}</i>
               <span>{item.title}</span>

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { after, describe, it } from "node:test";
 import { eq } from "drizzle-orm";
 import { db } from "../src/db";
@@ -89,6 +90,15 @@ describe("mvp gap rules", () => {
     assert.equal(questionSourceLabel({ boardTag: "PTB" }), "Exercise");
     assert.equal(questionSourceLabel({ syllabusTags: ["past-paper-2024"] }), "Past paper");
     assert.equal(questionSourceLabel({ boardTag: "CUSTOM-OTHER" }), "Additional");
+  });
+
+  it("keeps the current setup step readable on the navy panel", () => {
+    const source = readFileSync(new URL("../src/components/guide/SetupGuide.tsx", import.meta.url), "utf8");
+    const css = readFileSync(new URL("../src/app/gap-screens.css", import.meta.url), "utf8");
+    assert.equal(source.includes("background: \"transparent\""), false);
+    assert.equal(source.includes("background: \"none\""), false);
+    assert.match(css, /\.gap \.gstep\.now\{background:#fff;color:var\(--navy\)\}/);
+    assert.match(css, /\.gap \.gstep\{[^}]*background:transparent/);
   });
 
   it("shows placeholder pricing when config is unset", () => {

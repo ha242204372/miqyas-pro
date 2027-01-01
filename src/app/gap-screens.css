@@ -25,7 +25,7 @@
 @media (max-width:640px){
   .statuspill-full{display:none}
   .statuspill-short{display:inline}
-  .statuspill{max-width:100%;white-space:nowrap}
+  .statuspill{max-width:100%;white-space:nowrap;gap:6px;padding:5px 8px;font-size:12px}
 }
 .gap.grid2,.gap .grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
 .gap.grid3,.gap .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -105,7 +105,7 @@
 .gap .subj{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:6px;font-size:13px}
 .gap .guide{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:260px minmax(0,1fr)}
 .gap .gsteps{background:var(--navy);color:#fff;padding:20px;display:flex;flex-direction:column;gap:10px}
-.gap .gstep{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;color:#dbe3f3;font-weight:700}
+.gap .gstep{display:flex;gap:10px;align-items:center;padding:8px 10px;border:0;border-radius:10px;background:transparent;color:#dbe3f3;font-weight:700;text-align:start}
 .gap .gstep.now{background:#fff;color:var(--navy)}
 .gap .gstep i{width:26px;height:26px;border-radius:99px;border:2px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:12px;flex:none}
 .gap .gstep.done i{background:var(--aqua);border-color:var(--aqua);color:var(--navy)}
@@ -116,6 +116,7 @@
 .gap .reasons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .gap .reasons button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;text-align:start;font-weight:700;color:var(--ink);min-height:44px}
 .gap .reasons button[aria-pressed=true]{border:2px solid var(--navy);background:#eef2fa;padding:9px 11px}
+.gap .report-cards{display:none;flex-direction:column;gap:10px}
 .gap .tbl{width:100%;border-collapse:collapse;background:#fff;font-size:13px}
 .gap .tbl th{text-align:start;color:var(--muted);font-size:12px;padding:10px 12px;border-bottom:1px solid var(--line)}
 .gap .tbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -139,12 +140,15 @@
   .gap .tray{position:static}
   .gap .gsteps{flex-direction:row;overflow-x:auto;padding:12px}
   .gap .gstep span{display:none}
+  .gap .gstep.now span{display:inline;color:var(--navy)}
   .gap .reasons{grid-template-columns:1fr}
   .gap .h1{font-size:22px}
   .gap .btn{min-height:44px}
   .gap .report-table{display:none}
   .gap .report-cards{display:flex}
 }
-@media (min-width:901px){
-  .gap .report-cards{display:none}
+@media (max-width:400px){
+  .gap .report-table{display:none}
+  .gap .report-cards{display:flex}
+  .gap .report-list{overflow:visible}
 }

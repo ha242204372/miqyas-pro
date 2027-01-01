@@ -35,7 +35,7 @@ export function AccountStatusPill() {
     <span className={`statuspill ${status}`} aria-label={`Account status: ${label}`}>
       <span className="dot" />
       <span className="statuspill-full">{label}</span>
-      <span className="statuspill-short">{status === "trial" ? "Trial" : status === "payment_pending" ? "Pending" : "Active"}</span>
+      <span className="statuspill-short">{status === "trial" ? `Trial · ${data.account.daysLeft ?? "—"}d` : status === "payment_pending" ? "Pending" : "Active"}</span>
       {status !== "active" && data.canUpgrade ? (
         <Link href="/upgrade">{status === "trial" ? "Upgrade" : "View"}</Link>
       ) : null}
