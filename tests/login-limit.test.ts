@@ -42,19 +42,21 @@ describe("login rate limit", { skip: DB_SKIP }, () => {
       return;
     }
     const ip = "203.0.113.77";
+    const lockEmail = "qa-lockout@miqyas.local";
     await db.delete(loginAttempts).where(eq(loginAttempts.ip, ip));
+    await db.delete(loginAttempts).where(eq(loginAttempts.email, lockEmail));
     for (let i = 0; i < 5; i += 1) {
       const failed = await fetch(`${origin}/api/auth/login`, {
         method: "POST",
         headers: { "content-type": "application/json", "x-forwarded-for": ip },
-        body: JSON.stringify({ email: "admin@miqyas.local", password: "wrong-password" }),
+        body: JSON.stringify({ email: lockEmail, password: "wrong-password" }),
       });
       assert.ok(failed.status === 401 || failed.status === 429);
     }
     const locked = await fetch(`${origin}/api/auth/login`, {
       method: "POST",
       headers: { "content-type": "application/json", "x-forwarded-for": ip },
-      body: JSON.stringify({ email: "admin@miqyas.local", password: "wrong-password" }),
+      body: JSON.stringify({ email: lockEmail, password: "wrong-password" }),
     });
     assert.equal(locked.status, 429);
     for (const role of ["admin", "teacher", "student"] as const) {
@@ -68,7 +70,7 @@ describe("login rate limit", { skip: DB_SKIP }, () => {
       assert.ok(Date.now() - started < 3000, `${role} demo login took too long`);
     }
     await db.delete(loginAttempts).where(eq(loginAttempts.ip, ip));
-    await db.delete(loginAttempts).where(eq(loginAttempts.email, "admin@miqyas.local"));
+    await db.delete(loginAttempts).where(eq(loginAttempts.email, lockEmail));
   });
 
   it("locks an IP after 5 failures across emails", async () => {

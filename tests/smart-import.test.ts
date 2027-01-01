@@ -24,6 +24,7 @@ import { saveApprovedDrafts } from "../src/lib/smart-import/save";
 import { undoImportBatch } from "../src/lib/import-batch";
 import { stemHash } from "../src/lib/smart-import/stem-hash";
 import { DB_SKIP } from "./db-skip";
+import { createLoginUser, removeLoginUser } from "./login-harness";
 
 const marker = "QA smart import";
 const fixtureDir = path.join("tests/fixtures/smart-import");
@@ -362,16 +363,19 @@ describe("smart import student route", () => {
       t.skip("Skipping smart import route tests: set MIQYAS_TEST_ORIGIN to the Miqyas app origin before running them.");
       return;
     }
-    const login = await fetch(`${origin}/api/auth/login`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        email: "student1@miqyas.local",
-        password: process.env.DEMO_STUDENT_PASSWORD ?? "MiqyasPro-Student-2026",
-      }),
-    });
-    const cookie = (login.headers.get("set-cookie") ?? "").split(";")[0] ?? "";
-    const denied = await fetch(`${origin}/api/smart-import/jobs`, { headers: { cookie } });
-    assert.equal(denied.status, 403);
+    const account = await createLoginUser("student");
+    try {
+      const login = await fetch(`${origin}/api/auth/login`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email: account.email, password: account.password }),
+      });
+      assert.equal(login.status, 200);
+      const cookie = (login.headers.get("set-cookie") ?? "").split(";")[0] ?? "";
+      const denied = await fetch(`${origin}/api/smart-import/jobs`, { headers: { cookie } });
+      assert.equal(denied.status, 403);
+    } finally {
+      await removeLoginUser(account.id, account.email);
+    }
   });
 });

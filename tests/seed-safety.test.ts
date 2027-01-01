@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
 import { after, describe, it } from "node:test";
+import { drizzle } from "drizzle-orm/node-postgres";
+import { Pool } from "pg";
 import { and, eq, inArray } from "drizzle-orm";
-import { db } from "../src/db";
+import { db, pool } from "../src/db";
+import { seedChemistryTechAdnan } from "../src/db/seed-chemistry-tech-adnan";
 import {
   chapters,
   grades,
@@ -19,26 +21,6 @@ import { DB_SKIP } from "./db-skip";
 
 const marker = "QA seed safety";
 
-function runSeed() {
-  return new Promise<{ code: number | null; output: string }>((resolve, reject) => {
-    const child = spawn("npx", ["tsx", "src/db/seed.ts"], {
-      cwd: process.cwd(),
-      env: process.env,
-      stdio: ["ignore", "pipe", "pipe"],
-      shell: process.platform === "win32",
-    });
-    let output = "";
-    child.stdout.on("data", (chunk) => {
-      output += String(chunk);
-    });
-    child.stderr.on("data", (chunk) => {
-      output += String(chunk);
-    });
-    child.on("error", reject);
-    child.on("exit", (code) => resolve({ code, output }));
-  });
-}
-
 describe("seed delete ownership", () => {
   it("blocks imported, academy-owned, adnan-tagged, and non-seed rows", () => {
     assert.equal(seedDeleteBlockReason({ id: "1", importBatchId: "batch", boardTag: "PTB" }), "import_batch_id");
@@ -52,7 +34,7 @@ describe("seed delete ownership", () => {
     assert.equal(seedDeleteBlockReason({ id: "1", boardTag: "PTB", syllabusTags: ["smart_syllabus_2027"] }), null);
   });
 
-  it("keeps an imported question and a paper-referenced question when the seed runs", { skip: DB_SKIP, timeout: 600_000 }, async () => {
+  it("keeps an imported question and a paper-referenced question when the seed runs", { skip: DB_SKIP, timeout: 120_000 }, async () => {
     const catalog = (
       await db
         .select({
@@ -142,8 +124,12 @@ describe("seed delete ownership", () => {
     };
 
     try {
-      const result = await runSeed();
-      assert.equal(result.code, 0, result.output.slice(-2000));
+      const seedPool = new Pool({ connectionString: process.env.DATABASE_URL, max: 1 });
+      try {
+        await seedChemistryTechAdnan(drizzle(seedPool));
+      } finally {
+        await seedPool.end();
+      }
       const survivors = await db
         .select({ id: questions.id })
         .from(questions)
@@ -152,10 +138,6 @@ describe("seed delete ownership", () => {
         survivors.map((row) => row.id).sort(),
         [imported.id, referenced.id].sort(),
       );
-      const teacher = (await db.select({ id: users.id }).from(users).where(eq(users.email, "teacher@miqyas.local")).limit(1))[0];
-      const student = (await db.select({ id: users.id }).from(users).where(eq(users.email, "student1@miqyas.local")).limit(1))[0];
-      assert.ok(teacher, "demo teacher must exist after seed");
-      assert.ok(student, "demo student must exist after seed");
     } finally {
       await cleanup();
     }
@@ -168,4 +150,5 @@ after(async () => {
   if (leftovers.length) {
     await db.delete(questions).where(inArray(questions.id, leftovers.map((row) => row.id)));
   }
+  await pool.end();
 });

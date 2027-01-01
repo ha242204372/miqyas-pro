@@ -195,11 +195,23 @@ export default function DashboardPage() {
       }
     }
     document.addEventListener("keydown", onKey);
-    const previousOverflow = document.body.style.overflow;
+    const html = document.documentElement;
+    const previous = {
+      htmlOverflow: html.style.overflow,
+      bodyOverflow: document.body.style.overflow,
+      htmlOverscroll: html.style.overscrollBehavior,
+      bodyOverscroll: document.body.style.overscrollBehavior,
+    };
+    html.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
+    html.style.overscrollBehavior = "contain";
+    document.body.style.overscrollBehavior = "contain";
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = previousOverflow;
+      html.style.overflow = previous.htmlOverflow;
+      document.body.style.overflow = previous.bodyOverflow;
+      html.style.overscrollBehavior = previous.htmlOverscroll;
+      document.body.style.overscrollBehavior = previous.bodyOverscroll;
     };
   }, [menuOpen]);
 
@@ -222,7 +234,7 @@ export default function DashboardPage() {
   const student = data.role === "student";
   const teacher = data.role === "teacher";
   const nav = student
-    ? [["Dashboard", "/dashboard"], ["Mock Exams", "/mock"], ["Free Practice", "/practice"], ["Results", "/mock"]]
+    ? [["Dashboard", "/dashboard"], ["Mock Exams", "/mock"], ["Free Practice", "/practice"], ["Results", "/dashboard#student-results"]]
     : [["Dashboard", "/dashboard"], ["Paper Builder", "/builder"], ["Question Bank", "/bank"], ["Mock Exams", "/mock"], ["Import", "/import"]];
   const greet = `Good morning, ${data.name.split(" ")[0]}`;
   const imports = collapseImports(data.recentImports);
@@ -423,7 +435,7 @@ export default function DashboardPage() {
           </Tilt>
 
           <Tilt className="half">
-            <div className="ph2"><h3>{student ? "Recent results" : "Recent activity"}</h3></div>
+            <div className="ph2" id={student ? "student-results" : undefined}><h3>{student ? "Recent results" : "Recent activity"}</h3></div>
             <div className="list">
               {student ? (
                 data.studentResults.length ? data.studentResults.map((row) => (

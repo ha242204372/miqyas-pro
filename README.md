@@ -104,6 +104,24 @@ docker compose exec app npm run db:setup
 
 PostgreSQL 17 is the compose database image. The app reads only `DATABASE_URL`.
 
+## Tests
+
+```bash
+npm test
+```
+
+Route tests that call a running app stay skipped unless `MIQYAS_TEST_ORIGIN` is set, for example `http://localhost:3000`.
+
+The login tab-order test also needs the Playwright browser:
+
+```bash
+npx playwright install chromium-headless-shell
+```
+
+If that browser is missing, the tab-order test skips with that install command.
+
+Password-login route tests create their own `qa-login-*` users. Before those logins, a test-only helper deletes `login_attempts` rows for `::1` and `127.0.0.1` so a manual lock from local QA cannot fail the suite. Production login code does not clear locks and does not exempt any origin.
+
 ## Architecture notes
 
 - Schema lives in `src/db/schema.ts` with matching SQL in `drizzle/0000_init.sql` through `drizzle/0011_free_quota_mock_attempts.sql`. White-label branding is stored only in `branding_settings`. Answer keys and explanations are stored in `question_answers`.

@@ -6,6 +6,7 @@ import { db } from "../src/db";
 import { users } from "../src/db/schema";
 import { eq } from "drizzle-orm";
 import { DB_SKIP } from "./db-skip";
+import { createLoginUser, removeLoginUser } from "./login-harness";
 
 describe("dashboard role gating", () => {
   it("keeps Import off the student role", () => {
@@ -43,22 +44,24 @@ describe("dashboard role gating", () => {
       t.skip("Skipping dashboard route tests: set MIQYAS_TEST_ORIGIN to the Miqyas app origin before running them.");
       return;
     }
+    const account = await createLoginUser("student");
     const login = await fetch(`${origin}/api/auth/login`, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        email: "student1@miqyas.local",
-        password: process.env.DEMO_STUDENT_PASSWORD ?? "MiqyasPro-Student-2026",
-      }),
+      body: JSON.stringify({ email: account.email, password: account.password }),
     });
-    assert.equal(login.status, 200);
-    const cookie = (login.headers.get("set-cookie") ?? "").split(";")[0] ?? "";
-    const page = await fetch(`${origin}/import`, { headers: { cookie }, redirect: "manual" });
-    assert.ok(page.status === 307 || page.status === 302 || page.status === 403);
-    const dash = await fetch(`${origin}/api/dashboard`, { headers: { cookie } });
-    assert.equal(dash.status, 200);
-    const body = await dash.json();
-    assert.equal(body.role, "student");
-    assert.equal(Array.isArray(body.recentImports) && body.recentImports.length === 0, true);
+    try {
+      assert.equal(login.status, 200);
+      const cookie = (login.headers.get("set-cookie") ?? "").split(";")[0] ?? "";
+      const page = await fetch(`${origin}/import`, { headers: { cookie }, redirect: "manual" });
+      assert.ok(page.status === 307 || page.status === 302 || page.status === 403);
+      const dash = await fetch(`${origin}/api/dashboard`, { headers: { cookie } });
+      assert.equal(dash.status, 200);
+      const body = await dash.json();
+      assert.equal(body.role, "student");
+      assert.equal(Array.isArray(body.recentImports) && body.recentImports.length === 0, true);
+    } finally {
+      await removeLoginUser(account.id, account.email);
+    }
   });
 });
