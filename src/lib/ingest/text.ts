@@ -10,15 +10,16 @@ function stemIsArabic(text: string) {
 }
 
 export function assignOptionsByStemLanguage(row: PdfMcqRow): PdfMcqRow {
-  const urduStem = stemIsArabic(row.stemUr);
+  const urduStem = stemIsArabic(row.stemUr) || (stemIsArabic(row.stemEn) && !row.stemUr.trim());
   const englishStem = Boolean(row.stemEn.trim()) && !stemIsArabic(row.stemEn);
   if (!urduStem || englishStem) return row;
-  const urduEmpty = row.optionsUr.every((item) => !item.trim());
-  const englishFilled = row.optionsEn.some((item) => item.trim());
-  if (!urduEmpty || !englishFilled) return row;
+  const stemUr = row.stemUr.trim() || row.stemEn.trim();
+  const optionsUr = row.optionsUr.some((item) => item.trim()) ? row.optionsUr : row.optionsEn;
   return {
     ...row,
-    optionsUr: [...row.optionsEn] as PdfMcqRow["optionsUr"],
+    stemEn: "",
+    stemUr,
+    optionsUr: [...optionsUr] as PdfMcqRow["optionsUr"],
     optionsEn: ["", "", "", ""],
   };
 }

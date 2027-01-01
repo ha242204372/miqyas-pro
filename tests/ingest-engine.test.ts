@@ -250,6 +250,38 @@ Answer: C`,
     assert.equal(result.questions[0]?.bucket, "ready");
   });
 
+  it("keeps Latin-letter and numeric options in Urdu when the stem is Arabic script", async () => {
+    const { parseIngestText } = await import("../src/lib/ingest/text");
+    const letters = parseIngestText({
+      text: `1. تیسرے شیل (n = 3) میں سب شیلز ہوتے ہیں:
+A. s and p
+B. s only
+C. s, p and d
+D. s, p, d and f
+Answer: C`,
+      profile: "chemistry-tech-urdu",
+      subjectSlug: "chemistry-tech",
+    });
+    assert.equal(letters.questions[0]?.stemEn, "");
+    assert.match(letters.questions[0]?.stemUr ?? "", /شیل/);
+    assert.deepEqual(letters.questions[0]?.optionsUr, ["s and p", "s only", "s, p and d", "s, p, d and f"]);
+    assert.deepEqual(letters.questions[0]?.optionsEn, ["", "", "", ""]);
+
+    const numbers = parseIngestText({
+      text: `1. اٹامک ماس اسکیل پر سلفر-32 کے ایک ایٹم کا ماس ہے:
+A. 32.000 amu
+B. 16.000 amu
+C. 31.972 amu
+D. 30.972 amu
+Answer: C`,
+      profile: "chemistry-tech-urdu",
+      subjectSlug: "chemistry-tech",
+    });
+    assert.equal(numbers.questions[0]?.stemEn, "");
+    assert.deepEqual(numbers.questions[0]?.optionsUr, ["32.000 amu", "16.000 amu", "31.972 amu", "30.972 amu"]);
+    assert.deepEqual(numbers.questions[0]?.optionsEn, ["", "", "", ""]);
+  });
+
   it("parses pasted MCQs through the same gates", () => {
     const result = parseIngestText({
       text: `1. What is the value of 3^2 + 2?
