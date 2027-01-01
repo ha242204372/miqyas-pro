@@ -7,6 +7,7 @@ import type { IngestQuestion } from "../src/lib/ingest/types";
 import { db } from "../src/db";
 import { chapters, questions } from "../src/db/schema";
 import { eq } from "drizzle-orm";
+import { DB_SKIP } from "./db-skip";
 
 function row(partial: Partial<IngestQuestion> & Pick<IngestQuestion, "localId" | "number" | "stemEn">): IngestQuestion {
   return {
@@ -128,7 +129,7 @@ describe("import review reducer", () => {
   });
 });
 
-describe("save endpoint duplicate defense", () => {
+describe("save endpoint duplicate defense", { skip: DB_SKIP }, () => {
   it("skips rows that already exist unless update is flagged with the existing id", async () => {
     const sample = (
       await db

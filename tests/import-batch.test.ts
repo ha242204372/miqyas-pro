@@ -24,6 +24,7 @@ import {
   undoImportBatch,
 } from "../src/lib/import-batch";
 import { prepareMcqSave, writeMcqRows } from "../src/lib/pdf-mcq-save";
+import { DB_SKIP } from "./db-skip";
 
 const marker = "QA import batch undo";
 
@@ -100,8 +101,9 @@ async function saveBatch(ids: Awaited<ReturnType<typeof catalog>>, stems: string
   });
 }
 
-describe("import batch undo", () => {
+describe("import batch undo", { skip: DB_SKIP }, () => {
   after(async () => {
+    if (DB_SKIP) return;
     await cleanup();
   });
 

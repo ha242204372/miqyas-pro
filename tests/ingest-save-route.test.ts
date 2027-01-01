@@ -4,6 +4,7 @@ import { contentGateReasons } from "../src/lib/ingest/content-validate";
 import { db } from "../src/db";
 import { chapters, grades, questionAnswers, questions, subjects } from "../src/db/schema";
 import { eq, inArray, like, or } from "drizzle-orm";
+import { DB_SKIP } from "./db-skip";
 
 const base = process.env.MIQYAS_TEST_ORIGIN?.trim() ?? "";
 const marker = "QA urdu save route";
@@ -147,6 +148,10 @@ async function miqyasOriginReady() {
 
 describe("save-batch route handler", () => {
   before(async () => {
+    if (DB_SKIP) {
+      routeSkip = DB_SKIP;
+      return;
+    }
     routeSkip = await miqyasOriginReady();
   });
 
