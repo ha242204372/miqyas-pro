@@ -58,6 +58,7 @@ function LoginForm() {
   const [remember, setRemember] = useState(true);
   const [state, setState] = useState<LoginState>("default");
   const [message, setMessage] = useState("");
+  const [info, setInfo] = useState("");
   const [retryAt, setRetryAt] = useState<number | null>(null);
   const [now, setNow] = useState(Date.now());
   const [lang, setLang] = useState<"en" | "ar" | "ur">("en");
@@ -97,7 +98,8 @@ function LoginForm() {
   async function finish(res: Response) {
     const data = await res.json().catch(() => ({}));
     if (res.status === 429) {
-      const seconds = Number(data.retryAfter ?? res.headers.get("retry-after") ?? 0);
+      const until = data.lockedUntil ? Date.parse(data.lockedUntil) : NaN;
+      const seconds = Number.isFinite(until) ? Math.max(1, Math.ceil((until - Date.now()) / 1000)) : Number(data.retryAfter ?? res.headers.get("retry-after") ?? 0);
       setRetryAt(Date.now() + Math.max(1, seconds) * 1000);
       setState("locked");
       setMessage(data.error || "Sign-in is paused.");
@@ -138,7 +140,7 @@ function LoginForm() {
     <div className="mq world lg" dir={rtl ? "rtl" : "ltr"} lang={lang}>
       <WorldBackdrop />
       <header className="lgtop">
-        <Link className="brand" href="/">
+        <Link className="brand latin" href="/" dir="ltr">
           <span className="brandmark">م</span>
           <span>
             Miqyas <span style={{ color: "#7fe6d6" }}>Pro</span>
@@ -157,22 +159,22 @@ function LoginForm() {
       <div className="lggrid">
         <section className="story">
           <QuestionConstellation />
-          <span className="kicker">
+          <span className="kicker latin" dir="ltr">
             <i />
             Miqyas Pro · Exam command centre
           </span>
-          <h2 className={"big" + (rtl ? " urdu" : "")}>
+          <h2 className="big latin" dir="ltr">
             Your questions,
             <br />
             <em>not ours.</em>
           </h2>
-          <p className={"lead" + (rtl ? " urdu" : "")}>Bring your academy&apos;s own papers. Check every question, then print the paper or run a timed online mock.</p>
+          <p className="lead latin" dir="ltr">Bring your academy&apos;s own papers. Check every question, then print the paper or run a timed online mock.</p>
           <PaperBuildPreview />
         </section>
 
-        <form className={"lgp enter" + (state === "error" ? " shake" : "")} onSubmit={onSubmit}>
+        <form className={"lgp enter latin" + (state === "error" ? " shake" : "")} dir="ltr" onSubmit={onSubmit}>
           <div className="pk">Institute console</div>
-          <h1 className={rtl ? "urdu" : undefined}>Welcome back</h1>
+          <h1>Welcome back</h1>
           <p className="gsub">Sign in to your academy workspace.</p>
           {state === "error" ? (
             <div className="alert err" role="alert">
@@ -183,12 +185,18 @@ function LoginForm() {
               </div>
             </div>
           ) : null}
+          {info ? (
+            <div className="alert info" role="status">
+              <span aria-hidden="true">i</span>
+              <div>{info}</div>
+            </div>
+          ) : null}
           {locked ? (
             <div className="alert lock" role="alert">
               <span aria-hidden="true">⏱</span>
               <div>
                 <b>Too many attempts.</b>
-                {message} You can still reset your password.
+                {message} Ask your academy admin to reset your password.
               </div>
             </div>
           ) : null}
@@ -220,7 +228,7 @@ function LoginForm() {
               </span>
               Remember me
             </button>
-            <button type="button" className="link" onClick={() => setMessage("Password reset is not available on this console yet.")}>
+            <button type="button" className="link" onClick={() => setInfo("Ask your academy admin to reset your password.")}>
               Forgot password?
             </button>
           </div>
