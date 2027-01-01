@@ -195,7 +195,12 @@ export default function DashboardPage() {
       }
     }
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+    };
   }, [menuOpen]);
 
   async function logout() {
@@ -263,6 +268,17 @@ export default function DashboardPage() {
           <span className="avatar" aria-hidden="true">{data.name.slice(0, 1).toUpperCase()}</span>
         </div>
       </header>
+      {menuOpen ? (
+        <button
+          type="button"
+          className="menubackdrop"
+          aria-label="Close menu"
+          onClick={() => {
+            setMenuOpen(false);
+            menuButtonRef.current?.focus();
+          }}
+        />
+      ) : null}
       {menuOpen ? (
         <nav ref={menuRef} id="dashboard-menu" className="menupanel latin" dir="ltr" aria-label="Main">
           {nav.map(([label, href]) => (
@@ -344,7 +360,7 @@ export default function DashboardPage() {
             </Tilt>
           ))}
 
-          <Tilt className="wide">
+          <Tilt className={student && trend.length < 2 ? "wide trendcard" : "wide"}>
             <div className="ph2">
               <h3>{student ? "Your score trend" : "Bank growth by month"}</h3>
               {!student ? (
@@ -356,7 +372,7 @@ export default function DashboardPage() {
               ) : null}
             </div>
             {student ? (
-              trend.length < 2 ? <p className="empty">Take 2 mocks to see your trend</p> : (
+              trend.length < 2 ? <p className="empty trendempty">Take 2 mocks to see your trend</p> : (
                 <>
                   <div className="chart"><AreaChart data={trend} rtl={rtl} label="Your score trend across submitted mocks" /></div>
                   <div className="xl">{trend.map((_, index) => <span key={index}>{index + 1}</span>)}</div>
