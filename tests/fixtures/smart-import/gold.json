@@ -1,0 +1,22 @@
+[
+  {
+    "stemEn": "What is the capital of France?",
+    "answer": "B",
+    "optionsEn": [
+      "London",
+      "Paris",
+      "Rome",
+      "Berlin"
+    ]
+  },
+  {
+    "stemEn": "Which gas do plants absorb from the air?",
+    "answer": "C",
+    "optionsEn": [
+      "Oxygen",
+      "Nitrogen",
+      "Carbon dioxide",
+      "Hydrogen"
+    ]
+  }
+]
