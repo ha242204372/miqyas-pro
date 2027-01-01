@@ -2,6 +2,7 @@ import { and, asc, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import { chapters, curricula, grades, questionAnswers, questions, questionTypes, subjects } from "@/db/schema";
 import { mapQuestion } from "@/lib/questions";
+import { classSlugFor, readyHref } from "@/lib/ready-href";
 import type { Medium, PaperDTO, QuestionDTO, QuestionType } from "@/lib/types";
 
 export type ReadyCategory = "chapter" | "quarter" | "half" | "full" | "board";
@@ -50,20 +51,7 @@ export function boardLabel(slug: string, name: string) {
   return BOARD_LABELS[slug] ?? name;
 }
 
-export function classSlugFor(gradeSlug: string) {
-  if (!/^\d+$/.test(gradeSlug)) return gradeSlug;
-  const n = Number(gradeSlug);
-  const mod100 = n % 100;
-  const suffix = mod100 >= 11 && mod100 <= 13 ? "th" : n % 10 === 1 ? "st" : n % 10 === 2 ? "nd" : n % 10 === 3 ? "rd" : "th";
-  return `${n}${suffix}-class`;
-}
-
-export function readyHref(board: string, classSlug: string, subjectSlug?: string, paperSlug?: string) {
-  const base = `/ready-papers/${board}/${classSlug}`;
-  if (!subjectSlug) return base;
-  if (!paperSlug) return `${base}/${subjectSlug}`;
-  return `${base}/${subjectSlug}/${paperSlug}`;
-}
+export { classSlugFor, readyHref } from "@/lib/ready-href";
 
 function chapterSpan(chaptersInPaper: ReadyChapter[]) {
   if (!chaptersInPaper.length) return "";

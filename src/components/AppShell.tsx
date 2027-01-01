@@ -12,6 +12,10 @@ import {
   ScanText,
   Timer,
   Library,
+  Award,
+  CalendarDays,
+  BookMarked,
+  FolderOpen,
   X,
 } from "lucide-react";
 import { useState } from "react";
@@ -27,6 +31,11 @@ const NAV = [
   { href: "/bank", label: "Question Bank", icon: BookOpen },
   { href: "/ingest", label: "Book & Image Ingest", icon: ScanText },
   { href: "/syllabi", label: "ALP & Blueprints", icon: Library },
+  { href: "/resources", label: "Resources Hub", icon: FolderOpen },
+  { href: "/syllabus-planner", label: "Syllabus Planner", icon: BookMarked },
+  { href: "/date-sheet", label: "Date Sheet", icon: CalendarDays },
+  { href: "/revision-planner", label: "Revision Planner", icon: Timer },
+  { href: "/certificates", label: "Certificates", icon: Award },
   { href: "/e-sheet", label: "E-Sheet 2027", icon: ClipboardList },
   { href: "/ready-papers", label: "Ready Papers", icon: FileStack },
   { href: "/practice", label: "Free Practice", icon: Timer },

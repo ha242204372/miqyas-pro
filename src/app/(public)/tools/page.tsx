@@ -123,6 +123,28 @@ export default function ToolsPage() {
       <div className="no-print">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--th-accent)]">Free teacher tools</p>
         <h1 className="text-2xl font-bold text-[var(--th-text)]">Teacher Tools Suite</h1>
+        <p className="mt-2 text-sm">
+          Academic Suite:{" "}
+          <a className="underline" href="/syllabus-planner">
+            Syllabus Planner
+          </a>
+          {" · "}
+          <a className="underline" href="/date-sheet">
+            Date Sheet
+          </a>
+          {" · "}
+          <a className="underline" href="/revision-planner">
+            Revision Planner
+          </a>
+          {" · "}
+          <a className="underline" href="/certificates">
+            Certificates
+          </a>
+          {" · "}
+          <a className="underline" href="/resources">
+            Resources Hub
+          </a>
+        </p>
         <div className="mt-3 flex flex-wrap gap-2">
           {TABS.map((t) => (
             <button key={t.id} type="button" onClick={() => setTab(t.id)} className={tab === t.id ? "btn-primary px-3 py-2 text-sm" : "btn-ghost px-3 py-2 text-sm"}>

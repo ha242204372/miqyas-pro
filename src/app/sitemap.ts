@@ -8,6 +8,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [
     { url: `${base}/ready-papers`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/pakistan`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${base}/resources`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${base}/syllabus-planner`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${base}/date-sheet`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${base}/revision-planner`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${base}/certificates`, changeFrequency: "monthly", priority: 0.6 },
   ];
   for (const board of catalog) {
     entries.push({ url: `${base}${board.href}`, changeFrequency: "weekly", priority: 0.8 });

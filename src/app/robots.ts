@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
-      allow: ["/", "/ready-papers", "/pakistan", "/e-sheet", "/practice", "/tools"],
+      allow: ["/", "/ready-papers", "/pakistan", "/e-sheet", "/practice", "/tools", "/resources", "/syllabus-planner", "/date-sheet", "/revision-planner", "/certificates"],
       disallow: ["/builder", "/bank", "/papers", "/settings", "/api/papers"],
     },
     sitemap: `${siteUrl()}/sitemap.xml`,

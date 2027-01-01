@@ -134,6 +134,58 @@ bdi {
   overflow: hidden;
 }
 
+.glass-card.paper-card {
+  overflow: visible;
+}
+
+.paper-actions-menu {
+  position: fixed;
+  z-index: 80;
+  width: min(280px, calc(100vw - 16px));
+  padding: 0.4rem;
+  border-radius: 0.9rem;
+  background: var(--th-surface);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.paper-menu-label {
+  margin: 0.35rem 0.55rem 0.15rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--th-text-2);
+}
+
+.paper-menu-item {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: start;
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.65rem;
+  color: var(--th-text);
+  font-size: 0.875rem;
+}
+
+.paper-menu-item:hover,
+.paper-menu-item:focus-visible {
+  background: var(--th-highlight-soft);
+  outline: none;
+}
+
+.paper-menu-divider {
+  height: 1px;
+  margin: 0.4rem 0.4rem 0.15rem;
+  background: var(--th-border);
+}
+
+.paper-menu-danger {
+  color: var(--th-pop-ink);
+}
+
 .glass-sheen {
   pointer-events: none;
   position: absolute;
@@ -549,6 +601,14 @@ bdi {
   box-shadow: 0 10px 40px rgba(15, 23, 42, 0.12);
 }
 
+.a4-sheet-landscape {
+  width: 297mm;
+  min-height: 210mm;
+  background: #ffffff !important;
+  color: #000000 !important;
+  box-shadow: 0 10px 40px rgba(15, 23, 42, 0.12);
+}
+
 .a4-sheet .katex,
 .a4-sheet .katex * {
   color: #0f172a !important;
@@ -590,7 +650,8 @@ bdi {
 }
 
 @media screen and (max-width: 800px) {
-  .a4-sheet {
+  .a4-sheet,
+  .a4-sheet-landscape {
     max-width: 100%;
   }
 }
@@ -706,6 +767,10 @@ textarea {
     size: A4;
     margin: 10mm;
   }
+  @page landscape {
+    size: A4 landscape;
+    margin: 10mm;
+  }
   .paper-question-row {
     break-inside: avoid;
     page-break-inside: avoid;
@@ -719,11 +784,44 @@ textarea {
   .no-print {
     display: none !important;
   }
-  .a4-sheet {
+  .a4-sheet,
+  .a4-sheet-landscape {
     width: auto;
     min-height: auto;
     box-shadow: none;
     margin: 0;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-landscape {
+    page: landscape;
+  }
+  .print-root {
+    min-height: 0 !important;
+  }
+  .certificate-print-page {
+    break-after: page;
+    page-break-after: always;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+  .certificate-print-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+  .a4-sheet.certificate-print-page {
+    height: 277mm;
+  }
+  .a4-sheet-landscape.certificate-print-page {
+    width: 277mm;
+    height: 190mm;
+    min-height: 0;
+  }
+  .certificate-frame {
+    min-height: 0 !important;
+    height: 100%;
   }
   .print-break {
     break-before: page;
