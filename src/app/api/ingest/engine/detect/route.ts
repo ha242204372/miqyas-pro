@@ -1,7 +1,7 @@
 import { error, json, withImporter } from "@/lib/http";
 import { detectPdf } from "@/lib/ingest/detect";
 import { publicIngestError } from "@/lib/ingest/errors";
-import { isScannedPdfError, SCANNED_PDF_CODE, SCANNED_PDF_MESSAGE } from "@/lib/ingest/scanned";
+import { isScannedPdfError, scannedPdfBody } from "@/lib/ingest/scanned";
 import { validatePdfUpload } from "@/lib/pdf-mcq";
 
 export const runtime = "nodejs";
@@ -20,7 +20,7 @@ export async function POST(request: Request) {
     return json({ ...detect, saved: false });
   } catch (err) {
     if (isScannedPdfError(err)) {
-      return json({ error: SCANNED_PDF_MESSAGE, code: SCANNED_PDF_CODE }, 422);
+      return json(scannedPdfBody());
     }
     return error(publicIngestError(err, "The PDF could not be read."));
   }

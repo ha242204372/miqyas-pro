@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { describe, it } from "node:test";
 import { detectPdf } from "../src/lib/ingest/detect";
 import { parseIngestPdf } from "../src/lib/ingest/parse";
-import { SCANNED_PDF_MESSAGE, ScannedPdfError } from "../src/lib/ingest/scanned";
+import { SCANNED_PDF_MESSAGE, SCANNED_PDF_STATUS, scannedPdfBody, ScannedPdfError } from "../src/lib/ingest/scanned";
 import { pythonCandidates } from "../src/lib/python-bin";
 
 function writeScannedPdf(target: string) {
@@ -55,6 +55,23 @@ describe("scanned PDF ingest", () => {
       );
       const sampleBytes = readFileSync(join(process.cwd(), "tests/fixtures/gap-scanned-image-only.pdf"));
       assert.throws(() => detectPdf(sampleBytes, "gap-scanned-image-only.pdf"), ScannedPdfError);
+      assert.deepEqual(scannedPdfBody(), { status: SCANNED_PDF_STATUS, message: SCANNED_PDF_MESSAGE });
+      const origin = process.env.MIQYAS_TEST_ORIGIN?.trim();
+      if (origin) {
+        const login = await fetch(`${origin}/api/auth/demo`, { method: "POST" });
+        const cookie = (login.headers.get("set-cookie") ?? "").split(";")[0] ?? "";
+        const form = new FormData();
+        form.set("file", new File([sampleBytes], "gap-scanned-image-only.pdf", { type: "application/pdf" }));
+        const detect = await fetch(`${origin}/api/ingest/engine/detect`, { method: "POST", headers: { cookie }, body: form });
+        assert.equal(detect.status, 200);
+        assert.deepEqual(await detect.json(), { status: SCANNED_PDF_STATUS, message: SCANNED_PDF_MESSAGE });
+        const parseForm = new FormData();
+        parseForm.set("file", new File([sampleBytes], "gap-scanned-image-only.pdf", { type: "application/pdf" }));
+        parseForm.set("profile", "chemistry-tech-urdu");
+        const parse = await fetch(`${origin}/api/ingest/engine/parse`, { method: "POST", headers: { cookie }, body: parseForm });
+        assert.equal(parse.status, 200);
+        assert.deepEqual(await parse.json(), { status: SCANNED_PDF_STATUS, message: SCANNED_PDF_MESSAGE });
+      }
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

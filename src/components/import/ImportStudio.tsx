@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { matchChapter, subjectSlugFromHeader } from "@/lib/chapter-match";
 import { profileForSubject } from "@/lib/ingest/profiles";
-import { SCANNED_PDF_CODE, SCANNED_PDF_MESSAGE } from "@/lib/ingest/scanned";
+import { SCANNED_PDF_MESSAGE, SCANNED_PDF_STATUS } from "@/lib/ingest/scanned";
 import type { IngestParseResult, IngestQuestion } from "@/lib/ingest/types";
 import type { CatalogCurriculum } from "@/lib/types";
 import "@/app/(console)/import/import.css";
@@ -281,10 +281,7 @@ export function ImportStudio() {
         form.set("file", file);
         const res = await fetch("/api/ingest/engine/detect", { method: "POST", body: form });
         const data = await res.json();
-        if (res.ok) {
-          profile = data.profile ?? null;
-          mapped = resolveCatalog(data.headerText ?? "", file.name, data.chapterNumber ?? null);
-        } else if (data.code === SCANNED_PDF_CODE) {
+        if (data.status === SCANNED_PDF_STATUS) {
           next.push({
             id,
             file,
@@ -294,10 +291,14 @@ export function ImportStudio() {
             profile,
             state: "failed",
             progress: 0,
-            error: SCANNED_PDF_MESSAGE,
+            error: data.message || SCANNED_PDF_MESSAGE,
             parse: null,
           });
           continue;
+        }
+        if (res.ok) {
+          profile = data.profile ?? null;
+          mapped = resolveCatalog(data.headerText ?? "", file.name, data.chapterNumber ?? null);
         }
       } catch {
         mapped = resolveCatalog("", file.name, null);
@@ -374,8 +375,9 @@ export function ImportStudio() {
           form.set("chapterId", item.chapterId);
           if (answerKey) form.set("answerKey", answerKey);
           const res = await fetch("/api/ingest/engine/parse", { method: "POST", body: form });
-          const data = (await res.json()) as IngestParseResult & { error?: string; code?: string };
-          if (!res.ok) throw new Error(data.code === SCANNED_PDF_CODE ? SCANNED_PDF_MESSAGE : data.error || "Could not read this PDF.");
+          const data = (await res.json()) as IngestParseResult & { error?: string; status?: string; message?: string };
+          if (data.status === SCANNED_PDF_STATUS) throw new Error(data.message || SCANNED_PDF_MESSAGE);
+          if (!res.ok) throw new Error(data.error || "Could not read this PDF.");
           if (!data.questions?.length) throw new Error(SCANNED_PDF_MESSAGE);
           patchFile(item.id, { state: "done", progress: 100, parse: data });
           for (const question of data.questions) {
