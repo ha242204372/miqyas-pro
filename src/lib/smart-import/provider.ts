@@ -93,3 +93,23 @@ export function mapAbortToTimeout(err: unknown): never {
   }
   throw err instanceof Error ? err : new Error(String(err));
 }
+
+/** Kept so the Phase 1 extract path can stay on no_text_layer until OCR is wired. */
+export const NO_TEXT_LAYER_STATUS = "no_text_layer";
+
+export const pendingOcrProvider: OcrAiProvider = {
+  id: "pending",
+  isLocal: true,
+  async healthCheck() {
+    return { ok: false, detail: "OCR is not wired yet. Scanned pages stay on the no_text_layer path." };
+  },
+  async extractPage() {
+    return {
+      pageClassification: "unreadable",
+      rawText: "",
+      drafts: [],
+      cost: { provider: "pending", inputTokens: 0, outputTokens: 0, estimatedUsd: 0, latencyMs: 0 },
+      warnings: [NO_TEXT_LAYER_STATUS],
+    };
+  },
+};

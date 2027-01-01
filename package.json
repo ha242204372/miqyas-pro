@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --import ./tests/load-env.ts --test tests/*.test.ts",
+    "test": "node scripts/run-tests.mjs",
     "eval:smart-import": "tsx scripts/eval-smart-import.ts",
     "eval:smart-import-real": "tsx scripts/eval-smart-import-real.ts",
     "fixtures:smart-import": "python3 scripts/smart_import/generate_fixtures.py",
@@ -31,13 +31,15 @@
     "fflate": "^0.8.4",
     "katex": "^0.19.1",
     "lucide-react": "^1.96.0",
+    "mammoth": "^1.13.1",
     "next": "15.5.31",
     "pdf-lib": "^1.17.1",
     "pdf-parse": "^2.4.5",
     "pg": "^8.23.1",
     "qrcode": "^1.5.4",
     "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "react-dom": "19.1.0",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
@@ -53,6 +55,7 @@
     "drizzle-kit": "^0.31.11",
     "eslint": "^9",
     "eslint-config-next": "15.5.31",
+    "playwright": "^1.66.1",
     "tailwindcss": "^4",
     "tsx": "^4.23.16",
     "typescript": "^5"

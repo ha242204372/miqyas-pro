@@ -1,10 +1,24 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { mockAnswers, mockAttempts, mockExams, questionAnswers, questions } from "@/db/schema";
+import { getSessionUser } from "@/lib/auth";
 import { error, json } from "@/lib/http";
 import { resolveAnswer } from "@/lib/question-answers";
 
 type Ctx = { params: Promise<{ id: string }> };
+
+function canReviewAttempt(
+  user: { role: string; instituteId: string; email: string },
+  examInstituteId: string,
+  attemptEmail: string | null,
+) {
+  if ((user.role === "admin" || user.role === "sub_admin" || user.role === "teacher") && user.instituteId === examInstituteId) {
+    return true;
+  }
+  const sessionEmail = user.email.trim().toLowerCase();
+  const ownerEmail = attemptEmail?.trim().toLowerCase() ?? "";
+  return Boolean(ownerEmail) && ownerEmail === sessionEmail;
+}
 
 export async function GET(_request: Request, ctx: Ctx) {
   const { id } = await ctx.params;
@@ -13,6 +27,13 @@ export async function GET(_request: Request, ctx: Ctx) {
   const exam = (
     await db.select().from(mockExams).where(eq(mockExams.id, attempt.mockExamId)).limit(1)
   )[0];
+  if (!exam) return error("Attempt not found", 404);
+
+  const user = await getSessionUser();
+  if (!user || !canReviewAttempt(user, exam.instituteId, attempt.studentEmail)) {
+    return error("Attempt not found", 404);
+  }
+
   const submitted = Boolean(attempt.submittedAt);
   const answers = submitted
     ? await db

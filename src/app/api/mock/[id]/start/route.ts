@@ -30,6 +30,6 @@ export async function POST(request: Request, ctx: Ctx) {
       totalMarks: exam.totalMarks,
     })
     .returning();
-  const questions = await loadMockQuestions(exam.id, exam.shuffleQuestions);
+  const questions = await loadMockQuestions(exam.id, exam.shuffleQuestions, exam.instituteId);
   return json({ attempt: inserted[0], questions }, 201);
 }

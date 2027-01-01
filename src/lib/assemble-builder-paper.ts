@@ -1,8 +1,9 @@
-import { eq, inArray } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import { chapters, countries, curricula, questionAnswers, questions, questionTypes, subjects } from "@/db/schema";
 import { marketRegion } from "@/lib/catalog-refs";
 import { mapQuestion } from "@/lib/questions";
+import { visibleQuestionsFilter, type QuestionViewer } from "@/lib/question-visibility";
 import type { Medium, PaperDTO, QuestionDTO, QuestionType } from "@/lib/types";
 
 export type BuilderExportBody = {
@@ -71,7 +72,10 @@ function inlineQuestions(rows: NonNullable<BuilderExportBody["questions"]>) {
     .filter((question) => question.stemEn.trim() || (question.stemUr ?? "").trim());
 }
 
-export async function assembleBuilderPaper(body: BuilderExportBody): Promise<{ paper: PaperDTO } | { error: string; status: number }> {
+export async function assembleBuilderPaper(
+  body: BuilderExportBody,
+  viewer: QuestionViewer = null,
+): Promise<{ paper: PaperDTO } | { error: string; status: number }> {
   const inline = Array.isArray(body.questions) ? inlineQuestions(body.questions) : [];
   if (inline.length) {
     const paper: PaperDTO = {
@@ -119,7 +123,7 @@ export async function assembleBuilderPaper(body: BuilderExportBody): Promise<{ p
     .innerJoin(questionTypes, eq(questions.questionTypeId, questionTypes.id))
     .innerJoin(chapters, eq(questions.chapterId, chapters.id))
     .leftJoin(questionAnswers, eq(questionAnswers.questionId, questions.id))
-    .where(inArray(questions.id, questionIds));
+    .where(and(inArray(questions.id, questionIds), visibleQuestionsFilter(viewer)));
   const byId = new Map(rows.map((row) => [row.question.id, row]));
   const ordered = questionIds.map((id) => byId.get(id)).filter((row): row is NonNullable<typeof row> => Boolean(row));
   if (!ordered.length) return { error: "No questions found for this paper", status: 404 };

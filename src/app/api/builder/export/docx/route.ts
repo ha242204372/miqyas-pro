@@ -1,5 +1,6 @@
 import { assembleBuilderPaper, parseMedium, parseSetLabel, type BuilderExportBody } from "@/lib/assemble-builder-paper";
 import { getSessionUser } from "@/lib/auth";
+import { loadQuestionViewer } from "@/lib/question-visibility";
 import { getBranding } from "@/lib/branding";
 import { freePaperQuotaHeaders, guardBuilderExport } from "@/lib/builder-export-guard";
 import { error, readJson } from "@/lib/http";
@@ -10,7 +11,7 @@ export const runtime = "nodejs";
 export async function POST(request: Request) {
   const parsed = await readJson<BuilderExportBody>(request);
   if (parsed.response) return parsed.response;
-  const assembled = await assembleBuilderPaper(parsed.data);
+  const assembled = await assembleBuilderPaper(parsed.data, await loadQuestionViewer(await getSessionUser()));
   if ("error" in assembled) return error(assembled.error, assembled.status);
 
   const url = new URL(request.url);

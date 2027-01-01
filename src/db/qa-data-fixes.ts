@@ -1,6 +1,7 @@
 import { and, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
-import { chapters, grades, mockExamQuestions, paperQuestions, questionAnswers, questions, subjects } from "./schema";
+import { chapters, grades, questionAnswers, questions, subjects } from "./schema";
+import { deleteSeedQuestions } from "../lib/seed-delete";
 
 type Db = ReturnType<typeof drizzle>;
 
@@ -135,9 +136,7 @@ export async function applyQaDataFixes(db: Db) {
     if (!oldId) continue;
     const newId = await findQuestion(db, item.grade, item.subject, item.chapter, item.to);
     if (newId && newId !== oldId) {
-      const paperUse = await db.select({ id: paperQuestions.paperId }).from(paperQuestions).where(eq(paperQuestions.questionId, oldId)).limit(1);
-      const mockUse = await db.select({ id: mockExamQuestions.mockExamId }).from(mockExamQuestions).where(eq(mockExamQuestions.questionId, oldId)).limit(1);
-      if (!paperUse[0] && !mockUse[0]) await db.delete(questions).where(eq(questions.id, oldId));
+      await deleteSeedQuestions(db, [oldId], "qa stem rewrite");
       continue;
     }
     await db.update(questions).set({ stemEn: item.to, stemUr: item.stemUr }).where(eq(questions.id, oldId));

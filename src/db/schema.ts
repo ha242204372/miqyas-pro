@@ -270,6 +270,12 @@ export const questions = pgTable(
       .default("included"),
     smartSyllabus2027: boolean("smart_syllabus_2027").notNull().default(false),
     importBatchId: uuid("import_batch_id").references(() => importBatches.id, { onDelete: "set null" }),
+    ownerScope: text("owner_scope").notNull().default("global"),
+    instituteId: uuid("institute_id").references(() => institutes.id, { onDelete: "restrict" }),
+    sourceBranchId: uuid("source_branch_id"),
+    branchShareMode: text("branch_share_mode").notNull().default("institute"),
+    normalizedStemHash: text("normalized_stem_hash"),
+    stemHashCanonical: boolean("stem_hash_canonical").notNull().default(true),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
   },
@@ -278,9 +284,10 @@ export const questions = pgTable(
     index("questions_curriculum_idx").on(t.curriculumId),
     index("questions_type_id_idx").on(t.questionTypeId),
     index("questions_difficulty_idx").on(t.difficulty),
-    uniqueIndex("questions_chapter_stem_uidx").on(t.chapterId, t.stemEn),
     index("questions_slo_idx").on(t.sloId),
     index("questions_import_batch_idx").on(t.importBatchId),
+    index("questions_institute_idx").on(t.instituteId),
+    index("questions_owner_scope_idx").on(t.ownerScope),
   ],
 );
 
@@ -303,11 +310,16 @@ export const importBatches = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
     removedAt: timestamp("removed_at", { withTimezone: true }),
     removedBy: uuid("removed_by").references(() => users.id, { onDelete: "set null" }),
+    jobId: uuid("job_id"),
+    instituteId: uuid("institute_id").references(() => institutes.id, { onDelete: "set null" }),
+    ownerScope: text("owner_scope").notNull().default("global"),
   },
   (t) => [
     index("import_batches_created_at_idx").on(t.createdAt),
     index("import_batches_chapter_idx").on(t.chapterId),
     index("import_batches_created_by_idx").on(t.createdBy),
+    index("import_batches_job_idx").on(t.jobId),
+    index("import_batches_institute_idx").on(t.instituteId),
   ],
 );
 
@@ -751,5 +763,142 @@ export const freePaperUsage = pgTable(
     uniqueIndex("free_paper_usage_anon_day_paper_uidx").on(t.anonId, t.usageDay, t.paperKey),
     index("free_paper_usage_anon_day_idx").on(t.anonId, t.usageDay),
     index("free_paper_usage_ip_day_idx").on(t.ipHash, t.usageDay),
+  ],
+);
+
+export const branches = pgTable(
+  "branches",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    instituteId: uuid("institute_id")
+      .notNull()
+      .references(() => institutes.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("branches_institute_name_uidx").on(t.instituteId, t.name),
+    index("branches_institute_idx").on(t.instituteId),
+  ],
+);
+
+export const branchMemberships = pgTable(
+  "branch_memberships",
+  {
+    branchId: uuid("branch_id")
+      .notNull()
+      .references(() => branches.id, { onDelete: "cascade" }),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.branchId, t.userId] }), index("branch_memberships_user_idx").on(t.userId)],
+);
+
+export const importJobs = pgTable(
+  "import_jobs",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    instituteId: uuid("institute_id")
+      .notNull()
+      .references(() => institutes.id, { onDelete: "cascade" }),
+    branchId: uuid("branch_id").references(() => branches.id, { onDelete: "set null" }),
+    createdBy: uuid("created_by")
+      .notNull()
+      .references(() => users.id, { onDelete: "restrict" }),
+    subjectId: uuid("subject_id")
+      .notNull()
+      .references(() => subjects.id, { onDelete: "restrict" }),
+    chapterId: uuid("chapter_id")
+      .notNull()
+      .references(() => chapters.id, { onDelete: "restrict" }),
+    status: text("status").notNull().default("queued"),
+    error: text("error"),
+    lockedAt: timestamp("locked_at", { withTimezone: true }),
+    lockedBy: text("locked_by"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
+  },
+  (t) => [index("import_jobs_status_idx").on(t.status, t.createdAt), index("import_jobs_institute_idx").on(t.instituteId)],
+);
+
+export const importFiles = pgTable(
+  "import_files",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    jobId: uuid("job_id")
+      .notNull()
+      .references(() => importJobs.id, { onDelete: "cascade" }),
+    fileName: text("file_name").notNull(),
+    mimeType: text("mime_type").notNull(),
+    byteSize: integer("byte_size").notNull(),
+    storageKey: text("storage_key").notNull(),
+    sha256: text("sha256").notNull(),
+    status: text("status").notNull().default("queued"),
+    error: text("error"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index("import_files_job_idx").on(t.jobId)],
+);
+
+export const loginAttempts = pgTable(
+  "login_attempts",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    email: text("email").notNull(),
+    ip: text("ip").notNull(),
+    attemptedAt: timestamp("attempted_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index("login_attempts_email_time_idx").on(t.email, t.attemptedAt),
+    index("login_attempts_ip_time_idx").on(t.ip, t.attemptedAt),
+  ],
+);
+
+export const importPages = pgTable(
+  "import_pages",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    fileId: uuid("file_id")
+      .notNull()
+      .references(() => importFiles.id, { onDelete: "cascade" }),
+    pageNumber: integer("page_number").notNull(),
+    status: text("status").notNull().default("queued"),
+    textChars: integer("text_chars").notNull().default(0),
+    classification: text("classification"),
+    error: text("error"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [uniqueIndex("import_pages_file_page_uidx").on(t.fileId, t.pageNumber)],
+);
+
+export const importDrafts = pgTable(
+  "import_drafts",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    jobId: uuid("job_id")
+      .notNull()
+      .references(() => importJobs.id, { onDelete: "cascade" }),
+    fileId: uuid("file_id").references(() => importFiles.id, { onDelete: "set null" }),
+    pageId: uuid("page_id").references(() => importPages.id, { onDelete: "set null" }),
+    localId: text("local_id").notNull(),
+    questionNumber: integer("question_number"),
+    stemEn: text("stem_en").notNull().default(""),
+    optionsEn: jsonb("options_en").$type<string[]>().notNull().default([]),
+    correctOptionIndex: integer("correct_option_index"),
+    bucket: text("bucket").notNull().default("needs_fix"),
+    confidence: integer("confidence").notNull().default(0),
+    reasons: jsonb("reasons").$type<string[]>().notNull().default([]),
+    duplicateQuestionId: uuid("duplicate_question_id").references(() => questions.id, { onDelete: "set null" }),
+    reviewStatus: text("review_status").notNull().default("pending"),
+    rejectReason: text("reject_reason"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index("import_drafts_job_idx").on(t.jobId),
+    uniqueIndex("import_drafts_job_local_uidx").on(t.jobId, t.localId),
   ],
 );

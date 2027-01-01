@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { questions } from "@/db/schema";
 import { getSessionUser } from "@/lib/auth";
+import { loadQuestionViewer } from "@/lib/question-visibility";
 import { error, json, readJson } from "@/lib/http";
 import { queryQuestions } from "@/lib/questions";
 import { questionTypeCode } from "@/lib/catalog-refs";
@@ -9,6 +10,7 @@ import { stripQuestionAnswers } from "@/lib/strip-answers";
 
 export async function POST(request: Request) {
   const user = await getSessionUser();
+  const viewer = await loadQuestionViewer(user);
   const parsed = await readJson<{
     questionId?: string;
     selectedIds?: string[];
@@ -27,12 +29,14 @@ export async function POST(request: Request) {
     type: currentType,
     syllabusTag: body.syllabusTag || null,
     limit: 400,
+    viewer,
   });
   if (!pool.length) {
     pool = await queryQuestions({
       chapterId: current.chapterId,
       type: currentType,
       limit: 400,
+      viewer,
     });
   }
   const replacement = pool.find((q) => q.id !== current.id && !selected.has(q.id));

@@ -44,6 +44,9 @@ next-env.d.ts
 # ingest parse cache
 /.cache/
 
+# smart import local object store
+/var/smart-import/
+
 # python
 __pycache__/
 *.pyc

@@ -88,6 +88,7 @@ function BuilderInner() {
   const [instituteAddress, setInstituteAddress] = useState("Lahore, Pakistan");
   const [logoData, setLogoData] = useState<string | null>("/logo.svg");
   const [syllabusTag, setSyllabusTag] = useState("");
+  const [syllabusFallback, setSyllabusFallback] = useState(false);
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [presetName, setPresetName] = useState("");
   const [setCount, setSetCount] = useState(4);
@@ -383,6 +384,7 @@ function BuilderInner() {
     setSelected(assembledIds);
     setIncluded(assembledIds);
     setFilled(data.filled ?? { mcq: 0, short: 0, long: 0 });
+    setSyllabusFallback(Boolean(data.syllabusFallback));
     markDirty();
     const applied = data.counts ?? counts;
     if (data.counts) setCounts(data.counts);
@@ -826,6 +828,11 @@ function BuilderInner() {
             <button type="button" className="btn-ghost px-3 py-1 text-xs" disabled={!included.length} onClick={() => { setIncluded([]); markDirty(); }}>Clear</button>
           </div>
           {noneChecked ? <p className="text-sm text-[var(--th-warn)]">Select at least one question to open the studio, save, or export the paper.</p> : null}
+          {syllabusFallback ? (
+            <p className="glass-panel px-3 py-2 text-sm text-[var(--th-text)]" role="status">
+              No questions are tagged for this syllabus in the selected chapters, so questions from the full syllabus were used.
+            </p>
+          ) : null}
           <div className="flex flex-wrap items-center gap-2">
             <button type="button" className="btn-primary px-4 py-2 text-sm" disabled={busy} onClick={() => assemble(true)}>{busy ? "Assembling…" : "Smart Auto-Assemble"}</button>
             <button type="button" className="btn-ghost px-4 py-2 text-sm" onClick={() => assemble(true)}>Reshuffle unpinned</button>

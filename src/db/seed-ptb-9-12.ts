@@ -6,7 +6,6 @@ import {
   chapters,
   curricula,
   grades,
-  mockAnswers,
   mockExamQuestions,
   paperQuestions,
   questionAnswers,
@@ -15,6 +14,7 @@ import {
 } from "./schema";
 import { questionTypeCode, questionTypeId } from "../lib/catalog-refs";
 import { isSeedOwnedQuestion } from "../lib/seed-ownership";
+import { deleteSeedQuestions } from "../lib/seed-delete";
 
 type Db = ReturnType<typeof drizzle>;
 type QType = "mcq" | "short" | "long";
@@ -394,11 +394,7 @@ async function cleanPlaceholderQuestions(db: Db, bank: SeedQuestion[]) {
   }
 
   const deleteIds = placeholderIds.filter((id) => !referenced.has(id));
-  if (deleteIds.length) {
-    await db.delete(mockAnswers).where(inArray(mockAnswers.questionId, deleteIds));
-    await db.delete(questionAnswers).where(inArray(questionAnswers.questionId, deleteIds));
-    await db.delete(questions).where(inArray(questions.id, deleteIds));
-  }
+  if (deleteIds.length) await deleteSeedQuestions(db, deleteIds, "placeholder cleanup");
 }
 
 async function assertNoPlaceholders(db: Db) {

@@ -4,6 +4,7 @@ import { and, eq, inArray } from "drizzle-orm";
 import type { drizzle } from "drizzle-orm/node-postgres";
 import { chapters, curricula, grades, questionAnswers, questions, subjects } from "./schema";
 import { questionTypeId } from "../lib/catalog-refs";
+import { deleteSeedQuestions } from "../lib/seed-delete";
 
 type Db = ReturnType<typeof drizzle>;
 
@@ -236,9 +237,8 @@ export async function seedChemistryAdnan(db: Db) {
     const tags = row.syllabusTags ?? [];
     const stable = tags.find((tag) => /^adnan-chemistry9-ch\d+-q\d+$/.test(tag));
     if (!stable || bankTags.has(stable) || !isChemistryAdnan(tags)) continue;
-    await db.delete(questionAnswers).where(eq(questionAnswers.questionId, row.id));
-    await db.delete(questions).where(eq(questions.id, row.id));
-    removed += 1;
+    const result = await deleteSeedQuestions(db, [row.id], "chemistry stale bank tag");
+    if (result.deleted.includes(row.id)) removed += 1;
   }
 
   console.log(
