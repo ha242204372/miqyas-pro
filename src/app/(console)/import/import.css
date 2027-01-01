@@ -35,7 +35,8 @@
   unicode-bidi: isolate;
   line-height: 2;
 }
-.mq-import .wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 8px 0 144px; }
+.mq-import .wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 8px 0 48px; }
+.mq-import:has(.actionbar) .wrap { padding-bottom: 144px; }
 .mq-import .heading {
   display: flex;
   align-items: flex-end;
@@ -74,7 +75,7 @@
 .mq-import .tabs button[aria-selected="true"] { color: var(--navy); border-bottom-color: var(--navy); }
 .mq-import .stepper-wrap {
   position: relative;
-  margin: 0 auto 40px;
+  margin: 0 auto 24px;
   max-width: 760px;
   padding-bottom: 8px;
 }

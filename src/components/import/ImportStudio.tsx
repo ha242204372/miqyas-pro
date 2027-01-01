@@ -1691,6 +1691,7 @@ export function ImportStudio() {
         )}
       </div>
 
+      {pageTab === "upload" && rows.length > 0 ? (
       <div className="actionbar">
         <div className="barinner">
           <div className="barinfo">
@@ -1737,6 +1738,7 @@ export function ImportStudio() {
           )}
         </div>
       </div>
+      ) : null}
 
       {confirmUpdate !== null && (
         <div className="confirmdialog" role="dialog" aria-modal="true" aria-labelledby="update-title">
