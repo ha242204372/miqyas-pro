@@ -114,11 +114,12 @@ export async function writeMcqRows(
     meta?: IngestBankMeta;
     importBatchId?: string;
   },
-): Promise<SaveCounts> {
+): Promise<SaveCounts & { insertedIds: string[] }> {
   const typeId = await questionTypeId("mcq");
   let inserted = 0;
   let updated = 0;
   let skipped = 0;
+  const insertedIds: string[] = [];
 
   for (const row of input.prepared) {
     if (row.skip) {
@@ -229,8 +230,9 @@ export async function writeMcqRows(
       answerKeyEn,
       answerKeyUr,
     });
+    insertedIds.push(created.id);
     inserted += 1;
   }
 
-  return { inserted, updated, skipped };
+  return { inserted, updated, skipped, insertedIds };
 }

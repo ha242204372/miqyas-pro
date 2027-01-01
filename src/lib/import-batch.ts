@@ -59,6 +59,24 @@ export async function finishImportBatch(tx: Tx, batchId: string, rowCount: numbe
   await tx.update(importBatches).set({ rowCount }).where(eq(importBatches.id, batchId));
 }
 
+export async function recordInsertedBatch(
+  tx: Tx,
+  input: {
+    fileName: string;
+    subjectId: string;
+    chapterId: string;
+    kind: ImportKind;
+    createdBy: string;
+    insertedIds: string[];
+  },
+) {
+  if (!input.insertedIds.length) return null;
+  const batch = await createImportBatch(tx, input);
+  await tx.update(questions).set({ importBatchId: batch.id }).where(inArray(questions.id, input.insertedIds));
+  await finishImportBatch(tx, batch.id, input.insertedIds.length);
+  return batch;
+}
+
 function plural(count: number, one: string, many: string) {
   return `${count} ${count === 1 ? one : many}`;
 }

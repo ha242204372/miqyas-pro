@@ -77,11 +77,12 @@ export async function writeSubjectiveRows(
     prepared: Awaited<ReturnType<typeof prepareSubjectiveSave>>["prepared"];
     importBatchId?: string;
   },
-): Promise<SaveCounts> {
+): Promise<SaveCounts & { insertedIds: string[] }> {
   const typeId = await questionTypeId(input.questionType);
   let inserted = 0;
   let updated = 0;
   let skipped = 0;
+  const insertedIds: string[] = [];
   const boardTag = input.questionType === "long" ? "PDF-LONG" : "PDF-SHORT";
 
   for (const row of input.prepared) {
@@ -171,8 +172,9 @@ export async function writeSubjectiveRows(
       answerKeyEn: values.answerKeyEn,
       answerKeyUr: values.answerKeyUr,
     });
+    insertedIds.push(created.id);
     inserted += 1;
   }
 
-  return { inserted, updated, skipped };
+  return { inserted, updated, skipped, insertedIds };
 }

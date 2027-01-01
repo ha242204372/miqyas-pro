@@ -20,6 +20,7 @@ import {
   createImportBatch,
   finishImportBatch,
   ImportBatchError,
+  recordInsertedBatch,
   undoImportBatch,
 } from "../src/lib/import-batch";
 import { prepareMcqSave, writeMcqRows } from "../src/lib/pdf-mcq-save";
@@ -180,6 +181,47 @@ describe("import batch undo", () => {
     assert.ok(after?.updatedAt);
     assert.ok(after.updatedAt.getTime() >= before.getTime());
     assert.equal(after.correctOptionIndex, 1);
+  });
+
+  it("does not create a batch when every row is a skipped duplicate", async () => {
+    await cleanup();
+    const ids = await catalog();
+    const stem = `${marker} skip only`;
+    const first = await saveBatch(ids, [stem]);
+    assert.equal(first.counts.inserted, 1);
+    const before = (await db.select({ id: importBatches.id }).from(importBatches).where(like(importBatches.fileName, `${marker}%`))).length;
+    const second = await db.transaction(async (tx) => {
+      const { prepared } = await prepareMcqSave(ids.subjectId, ids.chapterId, [
+        {
+          localId: "q-1",
+          stemEn: stem,
+          stemUr: "",
+          optionsEn: ["alpha", "beta", "gamma", "delta"],
+          optionsUr: ["", "", "", ""],
+          correctOptionIndex: 0,
+          smartSyllabus: "ptb-alp-2026",
+        },
+      ]);
+      const counts = await writeMcqRows(tx, {
+        curriculumId: ids.curriculumId,
+        chapterId: ids.chapterId,
+        prepared,
+      });
+      const batch = await recordInsertedBatch(tx, {
+        fileName: `${marker}-skip.pdf`,
+        subjectId: ids.subjectId,
+        chapterId: ids.chapterId,
+        kind: "mcq",
+        createdBy: ids.userId,
+        insertedIds: counts.insertedIds,
+      });
+      return { counts, batch };
+    });
+    assert.equal(second.counts.inserted, 0);
+    assert.equal(second.counts.skipped, 1);
+    assert.equal(second.batch, null);
+    const after = (await db.select({ id: importBatches.id }).from(importBatches).where(like(importBatches.fileName, `${marker}%`))).length;
+    assert.equal(after, before);
   });
 
   it("blocks undo when a batch question is used in a mock exam", async () => {
