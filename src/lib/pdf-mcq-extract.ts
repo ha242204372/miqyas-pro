@@ -368,3 +368,9 @@ export async function extractPdfMcqText(
   if (process.env.MIQYAS_PDF_ENGINE !== "pdfjs" && python && python.pageCount > 0) return python;
   return extractWithPdfJs(buffer);
 }
+
+export async function extractPdfPlainText(buffer: Buffer): Promise<ExtractedPdfText> {
+  const python = extractWithPython(buffer, "ptb-alp-2026", false);
+  if (process.env.MIQYAS_PDF_ENGINE !== "pdfjs" && python && python.pageCount > 0) return python;
+  return extractWithPdfJs(buffer);
+}

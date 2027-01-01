@@ -1,0 +1,44 @@
+import { eq } from "drizzle-orm";
+import { db } from "@/db";
+import { chapters, curricula, grades, subjects } from "@/db/schema";
+
+export async function resolveCatalogNode(input: {
+  curriculumId: string;
+  gradeId: string;
+  subjectId: string;
+  chapterId: string;
+}) {
+  const node = (
+    await db
+      .select({
+        chapterId: chapters.id,
+        subjectId: subjects.id,
+        gradeId: grades.id,
+        curriculumId: curricula.id,
+      })
+      .from(chapters)
+      .innerJoin(subjects, eq(chapters.subjectId, subjects.id))
+      .innerJoin(grades, eq(subjects.gradeId, grades.id))
+      .innerJoin(curricula, eq(grades.curriculumId, curricula.id))
+      .where(eq(chapters.id, input.chapterId))
+      .limit(1)
+  )[0];
+  if (
+    !node ||
+    node.subjectId !== input.subjectId ||
+    node.gradeId !== input.gradeId ||
+    node.curriculumId !== input.curriculumId
+  ) {
+    return null;
+  }
+  return node;
+}
+
+export function headerTextFromExtracted(text: string, limit = 40) {
+  return text
+    .split(/\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .slice(0, limit)
+    .join("\n");
+}

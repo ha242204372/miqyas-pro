@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
     "db:setup": "node scripts/db-setup.mjs",
     "db:extract-biology": "python3 scripts/extract-biology-mcqs.py",
     "db:generate": "drizzle-kit generate"

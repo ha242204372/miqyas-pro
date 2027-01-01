@@ -6,6 +6,7 @@ import { PaperPreview } from "@/components/PaperPreview";
 import { ScaledPreview } from "@/components/ScaledPreview";
 import { BidiMath } from "@/components/BidiMath";
 import type { CatalogCurriculum, Medium, QuestionDTO } from "@/lib/types";
+import { MCQ_MAX, MCQ_MIN } from "@/lib/builder-limits";
 import { buildPaperSet, SET_LABELS, type PaperSetLabel } from "@/lib/paper-sets";
 import { formatPaperDuration, paperDurationMinutes } from "@/lib/paper-duration";
 
@@ -38,8 +39,6 @@ function profileMatches(profile: Profile, curriculumId: string, gradeSlug?: stri
   return Boolean(gradeSlug);
 }
 
-const MCQ_MIN = 20;
-const MCQ_MAX = 100;
 const PAPER_MAX = { short: 24, long: 10 };
 
 function BuilderInner() {
