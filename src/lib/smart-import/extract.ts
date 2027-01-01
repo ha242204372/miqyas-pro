@@ -5,6 +5,7 @@ import { parseMcqText } from "@/lib/pdf-mcq";
 import { extractPdfPlainText } from "@/lib/pdf-mcq-extract";
 import { detectPdf } from "@/lib/ingest/detect";
 import { isScannedPdfError } from "@/lib/ingest/scanned";
+import { isPdfReaderMissingError, PDF_READER_MISSING_MESSAGE } from "@/lib/pdf-reader";
 import type { BankDuplicateRow } from "@/lib/ingest-source-tag";
 import { isArabicScript } from "@/lib/smart-import/stem-hash";
 import { pendingOcrProvider, NO_TEXT_LAYER_STATUS } from "@/lib/smart-import/provider";
@@ -302,6 +303,17 @@ export async function extractImportFile(input: {
             error: SCANNED_PDF_MESSAGE,
             pageText: "",
           })),
+          extractedText: "",
+          sheet: null,
+        };
+      }
+      if (isPdfReaderMissingError(err)) {
+        return {
+          drafts: [],
+          status: "failed",
+          error: PDF_READER_MISSING_MESSAGE,
+          pageCount: 0,
+          pages: [],
           extractedText: "",
           sheet: null,
         };
