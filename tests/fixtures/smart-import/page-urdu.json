@@ -1,0 +1,27 @@
+{
+  "id": "page-urdu",
+  "kind": "urdu",
+  "file": "page-urdu.png",
+  "mimeType": "image/png",
+  "pageClassification": "questions_found",
+  "language": "ur",
+  "questions": [
+    {
+      "questionNumber": 1,
+      "stemEn": "",
+      "optionsEn": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "correctOptionIndex": null,
+      "bboxNorm": [
+        0.04,
+        0.04,
+        0.96,
+        0.96
+      ]
+    }
+  ]
+}

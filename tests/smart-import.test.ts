@@ -20,6 +20,7 @@ import {
 import { canImportQuestions } from "../src/lib/import-roles";
 import { queryQuestions } from "../src/lib/questions";
 import { extractImportFile } from "../src/lib/smart-import/extract";
+import { resolveReadyOcrProvider } from "../src/lib/smart-import/factory";
 import { saveApprovedDrafts } from "../src/lib/smart-import/save";
 import { undoImportBatch } from "../src/lib/import-batch";
 import { stemHash } from "../src/lib/smart-import/stem-hash";
@@ -58,7 +59,7 @@ describe("smart import extractors", () => {
     });
   }
 
-  it("returns no_text_layer for a scanned PDF", async () => {
+  it("OCRs a scanned PDF when Tesseract is present, otherwise keeps the text-layer path", async () => {
     const result = await extractImportFile({
       bytes: readFileSync("tests/fixtures/gap-scanned-image-only.pdf"),
       fileName: "gap-scanned-image-only.pdf",
@@ -69,8 +70,32 @@ describe("smart import extractors", () => {
       jobId: "job",
       fileId: "file",
     });
-    assert.equal(result.status, "no_text_layer");
-    assert.match(result.error ?? "", /scanned image/);
+    const ocr = await resolveReadyOcrProvider();
+    if (!ocr) {
+      assert.equal(result.status, "no_text_layer");
+      assert.match(result.error ?? "", /scanned image/);
+      return;
+    }
+    assert.equal(result.status, "ready");
+    assert.ok((result.extractedText ?? "").trim().length > 0 || result.drafts.length > 0);
+  });
+
+  it("OCRs an English photo fixture when Tesseract is present", async () => {
+    const ocr = await resolveReadyOcrProvider();
+    if (!ocr) return;
+    const result = await extractImportFile({
+      bytes: readFileSync(path.join(fixtureDir, "scan-single-col.jpg")),
+      fileName: "scan-single-col.jpg",
+      mimeType: "image/jpeg",
+      subjectSlug: "physics",
+      chapterId: "chapter",
+      existing: [],
+      jobId: "job",
+      fileId: "file",
+    });
+    assert.equal(result.status, "ready");
+    assert.ok(result.drafts.length >= 1);
+    assert.match(result.extractedText, /force|Newton|SI unit/i);
   });
 
   it("rejects Urdu rows with a readable reason", async () => {

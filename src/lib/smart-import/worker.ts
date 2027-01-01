@@ -82,23 +82,36 @@ export async function processImportJob(jobId: string) {
         jobId,
         fileId: file.id,
       });
-      const digitalPdf = extracted.status === "ready" && (file.fileName.toLowerCase().endsWith(".pdf") || file.mimeType.toLowerCase().includes("pdf"));
-      const rasterPages = digitalPdf ? rasterizePdfPages(bytes) : [];
+      const isPdf = file.fileName.toLowerCase().endsWith(".pdf") || file.mimeType.toLowerCase().includes("pdf");
+      const isImage = file.mimeType.toLowerCase().startsWith("image/") || /\.(png|jpe?g|webp)$/i.test(file.fileName);
+      let rasterPages: ReturnType<typeof rasterizePdfPages> = [];
+      if (isPdf && (extracted.status === "ready" || extracted.status === "no_text_layer")) {
+        try {
+          rasterPages = rasterizePdfPages(bytes);
+        } catch {
+          rasterPages = [];
+        }
+      }
       const rasterByPage = new Map(rasterPages.map((page) => [page.pageNumber, page]));
       const pageIds = new Map<number, string>();
       const pagesToStore = rasterPages.length
         ? rasterPages.map((page) => ({
             pageNumber: page.pageNumber,
-            status: "ready",
+            status: extracted.pages.find((item) => item.pageNumber === page.pageNumber)?.status ?? extracted.status,
             textChars: extracted.pages.find((item) => item.pageNumber === page.pageNumber)?.textChars ?? 0,
-            classification: "ready",
-            error: null as string | null,
+            classification: extracted.pages.find((item) => item.pageNumber === page.pageNumber)?.classification ?? extracted.status,
+            error: extracted.pages.find((item) => item.pageNumber === page.pageNumber)?.error ?? null,
             pageText: extracted.pages.find((item) => item.pageNumber === page.pageNumber)?.pageText ?? "",
             pageWidth: page.width,
             pageHeight: page.height,
             png: page.png,
           }))
-        : extracted.pages.map((page) => ({ ...page, pageWidth: null as number | null, pageHeight: null as number | null, png: null as Buffer | null }));
+        : extracted.pages.map((page) => ({
+            ...page,
+            pageWidth: null as number | null,
+            pageHeight: null as number | null,
+            png: isImage && page.pageNumber === 1 ? bytes : (null as Buffer | null),
+          }));
       for (const page of pagesToStore) {
         let imageStorageKey: string | null = null;
         if (page.png) {
@@ -127,7 +140,12 @@ export async function processImportJob(jobId: string) {
       for (const draft of extracted.drafts) {
         const pageNumber = typeof draft.source.page === "number" ? draft.source.page : 1;
         const raster = rasterByPage.get(pageNumber) ?? rasterByPage.get(1);
-        const bbox = raster ? locateQuestionBBox(draft.stemEn, draft.optionsEn, raster.words, raster.width, raster.height) : null;
+        const bboxNorm = draft.source.bboxNorm;
+        const bbox = bboxNorm && raster
+          ? [bboxNorm[0] * raster.width, bboxNorm[1] * raster.height, bboxNorm[2] * raster.width, bboxNorm[3] * raster.height] as [number, number, number, number]
+          : raster
+            ? locateQuestionBBox(draft.stemEn, draft.optionsEn, raster.words, raster.width, raster.height)
+            : null;
         await db.insert(importDrafts).values({
           jobId,
           fileId: file.id,
@@ -138,7 +156,7 @@ export async function processImportJob(jobId: string) {
           optionsEn: draft.optionsEn,
           correctOptionIndex: draft.correctOptionIndex,
           bucket: draft.bucket,
-          confidence: draft.confidence,
+          confidence: Math.max(0, Math.min(100, Math.round(draft.confidence))),
           reasons: draft.reasons,
           duplicateQuestionId: draft.duplicateQuestionId,
           duplicateAction: "skip",
@@ -162,9 +180,10 @@ export async function processImportJob(jobId: string) {
         failed = extracted.status === "failed" ? true : failed;
         jobError = extracted.error;
       }
-    } catch {
+    } catch (err) {
       failed = true;
       jobError = "The file could not be read. Upload a valid PDF, Word, Excel, or CSV file.";
+      console.error("[smart-import]", err instanceof Error ? err.message : err);
       await db.update(importFiles).set({ status: "failed", error: jobError }).where(eq(importFiles.id, file.id));
     }
   }
