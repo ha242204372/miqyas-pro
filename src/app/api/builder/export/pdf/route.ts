@@ -3,6 +3,7 @@ import { getBranding } from "@/lib/branding";
 import { freePaperQuotaHeaders, guardBuilderExport } from "@/lib/builder-export-guard";
 import { getSessionUser } from "@/lib/auth";
 import { error, readJson } from "@/lib/http";
+import { loadQuestionViewer } from "@/lib/question-visibility";
 import { stampMiqyasPaperPdf } from "@/lib/miqyas-pdf-payload";
 import { findPdfBrowser, renderUrlToPdf } from "@/lib/paper-pdf";
 import { renderPaperPdfFallback } from "@/lib/paper-pdf-fallback";
@@ -17,7 +18,7 @@ export async function POST(request: Request) {
   const parsed = await readJson<BuilderExportBody>(request);
   if (parsed.response) return parsed.response;
   const body = parsed.data;
-  const assembled = await assembleBuilderPaper(body);
+  const assembled = await assembleBuilderPaper(body, await loadQuestionViewer(await getSessionUser()));
   if ("error" in assembled) return error(assembled.error === "Assemble a paper before downloading." ? "Assemble a paper before downloading a PDF." : assembled.error, assembled.status);
 
   const url = new URL(request.url);

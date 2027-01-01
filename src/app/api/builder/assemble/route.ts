@@ -1,5 +1,6 @@
 import { MCQ_MAX, mcqCountInRange } from "@/lib/builder-limits";
 import { getSessionUser } from "@/lib/auth";
+import { loadQuestionViewer } from "@/lib/question-visibility";
 import { error, json, readJson } from "@/lib/http";
 import { countQuestions, queryQuestions } from "@/lib/questions";
 import { stripQuestionAnswers } from "@/lib/strip-answers";
@@ -50,6 +51,7 @@ function pickAcrossChapters(
 
 export async function POST(request: Request) {
   const user = await getSessionUser();
+  const viewer = await loadQuestionViewer(user);
   const parsed = await readJson<{
     subjectId?: string;
     chapterIds?: string[];
@@ -67,12 +69,14 @@ export async function POST(request: Request) {
     chapterIds,
     syllabusTag: body.syllabusTag || null,
     limit: 5000,
+    viewer,
   });
   if (!pool.length) {
     pool = await queryQuestions({
       subjectId: body.subjectId,
       chapterIds,
       limit: 5000,
+      viewer,
     });
   }
 
@@ -80,6 +84,7 @@ export async function POST(request: Request) {
     subjectId: body.subjectId,
     chapterIds,
     syllabusTag: body.syllabusTag || null,
+    viewer,
   });
   const poolCounts = pool.length
     ? {

@@ -2,6 +2,7 @@ import { db } from "@/db";
 import { syllabusProfiles } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { error, json, readJson, withUser } from "@/lib/http";
+import { loadQuestionViewer } from "@/lib/question-visibility";
 import { queryQuestions } from "@/lib/questions";
 
 export async function POST(request: Request) {
@@ -24,12 +25,14 @@ export async function POST(request: Request) {
     counts?: { mcq?: number; short?: number; long?: number };
   };
   const counts = rules.counts ?? { mcq: 6, short: 0, long: 0 };
+  const viewer = await loadQuestionViewer(auth.user);
   let pool = await queryQuestions({
     curriculumId: profile.curriculumId,
     subjectId: body.subjectId,
     chapterIds: body.chapterIds,
     syllabusTag: profile.slug,
     limit: 300,
+    viewer,
   });
   if (!pool.length) {
     pool = await queryQuestions({
@@ -37,6 +40,7 @@ export async function POST(request: Request) {
       subjectId: body.subjectId,
       chapterIds: body.chapterIds,
       limit: 300,
+      viewer,
     });
   }
 

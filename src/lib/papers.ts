@@ -14,6 +14,7 @@ import {
 } from "@/db/schema";
 import { marketRegionSql } from "./catalog-refs";
 import { mapQuestion } from "./questions";
+import { institutePaperFilter } from "./question-visibility";
 import type { PaperDTO, QuestionType } from "./types";
 
 export async function getPaperById(id: string, instituteId?: string): Promise<PaperDTO | null> {
@@ -49,7 +50,7 @@ export async function getPaperById(id: string, instituteId?: string): Promise<Pa
     .innerJoin(questionTypes, eq(questions.questionTypeId, questionTypes.id))
     .leftJoin(questionAnswers, eq(questionAnswers.questionId, questions.id))
     .innerJoin(chapters, eq(questions.chapterId, chapters.id))
-    .where(eq(paperQuestions.paperId, id));
+    .where(and(eq(paperQuestions.paperId, id), institutePaperFilter(instituteId)));
 
   const paper = rows[0].paper;
   return {
