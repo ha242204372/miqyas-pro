@@ -843,6 +843,20 @@ export const importFiles = pgTable(
   (t) => [index("import_files_job_idx").on(t.jobId)],
 );
 
+export const loginAttempts = pgTable(
+  "login_attempts",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    email: text("email").notNull(),
+    ip: text("ip").notNull(),
+    attemptedAt: timestamp("attempted_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index("login_attempts_email_time_idx").on(t.email, t.attemptedAt),
+    index("login_attempts_ip_time_idx").on(t.ip, t.attemptedAt),
+  ],
+);
+
 export const importPages = pgTable(
   "import_pages",
   {
