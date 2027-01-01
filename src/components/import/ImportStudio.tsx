@@ -24,6 +24,7 @@ import type { CatalogCurriculum } from "@/lib/types";
 import "@/app/(console)/import/import.css";
 
 type Tab = "pdf" | "image";
+type PageTab = "upload" | "history";
 type Kind = "mcq" | "short" | "long";
 type Filter = "needs_fix" | "ready" | "already_in_bank" | "all" | "skipped";
 type FileState = "queued" | "reading" | "done" | "failed";
@@ -105,6 +106,7 @@ export function ImportStudio() {
   const [catalog, setCatalog] = useState<CatalogCurriculum[]>([]);
   const [tab, setTab] = useState<Tab>("pdf");
   const [kind, setKind] = useState<Kind>("mcq");
+  const [pageTab, setPageTab] = useState<PageTab>("upload");
   const [step, setStep] = useState(1);
   const [files, setFiles] = useState<QueueFile[]>([]);
   const [rows, setRows] = useState<ReviewRow[]>([]);
@@ -778,14 +780,136 @@ export function ImportStudio() {
             <h1>Import questions</h1>
             <p>Bring your papers into the question bank. You check everything before it saves.</p>
           </div>
-          <div className="tabs" role="tablist" aria-label="Import source">
-            <button role="tab" aria-selected={tab === "pdf"} onClick={() => switchTab("pdf")}>
-              <FileText size={16} /> PDF
-            </button>
-            <button role="tab" aria-selected={tab === "image"} onClick={() => switchTab("image")}>
-              <ImageIcon size={16} /> Image or text
-            </button>
-          </div>
+        </div>
+
+        <div
+          className="pagetabs"
+          role="tablist"
+          aria-label="Import pages"
+          onKeyDown={(event) => {
+            if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+            event.preventDefault();
+            setPageTab((current) => (current === "upload" ? "history" : "upload"));
+          }}
+        >
+          <button
+            role="tab"
+            id="import-tab-upload"
+            aria-controls="import-panel-upload"
+            aria-selected={pageTab === "upload"}
+            tabIndex={pageTab === "upload" ? 0 : -1}
+            type="button"
+            onClick={() => setPageTab("upload")}
+          >
+            Upload
+          </button>
+          <button
+            role="tab"
+            id="import-tab-history"
+            aria-controls="import-panel-history"
+            aria-selected={pageTab === "history"}
+            tabIndex={pageTab === "history" ? 0 : -1}
+            type="button"
+            onClick={() => setPageTab("history")}
+          >
+            History ({history.length})
+          </button>
+        </div>
+
+        {pageTab === "history" ? (
+          <section className="history" id="import-panel-history" role="tabpanel" aria-labelledby="import-tab-history">
+            <div className="sectionhead">
+              <div>
+                <h2>Import history</h2>
+                <p className="sub">Each save is a batch. Remove takes back only the questions that batch inserted.</p>
+              </div>
+            </div>
+            {history.length ? (
+              <>
+                <div className="surface historydesktop">
+                  <table className="historytable">
+                    <thead>
+                      <tr>
+                        <th>File</th>
+                        <th>Subject · Chapter</th>
+                        <th>Rows</th>
+                        <th>Who</th>
+                        <th>When</th>
+                        <th>Status</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {history.map((batch) => (
+                        <tr key={batch.id}>
+                          <td>{batch.fileName}</td>
+                          <td>
+                            {batch.subjectName} · Ch {batch.chapterNumber || batch.chapterName}
+                          </td>
+                          <td>{batch.rowCount}</td>
+                          <td>{batch.createdByName}</td>
+                          <td>{new Date(batch.createdAt).toLocaleString()}</td>
+                          <td>
+                            {batch.status}
+                            {batch.blockedReason ? <small className="historyreason">{batch.blockedReason}</small> : null}
+                          </td>
+                          <td>
+                            {batch.removedAt ? null : (
+                              <button
+                                className="btn ghost small"
+                                type="button"
+                                disabled={Boolean(batch.blockedReason) || undoBusy}
+                                onClick={() => setConfirmUndo({ batchIds: [batch.id], label: batch.fileName })}
+                              >
+                                Remove
+                              </button>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <div className="historycards">
+                  {history.map((batch) => (
+                    <article className="historycard" key={batch.id}>
+                      <p><span>File</span>{batch.fileName}</p>
+                      <p><span>Subject · Chapter</span>{batch.subjectName} · Ch {batch.chapterNumber || batch.chapterName}</p>
+                      <p><span>Rows</span>{batch.rowCount}</p>
+                      <p><span>Who</span>{batch.createdByName}</p>
+                      <p><span>When</span>{new Date(batch.createdAt).toLocaleString()}</p>
+                      <p>
+                        <span>Status</span>
+                        {batch.status}
+                        {batch.blockedReason ? <small className="historyreason">{batch.blockedReason}</small> : null}
+                      </p>
+                      {batch.removedAt ? null : (
+                        <button
+                          className="btn ghost small"
+                          type="button"
+                          disabled={Boolean(batch.blockedReason) || undoBusy}
+                          onClick={() => setConfirmUndo({ batchIds: [batch.id], label: batch.fileName })}
+                        >
+                          Remove
+                        </button>
+                      )}
+                    </article>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <p className="sub">No imports saved yet.</p>
+            )}
+          </section>
+        ) : (
+        <div id="import-panel-upload" role="tabpanel" aria-labelledby="import-tab-upload">
+        <div className="tabs" role="tablist" aria-label="Import source">
+          <button role="tab" aria-selected={tab === "pdf"} onClick={() => switchTab("pdf")}>
+            <FileText size={16} /> PDF
+          </button>
+          <button role="tab" aria-selected={tab === "image"} onClick={() => switchTab("image")}>
+            <ImageIcon size={16} /> Image or text
+          </button>
         </div>
 
         <div className="stepper-wrap">
@@ -807,63 +931,6 @@ export function ImportStudio() {
           })}
         </ol>
         </div>
-
-        <section className="history" aria-label="Import history">
-          <div className="sectionhead">
-            <div>
-              <h2>Import history</h2>
-              <p className="sub">Each save is a batch. Remove takes back only the questions that batch inserted.</p>
-            </div>
-          </div>
-          {history.length ? (
-            <div className="surface">
-              <table className="historytable">
-                <thead>
-                  <tr>
-                    <th>File</th>
-                    <th>Subject · Chapter</th>
-                    <th>Rows</th>
-                    <th>Who</th>
-                    <th>When</th>
-                    <th>Status</th>
-                    <th></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {history.map((batch) => (
-                    <tr key={batch.id}>
-                      <td>{batch.fileName}</td>
-                      <td>
-                        {batch.subjectName} · Ch {batch.chapterNumber || batch.chapterName}
-                      </td>
-                      <td>{batch.rowCount}</td>
-                      <td>{batch.createdByName}</td>
-                      <td>{new Date(batch.createdAt).toLocaleString()}</td>
-                      <td>
-                        {batch.status}
-                        {batch.blockedReason ? <small className="historyreason">{batch.blockedReason}</small> : null}
-                      </td>
-                      <td>
-                        {batch.removedAt ? null : (
-                          <button
-                            className="btn ghost small"
-                            type="button"
-                            disabled={Boolean(batch.blockedReason) || undoBusy}
-                            onClick={() => setConfirmUndo({ batchIds: [batch.id], label: batch.fileName })}
-                          >
-                            Remove
-                          </button>
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : (
-            <p className="sub">No imports saved yet.</p>
-          )}
-        </section>
 
         <input
           ref={inputRef}
@@ -1619,6 +1686,8 @@ export function ImportStudio() {
               </div>
             )}
           </section>
+        )}
+        </div>
         )}
       </div>
 
