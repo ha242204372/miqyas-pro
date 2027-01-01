@@ -59,7 +59,7 @@ describe("login rate limit", { skip: DB_SKIP }, () => {
       body: JSON.stringify({ email: lockEmail, password: "wrong-password" }),
     });
     assert.equal(locked.status, 429);
-    for (const role of ["admin", "teacher", "student"] as const) {
+    for (const role of ["admin", "sub_admin", "teacher", "student"] as const) {
       const started = Date.now();
       const demoResponse: Response = await fetch(`${origin}/api/auth/demo`, {
         method: "POST",

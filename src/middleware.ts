@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { SMART_IMPORT_MAX_REQUEST_BYTES, SMART_IMPORT_TOO_LARGE } from "@/lib/smart-import/limits";
 
 const PROTECTED_PAGES = [
   "/text-to-paper",
@@ -13,10 +14,14 @@ const PROTECTED_PAGES = [
   "/settings",
   "/mock",
   "/dashboard",
+  "/upgrade",
+  "/reports",
+  "/platform",
 ];
 
 const PUBLIC_PREFIXES = [
   "/login",
+  "/pricing",
   "/pakistan",
   "/gcc",
   "/demo",
@@ -36,6 +41,8 @@ const PUBLIC_PREFIXES = [
   "/api/academic",
   "/api/catalog",
   "/api/auth",
+  "/api/pricing",
+  "/api/coverage",
   "/api/mock",
   "/api/public",
   "/api/builder",
@@ -50,6 +57,12 @@ const PUBLIC_PREFIXES = [
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  if (request.method === "POST" && pathname === "/api/smart-import/jobs") {
+    const declared = Number(request.headers.get("content-length") ?? "");
+    if (Number.isFinite(declared) && declared > SMART_IMPORT_MAX_REQUEST_BYTES) {
+      return NextResponse.json({ error: SMART_IMPORT_TOO_LARGE }, { status: 413 });
+    }
+  }
   if (pathname === "/" || pathname.endsWith("/print")) {
     return NextResponse.next();
   }

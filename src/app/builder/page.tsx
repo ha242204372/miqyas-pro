@@ -2,12 +2,16 @@
 
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { ClassShelf } from "@/components/coverage/ClassShelf";
+import { ManualPickPanel, type TrayItem } from "@/components/builder/ManualPickPanel";
+import { ReportQuestionButton } from "@/components/reports/ReportQuestion";
 import { PaperPreview } from "@/components/PaperPreview";
 import { ScaledPreview } from "@/components/ScaledPreview";
 import { BidiMath } from "@/components/BidiMath";
 import { englishCopy } from "@/lib/english-copy";
 import type { CatalogCurriculum, Medium, QuestionDTO } from "@/lib/types";
 import { MCQ_MAX, MCQ_MIN } from "@/lib/builder-limits";
+import { manualContinueMessage } from "@/lib/manual-selection";
 import {
   chapterCounts,
   emptyTypeCounts,
@@ -22,6 +26,7 @@ import { formatPaperDuration, paperDurationMinutes } from "@/lib/paper-duration"
 import { downloadResponseFile, readErrorMessage } from "@/lib/download-file";
 import { buildEsheetHref } from "@/lib/esheet-query";
 import Link from "next/link";
+import "@/app/gap-screens.css";
 
 type Profile = {
   slug: string;
@@ -103,6 +108,11 @@ function BuilderInner() {
   const [filled, setFilled] = useState({ mcq: 0, short: 0, long: 0 });
   const [signedIn, setSignedIn] = useState(false);
   const [quotaNote, setQuotaNote] = useState("");
+  const [role, setRole] = useState<string | null>(null);
+  const [selectionMode, setSelectionMode] = useState<"auto" | "manual">("auto");
+  const [manualItems, setManualItems] = useState<TrayItem[]>([]);
+  const [sectionLabel, setSectionLabel] = useState("Section A: MCQs");
+  const [attemptN, setAttemptN] = useState(20);
 
   function applyQuotaFromDownload(res: Response) {
     const raw = res.headers.get("X-Free-Papers-Remaining");
@@ -169,6 +179,7 @@ function BuilderInner() {
       .then((d) => {
         const user = d.user;
         setSignedIn(Boolean(user));
+        setRole(user?.role ?? null);
         return fetch(user ? "/api/branding" : "/api/public/branding");
       })
       .then((r) => r.json())
@@ -213,6 +224,22 @@ function BuilderInner() {
         setBank(p.questions ?? []);
         const loadedChapters = [...new Set(((p.questions ?? []) as QuestionDTO[]).map((q) => q.chapterId).filter((id): id is string => Boolean(id)))];
         if (loadedChapters.length) setChapterIds(loadedChapters);
+        const studio = (p.studioJson ?? {}) as {
+          selectionMode?: "auto" | "manual";
+          sections?: { label?: string; attemptN?: number; items?: { questionId: string; marks: number }[] }[];
+        };
+        if (studio.selectionMode === "manual") {
+          setSelectionMode("manual");
+          const section = studio.sections?.[0];
+          if (section?.label) setSectionLabel(section.label);
+          if (section?.attemptN) setAttemptN(section.attemptN);
+          const marks = new Map((section?.items ?? []).map((item) => [item.questionId, item.marks]));
+          const loaded = ((p.questions ?? []) as (QuestionDTO & { marksOverride?: number | null })[]).map((question) => ({
+            ...question,
+            marks: marks.get(question.id) ?? question.marksOverride ?? question.marks,
+          }));
+          setManualItems(loaded);
+        }
         setStep(3);
         setDirty(false);
       });
@@ -444,7 +471,24 @@ function BuilderInner() {
       answerSpace,
       twoUp,
       showQr,
-      studioJson: { durationMinutes: paperDurationMinutes({ durationMinutes }) },
+      marksById: Object.fromEntries(
+        (selectionMode === "manual" ? manualItems : printQuestions).map((question) => [question.id, question.marks]),
+      ),
+      studioJson: {
+        durationMinutes: paperDurationMinutes({ durationMinutes }),
+        selectionMode,
+        sections: [
+          {
+            label: sectionLabel,
+            attemptN,
+            items: (selectionMode === "manual" ? manualItems : printQuestions).map((question, index) => ({
+              questionId: question.id,
+              marks: question.marks,
+              order: index,
+            })),
+          },
+        ],
+      },
     };
     const save = (body: typeof payload) =>
       fetch(savedId ? `/api/papers/${savedId}` : "/api/papers", {
@@ -662,6 +706,18 @@ function BuilderInner() {
               </button>
             ))}
           </div>
+          <ClassShelf
+            role={role}
+            curriculumId={curriculumId}
+            selectedId={gradeId}
+            onSelect={(item) => {
+              if (!item.selectable) return;
+              setCurriculumId(item.curriculumId);
+              setGradeId(item.id);
+              setSubjectId("");
+              setChapterIds([]);
+            }}
+          />
           <div className="grid gap-3 md:grid-cols-3">
             <label className="text-sm">Board / Curriculum
               <select className="mt-1 w-full rounded-xl px-3 py-2" value={curriculumId} onChange={(e) => { setCurriculumId(e.target.value); setGradeId(""); setSubjectId(""); setChapterIds([]); }}>
@@ -759,6 +815,11 @@ function BuilderInner() {
             <p className="mt-2 text-xs text-[var(--th-text-2)]">
               Selected chapters · {formatChapterCountChip(selectedAvailability)}
             </p>
+            {role !== "student" && chapterIds.some((id) => (chapterAvailability[id]?.mcq ?? 0) < 8) ? (
+              <p className="mt-2 text-sm">
+                <Link href="/import" className="btn-ghost px-3 py-1 text-xs">Import questions for this chapter</Link>
+              </p>
+            ) : null}
           </div>
           <div className="grid gap-3 md:grid-cols-3">
             {(["mcq", "short", "long"] as const).map((key) => {
@@ -818,6 +879,86 @@ function BuilderInner() {
 
       {step === 2 ? (
         <div className="space-y-3">
+          <div className="gap" style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
+            <div className="seg" role="group" aria-label="Selection mode">
+              <button type="button" aria-pressed={selectionMode === "auto"} onClick={() => setSelectionMode("auto")}>Automatic draft</button>
+              <button
+                type="button"
+                aria-pressed={selectionMode === "manual"}
+                onClick={() => {
+                  setSelectionMode("manual");
+                  setMessage("");
+                  if (!manualItems.length) {
+                    setSelected([]);
+                    setIncluded([]);
+                  }
+                }}
+              >
+                Pick by hand
+              </button>
+            </div>
+            {role !== "student" ? <Link className="btn small" href="/import">Import questions</Link> : null}
+          </div>
+          {selectionMode === "manual" ? (
+            <div className="gap picksummary">
+              <b>{manualItems.length} selected · Continue to paper</b>
+              <button
+                type="button"
+                className="btn primary"
+                disabled={manualItems.length < MCQ_MIN || manualItems.length > MCQ_MAX}
+                onClick={() => {
+                  if (manualItems.length < MCQ_MIN || manualItems.length > MCQ_MAX) {
+                    setMessage("MCQs must be between 20 and 100");
+                    return;
+                  }
+                  setCounts((prev) => ({ ...prev, mcq: manualItems.length }));
+                  setMessage(manualContinueMessage(manualItems.length));
+                  setStep(3);
+                }}
+              >
+                Continue to paper
+              </button>
+            </div>
+          ) : null}
+          {selectionMode === "manual" ? (
+            <ManualPickPanel
+              questions={bank.filter((question) => question.questionType === "mcq")}
+              chapters={(subject?.chapters ?? []).filter((chapter) => chapterIds.includes(chapter.id)).map((chapter) => ({ id: chapter.id, nameEn: chapter.nameEn }))}
+              selected={manualItems}
+              onChange={(items) => {
+                setManualItems(items);
+                const ids = items.map((item) => item.id);
+                setSelected(ids);
+                setIncluded(ids);
+                setBank((prev) => {
+                  const map = new Map(prev.map((question) => [question.id, question]));
+                  for (const item of items) map.set(item.id, item);
+                  return [...map.values()];
+                });
+                setMessage((prev) => (
+                  /^Selected \d+ questions by hand\.$/.test(prev)
+                    ? (items.length ? manualContinueMessage(items.length) : "")
+                    : prev
+                ));
+                markDirty();
+              }}
+              sectionLabel={sectionLabel}
+              onSectionLabel={(value) => { setSectionLabel(value); markDirty(); }}
+              attemptN={attemptN}
+              onAttemptN={(value) => { setAttemptN(value); markDirty(); }}
+              canImport={role !== "student" && role !== null}
+              onContinue={() => {
+                if (manualItems.length < MCQ_MIN || manualItems.length > MCQ_MAX) {
+                  setMessage("MCQs must be between 20 and 100");
+                  return;
+                }
+                setCounts((prev) => ({ ...prev, mcq: manualItems.length }));
+                setMessage(manualContinueMessage(manualItems.length));
+                setStep(3);
+              }}
+            />
+          ) : (
+          <>
           <div className="glass-panel flex flex-wrap items-center gap-3 p-3 text-sm text-[var(--th-text)]">
             <span>Selected {printQuestions.length}/{selectedQuestions.length} · Total marks: {totalMarks}</span>
             <span>Easy {difficultyBalance.easy} · Medium {difficultyBalance.medium} · Hard {difficultyBalance.hard}</span>
@@ -910,6 +1051,7 @@ function BuilderInner() {
                   </div>
                 </div>
                 <div className="flex gap-2">
+                  <ReportQuestionButton questionId={q.id} stem={q.stemEn} meta={q.chapterName} sourceScreen="builder" />
                   <button type="button" className="btn-ghost px-3 py-1 text-xs" onClick={() => swapQuestion(q)}>Swap</button>
                   <button type="button" className={pinned.includes(q.id) ? "btn-primary px-3 py-1 text-xs" : "btn-ghost px-3 py-1 text-xs"} onClick={() => setPinned((prev) => prev.includes(q.id) ? prev.filter((id) => id !== q.id) : [...prev, q.id])}>
                     {pinned.includes(q.id) ? "Pinned" : "Pin / Lock"}
@@ -924,6 +1066,8 @@ function BuilderInner() {
             <input type="checkbox" checked={showAnswerKey} onChange={(e) => setShowAnswerKey(e.target.checked)} />
             Show teacher answer key from question_answers
           </label>
+          </>
+          )}
         </div>
       ) : null}
 

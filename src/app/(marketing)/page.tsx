@@ -118,6 +118,37 @@ export default async function LandingPage() {
         </div>
       </section>
 
+      <section id="smart-import" className="mx-auto w-full min-w-0 max-w-7xl overflow-x-hidden px-4 py-14 sm:px-6">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--th-accent)]">Smart Import</p>
+        <h2 className="mt-2 max-w-3xl text-3xl font-bold tracking-tight text-[var(--th-text)]">Bring your academy&apos;s own questions</h2>
+        <p className="mt-3 max-w-3xl text-sm leading-7 text-[var(--th-text-2)]">
+          Word, Excel/CSV and digital PDF come first. Review every extracted question, then save only what you approve into your private bank.
+        </p>
+        <div className="mt-8 grid min-w-0 gap-4 md:grid-cols-3">
+          <article className="glass-panel p-5">
+            <h3 className="text-lg font-semibold text-[var(--th-text)]">Word</h3>
+            <p className="mt-2 text-sm leading-6 text-[var(--th-text-2)]">Upload a .docx file and check each question beside the source snippet.</p>
+          </article>
+          <article className="glass-panel p-5">
+            <h3 className="text-lg font-semibold text-[var(--th-text)]">Excel / CSV</h3>
+            <p className="mt-2 text-sm leading-6 text-[var(--th-text-2)]">Use the template or your own sheet. Rows stay mapped to chapter and answer.</p>
+          </article>
+          <article className="glass-panel p-5">
+            <h3 className="text-lg font-semibold text-[var(--th-text)]">Digital PDF</h3>
+            <p className="mt-2 text-sm leading-6 text-[var(--th-text-2)]">Text-layer PDFs are read directly, with a crop of each question on the page.</p>
+          </article>
+        </div>
+        <p className="mt-4 text-sm text-[var(--th-text-2)]">
+          <span className="me-2 inline-flex rounded-full border border-dashed border-[#9d3729] px-2 py-0.5 text-xs font-bold text-[#9d3729]">Experimental</span>
+          Scanned PDF and photos. Most text may need fixing. Check every question and option against the original.
+        </p>
+        {role === null || canImportQuestions(role) ? (
+          <Link href={signedIn ? "/import" : "/login?next=/import"} className="btn-primary mt-6 inline-flex min-h-11 items-center px-4 py-2.5 text-sm">
+            Open Smart Import
+          </Link>
+        ) : null}
+      </section>
+
       <PricingPreview />
 
       <section className="bg-[var(--th-surface)] py-14">

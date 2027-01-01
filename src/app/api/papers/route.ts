@@ -39,9 +39,11 @@ export async function POST(request: Request) {
   if (!questionIds.length) return error("Select at least one question");
 
   const qRows = await db.select().from(questions).where(inArray(questions.id, questionIds));
+  const marksById = (body.marksById ?? {}) as Record<string, number>;
   const totalMarks = questionIds.reduce((sum, id) => {
     const q = qRows.find((row) => row.id === id);
-    return sum + (q?.marks ?? 0);
+    const override = Number(marksById[id]);
+    return sum + (Number.isFinite(override) ? override : (q?.marks ?? 0));
   }, 0);
 
   let inserted;
@@ -119,7 +121,9 @@ export async function POST(request: Request) {
       paperId: inserted[0].id,
       questionId,
       sortOrder: index,
-      marksOverride: qRows.find((q) => q.id === questionId)?.marks ?? 1,
+      marksOverride: Number.isFinite(Number(marksById[questionId]))
+        ? Number(marksById[questionId])
+        : (qRows.find((q) => q.id === questionId)?.marks ?? 1),
     })),
   );
 

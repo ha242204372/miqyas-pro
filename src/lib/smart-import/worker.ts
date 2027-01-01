@@ -4,6 +4,7 @@ import { chapters, importDrafts, importFiles, importJobs, importPages, subjects,
 import { findSubjectDuplicates } from "@/lib/pdf-mcq-duplicates";
 import { extractImportFile } from "@/lib/smart-import/extract";
 import { getObjectStore } from "@/lib/smart-import/object-store";
+import { locateQuestionBBox, pageImageKey, rasterizePdfPages } from "@/lib/smart-import/raster";
 import { visibleQuestionsFilter, type QuestionViewer } from "@/lib/question-visibility";
 import { questions } from "@/db/schema";
 
@@ -24,6 +25,17 @@ export async function claimNextImportJob(workerId: string) {
       FOR UPDATE SKIP LOCKED
       LIMIT 1
     )
+    RETURNING id
+  `);
+  const row = claimed.rows[0] as { id?: string } | undefined;
+  return row?.id ?? null;
+}
+
+export async function claimImportJob(jobId: string, workerId: string) {
+  const claimed = await db.execute(sql`
+    UPDATE import_jobs
+    SET status = 'running', locked_at = now(), locked_by = ${workerId}, updated_at = now()
+    WHERE id = ${jobId} AND status = 'queued'
     RETURNING id
   `);
   const row = claimed.rows[0] as { id?: string } | undefined;
@@ -58,6 +70,7 @@ export async function processImportJob(jobId: string) {
 
   for (const file of files) {
     try {
+      await db.update(importFiles).set({ status: "reading", error: null }).where(eq(importFiles.id, file.id));
       const bytes = await store.get(file.storageKey);
       const extracted = await extractImportFile({
         bytes,
@@ -69,18 +82,56 @@ export async function processImportJob(jobId: string) {
         jobId,
         fileId: file.id,
       });
-      await db.insert(importPages).values({
-        fileId: file.id,
-        pageNumber: 1,
-        status: extracted.status,
-        textChars: extracted.drafts.reduce((sum, draft) => sum + draft.stemEn.length, 0),
-        classification: extracted.status,
-        error: extracted.error,
-      });
+      const digitalPdf = extracted.status === "ready" && (file.fileName.toLowerCase().endsWith(".pdf") || file.mimeType.toLowerCase().includes("pdf"));
+      const rasterPages = digitalPdf ? rasterizePdfPages(bytes) : [];
+      const rasterByPage = new Map(rasterPages.map((page) => [page.pageNumber, page]));
+      const pageIds = new Map<number, string>();
+      const pagesToStore = rasterPages.length
+        ? rasterPages.map((page) => ({
+            pageNumber: page.pageNumber,
+            status: "ready",
+            textChars: extracted.pages.find((item) => item.pageNumber === page.pageNumber)?.textChars ?? 0,
+            classification: "ready",
+            error: null as string | null,
+            pageText: extracted.pages.find((item) => item.pageNumber === page.pageNumber)?.pageText ?? "",
+            pageWidth: page.width,
+            pageHeight: page.height,
+            png: page.png,
+          }))
+        : extracted.pages.map((page) => ({ ...page, pageWidth: null as number | null, pageHeight: null as number | null, png: null as Buffer | null }));
+      for (const page of pagesToStore) {
+        let imageStorageKey: string | null = null;
+        if (page.png) {
+          imageStorageKey = pageImageKey(jobId, file.id, page.pageNumber);
+          await store.put(imageStorageKey, page.png);
+        }
+        const inserted = (
+          await db
+            .insert(importPages)
+            .values({
+              fileId: file.id,
+              pageNumber: page.pageNumber,
+              status: page.status,
+              textChars: page.textChars,
+              classification: page.classification,
+              error: page.error,
+              pageText: page.pageText,
+              imageStorageKey,
+              pageWidth: page.pageWidth,
+              pageHeight: page.pageHeight,
+            })
+            .returning()
+        )[0];
+        if (inserted) pageIds.set(page.pageNumber, inserted.id);
+      }
       for (const draft of extracted.drafts) {
+        const pageNumber = typeof draft.source.page === "number" ? draft.source.page : 1;
+        const raster = rasterByPage.get(pageNumber) ?? rasterByPage.get(1);
+        const bbox = raster ? locateQuestionBBox(draft.stemEn, draft.optionsEn, raster.words, raster.width, raster.height) : null;
         await db.insert(importDrafts).values({
           jobId,
           fileId: file.id,
+          pageId: pageIds.get(pageNumber) ?? pageIds.get(1) ?? null,
           localId: `${file.id}-${draft.localId}`,
           questionNumber: draft.number,
           stemEn: draft.stemEn,
@@ -90,30 +141,41 @@ export async function processImportJob(jobId: string) {
           confidence: draft.confidence,
           reasons: draft.reasons,
           duplicateQuestionId: draft.duplicateQuestionId,
+          duplicateAction: "skip",
+          chapterId: job.chapterId,
+          source: { ...draft.source, bbox, pageWidth: raster?.width ?? null, pageHeight: raster?.height ?? null },
           reviewStatus: draft.reviewStatus,
           rejectReason: draft.rejectReason,
         });
       }
       await db
         .update(importFiles)
-        .set({ status: extracted.status, error: extracted.error })
+        .set({
+          status: extracted.status,
+          error: extracted.error,
+          extractedText: extracted.extractedText,
+          sheetJson: extracted.sheet,
+          pageCount: extracted.pageCount,
+        })
         .where(eq(importFiles.id, file.id));
       if (extracted.status === "failed" || extracted.status === "no_text_layer") {
         failed = extracted.status === "failed" ? true : failed;
         jobError = extracted.error;
       }
-    } catch (err) {
+    } catch {
       failed = true;
-      jobError = err instanceof Error ? err.message : "The file could not be read.";
+      jobError = "The file could not be read. Upload a valid PDF, Word, Excel, or CSV file.";
       await db.update(importFiles).set({ status: "failed", error: jobError }).where(eq(importFiles.id, file.id));
     }
   }
 
+  const drafts = await db.select({ id: importDrafts.id }).from(importDrafts).where(eq(importDrafts.jobId, jobId));
+  const onlyUnreadable = !failed && drafts.length === 0 && files.length > 0;
   await db
     .update(importJobs)
     .set({
-      status: failed ? "failed" : "ready",
-      error: failed ? jobError : jobError,
+      status: failed ? "failed" : onlyUnreadable ? "no_text_layer" : "ready",
+      error: jobError,
       finishedAt: new Date(),
       updatedAt: new Date(),
     })
@@ -125,4 +187,11 @@ export async function runSmartImportWorkerOnce(workerId = "smart-import") {
   if (!jobId) return null;
   await processImportJob(jobId);
   return jobId;
+}
+
+export async function runSmartImportJob(jobId: string, workerId = "smart-import") {
+  const claimed = await claimImportJob(jobId, workerId);
+  if (!claimed) return null;
+  await processImportJob(claimed);
+  return claimed;
 }

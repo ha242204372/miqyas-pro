@@ -20,7 +20,7 @@ async function upsertUser(
   instituteId: string,
   email: string,
   fullName: string,
-  role: "teacher" | "student",
+  role: "sub_admin" | "teacher" | "student" | "platform",
   password: string,
 ) {
   const passwordHash = await bcrypt.hash(password, 12);
@@ -70,6 +70,14 @@ export async function seedPhase4(db: Db, instituteId: string, adminId: string) {
   if (!existingBrand) await db.insert(brandingSettings).values(branding);
   else await db.update(brandingSettings).set(branding).where(eq(brandingSettings.id, existingBrand.id));
 
+  await upsertUser(
+    db,
+    instituteId,
+    process.env.DEMO_SUB_ADMIN_EMAIL ?? "subadmin@miqyas.local",
+    "Sana Sub Admin",
+    "sub_admin",
+    process.env.DEMO_SUB_ADMIN_PASSWORD ?? "MiqyasPro-SubAdmin-2026",
+  );
   const teacher = await upsertUser(
     db,
     instituteId,
@@ -93,6 +101,14 @@ export async function seedPhase4(db: Db, instituteId: string, adminId: string) {
     "Fatima Student",
     "student",
     process.env.DEMO_STUDENT_PASSWORD ?? "MiqyasPro-Student-2026",
+  );
+  await upsertUser(
+    db,
+    instituteId,
+    process.env.DEMO_PLATFORM_EMAIL ?? "platform@miqyas.local",
+    "Miqyas Platform",
+    "platform",
+    process.env.DEMO_PLATFORM_PASSWORD ?? "MiqyasPro-Platform-2026",
   );
 
   let section = (

@@ -94,6 +94,8 @@ export async function POST(request: Request) {
       explanationAr: body.explanationAr || null,
       boardTag: body.boardTag || "CUSTOM",
       isCustom: true,
+      ownerScope: "private",
+      instituteId: auth.user.instituteId,
     })
     .returning();
   await upsertQuestionAnswer(inserted[0].id, {

@@ -2,12 +2,14 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { countries, curricula, mockExamQuestions, mockExams } from "@/db/schema";
 import { marketRegionSql } from "@/lib/catalog-refs";
-import { error, json } from "@/lib/http";
+import { error, json, rejectBadUuid } from "@/lib/http";
 
 type Ctx = { params: Promise<{ id: string }> };
 
 export async function GET(_request: Request, ctx: Ctx) {
   const { id } = await ctx.params;
+  const badId = rejectBadUuid(id);
+  if (badId) return badId;
   const rows = await db
     .select({ exam: mockExams, curriculumName: curricula.nameEn, region: marketRegionSql })
     .from(mockExams)

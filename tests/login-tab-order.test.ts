@@ -27,7 +27,7 @@ describe("login tab order", () => {
       const page = await browser.newPage();
       await page.goto(`${origin}/login`, { waitUntil: "networkidle" });
       const seen: string[] = [];
-      for (let i = 0; i < 13; i += 1) {
+      for (let i = 0; i < 14; i += 1) {
         await page.keyboard.press("Tab");
         seen.push(
           await page.evaluate(() => {
@@ -52,6 +52,7 @@ describe("login tab order", () => {
         "Forgot password?",
         "Sign in",
         "ADAdmin",
+        "SASub-admin",
         "TTeacher",
         "SStudent",
       ]);

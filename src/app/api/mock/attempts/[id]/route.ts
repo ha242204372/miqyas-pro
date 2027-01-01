@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { mockAnswers, mockAttempts, mockExams, questionAnswers, questions } from "@/db/schema";
 import { getSessionUser } from "@/lib/auth";
-import { error, json } from "@/lib/http";
+import { error, json, rejectBadUuid } from "@/lib/http";
 import { resolveAnswer } from "@/lib/question-answers";
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -22,6 +22,8 @@ function canReviewAttempt(
 
 export async function GET(_request: Request, ctx: Ctx) {
   const { id } = await ctx.params;
+  const badId = rejectBadUuid(id);
+  if (badId) return badId;
   const attempt = (await db.select().from(mockAttempts).where(eq(mockAttempts.id, id)).limit(1))[0];
   if (!attempt) return error("Attempt not found", 404);
   const exam = (

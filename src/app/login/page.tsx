@@ -125,7 +125,7 @@ function LoginForm() {
     await finish(res);
   }
 
-  async function demo(role: "admin" | "teacher" | "student") {
+  async function demo(role: "admin" | "sub_admin" | "teacher" | "student") {
     setState("loading");
     setMessage("");
     const res = await fetch("/api/auth/demo", {
@@ -253,6 +253,9 @@ function LoginForm() {
           <div className="roles">
             <button type="button" className="role" disabled={loading} onClick={() => demo("admin")}>
               <span className="ri">AD</span>Admin
+            </button>
+            <button type="button" className="role" disabled={loading} onClick={() => demo("sub_admin")}>
+              <span className="ri">SA</span>Sub-admin
             </button>
             <button type="button" className="role" disabled={loading} onClick={() => demo("teacher")}>
               <span className="ri">T</span>Teacher

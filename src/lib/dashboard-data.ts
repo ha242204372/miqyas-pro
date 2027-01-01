@@ -192,7 +192,7 @@ export async function loadDashboardData(user: SessionUser) {
     importSplit: split,
     recentImports: listedBatches.map((batch) => ({
       id: batch.id,
-      fileName: batch.fileName,
+      fileName: (batch.jobId ? fileByJob.get(batch.jobId)?.fileName : undefined) ?? batch.fileName,
       rowCount: batch.rowCount,
       source: importSourceOf(
         (batch.jobId ? fileByJob.get(batch.jobId)?.fileName : undefined) ?? batch.fileName,

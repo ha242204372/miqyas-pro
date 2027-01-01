@@ -5,7 +5,11 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { PaperDeck3D, WorldBackdrop } from "@/components/command/World";
 import type { DashboardData } from "@/lib/dashboard-data";
+import { AccountStatusPill } from "@/components/account/AccountStatusPill";
+import { AccountCard } from "@/components/account/AccountCard";
+import { GuideResumeChip, SetupGuide } from "@/components/guide/SetupGuide";
 import "@/app/command-centre.css";
+import "@/app/gap-screens.css";
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(false);
@@ -127,6 +131,16 @@ export default function DashboardPage() {
   const [filter, setFilter] = useState("Class 9");
   const [rtl, setRtl] = useState(false);
   const [lang, setLang] = useState<"en" | "ar" | "ur">("en");
+  const [account, setAccount] = useState<{
+    status: "trial" | "payment_pending" | "active";
+    daysLeft: number | null;
+    trialEndsAt: string | null;
+    paymentSubmittedAt: string | null;
+    activatedAt: string | null;
+    plan: string;
+    renewsAt: string | null;
+    pricing: { trialDays: number | null; renewal: string | null; confirmationTime: string | null };
+  } | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLElement>(null);
@@ -144,6 +158,10 @@ export default function DashboardPage() {
         setData(json);
       })
       .catch((err) => setError(err.message));
+    fetch("/api/billing/status", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((json) => setAccount(json.account ?? null))
+      .catch(() => setAccount(null));
   }, []);
 
   const months = useMemo(() => {
@@ -269,6 +287,8 @@ export default function DashboardPage() {
           </button>
         </div>
         <div className="topr">
+          <GuideResumeChip />
+          <AccountStatusPill />
           <div className="langpill" role="group" aria-label="Language">
             {(["en", "ar", "ur"] as const).map((item) => (
               <button key={item} type="button" className={lang === item ? "on" : ""} aria-pressed={lang === item} onClick={() => chooseLang(item)}>
@@ -302,6 +322,20 @@ export default function DashboardPage() {
         </nav>
       ) : null}
       <main className="main">
+        <div className="gap" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+          <SetupGuide />
+          {account ? <AccountCard account={account} role={data.role} /> : null}
+          {!student ? (
+            <div className="card" style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
+              <div>
+                <span className="kicker">Smart Import</span>
+                <h2 className="h2">Import your questions</h2>
+                <p className="sub">Word, Excel/CSV and digital PDF first. Scans and photos are Experimental.</p>
+              </div>
+              <Link className="btn primary" href="/import">Open Import</Link>
+            </div>
+          ) : null}
+        </div>
         <section className="cmd enter">
           <div>
             <div className="k">{student ? "Student study hub" : teacher ? "Teacher command centre" : "Admin command centre"}</div>

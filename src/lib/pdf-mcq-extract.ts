@@ -17,6 +17,7 @@ export type ExtractedPdfText = {
   pageCount: number;
   text: string;
   lines: PdfExtractLine[];
+  pageTexts?: string[];
   questions?: PdfMcqRow[];
   engine: "pymupdf" | "pdfjs" | "biology-table" | "miqyas-embedded";
 };
@@ -261,6 +262,7 @@ async function extractWithPdfJs(buffer: Buffer): Promise<ExtractedPdfText> {
   const doc = await loading.promise;
   if (doc.numPages < 1) throw new Error("PDF has no pages");
   const lines: PdfExtractLine[] = [];
+  const pageTexts: string[] = [];
   for (let pageNumber = 1; pageNumber <= doc.numPages; pageNumber += 1) {
     const page = await doc.getPage(pageNumber);
     const content = await page.getTextContent();
@@ -275,12 +277,13 @@ async function extractWithPdfJs(buffer: Buffer): Promise<ExtractedPdfText> {
       });
     }
     const pageLines = dropOmrTail(groupLines(items));
+    pageTexts.push(pageLines.map((line) => line.text).join("\n"));
     if (pageLooksLikeOmr(pageLines)) continue;
     lines.push(...pageLines);
   }
   await doc.destroy();
   const merged = mergeActualText(lines, actualTextLines(buffer));
-  return { pageCount: doc.numPages, text: merged.map((line) => line.text).join("\n"), lines: merged, engine: "pdfjs" };
+  return { pageCount: doc.numPages, text: merged.map((line) => line.text).join("\n"), lines: merged, pageTexts, engine: "pdfjs" };
 }
 
 function extractTablePdf(pdfPath: string, smartSyllabus: string): ExtractedPdfText | null {
@@ -376,10 +379,12 @@ function extractWithPython(buffer: Buffer, smartSyllabus: string, allowTable: bo
         pages?: { lines: PdfExtractLine[] }[];
       };
       const lines = (parsed.pages ?? []).flatMap((page) => page.lines ?? []);
+      const pageTexts = (parsed.pages ?? []).map((page) => (page.lines ?? []).map((line) => line.text).join("\n"));
       return {
         pageCount: parsed.pageCount,
         text: cleanPdfText(parsed.text),
         lines: lines.length ? lines : parsed.text.split("\n").map((text) => ({ text, y: 0, spans: [] })),
+        pageTexts: pageTexts.length ? pageTexts : undefined,
         engine: "pymupdf",
       };
     }

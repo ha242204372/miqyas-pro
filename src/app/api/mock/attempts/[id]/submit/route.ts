@@ -10,13 +10,15 @@ import {
   questionAnswers,
   questions,
 } from "@/db/schema";
-import { error, json, readJson } from "@/lib/http";
+import { error, json, readJson, rejectBadUuid } from "@/lib/http";
 import { resolveAnswer } from "@/lib/question-answers";
 
 type Ctx = { params: Promise<{ id: string }> };
 
 export async function POST(request: Request, ctx: Ctx) {
   const { id } = await ctx.params;
+  const badId = rejectBadUuid(id);
+  if (badId) return badId;
   const attempt = (await db.select().from(mockAttempts).where(eq(mockAttempts.id, id)).limit(1))[0];
   if (!attempt) return error("Attempt not found", 404);
   if (attempt.submittedAt) return error("Attempt already submitted", 409);
