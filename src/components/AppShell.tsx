@@ -62,7 +62,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       .catch(() => setRole(null));
   }, []);
 
-  if (pathname === "/dashboard") return <>{children}</>;
+  if (pathname === "/dashboard" || pathname === "/import") return <>{children}</>;
 
   const items = NAV.filter((item) => item.href !== "/import" || (role !== null && canImportQuestions(role)));
 
