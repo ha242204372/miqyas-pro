@@ -24,6 +24,9 @@ type DraftSource = {
   cells?: string[];
   snippet?: string;
   pageText?: string;
+  bbox?: [number, number, number, number] | null;
+  pageWidth?: number | null;
+  pageHeight?: number | null;
 };
 
 type Draft = {
@@ -63,6 +66,9 @@ type JobPage = {
   status: string;
   pageText: string | null;
   error: string | null;
+  imageStorageKey: string | null;
+  pageWidth: number | null;
+  pageHeight: number | null;
 };
 
 type HistoryBatch = {
@@ -746,6 +752,58 @@ function StudioInner({ instituteName, userName, role }: { instituteName: string;
   );
 }
 
+function pageImageUrl(jobId: string | null, page?: JobPage) {
+  if (!jobId || !page?.imageStorageKey) return "";
+  return `/api/smart-import/jobs/${jobId}/pages/${page.id}/image`;
+}
+
+function PdfCrop({ draft, page, jobId }: { draft: Draft; page?: JobPage; jobId: string | null }) {
+  const src = pageImageUrl(jobId, page);
+  const bbox = draft.source.bbox;
+  const width = draft.source.pageWidth ?? page?.pageWidth ?? 0;
+  const height = draft.source.pageHeight ?? page?.pageHeight ?? 0;
+  if (!src) return <div className="paper">The page image is not available for this question.</div>;
+  if (!bbox || !width || !height) {
+    return (
+      <div className="cropmiss">
+        <img className="photo" alt={`Page ${draft.source.page ?? 1}`} src={src} />
+        <p className="meta">Could not locate this question on the page</p>
+      </div>
+    );
+  }
+  const boxW = Math.max(1, bbox[2] - bbox[0]);
+  const boxH = Math.max(1, bbox[3] - bbox[1]);
+  return (
+    <div className="cropbox" style={{ aspectRatio: `${boxW} / ${boxH}` }}>
+      <img
+        alt={`Question crop from page ${draft.source.page ?? 1}`}
+        src={src}
+        style={{
+          width: `${(width / boxW) * 100}%`,
+          insetInlineStart: `${(-bbox[0] / boxW) * 100}%`,
+          top: `${(-bbox[1] / boxH) * 100}%`,
+        }}
+      />
+    </div>
+  );
+}
+
+function FullPageImage({ page, jobId, fileName }: { page?: JobPage; jobId: string | null; fileName: string }) {
+  const [zoom, setZoom] = useState(1);
+  const src = pageImageUrl(jobId, page);
+  if (!src) return <div className="fullpage">The page image is not available.</div>;
+  return (
+    <div className="fullpageimg">
+      <div className="zoombar">
+        <button className="btn small" type="button" onClick={() => setZoom((value) => Math.max(0.5, Number((value - 0.25).toFixed(2))))}>Zoom out</button>
+        <span className="meta">{Math.round(zoom * 100)}%</span>
+        <button className="btn small" type="button" onClick={() => setZoom((value) => Math.min(3, Number((value + 0.25).toFixed(2))))}>Zoom in</button>
+      </div>
+      <img alt={`Full page from ${fileName}`} src={src} style={{ width: `${zoom * 100}%` }} />
+    </div>
+  );
+}
+
 function Evidence({ draft, file, pages, jobId, onOpen }: { draft: Draft; file?: JobFile; pages: JobPage[]; jobId: string | null; onOpen: () => void }) {
   const fmt = file ? formatOf(file.fileName, file.mimeType) : (draft.source.format ?? "pdf");
   const image = fmt === "pdf" || fmt === "scan" || fmt === "photo";
@@ -757,7 +815,7 @@ function Evidence({ draft, file, pages, jobId, onOpen }: { draft: Draft; file?: 
         <button className="btn small" type="button" onClick={onOpen}>{image ? (fmt === "photo" ? "Open full photo" : "Open full page") : fmt === "docx" ? "Open full document" : "Open full sheet"}</button>
       </div>
       {image && fmt === "photo" && jobId && file ? <img className="photo" alt="" src={`/api/smart-import/jobs/${jobId}/files/${file.id}`} /> : null}
-      {image && fmt !== "photo" ? <div className="paper">{draft.source.pageText || page?.pageText || draft.stemEn}</div> : null}
+      {image && fmt !== "photo" ? <PdfCrop draft={draft} page={page} jobId={jobId} /> : null}
       {fmt === "docx" ? <div className="snip"><div className="pn">Paragraph {draft.source.paragraph ?? 1}{draft.source.heading ? ` · ${draft.source.heading}` : ""}</div><div><b>{draft.questionNumber}.</b> <mark>{draft.stemEn}</mark></div>{draft.optionsEn.map((option, index) => <div key={index}>({LETTERS[index]?.toLowerCase()}) <mark>{option || "—"}</mark></div>)}</div> : null}
       {(fmt === "xlsx" || fmt === "csv") ? (
         <>
@@ -774,7 +832,7 @@ function SourceModalBody({ draft, file, pages, jobId }: { draft: Draft; file?: J
   if (fmt === "photo" && jobId && file) return <img className="photo" alt={file.fileName} src={`/api/smart-import/jobs/${jobId}/files/${file.id}`} />;
   if (fmt === "pdf" || fmt === "scan") {
     const page = pages.find((item) => item.fileId === file?.id && item.pageNumber === (draft.source.page ?? 1));
-    return <div className="fullpage">{page?.pageText || draft.source.pageText || file?.extractedText || "No page text is stored for this file."}</div>;
+    return <FullPageImage page={page} jobId={jobId} fileName={file?.fileName ?? "page"} />;
   }
   if (fmt === "docx") return <div className="doc">{file?.extractedText || draft.source.snippet || draft.stemEn}</div>;
   const sheet = file?.sheetJson;

@@ -4,6 +4,7 @@ import { chapters, importDrafts, importFiles, importJobs, importPages, subjects,
 import { findSubjectDuplicates } from "@/lib/pdf-mcq-duplicates";
 import { extractImportFile } from "@/lib/smart-import/extract";
 import { getObjectStore } from "@/lib/smart-import/object-store";
+import { locateQuestionBBox, pageImageKey, rasterizePdfPages } from "@/lib/smart-import/raster";
 import { visibleQuestionsFilter, type QuestionViewer } from "@/lib/question-visibility";
 import { questions } from "@/db/schema";
 
@@ -81,8 +82,29 @@ export async function processImportJob(jobId: string) {
         jobId,
         fileId: file.id,
       });
+      const digitalPdf = extracted.status === "ready" && (file.fileName.toLowerCase().endsWith(".pdf") || file.mimeType.toLowerCase().includes("pdf"));
+      const rasterPages = digitalPdf ? rasterizePdfPages(bytes) : [];
+      const rasterByPage = new Map(rasterPages.map((page) => [page.pageNumber, page]));
       const pageIds = new Map<number, string>();
-      for (const page of extracted.pages) {
+      const pagesToStore = rasterPages.length
+        ? rasterPages.map((page) => ({
+            pageNumber: page.pageNumber,
+            status: "ready",
+            textChars: extracted.pages.find((item) => item.pageNumber === page.pageNumber)?.textChars ?? 0,
+            classification: "ready",
+            error: null as string | null,
+            pageText: extracted.pages.find((item) => item.pageNumber === page.pageNumber)?.pageText ?? "",
+            pageWidth: page.width,
+            pageHeight: page.height,
+            png: page.png,
+          }))
+        : extracted.pages.map((page) => ({ ...page, pageWidth: null as number | null, pageHeight: null as number | null, png: null as Buffer | null }));
+      for (const page of pagesToStore) {
+        let imageStorageKey: string | null = null;
+        if (page.png) {
+          imageStorageKey = pageImageKey(jobId, file.id, page.pageNumber);
+          await store.put(imageStorageKey, page.png);
+        }
         const inserted = (
           await db
             .insert(importPages)
@@ -94,6 +116,9 @@ export async function processImportJob(jobId: string) {
               classification: page.classification,
               error: page.error,
               pageText: page.pageText,
+              imageStorageKey,
+              pageWidth: page.pageWidth,
+              pageHeight: page.pageHeight,
             })
             .returning()
         )[0];
@@ -101,6 +126,8 @@ export async function processImportJob(jobId: string) {
       }
       for (const draft of extracted.drafts) {
         const pageNumber = typeof draft.source.page === "number" ? draft.source.page : 1;
+        const raster = rasterByPage.get(pageNumber) ?? rasterByPage.get(1);
+        const bbox = raster ? locateQuestionBBox(draft.stemEn, draft.optionsEn, raster.words, raster.width, raster.height) : null;
         await db.insert(importDrafts).values({
           jobId,
           fileId: file.id,
@@ -116,7 +143,7 @@ export async function processImportJob(jobId: string) {
           duplicateQuestionId: draft.duplicateQuestionId,
           duplicateAction: "skip",
           chapterId: job.chapterId,
-          source: draft.source,
+          source: { ...draft.source, bbox, pageWidth: raster?.width ?? null, pageHeight: raster?.height ?? null },
           reviewStatus: draft.reviewStatus,
           rejectReason: draft.rejectReason,
         });
