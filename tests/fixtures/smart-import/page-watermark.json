@@ -1,0 +1,9 @@
+{
+  "id": "page-watermark",
+  "kind": "watermark",
+  "file": "page-watermark.png",
+  "mimeType": "image/png",
+  "pageClassification": "watermark_only",
+  "language": "en",
+  "questions": []
+}

@@ -1,0 +1,112 @@
+{
+  "id": "scan-two-col",
+  "kind": "scan",
+  "file": "scan-two-col.jpg",
+  "mimeType": "image/jpeg",
+  "pageClassification": "questions_found",
+  "language": "en",
+  "questions": [
+    {
+      "questionNumber": 1,
+      "stemEn": "The powerhouse of the cell is:",
+      "optionsEn": [
+        "Nucleus",
+        "Ribosome",
+        "Mitochondria",
+        "Golgi body"
+      ],
+      "correctOptionIndex": 2,
+      "bboxNorm": [
+        0.040323,
+        0.054162,
+        0.377419,
+        0.187571
+      ]
+    },
+    {
+      "questionNumber": 2,
+      "stemEn": "Which gas do plants take in?",
+      "optionsEn": [
+        "Oxygen",
+        "Nitrogen",
+        "Carbon dioxide",
+        "Hydrogen"
+      ],
+      "correctOptionIndex": 2,
+      "bboxNorm": [
+        0.037903,
+        0.184721,
+        0.362097,
+        0.3187
+      ]
+    },
+    {
+      "questionNumber": 3,
+      "stemEn": "The basic unit of life is:",
+      "optionsEn": [
+        "Tissue",
+        "Organ",
+        "Cell",
+        "Organism"
+      ],
+      "correctOptionIndex": 2,
+      "bboxNorm": [
+        0.034677,
+        0.315849,
+        0.305645,
+        0.449259
+      ]
+    },
+    {
+      "questionNumber": 4,
+      "stemEn": "DNA is found mainly in the:",
+      "optionsEn": [
+        "Cell wall",
+        "Nucleus",
+        "Vacuole",
+        "Cytoplasm only"
+      ],
+      "correctOptionIndex": 1,
+      "bboxNorm": [
+        0.532258,
+        0.059293,
+        0.844355,
+        0.192702
+      ]
+    },
+    {
+      "questionNumber": 5,
+      "stemEn": "Which organ pumps blood?",
+      "optionsEn": [
+        "Lung",
+        "Liver",
+        "Heart",
+        "Kidney"
+      ],
+      "correctOptionIndex": 2,
+      "bboxNorm": [
+        0.529032,
+        0.190422,
+        0.839516,
+        0.323831
+      ]
+    },
+    {
+      "questionNumber": 6,
+      "stemEn": "Chlorophyll is green because it reflects:",
+      "optionsEn": [
+        "Red light",
+        "Blue light",
+        "Green light",
+        "Yellow light"
+      ],
+      "correctOptionIndex": 2,
+      "bboxNorm": [
+        0.526613,
+        0.321551,
+        0.956452,
+        0.4561
+      ]
+    }
+  ]
+}

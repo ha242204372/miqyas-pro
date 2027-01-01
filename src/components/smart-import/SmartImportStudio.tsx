@@ -578,7 +578,7 @@ function StudioInner({ instituteName, userName, role }: { instituteName: string;
                       <div className="notice warn" role="status">
                         <div>
                           <b>We couldn&apos;t read this scan clearly. Try a sharper photo, or add the questions by hand.</b>
-                          <p>{unreadableFiles.map((file) => file.fileName).join(", ") || "This scan"} · Nothing from this file was imported. Experimental — expect heavy editing once OCR lands.</p>
+                          <p>{unreadableFiles.map((file) => file.fileName).join(", ") || "This scan"} · Nothing from this file was imported. Experimental · Most text may need fixing. Check every question and option against the original.</p>
                           <div className="racts" style={{ justifyContent: "flex-start", marginTop: 10 }}>
                             <button className="btn small" type="button" onClick={() => fileRef.current?.click()}>Upload a sharper photo</button>
                             <Link className="btn small" href="/bank">Add questions by hand</Link>
@@ -604,7 +604,7 @@ function StudioInner({ instituteName, userName, role }: { instituteName: string;
                             const progress = file.status === "ready" || file.status === "no_text_layer" ? 100 : file.status === "reading" ? Math.max(15, Math.round((donePages / Math.max(file.pageCount || filePages.length || 1, 1)) * 100)) : 0;
                             return (
                               <div className="filerow" key={file.id}>
-                                <div className="fname"><span className={`fchip f-${fmt}`}>{FMT_LABEL[fmt]}</span><div><b>{file.fileName}</b><div className="meta">{sizeLabel(file.byteSize)}</div></div></div>
+                                <div className="fname"><span className={`fchip f-${fmt}`}>{FMT_LABEL[fmt]}{(fmt === "scan" || fmt === "photo") ? " · Experimental" : ""}</span><div><b>{file.fileName}</b><div className="meta">{sizeLabel(file.byteSize)}</div></div></div>
                                 <div><span className="dest">{destLabel}</span></div>
                                 <div className={`fstat ${file.status}`}>
                                   <b>{file.status === "reading" ? "Reading" : file.status === "queued" ? (phase === "reading" ? "Queued" : "Ready to read") : file.status === "no_text_layer" ? "Unreadable scan" : file.status === "ready" ? "Done" : file.status === "failed" ? "Failed" : file.status}</b>
@@ -637,7 +637,7 @@ function StudioInner({ instituteName, userName, role }: { instituteName: string;
                       <div><h2>Check your questions</h2><p className="sub">{drafts.length} questions from {files.map((file) => file.fileName).join(", ")}. Start with the ones that need a fix.</p></div>
                       <span className="dest">Destination: {instituteName} private bank</span>
                     </div>
-                    {unreadableFiles.length ? <div className="notice" style={{ marginTop: 0, marginBottom: 16 }}><span className="fchip f-exp">Experimental</span><div><b>Scanned PDF and photo import is Experimental</b><p>OCR is not wired yet. Unreadable scans were left out. Check every extracted question against the original before you approve it.</p></div></div> : null}
+                    {files.some((file) => formatOf(file.fileName, file.mimeType) === "scan" || formatOf(file.fileName, file.mimeType) === "photo") ? <div className="notice" style={{ marginTop: 0, marginBottom: 16 }}><span className="fchip f-exp">Experimental</span><div><b>Scanned PDF and photo import is Experimental</b><p>Most text may need fixing. Check every question and option against the original.</p></div></div> : null}
                     {urduBlocked ? <div className="notice info" style={{ marginTop: 0, marginBottom: 16 }}><div><b>v1.5 preview · Urdu right-to-left</b><p>v1 imports English MCQs only. Urdu rows stay rejected and cannot be saved in v1.</p></div></div> : null}
                     {drafts.length === 0 ? <div className="notice info"><div><b>No questions to check</b><p>This job produced 0 rows. Upload a digital PDF, Word, or Excel file.</p></div></div> : null}
                     <div className="buckets" role="group" aria-label="Question buckets">
@@ -854,6 +854,7 @@ function Evidence({ draft, file, pages, jobId, onOpen }: { draft: Draft; file?: 
       </div>
       {image && fmt === "photo" && jobId && file ? <img className="photo" alt="" src={`/api/smart-import/jobs/${jobId}/files/${file.id}`} /> : null}
       {image && fmt !== "photo" ? <PdfCrop draft={draft} page={page} jobId={jobId} /> : null}
+      {image && (page?.pageText || draft.source.pageText) ? <pre className="ocrtext" aria-label="OCR text">{page?.pageText || draft.source.pageText}</pre> : null}
       {fmt === "docx" ? <div className="snip"><div className="pn">Paragraph {draft.source.paragraph ?? 1}{draft.source.heading ? ` · ${draft.source.heading}` : ""}</div><div><b>{draft.questionNumber}.</b> <mark>{draft.stemEn}</mark></div>{draft.optionsEn.map((option, index) => <div key={index}>({LETTERS[index]?.toLowerCase()}) <mark>{option || "—"}</mark></div>)}</div> : null}
       {(fmt === "xlsx" || fmt === "csv") ? (
         <>

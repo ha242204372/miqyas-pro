@@ -21,9 +21,18 @@ export async function GET(_request: Request, ctx: Ctx) {
   const file = (await db.select().from(importFiles).where(eq(importFiles.id, page.fileId)).limit(1))[0];
   if (!file || file.jobId !== job.id) return error("Page image not found.", 404);
   const bytes = await getObjectStore().get(page.imageStorageKey);
+  const header = bytes.subarray(0, 12);
+  const contentType =
+    header[0] === 0xff && header[1] === 0xd8
+      ? "image/jpeg"
+      : header[0] === 0x89 && header[1] === 0x50
+        ? "image/png"
+        : header.subarray(0, 4).toString("ascii") === "RIFF"
+          ? "image/webp"
+          : "application/octet-stream";
   return new Response(new Uint8Array(bytes), {
     headers: {
-      "content-type": "image/png",
+      "content-type": contentType,
       "cache-control": "private, max-age=60",
     },
   });

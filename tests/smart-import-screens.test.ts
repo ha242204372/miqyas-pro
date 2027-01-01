@@ -5,6 +5,7 @@ import { eq, inArray } from "drizzle-orm";
 import { db } from "../src/db";
 import { chapters, importBatches, importDrafts, importJobs, questionAnswers, questions, subjects } from "../src/db/schema";
 import { DB_SKIP } from "./db-skip";
+import { resolveReadyOcrProvider } from "../src/lib/smart-import/factory";
 import { clearLocalLoginLocks, createLoginUser, removeLoginUser } from "./login-harness";
 
 const origin = process.env.MIQYAS_TEST_ORIGIN?.trim() ?? "";
@@ -33,12 +34,12 @@ async function catalogIds() {
 }
 
 async function waitForJob(cookie: string, jobId: string) {
-  for (let i = 0; i < 40; i += 1) {
+  for (let i = 0; i < 120; i += 1) {
     const res = await fetch(`${origin}/api/smart-import/jobs/${jobId}`, { headers: { cookie } });
     const data = await res.json();
     assert.equal(res.status, 200, JSON.stringify(data));
     if (data.job.status !== "queued" && data.job.status !== "running") return data;
-    await new Promise((resolve) => setTimeout(resolve, 250));
+    await new Promise((resolve) => setTimeout(resolve, 500));
   }
   throw new Error("Import job did not finish.");
 }
@@ -142,7 +143,7 @@ describe("smart import screen routes", { skip: DB_SKIP }, () => {
     assert.equal(gone.length, 0);
   });
 
-  it("returns no_text_layer for a scanned PDF and writes no drafts", async (t) => {
+  it("OCRs a scanned PDF when Tesseract is present, otherwise keeps no_text_layer", async (t) => {
     if (!origin) {
       t.skip("Skipping smart import route tests: set MIQYAS_TEST_ORIGIN to the Miqyas app origin before running them.");
       return;
@@ -160,9 +161,15 @@ describe("smart import screen routes", { skip: DB_SKIP }, () => {
     assert.equal(created.status, 201, JSON.stringify(createdJson));
     createdJobs.push(createdJson.job.id);
     const finished = await waitForJob(cookie, createdJson.job.id);
-    assert.equal(finished.files[0]?.status, "no_text_layer");
     const draftsRes = await fetch(`${origin}/api/smart-import/jobs/${createdJson.job.id}/drafts`, { headers: { cookie } });
     const draftsJson = await draftsRes.json();
-    assert.equal(draftsJson.drafts.length, 0);
+    const ocr = await resolveReadyOcrProvider();
+    if (!ocr) {
+      assert.equal(finished.files[0]?.status, "no_text_layer");
+      assert.equal(draftsJson.drafts.length, 0);
+      return;
+    }
+    assert.equal(finished.files[0]?.status, "ready");
+    assert.ok(String(finished.files[0]?.extractedText ?? "").trim().length > 0 || draftsJson.drafts.length > 0);
   });
 });

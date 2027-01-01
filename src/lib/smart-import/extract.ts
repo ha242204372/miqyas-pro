@@ -8,7 +8,9 @@ import { isScannedPdfError } from "@/lib/ingest/scanned";
 import { isPdfReaderMissingError, PDF_READER_MISSING_MESSAGE } from "@/lib/pdf-reader";
 import type { BankDuplicateRow } from "@/lib/ingest-source-tag";
 import { isArabicScript } from "@/lib/smart-import/stem-hash";
-import { pendingOcrProvider, NO_TEXT_LAYER_STATUS } from "@/lib/smart-import/provider";
+import { resolveReadyOcrProvider } from "@/lib/smart-import/factory";
+import { NO_TEXT_LAYER_STATUS, type ExtractedMcqDraft, type OcrAiProvider } from "@/lib/smart-import/provider";
+import { rasterizePdfPages } from "@/lib/smart-import/raster";
 import { SCANNED_PDF_MESSAGE } from "@/lib/ingest/scanned";
 
 export type DraftSource = {
@@ -21,6 +23,7 @@ export type DraftSource = {
   cells?: string[];
   snippet?: string;
   pageText?: string;
+  bboxNorm?: [number, number, number, number] | null;
 };
 
 export type ExtractedPage = {
@@ -177,6 +180,113 @@ function pagesFromTexts(pageTexts: string[], status: string, error: string | nul
   }));
 }
 
+const IMAGE_UNREADABLE =
+  "This image can't be read automatically yet. Add the questions by hand, or upload a digital PDF, Word, Excel, or CSV file.";
+
+function imageMime(fileName: string, mimeType: string): "image/png" | "image/jpeg" | "image/webp" {
+  const name = fileName.toLowerCase();
+  const mime = mimeType.toLowerCase();
+  if (mime.includes("jpeg") || name.endsWith(".jpg") || name.endsWith(".jpeg")) return "image/jpeg";
+  if (mime.includes("webp") || name.endsWith(".webp")) return "image/webp";
+  return "image/png";
+}
+
+function fromOcrDrafts(
+  drafts: ExtractedMcqDraft[],
+  existing: BankDuplicateRow[],
+  chapterId: string,
+  sourceFor: (draft: ExtractedMcqDraft, index: number) => DraftSource,
+): ExtractedDraft[] {
+  return drafts.map((draft, index) => {
+    const number = draft.questionNumber ?? index + 1;
+    const source = sourceFor(draft, index);
+    const options = [...draft.optionsEn];
+    if (rejectUrdu(draft.stemEn, options) || draft.detectedLanguage === "ur" || draft.detectedLanguage === "ar") {
+      return {
+        localId: `q-${number}`,
+        number,
+        stemEn: draft.stemEn,
+        optionsEn: options,
+        correctOptionIndex: draft.correctOptionIndex,
+        bucket: "needs_fix",
+        confidence: 0,
+        reasons: [URDU_REASON],
+        duplicateQuestionId: null,
+        reviewStatus: "rejected" as const,
+        rejectReason: URDU_REASON,
+        source,
+      };
+    }
+    const checked = evaluateQuestion(
+      {
+        number,
+        stemEn: draft.stemEn,
+        stemUr: "",
+        optionsEn: options,
+        optionsUr: ["", "", "", ""],
+        answer: draft.correctOptionIndex === null ? "" : ("ABCD"[draft.correctOptionIndex] ?? ""),
+        page: source.page ?? 1,
+        valid: draft.extractorReasons.length === 0,
+        reasons: draft.extractorReasons,
+      },
+      index,
+      existing,
+      chapterId,
+      null,
+    );
+    return {
+      localId: checked.localId,
+      number: checked.number,
+      stemEn: checked.stemEn,
+      optionsEn: checked.optionsEn,
+      correctOptionIndex: checked.correctOptionIndex,
+      bucket: checked.bucket,
+      confidence: Math.round(Math.min(checked.confidence, draft.confidence || checked.confidence)),
+      reasons: checked.reasons.length ? checked.reasons : draft.extractorReasons,
+      duplicateQuestionId: checked.duplicateMatch?.id ?? null,
+      reviewStatus: "pending" as const,
+      rejectReason: null,
+      source,
+    };
+  });
+}
+
+async function ocrImagePages(
+  provider: OcrAiProvider,
+  input: { jobId: string; fileId: string; subjectHint: string | null },
+  pages: Array<{ pageNumber: number; bytes: Uint8Array; mimeType: "image/png" | "image/jpeg" | "image/webp" }>,
+) {
+  const extractedPages: ExtractedPage[] = [];
+  const drafts: ExtractedMcqDraft[] = [];
+  const draftPages: number[] = [];
+  for (const page of pages) {
+    const result = await provider.extractPage({
+      jobId: input.jobId,
+      fileId: input.fileId,
+      pageNumber: page.pageNumber,
+      imageBytes: page.bytes,
+      mimeType: page.mimeType,
+      language: "en",
+      questionType: "mcq",
+      subjectHint: input.subjectHint ?? undefined,
+      timeoutMs: 60_000,
+    });
+    extractedPages.push({
+      pageNumber: page.pageNumber,
+      status: result.drafts.length ? "ready" : result.rawText.trim() ? "ready" : NO_TEXT_LAYER_STATUS,
+      textChars: result.rawText.length,
+      classification: result.pageClassification,
+      error: result.drafts.length || result.rawText.trim() ? null : SCANNED_PDF_MESSAGE,
+      pageText: result.rawText,
+    });
+    for (const draft of result.drafts) {
+      drafts.push(draft);
+      draftPages.push(page.pageNumber);
+    }
+  }
+  return { extractedPages, drafts, draftPages };
+}
+
 export async function extractImportFile(input: {
   bytes: Buffer;
   fileName: string;
@@ -273,16 +383,41 @@ export async function extractImportFile(input: {
       detectPdf(input.bytes, input.fileName);
     } catch (err) {
       if (isScannedPdfError(err)) {
-        await pendingOcrProvider.extractPage({
-          jobId: input.jobId,
-          fileId: input.fileId,
-          pageNumber: 1,
-          imageBytes: input.bytes,
-          mimeType: "image/png",
-          language: "en",
-          questionType: "mcq",
-          timeoutMs: 25_000,
-        });
+        const provider = await resolveReadyOcrProvider();
+        if (provider) {
+          try {
+            const rasterPages = rasterizePdfPages(input.bytes);
+            const ocr = await ocrImagePages(
+              provider,
+              { jobId: input.jobId, fileId: input.fileId, subjectHint: input.subjectSlug },
+              rasterPages.map((page) => ({ pageNumber: page.pageNumber, bytes: page.png, mimeType: "image/png" as const })),
+            );
+            const pageTexts = ocr.extractedPages.map((page) => page.pageText);
+            const drafts = fromOcrDrafts(ocr.drafts, input.existing, input.chapterId, (draft, index) => {
+              const page = ocr.draftPages[index] ?? 1;
+              return {
+                format: "scan",
+                page,
+                pageText: pageTexts[page - 1] ?? "",
+                snippet: draft.stemEn,
+                bboxNorm: draft.bboxNorm,
+              };
+            });
+            if (drafts.length || pageTexts.some((text) => text.trim())) {
+              return {
+                drafts,
+                status: "ready",
+                error: null,
+                pageCount: ocr.extractedPages.length,
+                pages: ocr.extractedPages.map((page) => ({ ...page, status: "ready", error: null })),
+                extractedText: pageTexts.join("\n\n"),
+                sheet: null,
+              };
+            }
+          } catch {
+            // Fall through to the existing no-text-layer path when OCR cannot run.
+          }
+        }
         let pageCount = 1;
         try {
           const { PDFDocument } = await import("pdf-lib");
@@ -343,22 +478,44 @@ export async function extractImportFile(input: {
   }
 
   if (mime.startsWith("image/") || /\.(png|jpe?g|webp)$/.test(name)) {
-    await pendingOcrProvider.extractPage({
-      jobId: input.jobId,
-      fileId: input.fileId,
-      pageNumber: 1,
-      imageBytes: input.bytes,
-      mimeType: mime.includes("jpeg") || name.endsWith(".jpg") || name.endsWith(".jpeg") ? "image/jpeg" : mime.includes("webp") || name.endsWith(".webp") ? "image/webp" : "image/png",
-      language: "en",
-      questionType: "mcq",
-      timeoutMs: 25_000,
-    });
+    const provider = await resolveReadyOcrProvider();
+    if (provider) {
+      try {
+        const mimeType = imageMime(input.fileName, input.mimeType);
+        const ocr = await ocrImagePages(
+          provider,
+          { jobId: input.jobId, fileId: input.fileId, subjectHint: input.subjectSlug },
+          [{ pageNumber: 1, bytes: input.bytes, mimeType }],
+        );
+        const pageText = ocr.extractedPages[0]?.pageText ?? "";
+        const drafts = fromOcrDrafts(ocr.drafts, input.existing, input.chapterId, (draft) => ({
+          format: "photo",
+          page: 1,
+          pageText,
+          snippet: draft.stemEn,
+          bboxNorm: draft.bboxNorm,
+        }));
+        if (drafts.length || pageText.trim()) {
+          return {
+            drafts,
+            status: "ready",
+            error: null,
+            pageCount: 1,
+            pages: ocr.extractedPages.map((page) => ({ ...page, status: "ready", error: null })),
+            extractedText: pageText,
+            sheet: null,
+          };
+        }
+      } catch {
+        // Fall through to the existing unreadable-image path when OCR cannot run.
+      }
+    }
     return {
       drafts: [],
       status: NO_TEXT_LAYER_STATUS,
-      error: "This image can't be read automatically yet. Add the questions by hand, or upload a digital PDF, Word, Excel, or CSV file.",
+      error: IMAGE_UNREADABLE,
       pageCount: 1,
-      pages: pagesFromTexts([""], NO_TEXT_LAYER_STATUS, "This image can't be read automatically yet. Add the questions by hand, or upload a digital PDF, Word, Excel, or CSV file."),
+      pages: pagesFromTexts([""], NO_TEXT_LAYER_STATUS, IMAGE_UNREADABLE),
       extractedText: "",
       sheet: null,
     };
