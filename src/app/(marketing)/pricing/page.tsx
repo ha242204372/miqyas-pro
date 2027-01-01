@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { StatusTrack } from "@/components/account/StatusTrack";
+import { getSessionUser } from "@/lib/auth";
 import { loadPilotPricing, PLACEHOLDER_TAG } from "@/lib/pilot-pricing";
 import "@/app/gap-screens.css";
 
@@ -22,8 +23,10 @@ function Price({ value, period }: { value: string | null; period: string }) {
   return <div className="price">{value}/{period}</div>;
 }
 
-export default function PricingPage() {
+export default async function PricingPage() {
   const pricing = loadPilotPricing();
+  const user = await getSessionUser();
+  const startHref = user ? "/upgrade" : "/signup";
   return (
     <main className="gap mx-auto w-full max-w-7xl px-4 py-10 sm:px-6">
       <div className="stack" style={{ textAlign: "center", alignItems: "center" }}>
@@ -43,7 +46,7 @@ export default function PricingPage() {
             </div>
             <Price value={plan.price} period={plan.period} />
             <ul>{plan.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
-            <Link href="/login?next=/upgrade" className={"btn block " + (plan.recommended ? "primary" : "")}>Start pilot</Link>
+            <Link href={startHref} className={"btn block " + (plan.recommended ? "primary" : "")}>Start pilot</Link>
           </article>
         ))}
       </div>

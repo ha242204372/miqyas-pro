@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { chapters, importDrafts, importJobs } from "@/db/schema";
+import { chapterAllowedForInstitute } from "@/lib/chapter-access";
 import { error, json, readJson, withImporter, rejectBadUuid } from "@/lib/http";
 
 export const runtime = "nodejs";
@@ -31,6 +32,9 @@ export async function PATCH(request: Request, ctx: Ctx) {
   if (body.chapterId) {
     const chapter = (await db.select().from(chapters).where(eq(chapters.id, body.chapterId)).limit(1))[0];
     if (!chapter || chapter.subjectId !== job.subjectId) return error("Choose a chapter that belongs to this subject.");
+    if (!(await chapterAllowedForInstitute(body.chapterId, auth.user.instituteId))) {
+      return error("Choose a chapter that belongs to this subject.");
+    }
   }
   const updated = (
     await db

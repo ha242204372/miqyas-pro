@@ -73,6 +73,7 @@ export const institutes = pgTable("institutes", {
   city: text("city").notNull(),
   country: text("country").notNull(),
   logoUrl: text("logo_url"),
+  phone: text("phone"),
   subscriptionPlan: text("subscription_plan").notNull().default("pro"),
   subscriptionExpiresAt: timestamp("subscription_expires_at", {
     withTimezone: true,
@@ -966,3 +967,27 @@ export const userGuideProgress = pgTable("user_guide_progress", {
   hidden: boolean("hidden").notNull().default(false),
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 });
+
+export const academyClasses = pgTable(
+  "academy_classes",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    instituteId: uuid("institute_id")
+      .notNull()
+      .references(() => institutes.id, { onDelete: "cascade" }),
+    gradeId: uuid("grade_id")
+      .notNull()
+      .references(() => grades.id, { onDelete: "cascade" }),
+    label: text("label").notNull(),
+    level: text("level").notNull(),
+    board: text("board").notNull().default("Punjab"),
+    archivedAt: timestamp("archived_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("academy_classes_institute_label_uidx").on(t.instituteId, t.label),
+    index("academy_classes_institute_idx").on(t.instituteId),
+    uniqueIndex("academy_classes_grade_uidx").on(t.gradeId),
+  ],
+);

@@ -129,6 +129,8 @@ function StudioInner({ instituteName, userName, role }: { instituteName: string;
   const [view, setView] = useState<View>(params.get("tab") === "history" ? "history" : "upload");
   const [phase, setPhase] = useState<Phase>("empty");
   const [catalog, setCatalog] = useState<CatalogCurriculum[]>([]);
+  const [academyClasses, setAcademyClasses] = useState<{ id: string; gradeId: string; label: string; archivedAt: string | null }[]>([]);
+  const [classGradeId, setClassGradeId] = useState("");
   const [subjectId, setSubjectId] = useState(params.get("subject") ?? params.get("subjectId") ?? "");
   const [chapterId, setChapterId] = useState(params.get("chapter") ?? params.get("chapterId") ?? "");
   const [queued, setQueued] = useState<File[]>([]);
@@ -147,7 +149,15 @@ function StudioInner({ instituteName, userName, role }: { instituteName: string;
   const [loading, setLoading] = useState(true);
   const [savedInfo, setSavedInfo] = useState({ inserted: 0, updated: 0, attention: 0, batchId: null as string | null });
 
-  const subjects = useMemo(() => catalog.flatMap((curriculum) => curriculum.grades.flatMap((grade) => grade.subjects.map((subject) => ({ ...subject, grade: grade.nameEn, curriculum: curriculum.nameEn })))), [catalog]);
+  const subjects = useMemo(
+    () =>
+      catalog.flatMap((curriculum) =>
+        curriculum.grades
+          .filter((grade) => !classGradeId || grade.id === classGradeId)
+          .flatMap((grade) => grade.subjects.map((subject) => ({ ...subject, grade: grade.nameEn, gradeId: grade.id, curriculum: curriculum.nameEn }))),
+      ),
+    [catalog, classGradeId],
+  );
   const subject = subjects.find((item) => item.id === subjectId) ?? subjects[0];
   const chapters = useMemo(() => subject?.chapters ?? [], [subject]);
   const chapter = chapters.find((item) => item.id === chapterId) ?? chapters[0];
@@ -163,9 +173,13 @@ function StudioInner({ instituteName, userName, role }: { instituteName: string;
   useEffect(() => {
     Promise.all([
       fetch("/api/catalog").then((res) => res.json()),
+      fetch("/api/classes").then((res) => (res.ok ? res.json() : { classes: [] })),
       loadHistory(),
     ])
-      .then(([catalogJson]) => setCatalog(catalogJson.catalog ?? []))
+      .then(([catalogJson, classJson]) => {
+        setCatalog(catalogJson.catalog ?? []);
+        setAcademyClasses((classJson.classes ?? []).filter((item: { archivedAt: string | null }) => !item.archivedAt));
+      })
       .catch((err: Error) => setError(err.message))
       .finally(() => setLoading(false));
   }, [loadHistory]);
@@ -507,6 +521,21 @@ function StudioInner({ instituteName, userName, role }: { instituteName: string;
                       <span className="dest">Saving to {instituteName} private bank</span>
                     </div>
                     <div className="destpick">
+                      <label className="fld">Class
+                        <select
+                          value={classGradeId}
+                          onChange={(event) => {
+                            setClassGradeId(event.target.value);
+                            setSubjectId("");
+                            setChapterId("");
+                          }}
+                        >
+                          <option value="">Shared PTB classes</option>
+                          {academyClasses.map((item) => (
+                            <option key={item.id} value={item.gradeId}>{item.label} · Your academy</option>
+                          ))}
+                        </select>
+                      </label>
                       <label className="fld">Subject
                         <select value={subject?.id ?? ""} onChange={(event) => { setSubjectId(event.target.value); setChapterId(""); }}>
                           {subjects.map((item) => <option key={item.id} value={item.id}>{item.nameEn} · {item.grade}</option>)}

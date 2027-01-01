@@ -6,6 +6,7 @@ import { countQuestions, queryQuestions } from "@/lib/questions";
 import { upsertQuestionAnswer } from "@/lib/question-answers";
 import { questionTypeId } from "@/lib/catalog-refs";
 import { getSessionUser } from "@/lib/auth";
+import { chapterAllowedForInstitute } from "@/lib/chapter-access";
 import { loadQuestionViewer } from "@/lib/question-visibility";
 import { stripQuestionAnswers } from "@/lib/strip-answers";
 
@@ -67,6 +68,9 @@ export async function POST(request: Request) {
     .where(eq(chapters.id, body.chapterId))
     .limit(1);
   if (!node[0]) return error("Chapter not found", 404);
+  if (!(await chapterAllowedForInstitute(body.chapterId, auth.user.instituteId))) {
+    return error("Chapter not found", 404);
+  }
   void chapter;
 
   const inserted = await db

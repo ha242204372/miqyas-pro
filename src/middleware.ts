@@ -21,6 +21,7 @@ const PROTECTED_PAGES = [
 
 const PUBLIC_PREFIXES = [
   "/login",
+  "/signup",
   "/pricing",
   "/pakistan",
   "/gcc",

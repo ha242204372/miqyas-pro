@@ -36,6 +36,7 @@ const NAV = [
   { href: "/import", label: "Import questions", icon: ScanText },
   { href: "/reports", label: "Question reports", icon: ClipboardList },
   { href: "/upgrade", label: "Upgrade", icon: Award },
+  { href: "/platform", label: "Platform", icon: Award },
   { href: "/syllabi", label: "ALP & Blueprints", icon: Library },
   { href: "/resources", label: "Resources Hub", icon: FolderOpen },
   { href: "/syllabus-planner", label: "Syllabus Planner", icon: BookMarked },
@@ -73,6 +74,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     if (item.href === "/import") return role !== null && canImportQuestions(role);
     if (item.href === "/reports") return role !== null && canReviewReports(role);
     if (item.href === "/upgrade") return role === "admin" || role === "sub_admin";
+    if (item.href === "/platform") return role === "platform";
     return true;
   });
 

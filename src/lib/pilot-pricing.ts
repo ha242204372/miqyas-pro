@@ -78,6 +78,9 @@ export function loadPilotPricing() {
   return {
     plans,
     trialDays: envNumber("PILOT_TRIAL_DAYS"),
+    // PILOT_TRIAL_DAYS is the live trial length. Adnan sets it.
+    // Signup uses 14 days when the env var is unset.
+    signupTrialDays: signupTrialDays(),
     renewal: envText("PILOT_RENEWAL_TERMS"),
     refund: envText("PILOT_REFUND_POLICY"),
     paymentDetails: envText("PILOT_PAYMENT_DETAILS"),
@@ -91,4 +94,15 @@ export type PilotPricing = ReturnType<typeof loadPilotPricing>;
 
 export function planById(id: string) {
   return loadPilotPricing().plans.find((plan) => plan.id === id) ?? null;
+}
+
+/** Trial length for a newly signed-up academy. Defaults to 14 days when PILOT_TRIAL_DAYS is unset. Adnan sets the live value. */
+export function signupTrialDays() {
+  const configured = envNumber("PILOT_TRIAL_DAYS");
+  if (configured !== null && configured > 0) return configured;
+  return 14;
+}
+
+export function trialEndsAtFromNow(now = new Date(), days = signupTrialDays()) {
+  return new Date(now.getTime() + days * 24 * 60 * 60 * 1000);
 }
