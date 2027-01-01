@@ -935,6 +935,11 @@ function BuilderInner() {
                   for (const item of items) map.set(item.id, item);
                   return [...map.values()];
                 });
+                setMessage((prev) => (
+                  /^Selected \d+ questions by hand\.$/.test(prev)
+                    ? (items.length ? manualContinueMessage(items.length) : "")
+                    : prev
+                ));
                 markDirty();
               }}
               sectionLabel={sectionLabel}
