@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { GlassCard3D } from "@/components/GlassCard3D";
+import { WhatsAppShareButton } from "@/components/WhatsAppShareButton";
 
 type Exam = {
   id: string;
@@ -57,9 +58,20 @@ export default function MockListPage() {
                 <dd className="font-mono font-medium text-[var(--th-text)]">{exam.accessCode}</dd>
               </div>
             </dl>
-            <Link href={`/mock/${exam.id}`} className="btn-primary mt-4 px-4 py-2 text-sm">
-              Start exam
-            </Link>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Link href={`/mock/${exam.id}`} className="btn-primary px-4 py-2 text-sm">
+                Start exam
+              </Link>
+              <WhatsAppShareButton
+                share={{
+                  title: exam.title,
+                  subject: exam.curriculumName,
+                  marks: exam.totalMarks,
+                  url: `/mock/${exam.id}`,
+                  mockUrl: `/mock/${exam.id}`,
+                }}
+              />
+            </div>
           </GlassCard3D>
         ))}
       </div>

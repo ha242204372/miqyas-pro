@@ -21,6 +21,7 @@ import { LanguageSwitch } from "@/components/LanguageSwitch";
 const NAV = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
   { href: "/builder", label: "Paper Builder", icon: FileStack },
+  { href: "/text-to-paper", label: "Text-to-Paper", icon: ScanText },
   { href: "/papers", label: "Saved Papers", icon: ClipboardList },
   { href: "/mock", label: "Mock Exams", icon: Timer },
   { href: "/bank", label: "Question Bank", icon: BookOpen },

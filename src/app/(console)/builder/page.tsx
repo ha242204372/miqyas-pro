@@ -9,6 +9,8 @@ import type { CatalogCurriculum, Medium, QuestionDTO } from "@/lib/types";
 import { MCQ_MAX, MCQ_MIN } from "@/lib/builder-limits";
 import { buildPaperSet, SET_LABELS, type PaperSetLabel } from "@/lib/paper-sets";
 import { formatPaperDuration, paperDurationMinutes } from "@/lib/paper-duration";
+import { downloadResponseFile, readErrorMessage } from "@/lib/download-file";
+import Link from "next/link";
 
 type Profile = {
   slug: string;
@@ -433,19 +435,79 @@ function BuilderInner() {
       setMessage(data.error ?? "PDF export failed");
       return;
     }
-    const blob = await res.blob();
-    const href = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    const disposition = res.headers.get("Content-Disposition") ?? "";
-    const match = disposition.match(/filename="([^"]+)"/);
-    link.href = href;
-    link.download = match?.[1] ?? (mode === "key" ? "answer-key.pdf" : "paper.pdf");
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(href);
+    await downloadResponseFile(res, mode === "key" ? "answer-key.pdf" : "paper.pdf");
     const downloaded = mode === "key" ? "Answer key PDF downloaded." : "Paper PDF downloaded.";
     setMessage(saved && saved.title !== title ? `${downloaded} Saved as “${saved.title}”.` : downloaded);
+  }
+
+  function builderExportBody() {
+    return {
+      title,
+      curriculumId,
+      subjectId,
+      medium,
+      layoutMode,
+      watermarkText: watermark,
+      showAnswerKey,
+      showOmrSheet: showOmr,
+      questionIds: printIds,
+      headerJson: {
+        institute: instituteName,
+        classLabel: (grade?.nameEn ?? "").replace(/^Class\s+/i, ""),
+        subjectLabel: subject?.nameEn ?? "",
+      },
+      setCount,
+      orPairing,
+      answerSpace,
+      twoUp,
+      showQr,
+      studioJson: { durationMinutes: paperDurationMinutes({ durationMinutes }) },
+    };
+  }
+
+  async function downloadDocx(mode: "paper" | "key") {
+    if (!printIds.length) {
+      setMessage(selected.length ? "Select at least one question for the final paper." : "Assemble a paper before downloading Word.");
+      return;
+    }
+    const saved = savedId && !dirty ? { id: savedId, title } : null;
+    setMessage(mode === "key" ? "Preparing editable answer key…" : "Preparing editable Word paper…");
+    const res = saved
+      ? await fetch(`/api/papers/${saved.id}/export/docx?mode=${mode}&set=${activeSet}&medium=${medium}`)
+      : await fetch(`/api/builder/export/docx?mode=${mode}&set=${activeSet}&medium=${medium}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(builderExportBody()),
+        });
+    if (!res.ok) {
+      setMessage(await readErrorMessage(res, "Word export failed"));
+      return;
+    }
+    await downloadResponseFile(res, mode === "key" ? "answer-key.docx" : "paper.docx");
+    setMessage(mode === "key" ? "Editable answer key downloaded." : "Editable Word paper downloaded.");
+  }
+
+  async function downloadBundle() {
+    if (!printIds.length) {
+      setMessage(selected.length ? "Select at least one question for the final paper." : "Assemble a paper before downloading the bundle.");
+      return;
+    }
+    const saved = savedId && !dirty ? { id: savedId } : null;
+    setMessage("Preparing Sets A–D bundle…");
+    const omr = showOmr && previewQuestions.some((q) => q.questionType === "mcq") ? "1" : "0";
+    const res = saved
+      ? await fetch(`/api/papers/${saved.id}/export/bundle?omr=${omr}`)
+      : await fetch(`/api/builder/export/bundle?omr=${omr}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(builderExportBody()),
+        });
+    if (!res.ok) {
+      setMessage(await readErrorMessage(res, "Bundle export failed"));
+      return;
+    }
+    await downloadResponseFile(res, "paper-bundle.zip");
+    setMessage("Full bundle downloaded: Sets A–D papers, answer keys, and summary.");
   }
 
   async function publishMock() {
@@ -484,6 +546,7 @@ function BuilderInner() {
         </div>
         <div className="flex flex-wrap gap-2">
           {dirty ? <span className="th-pop-pill px-3 py-1 text-xs">Unsaved changes</span> : null}
+          <Link href="/text-to-paper" className="btn-ghost px-4 py-2 text-sm">Text-to-Paper</Link>
           <button type="button" onClick={() => savePaper()} disabled={noneChecked} className="btn-primary px-4 py-2 text-sm disabled:opacity-50">Save Paper</button>
         </div>
       </div>
@@ -753,8 +816,11 @@ function BuilderInner() {
               />
               Include OMR Sheet
             </label>
-            <button type="button" className="btn-ghost px-3 py-2 text-sm disabled:opacity-50" disabled={!printQuestions.length} onClick={() => downloadPdf("paper")}>Download Paper PDF</button>
+            <button type="button" className="btn-primary px-3 py-2 text-sm disabled:opacity-50" disabled={!printQuestions.length} onClick={() => downloadPdf("paper")}>Download PDF</button>
             <button type="button" className="btn-ghost px-3 py-2 text-sm disabled:opacity-50" disabled={!printQuestions.length} onClick={() => downloadPdf("key")}>Download Answer Key PDF</button>
+            <button type="button" className="btn-ghost px-3 py-2 text-sm disabled:opacity-50" disabled={!printQuestions.length} onClick={() => downloadDocx("paper")}>Editable Word (.docx)</button>
+            <button type="button" className="btn-ghost px-3 py-2 text-sm disabled:opacity-50" disabled={!printQuestions.length} onClick={() => downloadDocx("key")}>Answer Key Word (.docx)</button>
+            <button type="button" className="btn-emerald px-3 py-2 text-sm disabled:opacity-50" disabled={!printQuestions.length} onClick={() => downloadBundle()}>Download Full Bundle (Sets A–D + Keys + OMR)</button>
             <button type="button" className="btn-ghost px-3 py-2 text-sm disabled:opacity-50" disabled={!printQuestions.length} onClick={async () => {
               if (!printQuestions.length) {
                 setMessage("Select at least one question for the final paper.");

@@ -3,6 +3,7 @@ import type { NextRequest } from "next/server";
 
 const PROTECTED_PAGES = [
   "/builder",
+  "/text-to-paper",
   "/bank",
   "/ingest",
   "/syllabi",

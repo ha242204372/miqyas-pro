@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { BidiMath, optionLabels } from "@/components/BidiMath";
 import { GlassCard3D } from "@/components/GlassCard3D";
+import { WhatsAppShareButton } from "@/components/WhatsAppShareButton";
 
 type Q = {
   id: string;
@@ -20,6 +21,7 @@ export default function PracticePage() {
   const [done, setDone] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState<number | null>(null);
   const [readyTitle, setReadyTitle] = useState("");
+  const [sharePath, setSharePath] = useState("/practice");
 
   async function start() {
     const ready = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("ready") : null;
@@ -46,7 +48,9 @@ export default function PracticePage() {
   const score = questions.filter((q) => answers[q.id] === q.correctOptionIndex).length;
 
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("ready")) start();
+    const ready = new URLSearchParams(window.location.search).get("ready");
+    setSharePath(ready ? `/practice?ready=${ready}` : "/practice");
+    if (ready) start();
     // Start the ready-paper mock once when the page opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -71,6 +75,27 @@ export default function PracticePage() {
         </div>
         <h1 className="text-2xl font-bold text-[var(--th-text)]">{readyTitle || "30-MCQ free practice portal"}</h1>
         {secondsLeft !== null && !done ? <p className="th-pop-pill mt-2 px-2.5 py-0.5 text-xs">Time left {Math.floor(secondsLeft / 60)}:{String(secondsLeft % 60).padStart(2, "0")}</p> : null}
+        {readyTitle ? (
+          <div className="mt-3">
+            <WhatsAppShareButton
+              share={{
+                title: readyTitle,
+                marks: questions.length,
+                url: sharePath,
+                mockUrl: sharePath,
+              }}
+            />
+          </div>
+        ) : (
+          <div className="mt-3">
+            <WhatsAppShareButton
+              share={{
+                title: "Miqyas Pro free practice",
+                url: sharePath,
+              }}
+            />
+          </div>
+        )}
       </div>
       <div className="glass-panel flex flex-wrap gap-2 p-4">
         {[

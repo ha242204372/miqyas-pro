@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { BidiMath, dirFor, fontFor, optionLabels } from "@/components/BidiMath";
 import { isValidEmail } from "@/lib/email";
 import { GlassCard3D } from "@/components/GlassCard3D";
+import { WhatsAppShareButton } from "@/components/WhatsAppShareButton";
 import type { QuestionDTO } from "@/lib/types";
 
 type Exam = {
@@ -295,6 +296,14 @@ export default function MockRunnerPage() {
             <input className="mt-1 w-full rounded-xl px-3 py-2" value={code} onChange={(e) => setCode(e.target.value)} />
           </label>
           {error ? <p className="text-sm text-[var(--th-danger)]">{error}</p> : null}
+          <WhatsAppShareButton
+            share={{
+              title: exam.title,
+              marks: exam.totalMarks,
+              url: `/mock/${exam.id}`,
+              mockUrl: `/mock/${exam.id}`,
+            }}
+          />
           <button className="btn-primary w-full py-2.5">Begin timed exam</button>
         </form>
       </div>
