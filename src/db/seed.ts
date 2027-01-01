@@ -511,7 +511,14 @@ async function upsertCatalog(db: ReturnType<typeof drizzle>) {
               nameEn: ch.nameEn,
               nameAr: ch.nameAr,
               nameUr: ch.nameUr,
-              sortOrder: ci,
+              sortOrder:
+                c.slug === "ptb" && g.slug === "9" && s.slug === "physics"
+                  ? ({ kinematics: 2, dynamics: 3 }[ch.slug] ?? ci + 1)
+                  : c.slug === "ptb" && g.slug === "9" && s.slug === "mathematics"
+                    ? ({ matrices: 14, logarithms: 2, "algebraic-expressions": 15 }[ch.slug] ?? ci + 1)
+                    : c.slug === "ptb" && g.slug === "9"
+                      ? ci + 1
+                      : ci,
             });
           }
         }
@@ -842,6 +849,8 @@ async function main() {
   const { seedPhase4 } = await import("./seed-phase4");
   await seedPhase4(db, institute.id, adminId!);
   await seedOfficialSchemes(db, institute.id);
+  const { seedPtbClass9Catalog } = await import("./seed-ptb-class9-catalog");
+  await seedPtbClass9Catalog(db);
   const { seedBio9Chapter2 } = await import("./seed-bio9-ch2");
   await seedBio9Chapter2(db, institute.id);
   const { seedBiologyAdnan } = await import("./seed-biology-adnan");

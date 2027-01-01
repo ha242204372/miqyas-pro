@@ -54,12 +54,24 @@ export function hasInvisible(value: string) {
   return INVISIBLE.test(value);
 }
 
+const SCRIPT_CHARS = /[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎]/;
+
 export function cleanPdfText(value: string) {
-  return stripInvisible(value).normalize("NFKC").replace(/\u00a0/g, " ").replace(/\u00ad/g, "-");
+  // NFKC flattens superscripts and subscripts into ordinary digits. Keep those glyphs.
+  const normalized = [...stripInvisible(value)]
+    .map((char) => (SCRIPT_CHARS.test(char) ? char : char.normalize("NFKC")))
+    .join("");
+  return normalized.replace(/\u00a0/g, " ").replace(/\u00ad/g, "-");
 }
 
 export function normalizeStem(value: string) {
-  return cleanPdfText(value).replace(/\s+/g, " ").trim().toLowerCase();
+  return cleanPdfText(value)
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670]/g, "")
+    .replace(/[^\p{L}\p{N}\p{M}⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻₀₁₂₃₄₅₆₇₈₉]+/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 export function matchDuplicate(
@@ -130,6 +142,8 @@ export function validatePdfMcqRow(row: {
   difficulty?: unknown;
   marks?: unknown;
   smartSyllabus?: unknown;
+  needsReview?: unknown;
+  reviewReasons?: unknown;
 }): PdfMcqFieldErrors {
   const errors: PdfMcqFieldErrors = {};
   const stemEn = typeof row.stemEn === "string" ? row.stemEn : "";
@@ -164,11 +178,28 @@ export function validatePdfMcqRow(row: {
 
   const enKeys = optionsEn.map(optionKeyEn).filter(Boolean);
   if (enKeys.length === 4 && new Set(enKeys).size !== 4) {
-    errors.optionsEn = "English options must be unique within the MCQ.";
+    errors.optionsEn = "needs_human_review: English options must be unique within the MCQ.";
   }
   const urKeys = optionsUr.map(optionKeyUr).filter(Boolean);
   if (urKeys.length === 4 && new Set(urKeys).size !== 4) {
-    errors.optionsUr = "Urdu options must be unique within the MCQ.";
+    errors.optionsUr = "needs_human_review: Urdu options must be unique within the MCQ.";
+  }
+  if (stemEn.trim() && enFilled === 0) {
+    errors.optionsEn = "needs_human_review: English options are empty while an English stem is present.";
+  }
+  if ((enFilled > 0 && enFilled < 4) || (urFilled > 0 && urFilled < 4) || (!enComplete && !urComplete)) {
+    errors.row = "needs_human_review: options are incomplete or empty.";
+  }
+  const mathBlob = [stemEn, stemUr, ...optionsEn, ...optionsUr].join("\n");
+  if (lostMathFormatting(mathBlob)) {
+    errors.row = "needs_human_review: a superscript or fraction looks lost.";
+  }
+  if (lostInlineExpression(stemEn) || lostInlineExpression(stemUr)) {
+    errors.row = "needs_human_review: the stem lost an inline expression.";
+  }
+  const reviewReasons = Array.isArray(row.reviewReasons) ? row.reviewReasons.map((item) => String(item)) : [];
+  if (row.needsReview && reviewReasons.some((reason) => /needs_human_review|could not be paired|independent check/i.test(reason))) {
+    errors.row = reviewReasons.find((reason) => /needs_human_review|could not be paired|independent check/i.test(reason)) ?? "needs_human_review";
   }
 
   const index = row.correctOptionIndex;
@@ -190,6 +221,32 @@ export function validatePdfMcqRow(row: {
   }
 
   return errors;
+}
+
+export function lostMathFormatting(text: string) {
+  if (/\b(?:ms|kg|cm|mm)\s*[-−]\s*\d/.test(text)) return true;
+  if (/\b(?:sin|cos|tan|sec|cot|cosec)[2-9](?![0-9⁰¹²³⁴⁵⁶⁷⁸⁹])/.test(text)) return true;
+  if (/×\s*10\s*N\b/.test(text) && !/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻-]/.test(text)) return true;
+  if (/×\s*10\d/.test(text)) return true;
+  if (/×\s*10\s+[0-9]/.test(text)) return true;
+  if (/\d\s*[<>=]\s*[⁰¹²³⁴⁵⁶⁷⁸⁹]\//.test(text)) return true;
+  if (/\/\d+[⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(text)) return true;
+  if (/\d\/\d{2}\/\S/.test(text)) return true;
+  if (/\/d\d\/[⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(text)) return true;
+  if (/\bGmm|\/1\/d|F Gmm/.test(text)) return true;
+  if (/[⁰¹²³⁴⁵⁶⁷⁸⁹]\/\d{2}\b/.test(text)) return true;
+  if (/\/\(\d+\)\d\b/.test(text)) return true;
+  return false;
+}
+
+export function lostInlineExpression(stem: string) {
+  const text = stem.replace(/\s+/g, " ").trim();
+  if (!text) return false;
+  if (/solution of\s+is\s*:/i.test(text)) return true;
+  if (/\bof\s+is\s*:/i.test(text)) return true;
+  if (/\bof\s+=/.test(text)) return true;
+  if (/\bof\s+is\b/i.test(text) && !/\bof\s+\S+\s+is\b/i.test(text)) return true;
+  return false;
 }
 
 export function rowIsInvalid(errors: PdfMcqFieldErrors) {
@@ -235,6 +292,8 @@ function isHeaderOrFooter(line: string) {
   if (/^\d+\s*x\s*\d+\s*=\s*\d+$/i.test(compact)) return true;
   if (/^\d+\s*\(biology\)/i.test(compact)) return true;
   if (/^ch\.\s*\d+/i.test(compact)) return true;
+  if (/adnan\s+sheeraz/i.test(compact)) return true;
+  if (/^9\s*\(/.test(compact)) return true;
   if (/^page\s+\d+/i.test(compact)) return true;
   if (/^\d{1,2}-\d{1,2}-\d{4}/.test(compact)) return true;
   return false;

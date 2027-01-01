@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { GlassCard3D } from "@/components/GlassCard3D";
-import { matchChapter, type ChapterMatch } from "@/lib/chapter-match";
+import { matchChapter, subjectSlugFromHeader, type ChapterMatch } from "@/lib/chapter-match";
 import {
   applyAnswerKey,
   blankPdfMcqRow,
@@ -66,6 +66,7 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
   const [subjectId, setSubjectId] = useState("");
   const [chapterId, setChapterId] = useState("");
   const [smartSyllabus, setSmartSyllabus] = useState("ptb-alp-2026");
+  const [boardTag, setBoardTag] = useState("PTB");
   const [questionType, setQuestionType] = useState<QuestionTypeChoice>("mcq");
   const [queue, setQueue] = useState<QueueFile[]>([]);
   const [activeId, setActiveId] = useState("");
@@ -153,7 +154,7 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
     const review = rows.some((row) => row.needsReview) || item.match.needsReview || !item.chapterId;
     const duplicates = rows.some((row) => row.duplicateMatch);
     const valid =
-      (item.status === "parsed" || item.status === "saved") && rows.length > 0 && !invalid && Boolean(item.chapterId);
+      (item.status === "parsed" || item.status === "saved") && rows.length > 0 && !invalid && !review && Boolean(item.chapterId);
     return { invalid, review, duplicates, valid, rows };
   }
 
@@ -363,9 +364,16 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || `Could not parse ${item.file.name}.`);
     const headerText = String(data.headerText ?? "");
+    const headerSlug = subjectSlugFromHeader(`${item.file.name}\n${headerText}`);
+    const headerSubject = subjects.find((subject) => subject.slug === headerSlug);
+    const nextChapters = headerSubject ? sortedChapters(headerSubject.chapters) : chapters;
+    if (headerSubject && headerSubject.id !== subjectId) {
+      setSubjectId(headerSubject.id);
+      setChapterId(nextChapters[0]?.id ?? "");
+    }
     const match = item.chapterLocked
       ? item.match
-      : matchChapter({ filename: item.file.name, headerText, chapters });
+      : matchChapter({ filename: item.file.name, headerText, chapters: nextChapters });
     return {
       ...item,
       status: "parsed" as const,
@@ -427,6 +435,8 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
       marks: row.marks,
       smartSyllabus: row.smartSyllabus,
       duplicateAction: row.duplicateAction,
+      needsReview: row.needsReview,
+      reviewReasons: row.reviewReasons,
     }));
   }
 
@@ -462,6 +472,7 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
         subjectId,
         chapterId: item.chapterId,
         questionType,
+        boardTag,
         rows: questionType === "mcq" ? mcqPayload(item.mcqRows) : subjectivePayload(item.subjectiveRows),
       }),
     });
@@ -499,6 +510,7 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
         gradeId,
         subjectId,
         questionType,
+        boardTag,
         files: queue.map((item) => ({
           fileName: item.file.name,
           chapterId: item.chapterId,
@@ -635,6 +647,10 @@ export function PdfMcqIngest({ catalog }: { catalog: CatalogCurriculum[] }) {
               </option>
             ))}
           </select>
+        </label>
+        <label className="text-xs text-[var(--th-text-2)]">
+          Board tag
+          <input className="mt-1 w-full rounded-xl px-3 py-2" value={boardTag} onChange={(e) => setBoardTag(e.target.value)} />
         </label>
         <label className="text-xs text-[var(--th-text-2)]">
           Smart Syllabus

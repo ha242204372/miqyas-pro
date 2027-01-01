@@ -1,6 +1,7 @@
 import { db } from "@/db";
 import { error, json, readJson, withUser } from "@/lib/http";
 import { resolveCatalogNode } from "@/lib/ingest-catalog";
+import { ingestBankMetadata } from "@/lib/ingest-bank-meta";
 import { prepareMcqSave, writeMcqRows, type McqSaveRow, type SaveCounts } from "@/lib/pdf-mcq-save";
 
 export const runtime = "nodejs";
@@ -18,6 +19,7 @@ export async function POST(request: Request) {
     curriculumId?: string;
     gradeId?: string;
     subjectId?: string;
+    boardTag?: string;
     files?: BatchFile[];
   }>(request);
   if (parsed.response) return parsed.response;
@@ -57,10 +59,25 @@ export async function POST(request: Request) {
       const perFile: ({ fileName: string } & SaveCounts)[] = [];
       const total: SaveCounts = { inserted: 0, updated: 0, skipped: 0 };
       for (const file of preparedFiles) {
+        const node = await resolveCatalogNode({
+          curriculumId,
+          gradeId,
+          subjectId,
+          chapterId: file.chapterId,
+        });
+        if (!node) throw new Error(`${file.fileName}: chapter mapping was lost before save.`);
+        const meta = ingestBankMetadata({
+          curriculumSlug: node.curriculumSlug,
+          subjectSlug: node.subjectSlug,
+          gradeSlug: node.gradeSlug,
+          chapterNumber: node.chapterNumber,
+          boardTag: parsed.data.boardTag,
+        });
         const counts = await writeMcqRows(tx, {
           curriculumId,
           chapterId: file.chapterId,
           prepared: file.prepared,
+          ...meta,
         });
         perFile.push({ fileName: file.fileName, ...counts });
         total.inserted += counts.inserted;

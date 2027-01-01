@@ -1010,24 +1010,76 @@ def expected_from_key(pdf: Path) -> int:
     return max(numbers) if numbers else 0
 
 
+def _sanitize_text(value: str) -> str:
+    cleaned = []
+    for char in value:
+        code = ord(char)
+        if 0xD800 <= code <= 0xDFFF or code in (0x200B, 0xFEFF):
+            continue
+        cleaned.append(char)
+    return "".join(cleaned)
+
+
+def _sanitize_obj(value):
+    if isinstance(value, str):
+        return _sanitize_text(value)
+    if isinstance(value, list):
+        return [_sanitize_obj(item) for item in value]
+    if isinstance(value, dict):
+        return {key: _sanitize_obj(item) for key, item in value.items()}
+    return value
+
+
+def _dump_json(payload: dict) -> None:
+    text = json.dumps(_sanitize_obj(payload), ensure_ascii=False)
+    sys.stdout.buffer.write(text.encode("utf-8"))
+
+
 def emit_uploaded_pdf(pdf: Path) -> None:
-    if not looks_like_table_pdf(pdf):
+    doc = pymupdf.open(pdf)
+    text = "\n".join(page.get_text() for page in doc)
+    biology = bool(re.search(r"9\s*\(\s*Biology\s*\)", text, flags=re.I))
+    if biology:
+        if not looks_like_table_pdf(pdf):
+            raise SystemExit(3)
+        expected = expected_from_key(pdf)
+        if expected < 4:
+            raise SystemExit(3)
+        chapter = extract_chapter(0, pdf=pdf, expected=expected)
+        if chapter["count"] < 4:
+            raise SystemExit(3)
+        _dump_json(
+            {
+                "engine": "biology-table",
+                "pageCount": doc.page_count,
+                "questions": chapter["questions"],
+                "problems": chapter["problems"],
+                "headerText": "\n".join(text.splitlines()[:40]),
+            }
+        )
+        return
+
+    import importlib.util
+
+    layout_path = Path(__file__).with_name("extract-adnan-layout.py")
+    spec = importlib.util.spec_from_file_location("extract_adnan_layout", layout_path)
+    layout = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(layout)
+
+    if not layout.looks_like_adnan(pdf) and not looks_like_table_pdf(pdf):
         raise SystemExit(3)
-    expected = expected_from_key(pdf)
-    if expected < 4:
+    parsed = layout.extract_layout_pdf(pdf)
+    if len(parsed.get("questions") or []) < 1:
         raise SystemExit(3)
-    chapter = extract_chapter(0, pdf=pdf, expected=expected)
-    if chapter["count"] < 4:
-        raise SystemExit(3)
-    json.dump(
+    _dump_json(
         {
-            "engine": "biology-table",
-            "pageCount": pymupdf.open(pdf).page_count,
-            "questions": chapter["questions"],
-            "problems": chapter["problems"],
-        },
-        sys.stdout,
-        ensure_ascii=False,
+            "engine": parsed.get("engine") or "adnan-layout",
+            "pageCount": parsed.get("pageCount") or doc.page_count,
+            "questions": parsed["questions"],
+            "problems": parsed.get("problems") or [],
+            "headerText": parsed.get("headerText") or "",
+        }
     )
 
 
@@ -1050,7 +1102,7 @@ def main() -> None:
         ],
     }
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    OUT_PATH.write_text(json.dumps(_sanitize_obj(payload), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for chapter in chapters:
         print(
             f"ch{chapter['chapter']} {chapter['slug']}: {chapter['count']}/{chapter['expected']} "

@@ -12,20 +12,12 @@ export type ChapterMatch = {
   needsReview: boolean;
 };
 
-function sortedChapters(chapters: ChapterCandidate[]) {
-  return [...chapters].sort((a, b) => {
-    const aOrder = a.sortOrder && a.sortOrder > 0 ? a.sortOrder : Number.POSITIVE_INFINITY;
-    const bOrder = b.sortOrder && b.sortOrder > 0 ? b.sortOrder : Number.POSITIVE_INFINITY;
-    if (aOrder !== bOrder) return aOrder - bOrder;
-    return a.nameEn.localeCompare(b.nameEn);
-  });
-}
-
 function chapterByNumber(chapters: ChapterCandidate[], number: number) {
   if (!Number.isInteger(number) || number < 1) return null;
-  const byOrder = chapters.find((chapter) => chapter.sortOrder === number);
-  if (byOrder) return byOrder;
-  return sortedChapters(chapters)[number - 1] ?? null;
+  const byOrder = chapters.filter((chapter) => chapter.sortOrder === number);
+  if (byOrder.length === 1) return byOrder[0] ?? null;
+  if (byOrder.length > 1) return null;
+  return null;
 }
 
 function normalizeTitle(value: string) {
@@ -34,6 +26,30 @@ function normalizeTitle(value: string) {
     .replace(/[^a-z0-9\u0600-\u06ff]+/g, " ")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+const SUBJECT_ALIASES: { slug: string; patterns: RegExp[] }[] = [
+  { slug: "chemistry-tech", patterns: [/chemistry[\s-]*tech/i, /کیمسٹری\s*ٹیک/] },
+  { slug: "general-science", patterns: [/general\s*science/i, /جنرل\s*سائنس/, /عمومی\s*سائنس/] },
+  { slug: "ethics", patterns: [/ethics/i, /اخلاقیات/, /اخالقیات/] },
+  { slug: "islamiyat-lazmi", patterns: [/islamiyat\s*lazmi/i, /islamiat\s*lazmi/i, /اسلامیات\s*لازمی/, /اسالمیات\s*الزمی/] },
+  { slug: "computer-science", patterns: [/computer/i, /کمپیوٹر/] },
+  { slug: "mathematics", patterns: [/math/i, /ریاضی/] },
+  { slug: "chemistry", patterns: [/chemistry/i, /کیمیا/] },
+  { slug: "physics", patterns: [/physics/i, /طبیعیات/, /فزکس/] },
+  { slug: "biology", patterns: [/biology/i, /حیاتیات/, /بائیولوجی/] },
+  { slug: "english", patterns: [/english/i, /انگریزی/] },
+  { slug: "islamiat", patterns: [/islamiat/i, /اسلامیات/] },
+];
+
+export function subjectSlugFromHeader(headerText: string): string | null {
+  const header = headerText || "";
+  const labeled = header.match(/9\s*\(([^)]+)\)/);
+  const scope = labeled?.[1] ?? header;
+  for (const item of SUBJECT_ALIASES) {
+    if (item.patterns.some((pattern) => pattern.test(scope))) return item.slug;
+  }
+  return null;
 }
 
 export function chapterNumberFromFilename(filename: string): number | null {

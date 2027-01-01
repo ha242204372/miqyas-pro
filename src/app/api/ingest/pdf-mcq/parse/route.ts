@@ -54,6 +54,14 @@ export async function POST(request: Request) {
   if (!extracted.text.trim()) return error("The PDF has no extractable text.");
 
   let rows = extracted.questions?.length ? extracted.questions : parseMcqLines(extracted.lines, smartSyllabus);
+  const junk = rows.length === 0 || rows.every((row) => {
+    const stem = `${row.stemEn} ${row.stemUr}`.trim();
+    const emptyOptions = ![...row.optionsEn, ...row.optionsUr].some((item) => item.trim());
+    return emptyOptions && (/adnan\s+sheeraz/i.test(stem) || /^9\s*\(/.test(stem) || stem.length < 8);
+  });
+  if (!extracted.questions?.length && junk) {
+    return error("No MCQ rows could be read from this PDF. The header was not treated as a question.");
+  }
   const keyFile = form.get("answerKey");
   if (keyFile instanceof File && keyFile.size > 0) {
     const keyBytes = new Uint8Array(await keyFile.arrayBuffer());

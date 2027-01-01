@@ -15,6 +15,10 @@ export async function resolveCatalogNode(input: {
         subjectId: subjects.id,
         gradeId: grades.id,
         curriculumId: curricula.id,
+        curriculumSlug: curricula.slug,
+        gradeSlug: grades.slug,
+        subjectSlug: subjects.slug,
+        chapterNumber: chapters.sortOrder,
       })
       .from(chapters)
       .innerJoin(subjects, eq(chapters.subjectId, subjects.id))
