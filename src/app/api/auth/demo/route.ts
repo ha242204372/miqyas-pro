@@ -11,6 +11,7 @@ const DEMO_EMAILS = {
 } as const;
 
 export async function POST(request: Request) {
+  // Demo sign-in is exempt from the password lockout. Do not read or write login_attempts here.
   const body = (await request.json().catch(() => ({}))) as { role?: string };
   const role = body.role === "teacher" || body.role === "student" ? body.role : "admin";
   const email = DEMO_EMAILS[role];

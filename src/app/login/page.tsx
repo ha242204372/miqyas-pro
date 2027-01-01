@@ -251,13 +251,13 @@ function LoginForm() {
           </button>
           <div className="div">Or try a demo account</div>
           <div className="roles">
-            <button type="button" className="role" disabled={locked || loading} onClick={() => demo("admin")}>
+            <button type="button" className="role" disabled={loading} onClick={() => demo("admin")}>
               <span className="ri">AD</span>Admin
             </button>
-            <button type="button" className="role" disabled={locked || loading} onClick={() => demo("teacher")}>
+            <button type="button" className="role" disabled={loading} onClick={() => demo("teacher")}>
               <span className="ri">T</span>Teacher
             </button>
-            <button type="button" className="role" disabled={locked || loading} onClick={() => demo("student")}>
+            <button type="button" className="role" disabled={loading} onClick={() => demo("student")}>
               <span className="ri">S</span>Student
             </button>
           </div>
