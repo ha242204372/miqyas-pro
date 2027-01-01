@@ -1,7 +1,7 @@
 import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { lessonPlans } from "@/db/schema";
-import { error, json, withUser } from "@/lib/http";
+import { error, json, withUser, rejectBadUuid } from "@/lib/http";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -9,6 +9,8 @@ export async function DELETE(_request: Request, ctx: Ctx) {
   const auth = await withUser();
   if (auth.response) return auth.response;
   const { id } = await ctx.params;
+  const badId = rejectBadUuid(id);
+  if (badId) return badId;
   const existing = (
     await db
       .select()

@@ -198,7 +198,31 @@ export async function extractImportFile(input: {
   const mime = input.mimeType.toLowerCase();
 
   if (name.endsWith(".docx") || mime.includes("wordprocessingml")) {
-    const text = (await mammoth.extractRawText({ buffer: input.bytes })).value;
+    let text = "";
+    try {
+      text = (await mammoth.extractRawText({ buffer: input.bytes })).value;
+    } catch {
+      return {
+        drafts: [],
+        status: "failed",
+        error: "This Word file could not be read. Upload a valid .docx file.",
+        pageCount: 0,
+        pages: [],
+        extractedText: "",
+        sheet: null,
+      };
+    }
+    if (!text.trim()) {
+      return {
+        drafts: [],
+        status: "failed",
+        error: "This Word file is empty. Upload a .docx that contains questions.",
+        pageCount: 0,
+        pages: [],
+        extractedText: "",
+        sheet: null,
+      };
+    }
     const paragraphs = text.split(/\n+/).map((line) => line.trim()).filter(Boolean);
     const drafts = fromParsed(parseMcqText(text), input.existing, input.chapterId, (row) => {
       const paragraph = paragraphForStem(row.stemEn, paragraphs);
@@ -320,9 +344,9 @@ export async function extractImportFile(input: {
     return {
       drafts: [],
       status: NO_TEXT_LAYER_STATUS,
-      error: SCANNED_PDF_MESSAGE,
+      error: "This image can't be read automatically yet. Add the questions by hand, or upload a digital PDF, Word, Excel, or CSV file.",
       pageCount: 1,
-      pages: pagesFromTexts([""], NO_TEXT_LAYER_STATUS, SCANNED_PDF_MESSAGE),
+      pages: pagesFromTexts([""], NO_TEXT_LAYER_STATUS, "This image can't be read automatically yet. Add the questions by hand, or upload a digital PDF, Word, Excel, or CSV file."),
       extractedText: "",
       sheet: null,
     };
@@ -331,7 +355,7 @@ export async function extractImportFile(input: {
   return {
     drafts: [],
     status: "failed",
-    error: "Upload a DOCX, Excel, CSV, PDF, JPG, PNG, or WebP file.",
+    error: "Upload a PDF, DOCX, XLSX, CSV, JPG, PNG, or WebP file.",
     pageCount: 0,
     pages: [],
     extractedText: "",

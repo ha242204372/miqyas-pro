@@ -162,9 +162,9 @@ export async function processImportJob(jobId: string) {
         failed = extracted.status === "failed" ? true : failed;
         jobError = extracted.error;
       }
-    } catch (err) {
+    } catch {
       failed = true;
-      jobError = err instanceof Error ? err.message : "The file could not be read.";
+      jobError = "The file could not be read. Upload a valid PDF, Word, Excel, or CSV file.";
       await db.update(importFiles).set({ status: "failed", error: jobError }).where(eq(importFiles.id, file.id));
     }
   }

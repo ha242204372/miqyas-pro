@@ -1,4 +1,4 @@
-import { error, withUser } from "@/lib/http";
+import { error, withUser, rejectBadUuid } from "@/lib/http";
 import { getPaperById } from "@/lib/papers";
 import { getBranding } from "@/lib/branding";
 import { parseMedium, parseSetLabel } from "@/lib/assemble-builder-paper";
@@ -12,6 +12,8 @@ export async function GET(request: Request, ctx: Ctx) {
   const auth = await withUser();
   if (auth.response) return auth.response;
   const { id } = await ctx.params;
+  const badId = rejectBadUuid(id);
+  if (badId) return badId;
   const paper = await getPaperById(id, auth.user.instituteId);
   if (!paper) return error("Paper not found", 404);
   const branding = await getBranding(auth.user.instituteId);

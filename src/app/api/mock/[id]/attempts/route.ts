@@ -1,7 +1,7 @@
 import { desc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { mockAttempts, mockExams } from "@/db/schema";
-import { error, json, withUser } from "@/lib/http";
+import { error, json, withUser, rejectBadUuid } from "@/lib/http";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -9,6 +9,8 @@ export async function GET(_request: Request, ctx: Ctx) {
   const auth = await withUser();
   if (auth.response) return auth.response;
   const { id } = await ctx.params;
+  const badId = rejectBadUuid(id);
+  if (badId) return badId;
   const exam = (await db.select().from(mockExams).where(eq(mockExams.id, id)).limit(1))[0];
   if (!exam) return error("Mock exam not found", 404);
   if (exam.instituteId !== auth.user.instituteId) return error("Mock exam not found", 404);

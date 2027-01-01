@@ -2,7 +2,7 @@ import { randomBytes } from "crypto";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { mockExamQuestions, mockExams, papers } from "@/db/schema";
-import { error, json, readJson, withUser } from "@/lib/http";
+import { error, json, readJson, withUser, rejectBadUuid } from "@/lib/http";
 import { getPaperById } from "@/lib/papers";
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -11,6 +11,8 @@ export async function POST(request: Request, ctx: Ctx) {
   const auth = await withUser();
   if (auth.response) return auth.response;
   const { id } = await ctx.params;
+  const badId = rejectBadUuid(id);
+  if (badId) return badId;
   const paper = await getPaperById(id, auth.user.instituteId);
   if (!paper) return error("Paper not found", 404);
   const mcqs = (paper.questions ?? []).filter((q) => q.questionType === "mcq");

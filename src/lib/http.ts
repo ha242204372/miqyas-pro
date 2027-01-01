@@ -10,6 +10,17 @@ export function error(message: string, status = 400) {
   return NextResponse.json({ error: message }, { status });
 }
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+export function isUuid(value: string) {
+  return UUID_RE.test(value);
+}
+
+/** Invalid uuid path params must not reach Postgres, which turns them into a 500. */
+export function rejectBadUuid(...values: string[]) {
+  return values.some((value) => !isUuid(value)) ? error("Not found.", 404) : null;
+}
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function readJson<T = any>(
   request: Request,

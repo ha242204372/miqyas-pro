@@ -6,7 +6,7 @@ import {
   Paragraph,
   TextRun,
 } from "docx";
-import { error } from "@/lib/http";
+import { error, rejectBadUuid } from "@/lib/http";
 import { getPaperById } from "@/lib/papers";
 import { buildPaperSet, SET_LABELS } from "@/lib/paper-sets";
 import { getBranding } from "@/lib/branding";
@@ -19,6 +19,8 @@ function stripMath(text: string | null | undefined) {
 
 export async function GET(_request: Request, ctx: Ctx) {
   const { id } = await ctx.params;
+  const badId = rejectBadUuid(id);
+  if (badId) return badId;
   const paper = await getPaperById(id);
   if (!paper) return error("Paper not found", 404);
   const branding = await getBranding();

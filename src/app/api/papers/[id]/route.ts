@@ -1,7 +1,7 @@
 import { and, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import { paperQuestions, papers, questions } from "@/db/schema";
-import { error, json, readJson, withUser } from "@/lib/http";
+import { error, json, readJson, withUser, rejectBadUuid } from "@/lib/http";
 import { getPaperById } from "@/lib/papers";
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -10,6 +10,8 @@ export async function GET(_request: Request, ctx: Ctx) {
   const auth = await withUser();
   if (auth.response) return auth.response;
   const { id } = await ctx.params;
+  const badId = rejectBadUuid(id);
+  if (badId) return badId;
   const paper = await getPaperById(id, auth.user.instituteId);
   if (!paper) return error("Paper not found", 404);
   return json({ paper });
@@ -19,6 +21,8 @@ export async function PUT(request: Request, ctx: Ctx) {
   const auth = await withUser();
   if (auth.response) return auth.response;
   const { id } = await ctx.params;
+  const badId = rejectBadUuid(id);
+  if (badId) return badId;
   const existing = await getPaperById(id, auth.user.instituteId);
   if (!existing) return error("Paper not found", 404);
   const parsed = await readJson(request);
@@ -92,6 +96,8 @@ export async function DELETE(_request: Request, ctx: Ctx) {
   const auth = await withUser();
   if (auth.response) return auth.response;
   const { id } = await ctx.params;
+  const badId = rejectBadUuid(id);
+  if (badId) return badId;
   await db
     .delete(papers)
     .where(and(eq(papers.id, id), eq(papers.instituteId, auth.user.instituteId)));

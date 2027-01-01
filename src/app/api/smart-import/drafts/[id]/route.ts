@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { chapters, importDrafts, importJobs } from "@/db/schema";
-import { error, json, readJson, withImporter } from "@/lib/http";
+import { error, json, readJson, withImporter, rejectBadUuid } from "@/lib/http";
 
 export const runtime = "nodejs";
 
@@ -11,6 +11,8 @@ export async function PATCH(request: Request, ctx: Ctx) {
   const auth = await withImporter();
   if (auth.response) return auth.response;
   const { id } = await ctx.params;
+  const badId = rejectBadUuid(id);
+  if (badId) return badId;
   const draft = (await db.select().from(importDrafts).where(eq(importDrafts.id, id)).limit(1))[0];
   if (!draft) return error("Draft not found.", 404);
   const job = (await db.select().from(importJobs).where(eq(importJobs.id, draft.jobId)).limit(1))[0];
