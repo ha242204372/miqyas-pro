@@ -50,3 +50,8 @@ next-env.d.ts
 # python
 __pycache__/
 *.pyc
+
+# smart import eval scratch
+/reports/smart-import-eval-raw.json
+# private real board-paper samples and full ground truth (not for git)
+/.cache/smart-import-real/

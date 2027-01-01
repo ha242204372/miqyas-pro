@@ -1,0 +1,78 @@
+{
+  "id": "scan-missing-answer",
+  "kind": "scan",
+  "file": "scan-missing-answer.jpg",
+  "mimeType": "image/jpeg",
+  "pageClassification": "questions_found",
+  "language": "en",
+  "questions": [
+    {
+      "questionNumber": 1,
+      "stemEn": "The SI unit of force is:",
+      "optionsEn": [
+        "Joule",
+        "Newton",
+        "Watt",
+        "Pascal"
+      ],
+      "correctOptionIndex": 1,
+      "bboxNorm": [
+        0.03871,
+        0.066705,
+        0.33629,
+        0.200114
+      ]
+    },
+    {
+      "questionNumber": 2,
+      "stemEn": "Which quantity is a vector?",
+      "optionsEn": [
+        "Mass",
+        "Time",
+        "Velocity",
+        "Temperature"
+      ],
+      "correctOptionIndex": 2,
+      "bboxNorm": [
+        0.041935,
+        0.197263,
+        0.400806,
+        0.331243
+      ]
+    },
+    {
+      "questionNumber": 3,
+      "stemEn": "Acceleration due to gravity is closest to:",
+      "optionsEn": [
+        "8.9 m/s^2",
+        "9.8 m/s^2",
+        "10.8 m/s^2",
+        "7.8 m/s^2"
+      ],
+      "correctOptionIndex": null,
+      "bboxNorm": [
+        0.045161,
+        0.326112,
+        0.550806,
+        0.442987
+      ]
+    },
+    {
+      "questionNumber": 4,
+      "stemEn": "A newton is equal to:",
+      "optionsEn": [
+        "kg m/s",
+        "kg m/s^2",
+        "kg/m s",
+        "kg m^2/s"
+      ],
+      "correctOptionIndex": 1,
+      "bboxNorm": [
+        0.048387,
+        0.440707,
+        0.337903,
+        0.574116
+      ]
+    }
+  ]
+}

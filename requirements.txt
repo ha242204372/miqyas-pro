@@ -1,1 +1,13 @@
-pymupdf>=1.24
+# PDF text-layer ingest (existing PyMuPDF engine).
+# Pin matches the verified production/runtime install used by Smart Import prep.
+pymupdf==2.3
+
+# Smart Import local OCR worker (Python subprocess).
+# pytesseract: thin wrapper around the system Tesseract 5 binary (no extra model download).
+pytesseract==0.3.13
+# Headless OpenCV: deskew, perspective warp, blur (Laplacian), ink/entropy stats. No GUI libs.
+opencv-python-headless==4.10.0.84
+# Image decode, EXIF orientation, fixture rendering, JPEG/PNG/WebP I/O.
+Pillow==10.4.0
+# Pixel arrays shared by OpenCV and blank/watermark heuristics.
+numpy==1.26.4
