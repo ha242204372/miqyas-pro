@@ -5,6 +5,7 @@ import { findSubjectDuplicates } from "@/lib/pdf-mcq-duplicates";
 import { extractImportFile } from "@/lib/smart-import/extract";
 import { getObjectStore } from "@/lib/smart-import/object-store";
 import { locateQuestionBBox, pageImageKey, rasterizePdfPages } from "@/lib/smart-import/raster";
+import { isPdfReaderMissingError, PDF_READER_MISSING_MESSAGE } from "@/lib/pdf-reader";
 import { visibleQuestionsFilter, type QuestionViewer } from "@/lib/question-visibility";
 import { questions } from "@/db/schema";
 
@@ -162,9 +163,14 @@ export async function processImportJob(jobId: string) {
         failed = extracted.status === "failed" ? true : failed;
         jobError = extracted.error;
       }
-    } catch {
+    } catch (err) {
       failed = true;
-      jobError = "The file could not be read. Upload a valid PDF, Word, Excel, or CSV file.";
+      if (isPdfReaderMissingError(err)) {
+        console.error("[smart-import] missing dependency: pymupdf");
+        jobError = PDF_READER_MISSING_MESSAGE;
+      } else {
+        jobError = "The file could not be read. Upload a valid PDF, Word, Excel, or CSV file.";
+      }
       await db.update(importFiles).set({ status: "failed", error: jobError }).where(eq(importFiles.id, file.id));
     }
   }
