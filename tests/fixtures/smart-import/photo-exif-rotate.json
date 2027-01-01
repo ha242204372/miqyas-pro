@@ -1,0 +1,62 @@
+{
+  "id": "photo-exif-rotate",
+  "kind": "photo",
+  "file": "photo-exif-rotate.jpg",
+  "mimeType": "image/jpeg",
+  "pageClassification": "questions_found",
+  "language": "en",
+  "exifOrientation": 6,
+  "questions": [
+    {
+      "questionNumber": 1,
+      "stemEn": "The SI unit of force is:",
+      "optionsEn": [
+        "Joule",
+        "Newton",
+        "Watt",
+        "Pascal"
+      ],
+      "correctOptionIndex": 1,
+      "bboxNorm": [
+        0.05,
+        0.064994,
+        0.344355,
+        0.194983
+      ]
+    },
+    {
+      "questionNumber": 2,
+      "stemEn": "Which quantity is a vector?",
+      "optionsEn": [
+        "Mass",
+        "Time",
+        "Velocity",
+        "Temperature"
+      ],
+      "correctOptionIndex": 2,
+      "bboxNorm": [
+        0.05,
+        0.196123,
+        0.405645,
+        0.326112
+      ]
+    },
+    {
+      "questionNumber": 3,
+      "stemEn": "Acceleration due to gravity is closest to:",
+      "optionsEn": [
+        "8.9 m/s^2",
+        "9.8 m/s^2",
+        "10.8 m/s^2",
+        "7.8 m/s^2"
+      ],
+      "correctOptionIndex": 1,
+      "bboxNorm": [
+        0.05,
+        0.327252,
+        0.552419,
+        0.457241
+      ]
+    }
+  ]
+}
