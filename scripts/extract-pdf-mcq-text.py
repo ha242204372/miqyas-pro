@@ -7,12 +7,15 @@ Nastaleeq-safe rules:
 - strip U+200B and U+FEFF
 - prefer whole-line ActualText when the PDF stores logical Urdu there
 - rebuild Arabic lines right-to-left by x, without reordering by y
+- rebuild Chromium Type3 Urdu from pdftotext word boxes and real space glyphs
 """
 
 from __future__ import annotations
 
+import html
 import json
 import re
+import subprocess
 import sys
 import unicodedata
 from pathlib import Path
@@ -158,7 +161,7 @@ def decode_cids(raw: str, mapping: dict[int, str]) -> str:
     return unicodedata.normalize("NFKC", "".join(chars))
 
 
-def logical_urdu_lines(page: pymupdf.Page) -> list[str]:
+def logical_urdu_lines(page: pymupdf.Page) -> list[tuple[float, str]]:
     """Rebuild Chromium Urdu from ToUnicode glyphs.
 
     PyMuPDF splits the lam-alef ligature and returns کهالتا. The font map keeps
@@ -248,23 +251,155 @@ def logical_urdu_lines(page: pymupdf.Page) -> list[str]:
         logical = logical.replace(") آیت ( :", " (آیت: )").replace('مارخور "', 'مارخور" ').replace('مارخور"پڑھ', 'مارخور" پڑھ')
         logical = logical.replace("ٰتعالی", "تعالیٰ").replace("تعالٰی", "تعالیٰ")
         if is_arabic(logical) and not is_latin(logical):
-            lines.append(logical)
+            lines.append((cluster[0][0], logical))
     return lines
 
 
-def apply_logical_urdu(lines: list[dict], logical: list[str]) -> list[dict]:
+def apply_logical_urdu(lines: list[dict], logical: list[tuple[float, str]]) -> list[dict]:
     if not logical:
         return lines
     arabic_indexes = [index for index, line in enumerate(lines) if is_arabic(line["text"]) and not is_latin(line["text"])]
-    if len(arabic_indexes) != len(logical):
+    if not arabic_indexes:
         return lines
-    # Content-stream clustering walks the page upward. Dict lines are top to bottom.
-    ordered = list(reversed(logical))
     updated = [dict(line) for line in lines]
-    for index, text in zip(arabic_indexes, ordered):
+    # Content-stream clustering walks the page upward. Dict lines are top to bottom.
+    if len(arabic_indexes) == len(logical):
+        ordered = list(reversed(logical))
+        pairs = list(zip(arabic_indexes, ordered))
+    else:
+        unused = list(logical)
+        pairs = []
+        for index in arabic_indexes:
+            if not unused:
+                break
+            line_y = float(updated[index]["y"])
+            best = min(range(len(unused)), key=lambda item: abs(unused[item][0] - line_y))
+            pairs.append((index, unused.pop(best)))
+    for index, (_y, text) in pairs:
         span = updated[index]["spans"][0] if updated[index]["spans"] else {"text": text, "x": 0, "y": updated[index]["y"]}
         updated[index] = {"text": text, "y": updated[index]["y"], "spans": [{**span, "text": text}]}
     return updated
+
+
+def shattered_urdu(text: str) -> bool:
+    if not is_arabic(text) or is_latin(text):
+        return False
+    tokens = [token for token in text.split() if is_arabic(token)]
+    if len(tokens) < 4:
+        return False
+    short = sum(1 for token in tokens if len(re.findall(r"[\u0600-\u06FF]", token)) <= 2)
+    return short / len(tokens) >= 0.45
+
+
+def logical_piece(word: str) -> str:
+    if re.fullmatch(r"\d+\)", word):
+        return ")" + word[:-1]
+    if is_arabic(word):
+        return word[::-1]
+    return word
+
+
+def fix_type3_letters(text: str) -> str:
+    text = re.sub(r"ے([ھتل])", r"\1ے", text)
+    return text.replace("ٰی", "یٰ")
+
+
+def pdftotext_bbox(path: Path) -> str:
+    try:
+        result = subprocess.run(
+            ["pdftotext", "-bbox", str(path), "-"],
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+    return result.stdout if result.returncode == 0 else ""
+
+
+def type3_urdu_lines(page: pymupdf.Page, bbox_page: str) -> list[dict]:
+    words = []
+    for x0, y0, x1, y1, word in re.findall(
+        r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">(.*?)</word>',
+        bbox_page,
+    ):
+        words.append({"x0": float(x0), "x1": float(x1), "y": float(y0), "y1": float(y1), "w": html.unescape(word)})
+    spaces = []
+    raw = page.get_text("rawdict")
+    for block in raw.get("blocks", []):
+        for line in block.get("lines", []):
+            for span in line.get("spans", []):
+                for char in span.get("chars", []):
+                    if char.get("c") == " " and not char.get("synthetic"):
+                        bbox = char.get("bbox", [0, 0, 0, 0])
+                        spaces.append({"x0": float(bbox[0]), "y": float(bbox[1])})
+    urdu = [word for word in words if is_arabic(word["w"])]
+    urdu.sort(key=lambda word: word["y"])
+    groups: list[dict] = []
+    for word in urdu:
+        if groups and abs(word["y"] - groups[-1]["anchor"]) <= 12:
+            groups[-1]["words"].append(word)
+            groups[-1]["y1"] = max(groups[-1]["y1"], word["y1"])
+            groups[-1]["y0"] = min(groups[-1]["y0"], word["y"])
+        else:
+            groups.append({"anchor": word["y"], "y0": word["y"], "y1": word["y1"], "words": [word]})
+    lines: list[dict] = []
+    for group in groups:
+        x0 = min(word["x0"] for word in group["words"]) - 8
+        x1 = max(word["x1"] for word in group["words"]) + 8
+        band = []
+        for word in words:
+            if not (group["y0"] - 3 <= word["y"] <= group["anchor"] + 16):
+                continue
+            if word["x1"] < x0 or word["x0"] > x1:
+                continue
+            if re.search(r"[A-Za-z→]", word["w"]):
+                continue
+            band.append(word)
+        ordered = sorted(band, key=lambda word: (-word["x1"], -word["x0"]))
+        line_spaces = [space for space in spaces if group["y0"] - 6 <= space["y"] <= group["y1"] + 4]
+        used: set[int] = set()
+        pieces: list[str] = []
+        prev = None
+        for word in ordered:
+            piece = logical_piece(word["w"])
+            need_space = False
+            if prev is not None:
+                for index, space in enumerate(line_spaces):
+                    if index in used:
+                        continue
+                    in_gap = word["x1"] <= space["x0"] <= prev["x0"] + 0.3
+                    at_start = word["x0"] <= space["x0"] <= word["x1"] and space["x0"] >= word["x1"] - 1.8
+                    if in_gap or at_start:
+                        need_space = True
+                        used.add(index)
+                        break
+            pieces.append((" " if need_space else "") + piece)
+            prev = word
+        text = fix_type3_letters(clean("".join(pieces)))
+        text = re.sub(r"\s+", " ", text).strip()
+        if len(re.findall(r"[\u0600-\u06FF]", text)) >= 4:
+            lines.append({"text": text, "y": group["anchor"], "spans": [{"text": text, "x": x1, "y": group["anchor"]}]})
+    return lines
+
+
+def visual_urdu_words(bbox_page: str) -> bool:
+    words = re.findall(r"<word [^>]*>(.*?)</word>", bbox_page)
+    arabic = [html.unescape(word) for word in words if is_arabic(html.unescape(word))]
+    if len(arabic) < 8:
+        return False
+    singles = sum(1 for word in arabic if len(re.findall(r"[\u0600-\u06FF]", word)) <= 1)
+    return singles / len(arabic) >= 0.55
+
+
+def replace_shattered_urdu(lines: list[dict], rebuilt: list[dict]) -> list[dict]:
+    if not rebuilt:
+        return lines
+    kept = [dict(line) for line in lines if not (is_arabic(line["text"]) and not is_latin(line["text"]))]
+    kept.extend(rebuilt)
+    kept.sort(key=lambda line: float(line["y"]))
+    return kept
 
 
 def page_lines(page: pymupdf.Page) -> list[dict]:
@@ -294,6 +429,9 @@ def page_lines(page: pymupdf.Page) -> list[dict]:
     extracted = kept
     logical = logical_urdu_lines(page)
     extracted = apply_logical_urdu(extracted, logical)
+    bbox = getattr(page, "_miqyas_bbox", "")
+    if bbox and visual_urdu_words(bbox):
+        extracted = replace_shattered_urdu(extracted, type3_urdu_lines(page, bbox))
     actuals = actual_lines(page)
     if logical or not actuals:
         return extracted
@@ -328,11 +466,13 @@ def main() -> int:
     doc = pymupdf.open(path)
     if doc.page_count < 1:
         raise RuntimeError("PDF has no pages")
+    bbox_pages = pdftotext_bbox(path).split("<page ")
     pages = []
     for index, page in enumerate(doc, start=1):
         if page_is_omr(page):
             pages.append({"page": index, "lines": [], "skipped": "omr"})
             continue
+        page._miqyas_bbox = bbox_pages[index] if index < len(bbox_pages) else ""
         pages.append({"page": index, "lines": page_lines(page)})
     text = "\n".join(line["text"] for page in pages for line in page["lines"])
     json.dump({"pageCount": doc.page_count, "pages": pages, "text": text, "engine": "pymupdf"}, sys.stdout)
