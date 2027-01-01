@@ -1,4 +1,4 @@
-import { and, count, desc, eq, gte, isNotNull, isNull, sql } from "drizzle-orm";
+import { and, count, desc, eq, gte, inArray, isNotNull, isNull, sql } from "drizzle-orm";
 import { db } from "@/db";
 import {
   chapters,
@@ -6,6 +6,7 @@ import {
   grades,
   importBatches,
   importDrafts,
+  importFiles,
   importJobs,
   mockAttempts,
   mockExams,
@@ -15,13 +16,7 @@ import {
 } from "@/db/schema";
 import type { SessionUser } from "@/lib/auth";
 import { loadQuestionViewer, visibleQuestionsFilter } from "@/lib/question-visibility";
-
-function sourceOf(fileName: string) {
-  const name = fileName.toLowerCase();
-  if (/\.(png|jpe?g|webp)$/.test(name) || name.includes("scan")) return "scan";
-  if (/\.(docx|xlsx|xls|csv|txt)$/.test(name)) return "office";
-  return "pdf";
-}
+import { importSourceOf } from "@/lib/import-source";
 
 export async function loadDashboardData(user: SessionUser) {
   const viewer = await loadQuestionViewer(user);
@@ -71,14 +66,30 @@ export async function loadDashboardData(user: SessionUser) {
           createdAt: importBatches.createdAt,
           removedAt: importBatches.removedAt,
           createdBy: importBatches.createdBy,
+          jobId: importBatches.jobId,
         })
         .from(importBatches)
         .where(user.role === "teacher" ? eq(importBatches.createdBy, user.id) : sql`true`)
-        .orderBy(desc(importBatches.createdAt))
-        .limit(40);
+        .orderBy(desc(importBatches.createdAt));
+
+  const jobIds = [...new Set(batches.map((batch) => batch.jobId).filter((id): id is string => Boolean(id)))];
+  const jobFiles = jobIds.length
+    ? await db
+        .select({ jobId: importFiles.jobId, fileName: importFiles.fileName, mimeType: importFiles.mimeType })
+        .from(importFiles)
+        .where(inArray(importFiles.jobId, jobIds))
+    : [];
+  const fileByJob = new Map<string, { fileName: string; mimeType: string }>();
+  for (const file of jobFiles) {
+    if (!fileByJob.has(file.jobId)) fileByJob.set(file.jobId, file);
+  }
 
   const split = { pdf: 0, office: 0, scan: 0 };
-  for (const batch of batches) split[sourceOf(batch.fileName)] += 1;
+  for (const batch of batches) {
+    const jobFile = batch.jobId ? fileByJob.get(batch.jobId) : undefined;
+    split[importSourceOf(jobFile?.fileName ?? batch.fileName, jobFile?.mimeType)] += 1;
+  }
+  const recentBatches = batches.slice(0, 40);
 
   const recentPapers = await db
     .select({ id: papers.id, title: papers.title, createdAt: papers.createdAt, createdBy: papers.createdBy })
@@ -138,6 +149,7 @@ export async function loadDashboardData(user: SessionUser) {
           ),
         );
   const importsThisWeek = weekBatches.length;
+  const listedBatches = recentBatches;
 
   const expires = new Date(user.subscriptionExpiresAt);
   const daysRemaining = Math.max(0, Math.ceil((expires.getTime() - Date.now()) / (1000 * 60 * 60 * 24)));
@@ -178,11 +190,14 @@ export async function loadDashboardData(user: SessionUser) {
       value: Number(row.value),
     })),
     importSplit: split,
-    recentImports: batches.map((batch) => ({
+    recentImports: listedBatches.map((batch) => ({
       id: batch.id,
       fileName: batch.fileName,
       rowCount: batch.rowCount,
-      source: sourceOf(batch.fileName),
+      source: importSourceOf(
+        (batch.jobId ? fileByJob.get(batch.jobId)?.fileName : undefined) ?? batch.fileName,
+        batch.jobId ? fileByJob.get(batch.jobId)?.mimeType : undefined,
+      ),
       status: batch.removedAt ? "Removed" : "Saved",
       createdAt: batch.createdAt.toISOString(),
     })),
