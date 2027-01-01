@@ -25,6 +25,7 @@ function runSeed() {
       cwd: process.cwd(),
       env: process.env,
       stdio: ["ignore", "pipe", "pipe"],
+      shell: process.platform === "win32",
     });
     let output = "";
     child.stdout.on("data", (chunk) => {
