@@ -1,0 +1,40 @@
+import { eq } from "drizzle-orm";
+import { db } from "@/db";
+import { questions } from "@/db/schema";
+import { error, json, readJson, withUser } from "@/lib/http";
+import { queryQuestions } from "@/lib/questions";
+import { questionTypeCode } from "@/lib/catalog-refs";
+
+export async function POST(request: Request) {
+  const auth = await withUser();
+  if (auth.response) return auth.response;
+  const parsed = await readJson<{
+    questionId?: string;
+    selectedIds?: string[];
+    syllabusTag?: string;
+  }>(request);
+  if (parsed.response) return parsed.response;
+  const body = parsed.data;
+  if (!body.questionId) return error("questionId is required");
+  const current = (await db.select().from(questions).where(eq(questions.id, body.questionId)).limit(1))[0];
+  if (!current) return error("Question not found", 404);
+  const currentType = await questionTypeCode(current.questionTypeId);
+
+  const selected = new Set(body.selectedIds ?? []);
+  let pool = await queryQuestions({
+    chapterId: current.chapterId,
+    type: currentType,
+    syllabusTag: body.syllabusTag || null,
+    limit: 400,
+  });
+  if (!pool.length) {
+    pool = await queryQuestions({
+      chapterId: current.chapterId,
+      type: currentType,
+      limit: 400,
+    });
+  }
+  const replacement = pool.find((q) => q.id !== current.id && !selected.has(q.id));
+  if (!replacement) return error("No unused question left in this chapter and type", 409);
+  return json({ question: replacement });
+}

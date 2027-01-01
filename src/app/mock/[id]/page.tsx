@@ -1,0 +1,397 @@
+"use client";
+
+import { FormEvent, useEffect, useMemo, useState } from "react";
+import { useParams } from "next/navigation";
+import { BidiMath, dirFor, fontFor, optionLabels } from "@/components/BidiMath";
+import { isValidEmail } from "@/lib/email";
+import { GlassCard3D } from "@/components/GlassCard3D";
+import type { QuestionDTO } from "@/lib/types";
+
+type Exam = {
+  id: string;
+  title: string;
+  language: "en" | "ar" | "ur";
+  durationMinutes: number;
+  totalMarks: number;
+  accessCode: string;
+};
+
+type Result = {
+  score: number;
+  totalMarks: number;
+  percentage: number;
+  timeSpentSeconds: number;
+  breakdown: Record<string, { correct: number; total: number; accuracy: number }>;
+  sloBreakdown?: Record<string, { code: string; title: string; titleUr: string | null; correct: number; total: number; accuracy: number }>;
+  weakSlos?: { code: string; title: string; titleUr: string | null; accuracy: number }[];
+  strongSlos?: { code: string; title: string; titleUr: string | null; accuracy: number }[];
+  review: {
+    questionId: string;
+    chapterName: string;
+    stemEn: string;
+    stemUr: string | null;
+    stemAr: string | null;
+    optionsEn: string[] | null;
+    optionsUr: string[] | null;
+    optionsAr: string[] | null;
+    selectedOptionIndex: number | null;
+    correctOptionIndex: number | null;
+    isCorrect: boolean;
+    explanationEn: string | null;
+    explanationAr: string | null;
+  }[];
+  examTitle: string;
+  language: "en" | "ar" | "ur";
+};
+
+export default function MockRunnerPage() {
+  const params = useParams<{ id: string }>();
+  const [exam, setExam] = useState<Exam | null>(null);
+  const [questions, setQuestions] = useState<QuestionDTO[]>([]);
+  const [name, setName] = useState("Demo Student");
+  const [email, setEmail] = useState("student@example.com");
+  const [code, setCode] = useState("");
+  const [attemptId, setAttemptId] = useState<string | null>(null);
+  const [index, setIndex] = useState(0);
+  const [answers, setAnswers] = useState<Record<string, number | null>>({});
+  const [flagged, setFlagged] = useState<Record<string, boolean>>({});
+  const [remaining, setRemaining] = useState(0);
+  const [startedAt, setStartedAt] = useState<number | null>(null);
+  const [result, setResult] = useState<Result | null>(null);
+  const [error, setError] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    fetch(`/api/mock/${params.id}`)
+      .then(async (r) => {
+        const data = await r.json();
+        if (!r.ok) throw new Error(data.error ?? "Exam not found");
+        setExam(data.exam);
+        setQuestions(data.questions ?? []);
+        setCode(data.exam.accessCode);
+        setRemaining(data.exam.durationMinutes * 60);
+      })
+      .catch((e) => setError(e.message));
+  }, [params.id]);
+
+  useEffect(() => {
+    if (!attemptId || result) return;
+    const t = setInterval(() => {
+      setRemaining((s) => {
+        if (s <= 1) {
+          clearInterval(t);
+          void submit(true);
+          return 0;
+        }
+        return s - 1;
+      });
+    }, 1000);
+    return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [attemptId, result]);
+
+  const current = questions[index];
+  const lang = exam?.language ?? "en";
+  const dir = dirFor(lang);
+  const labels = optionLabels(lang);
+
+  const stem = useMemo(() => {
+    if (!current) return "";
+    if (lang === "ur") return current.stemUr || current.stemEn;
+    if (lang === "ar") return current.stemAr || current.stemEn;
+    return current.stemEn;
+  }, [current, lang]);
+
+  const options = useMemo(() => {
+    if (!current) return [];
+    if (lang === "ur") return current.optionsUr || current.optionsEn || [];
+    if (lang === "ar") return current.optionsAr || current.optionsEn || [];
+    return current.optionsEn || [];
+  }, [current, lang]);
+
+  async function start(e: FormEvent) {
+    e.preventDefault();
+    if (!name.trim() || !email.trim()) {
+      setError("Name and email are required");
+      return;
+    }
+    if (!isValidEmail(email)) {
+      setError("Enter a valid email address");
+      return;
+    }
+    const res = await fetch(`/api/mock/${params.id}/start`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ studentName: name, studentEmail: email, accessCode: code }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      setError(data.error ?? "Could not start");
+      return;
+    }
+    setAttemptId(data.attempt.id);
+    setStartedAt(Date.now());
+    setError("");
+  }
+
+  async function submit(force = false) {
+    if (!attemptId) return;
+    if (!force && !result && !confirm("Submit this mock exam now?")) return;
+    const payload = {
+      timeSpentSeconds: startedAt ? Math.round((Date.now() - startedAt) / 1000) : 0,
+      answers: questions.map((q) => ({
+        questionId: q.id,
+        selectedOptionIndex: answers[q.id] ?? null,
+        flagged: Boolean(flagged[q.id]),
+      })),
+    };
+    const res = await fetch(`/api/mock/attempts/${attemptId}/submit`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      setError(data.error ?? "Submit failed");
+      return;
+    }
+    setResult(data.result);
+  }
+
+  if (error && !exam) return <p className="app-canvas p-8 text-rose-200">{error}</p>;
+  if (!exam) return <p className="app-canvas p-8 text-slate-200">Loading exam…</p>;
+
+  if (result) {
+    return (
+      <div className="app-canvas mx-auto max-w-4xl space-y-5 px-4 py-8">
+        <GlassCard3D className="p-6" tilt={false}>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-200">Auto-graded result</p>
+          <h1 className="text-2xl font-bold text-white">{result.examTitle}</h1>
+          <p className="mt-2 text-4xl font-black text-indigo-200">
+            {result.score}/{result.totalMarks} · {result.percentage}%
+          </p>
+          <p className="text-sm text-slate-300">Time spent: {result.timeSpentSeconds}s</p>
+        </GlassCard3D>
+        <GlassCard3D className="p-6" tilt={false}>
+          <h2 className="mb-3 font-semibold text-white">Parent / school scorecard</h2>
+          <p className="text-sm text-slate-200">
+            Score {result.score}/{result.totalMarks} · {result.percentage}% 
+          </p>
+          <p className="font-urdu mt-1 text-slate-100" dir="rtl">
+            اسکور {result.score}/{result.totalMarks} · {result.percentage}%
+          </p>
+          <div className="mt-3 grid gap-3 md:grid-cols-2">
+            <div>
+              <p className="text-xs font-semibold uppercase text-rose-200">Weak SLOs (&lt; 60%)</p>
+              {(result.weakSlos ?? []).map((s) => (
+                <p key={s.code} className="text-sm text-slate-100">
+                  {s.code} · {s.title} · {s.accuracy}%
+                </p>
+              ))}
+              {!(result.weakSlos ?? []).length ? <p className="text-sm text-slate-400">None</p> : null}
+            </div>
+            <div>
+              <p className="text-xs font-semibold uppercase text-emerald-200">Strong SLOs (≥ 80%)</p>
+              {(result.strongSlos ?? []).map((s) => (
+                <p key={s.code} className="text-sm text-slate-100">
+                  {s.code} · {s.title} · {s.accuracy}%
+                </p>
+              ))}
+              {!(result.strongSlos ?? []).length ? <p className="text-sm text-slate-400">None</p> : null}
+            </div>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <a
+              className="btn-emerald px-3 py-2 text-sm"
+              target="_blank"
+              rel="noreferrer"
+              href={`https://wa.me/?text=${encodeURIComponent(
+                `Miqyas Pro scorecard\n${result.examTitle}\nScore: ${result.score}/${result.totalMarks} (${result.percentage}%)\nWeak SLOs: ${(result.weakSlos ?? []).map((s) => s.title).join(", ") || "None"}\nStrong SLOs: ${(result.strongSlos ?? []).map((s) => s.title).join(", ") || "None"}\nاسکور: ${result.percentage}%\nکمزور اسباق: ${(result.weakSlos ?? []).map((s) => s.titleUr || s.title).join("، ") || "کوئی نہیں"}\nPractice: /practice`,
+              )}`}
+            >
+              Share via WhatsApp
+            </a>
+            <button
+              type="button"
+              className="btn-ghost px-3 py-2 text-sm"
+              onClick={async () => {
+                await navigator.clipboard.writeText(
+                  `${result.examTitle} · ${result.score}/${result.totalMarks} (${result.percentage}%) · Weak: ${(result.weakSlos ?? []).map((s) => s.title).join(", ") || "None"}`,
+                );
+                setCopied(true);
+              }}
+            >
+              {copied ? "Copied" : "Copy Scorecard"}
+            </button>
+          </div>
+        </GlassCard3D>
+        <GlassCard3D className="p-6" tilt={false}>
+          <h2 className="mb-3 font-semibold text-white">Chapter / topic accuracy</h2>
+          <div className="space-y-3">
+            {Object.entries(result.breakdown).map(([chapter, row]) => (
+              <div key={chapter}>
+                <div className="flex justify-between text-sm text-slate-100">
+                  <span>{chapter}</span>
+                  <span>
+                    {row.correct}/{row.total} · {row.accuracy}%
+                  </span>
+                </div>
+                <div className="quota-track mt-1 h-2.5 overflow-hidden rounded-full">
+                  <div className="quota-fill h-full rounded-full" style={{ width: `${row.accuracy}%` }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </GlassCard3D>
+        <div className="space-y-3">
+          {result.review.map((item, i) => {
+            const reviewLang = result.language;
+            const reviewDir = dirFor(reviewLang);
+            const reviewStem =
+              reviewLang === "ur" ? item.stemUr || item.stemEn : reviewLang === "ar" ? item.stemAr || item.stemEn : item.stemEn;
+            return (
+              <GlassCard3D key={item.questionId} className={`p-4 ${item.isCorrect ? "ring-1 ring-emerald-300/40" : "ring-1 ring-rose-300/40"}`} tilt={false}>
+                <p className="text-xs text-slate-300">
+                  Q{i + 1} · {item.chapterName} · {item.isCorrect ? "Correct" : "Incorrect"}
+                </p>
+                <p className={`${fontFor(reviewLang)} text-white`} dir={reviewDir}>
+                  <BidiMath text={reviewStem} dir={reviewDir} />
+                </p>
+                <p className="mt-2 text-sm text-slate-200">
+                  Your answer: {item.selectedOptionIndex === null ? "—" : optionLabels(reviewLang)[item.selectedOptionIndex]} ·
+                  Correct: {item.correctOptionIndex === null ? "—" : optionLabels(reviewLang)[item.correctOptionIndex]}
+                </p>
+                {item.explanationEn || item.explanationAr ? (
+                  <p className="mt-1 text-sm text-slate-300">
+                    <BidiMath text={reviewLang === "ar" ? item.explanationAr || item.explanationEn : item.explanationEn} dir={reviewDir} />
+                  </p>
+                ) : null}
+              </GlassCard3D>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
+  if (!attemptId) {
+    return (
+      <div className="app-canvas flex min-h-screen items-center justify-center px-4">
+        <form onSubmit={start} className="glass-panel w-full max-w-md space-y-3 p-6">
+          <h1 className="text-xl font-bold text-white">{exam.title}</h1>
+          <p className="text-sm text-slate-300">
+            {exam.durationMinutes} minutes · {questions.length} questions · {exam.totalMarks} marks
+          </p>
+          <label className="block text-sm text-slate-100">
+            Student name
+            <input className="mt-1 w-full rounded-xl px-3 py-2" value={name} onChange={(e) => setName(e.target.value)} />
+          </label>
+          <label className="block text-sm text-slate-100">
+            Email
+            <input className="mt-1 w-full rounded-xl px-3 py-2" value={email} onChange={(e) => setEmail(e.target.value)} />
+          </label>
+          <label className="block text-sm text-slate-100">
+            Access code
+            <input className="mt-1 w-full rounded-xl px-3 py-2" value={code} onChange={(e) => setCode(e.target.value)} />
+          </label>
+          {error ? <p className="text-sm text-rose-300">{error}</p> : null}
+          <button className="btn-primary w-full py-2.5">Begin timed exam</button>
+        </form>
+      </div>
+    );
+  }
+
+  const mm = String(Math.floor(remaining / 60)).padStart(2, "0");
+  const ss = String(remaining % 60).padStart(2, "0");
+
+  return (
+    <div className="app-canvas min-h-screen">
+      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-white/10 bg-slate-950/50 px-4 py-3 backdrop-blur-xl">
+        <div>
+          <p className="text-sm font-semibold text-white">{exam.title}</p>
+          <p className="text-xs text-slate-300">
+            Question {index + 1} of {questions.length}
+          </p>
+        </div>
+        <div className="glass-panel rounded-xl px-3 py-2 font-mono text-white">
+          {mm}:{ss}
+        </div>
+      </header>
+      <div className="mx-auto grid max-w-6xl gap-4 px-4 py-5 lg:grid-cols-[1fr_220px]">
+        <section className={`glass-panel p-5 ${fontFor(lang)}`} dir={dir}>
+          {current ? (
+            <>
+              <p className="text-lg leading-8">
+                <BidiMath text={stem} dir={dir} />
+              </p>
+              <div className="mt-4 space-y-2">
+                {options.map((opt, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => setAnswers((prev) => ({ ...prev, [current.id]: i }))}
+                    className={`flex w-full items-start gap-3 rounded-2xl border px-3 py-3 text-left text-white ${
+                      answers[current.id] === i ? "border-indigo-300 bg-indigo-400/20" : "border-white/15 bg-white/5"
+                    }`}
+                  >
+                    <span className="font-semibold">{labels[i]}</span>
+                    <BidiMath text={opt} dir={dir} />
+                  </button>
+                ))}
+              </div>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <button type="button" disabled={index === 0} onClick={() => setIndex((i) => i - 1)} className="btn-ghost px-3 py-2 text-sm">
+                  Previous
+                </button>
+                <button
+                  type="button"
+                  disabled={index === questions.length - 1}
+                  onClick={() => setIndex((i) => i + 1)}
+                  className="btn-ghost px-3 py-2 text-sm"
+                >
+                  Next
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFlagged((prev) => ({ ...prev, [current.id]: !prev[current.id] }))}
+                  className="btn-ghost px-3 py-2 text-sm"
+                >
+                  {flagged[current.id] ? "Unflag" : "Flag"}
+                </button>
+                <button type="button" onClick={() => submit()} className="btn-emerald px-4 py-2 text-sm">
+                  Submit exam
+                </button>
+              </div>
+            </>
+          ) : null}
+        </section>
+        <aside className="glass-panel p-4">
+          <p className="mb-3 text-sm font-semibold text-white">Palette</p>
+          <div className="grid grid-cols-5 gap-2">
+            {questions.map((q, i) => {
+              const answered = answers[q.id] !== undefined && answers[q.id] !== null;
+              return (
+                <button
+                  key={q.id}
+                  type="button"
+                  onClick={() => setIndex(i)}
+                  className={`h-9 rounded-lg text-xs font-semibold ${
+                    flagged[q.id]
+                      ? "bg-amber-300 text-slate-900"
+                      : answered
+                        ? "bg-emerald-500 text-white shadow-[0_0_16px_rgba(16,185,129,0.45)]"
+                        : i === index
+                          ? "bg-indigo-500 text-white shadow-[0_0_16px_rgba(99,102,241,0.45)]"
+                          : "bg-white/10 text-slate-100"
+                  }`}
+                >
+                  {i + 1}
+                </button>
+              );
+            })}
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}

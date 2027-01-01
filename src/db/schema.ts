@@ -1,0 +1,706 @@
+import {
+  boolean,
+  index,
+  integer,
+  jsonb,
+  numeric,
+  pgEnum,
+  pgTable,
+  primaryKey,
+  real,
+  text,
+  timestamp,
+  uniqueIndex,
+  uuid,
+} from "drizzle-orm/pg-core";
+
+export const userRoleEnum = pgEnum("user_role", [
+  "admin",
+  "sub_admin",
+  "teacher",
+  "student",
+]);
+export const difficultyEnum = pgEnum("difficulty", ["easy", "medium", "hard"]);
+export const paperMediumEnum = pgEnum("paper_medium", [
+  "en",
+  "ur",
+  "ar",
+  "dual_en_ur",
+  "dual_en_ar",
+]);
+export const layoutModeEnum = pgEnum("layout_mode", ["1-P", "2-P"]);
+export const paperStatusEnum = pgEnum("paper_status", ["draft", "published"]);
+export const mockLanguageEnum = pgEnum("mock_language", ["en", "ar", "ur"]);
+export const bloomLevelEnum = pgEnum("bloom_level", [
+  "remember",
+  "understand",
+  "apply",
+  "analyze",
+]);
+export const syllabusProfileTypeEnum = pgEnum("syllabus_profile_type", [
+  "alp",
+  "pairing_scheme",
+  "gcc_blueprint",
+  "board_blueprint",
+]);
+export const smartSyllabusStatusEnum = pgEnum("smart_syllabus_status", [
+  "included",
+  "partial",
+  "excluded",
+]);
+export const knowledgeSourceTypeEnum = pgEnum("knowledge_source_type", [
+  "book_image",
+  "past_paper_image",
+  "syllabus_text",
+  "raw_text",
+]);
+export const knowledgeSourceStatusEnum = pgEnum("knowledge_source_status", [
+  "pending",
+  "processed",
+  "failed",
+]);
+export const draftStatusEnum = pgEnum("draft_status", [
+  "pending_review",
+  "approved",
+  "rejected",
+]);
+
+export const institutes = pgTable("institutes", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  name: text("name").notNull(),
+  city: text("city").notNull(),
+  country: text("country").notNull(),
+  logoUrl: text("logo_url"),
+  subscriptionPlan: text("subscription_plan").notNull().default("pro"),
+  subscriptionExpiresAt: timestamp("subscription_expires_at", {
+    withTimezone: true,
+  }).notNull(),
+  maxPapersQuota: integer("max_papers_quota").notNull().default(50),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const users = pgTable(
+  "users",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    instituteId: uuid("institute_id")
+      .notNull()
+      .references(() => institutes.id, { onDelete: "cascade" }),
+    fullName: text("full_name").notNull(),
+    email: text("email").notNull(),
+    passwordHash: text("password_hash").notNull(),
+    role: userRoleEnum("role").notNull().default("teacher"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("users_email_uidx").on(t.email),
+    index("users_institute_idx").on(t.instituteId),
+  ],
+);
+
+export const sessions = pgTable(
+  "sessions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    tokenHash: text("token_hash").notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    uniqueIndex("sessions_token_hash_uidx").on(t.tokenHash),
+    index("sessions_user_idx").on(t.userId),
+  ],
+);
+
+export const countries = pgTable(
+  "countries",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    isoCode: text("iso_code").notNull(),
+    nameEn: text("name_en").notNull(),
+    nameUr: text("name_ur").notNull(),
+    nameAr: text("name_ar").notNull(),
+  },
+  (t) => [uniqueIndex("countries_iso_code_uidx").on(t.isoCode)],
+);
+
+export const curricula = pgTable(
+  "curricula",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    slug: text("slug").notNull(),
+    countryId: uuid("country_id")
+      .notNull()
+      .references(() => countries.id),
+    nameEn: text("name_en").notNull(),
+    nameAr: text("name_ar").notNull(),
+    nameUr: text("name_ur").notNull(),
+  },
+  (t) => [
+    uniqueIndex("curricula_slug_uidx").on(t.slug),
+    index("curricula_country_idx").on(t.countryId),
+  ],
+);
+
+export const questionTypes = pgTable(
+  "question_types",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    code: text("code").notNull(),
+    nameEn: text("name_en").notNull(),
+    nameUr: text("name_ur").notNull(),
+    nameAr: text("name_ar").notNull(),
+    sortOrder: integer("sort_order").notNull().default(0),
+    isActive: boolean("is_active").notNull().default(true),
+  },
+  (t) => [uniqueIndex("question_types_code_uidx").on(t.code)],
+);
+
+export const grades = pgTable(
+  "grades",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    curriculumId: uuid("curriculum_id")
+      .notNull()
+      .references(() => curricula.id, { onDelete: "cascade" }),
+    slug: text("slug").notNull(),
+    nameEn: text("name_en").notNull(),
+    nameAr: text("name_ar").notNull(),
+    nameUr: text("name_ur").notNull(),
+    sortOrder: integer("sort_order").notNull().default(0),
+  },
+  (t) => [
+    uniqueIndex("grades_curriculum_slug_uidx").on(t.curriculumId, t.slug),
+    index("grades_curriculum_idx").on(t.curriculumId),
+  ],
+);
+
+export const subjects = pgTable(
+  "subjects",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    gradeId: uuid("grade_id")
+      .notNull()
+      .references(() => grades.id, { onDelete: "cascade" }),
+    slug: text("slug").notNull(),
+    nameEn: text("name_en").notNull(),
+    nameAr: text("name_ar").notNull(),
+    nameUr: text("name_ur").notNull(),
+  },
+  (t) => [
+    uniqueIndex("subjects_grade_slug_uidx").on(t.gradeId, t.slug),
+    index("subjects_grade_idx").on(t.gradeId),
+  ],
+);
+
+export const subjectQuestionTypes = pgTable(
+  "subject_question_types",
+  {
+    subjectId: uuid("subject_id")
+      .notNull()
+      .references(() => subjects.id, { onDelete: "cascade" }),
+    questionTypeId: uuid("question_type_id")
+      .notNull()
+      .references(() => questionTypes.id, { onDelete: "cascade" }),
+  },
+  (t) => [
+    primaryKey({ columns: [t.subjectId, t.questionTypeId] }),
+    index("subject_question_types_type_idx").on(t.questionTypeId),
+  ],
+);
+
+export const chapters = pgTable(
+  "chapters",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    subjectId: uuid("subject_id")
+      .notNull()
+      .references(() => subjects.id, { onDelete: "cascade" }),
+    slug: text("slug").notNull(),
+    nameEn: text("name_en").notNull(),
+    nameAr: text("name_ar").notNull(),
+    nameUr: text("name_ur").notNull(),
+    sortOrder: integer("sort_order").notNull().default(0),
+    smartSyllabusStatus: smartSyllabusStatusEnum("smart_syllabus_status")
+      .notNull()
+      .default("included"),
+  },
+  (t) => [
+    uniqueIndex("chapters_subject_slug_uidx").on(t.subjectId, t.slug),
+    index("chapters_subject_idx").on(t.subjectId),
+  ],
+);
+
+export const questions = pgTable(
+  "questions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    chapterId: uuid("chapter_id")
+      .notNull()
+      .references(() => chapters.id, { onDelete: "cascade" }),
+    curriculumId: uuid("curriculum_id")
+      .notNull()
+      .references(() => curricula.id, { onDelete: "cascade" }),
+    questionTypeId: uuid("question_type_id")
+      .notNull()
+      .references(() => questionTypes.id),
+    difficulty: difficultyEnum("difficulty").notNull().default("medium"),
+    marks: integer("marks").notNull().default(1),
+    stemEn: text("stem_en").notNull(),
+    stemUr: text("stem_ur"),
+    stemAr: text("stem_ar"),
+    optionsEn: jsonb("options_en").$type<string[] | null>(),
+    optionsUr: jsonb("options_ur").$type<string[] | null>(),
+    optionsAr: jsonb("options_ar").$type<string[] | null>(),
+    correctOptionIndex: integer("correct_option_index"),
+    answerKeyEn: text("answer_key_en"),
+    answerKeyUr: text("answer_key_ur"),
+    answerKeyAr: text("answer_key_ar"),
+    explanationEn: text("explanation_en"),
+    explanationAr: text("explanation_ar"),
+    boardTag: text("board_tag"),
+    isCustom: boolean("is_custom").notNull().default(false),
+    sloId: uuid("slo_id").references(() => learningOutcomes.id, { onDelete: "set null" }),
+    syllabusTags: text("syllabus_tags").array().notNull().default([]),
+    smartSyllabusStatus: smartSyllabusStatusEnum("smart_syllabus_status")
+      .notNull()
+      .default("included"),
+    smartSyllabus2027: boolean("smart_syllabus_2027").notNull().default(false),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index("questions_chapter_idx").on(t.chapterId),
+    index("questions_curriculum_idx").on(t.curriculumId),
+    index("questions_type_id_idx").on(t.questionTypeId),
+    index("questions_difficulty_idx").on(t.difficulty),
+    uniqueIndex("questions_chapter_stem_uidx").on(t.chapterId, t.stemEn),
+    index("questions_slo_idx").on(t.sloId),
+  ],
+);
+
+export const questionAnswers = pgTable(
+  "question_answers",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    questionId: uuid("question_id")
+      .notNull()
+      .references(() => questions.id, { onDelete: "cascade" }),
+    correctOptionIndex: integer("correct_option_index"),
+    correctOptionLetter: text("correct_option_letter"),
+    answerKeyEn: text("answer_key_en"),
+    answerKeyUr: text("answer_key_ur"),
+    answerKeyAr: text("answer_key_ar"),
+    explanationEn: text("explanation_en"),
+    explanationUr: text("explanation_ur"),
+    explanationAr: text("explanation_ar"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [uniqueIndex("question_answers_question_id_uidx").on(t.questionId)],
+);
+
+export const papers = pgTable(
+  "papers",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    instituteId: uuid("institute_id")
+      .notNull()
+      .references(() => institutes.id, { onDelete: "cascade" }),
+    createdBy: uuid("created_by")
+      .notNull()
+      .references(() => users.id, { onDelete: "restrict" }),
+    title: text("title").notNull(),
+    curriculumId: uuid("curriculum_id")
+      .notNull()
+      .references(() => curricula.id),
+    subjectId: uuid("subject_id")
+      .notNull()
+      .references(() => subjects.id),
+    medium: paperMediumEnum("medium").notNull().default("en"),
+    layoutMode: layoutModeEnum("layout_mode").notNull().default("1-P"),
+    watermarkText: text("watermark_text"),
+    showAnswerKey: boolean("show_answer_key").notNull().default(false),
+    showOmrSheet: boolean("show_omr_sheet").notNull().default(false),
+    totalMarks: integer("total_marks").notNull().default(0),
+    status: paperStatusEnum("status").notNull().default("draft"),
+    headerJson: jsonb("header_json").$type<Record<string, string> | null>(),
+    setCount: integer("set_count").notNull().default(1),
+    orPairing: boolean("or_pairing").notNull().default(false),
+    answerSpace: text("answer_space").notNull().default("normal"),
+    twoUp: boolean("two_up").notNull().default(false),
+    showRubric: boolean("show_rubric").notNull().default(false),
+    showQr: boolean("show_qr").notNull().default(true),
+    studioJson: jsonb("studio_json").$type<Record<string, unknown> | null>(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index("papers_institute_idx").on(t.instituteId),
+    index("papers_curriculum_idx").on(t.curriculumId),
+    uniqueIndex("papers_institute_title_uidx").on(t.instituteId, t.title),
+  ],
+);
+
+export const paperQuestions = pgTable(
+  "paper_questions",
+  {
+    paperId: uuid("paper_id")
+      .notNull()
+      .references(() => papers.id, { onDelete: "cascade" }),
+    questionId: uuid("question_id")
+      .notNull()
+      .references(() => questions.id, { onDelete: "restrict" }),
+    sortOrder: integer("sort_order").notNull().default(0),
+    marksOverride: integer("marks_override"),
+  },
+  (t) => [
+    primaryKey({ columns: [t.paperId, t.questionId] }),
+    index("paper_questions_paper_idx").on(t.paperId),
+  ],
+);
+
+export const mockExams = pgTable(
+  "mock_exams",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    paperId: uuid("paper_id").references(() => papers.id, { onDelete: "set null" }),
+    instituteId: uuid("institute_id")
+      .notNull()
+      .references(() => institutes.id, { onDelete: "cascade" }),
+    title: text("title").notNull(),
+    curriculumId: uuid("curriculum_id")
+      .notNull()
+      .references(() => curricula.id),
+    language: mockLanguageEnum("language").notNull().default("en"),
+    durationMinutes: integer("duration_minutes").notNull().default(30),
+    totalMarks: integer("total_marks").notNull().default(0),
+    shuffleQuestions: boolean("shuffle_questions").notNull().default(false),
+    accessCode: text("access_code").notNull(),
+    isActive: boolean("is_active").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("mock_exams_access_code_uidx").on(t.accessCode),
+    index("mock_exams_institute_idx").on(t.instituteId),
+  ],
+);
+
+export const mockExamQuestions = pgTable(
+  "mock_exam_questions",
+  {
+    mockExamId: uuid("mock_exam_id")
+      .notNull()
+      .references(() => mockExams.id, { onDelete: "cascade" }),
+    questionId: uuid("question_id")
+      .notNull()
+      .references(() => questions.id, { onDelete: "restrict" }),
+    sortOrder: integer("sort_order").notNull().default(0),
+    marks: integer("marks").notNull().default(1),
+  },
+  (t) => [
+    primaryKey({ columns: [t.mockExamId, t.questionId] }),
+    index("mock_exam_questions_exam_idx").on(t.mockExamId),
+  ],
+);
+
+export const mockAttempts = pgTable(
+  "mock_attempts",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    mockExamId: uuid("mock_exam_id")
+      .notNull()
+      .references(() => mockExams.id, { onDelete: "cascade" }),
+    studentName: text("student_name").notNull(),
+    studentEmail: text("student_email").notNull(),
+    startedAt: timestamp("started_at", { withTimezone: true }).defaultNow().notNull(),
+    submittedAt: timestamp("submitted_at", { withTimezone: true }),
+    score: integer("score"),
+    totalMarks: integer("total_marks"),
+    percentage: numeric("percentage", { precision: 5, scale: 2 }),
+    timeSpentSeconds: integer("time_spent_seconds"),
+    breakdownJson: jsonb("breakdown_json").$type<Record<string, unknown> | null>(),
+  },
+  (t) => [index("mock_attempts_exam_idx").on(t.mockExamId)],
+);
+
+export const mockAnswers = pgTable(
+  "mock_answers",
+  {
+    attemptId: uuid("attempt_id")
+      .notNull()
+      .references(() => mockAttempts.id, { onDelete: "cascade" }),
+    questionId: uuid("question_id")
+      .notNull()
+      .references(() => questions.id, { onDelete: "restrict" }),
+    selectedOptionIndex: integer("selected_option_index"),
+    isCorrect: boolean("is_correct"),
+    flagged: boolean("flagged").notNull().default(false),
+  },
+  (t) => [primaryKey({ columns: [t.attemptId, t.questionId] })],
+);
+
+export const learningOutcomes = pgTable(
+  "learning_outcomes",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    chapterId: uuid("chapter_id")
+      .notNull()
+      .references(() => chapters.id, { onDelete: "cascade" }),
+    code: text("code").notNull(),
+    titleEn: text("title_en").notNull(),
+    titleAr: text("title_ar").notNull(),
+    titleUr: text("title_ur").notNull(),
+    bloomLevel: bloomLevelEnum("bloom_level").notNull().default("understand"),
+    isAlpIncluded: boolean("is_alp_included").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("learning_outcomes_code_uidx").on(t.code),
+    index("learning_outcomes_chapter_idx").on(t.chapterId),
+  ],
+);
+
+export const syllabusProfiles = pgTable(
+  "syllabus_profiles",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    curriculumId: uuid("curriculum_id")
+      .notNull()
+      .references(() => curricula.id, { onDelete: "cascade" }),
+    slug: text("slug").notNull(),
+    nameEn: text("name_en").notNull(),
+    nameAr: text("name_ar").notNull(),
+    nameUr: text("name_ur").notNull(),
+    academicYear: text("academic_year").notNull(),
+    profileType: syllabusProfileTypeEnum("profile_type").notNull(),
+    descriptionEn: text("description_en"),
+    rulesJson: jsonb("rules_json").$type<Record<string, unknown>>().notNull().default({}),
+    isActive: boolean("is_active").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("syllabus_profiles_slug_uidx").on(t.slug),
+    index("syllabus_profiles_curriculum_idx").on(t.curriculumId),
+  ],
+);
+
+export const knowledgeSources = pgTable(
+  "knowledge_sources",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    instituteId: uuid("institute_id")
+      .notNull()
+      .references(() => institutes.id, { onDelete: "cascade" }),
+    curriculumId: uuid("curriculum_id")
+      .notNull()
+      .references(() => curricula.id, { onDelete: "cascade" }),
+    subjectId: uuid("subject_id").references(() => subjects.id, { onDelete: "set null" }),
+    title: text("title").notNull(),
+    sourceType: knowledgeSourceTypeEnum("source_type").notNull(),
+    fileName: text("file_name"),
+    mimeType: text("mime_type"),
+    imageDataUrl: text("image_data_url"),
+    extractedText: text("extracted_text"),
+    status: knowledgeSourceStatusEnum("status").notNull().default("pending"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index("knowledge_sources_institute_idx").on(t.instituteId)],
+);
+
+export const aiQuestionDrafts = pgTable(
+  "ai_question_drafts",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    sourceId: uuid("source_id")
+      .notNull()
+      .references(() => knowledgeSources.id, { onDelete: "cascade" }),
+    chapterId: uuid("chapter_id").references(() => chapters.id, { onDelete: "set null" }),
+    sloId: uuid("slo_id").references(() => learningOutcomes.id, { onDelete: "set null" }),
+    questionTypeId: uuid("question_type_id")
+      .notNull()
+      .references(() => questionTypes.id),
+    difficulty: difficultyEnum("difficulty").notNull().default("medium"),
+    marks: integer("marks").notNull().default(1),
+    stemEn: text("stem_en").notNull(),
+    stemUr: text("stem_ur"),
+    stemAr: text("stem_ar"),
+    optionsEn: jsonb("options_en").$type<string[] | null>(),
+    optionsUr: jsonb("options_ur").$type<string[] | null>(),
+    optionsAr: jsonb("options_ar").$type<string[] | null>(),
+    correctOptionIndex: integer("correct_option_index"),
+    answerKeyEn: text("answer_key_en"),
+    answerKeyUr: text("answer_key_ur"),
+    answerKeyAr: text("answer_key_ar"),
+    explanationEn: text("explanation_en"),
+    explanationAr: text("explanation_ar"),
+    latexValid: boolean("latex_valid").notNull().default(true),
+    duplicateScore: real("duplicate_score").notNull().default(0),
+    duplicateOfQuestionId: uuid("duplicate_of_question_id").references(() => questions.id, {
+      onDelete: "set null",
+    }),
+    syllabusTags: text("syllabus_tags").array().notNull().default([]),
+    status: draftStatusEnum("status").notNull().default("pending_review"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index("ai_question_drafts_source_idx").on(t.sourceId),
+    index("ai_question_drafts_status_idx").on(t.status),
+    uniqueIndex("ai_question_drafts_source_stem_uidx").on(t.sourceId, t.stemEn),
+  ],
+);
+
+export const readyPapers = pgTable(
+  "ready_papers",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    slug: text("slug").notNull(),
+    title: text("title").notNull(),
+    curriculumSlug: text("curriculum_slug").notNull(),
+    classLabel: text("class_label").notNull(),
+    subjectLabel: text("subject_label").notNull(),
+    medium: text("medium").notNull().default("en"),
+    paperId: uuid("paper_id").references(() => papers.id, { onDelete: "set null" }),
+    syllabusSlug: text("syllabus_slug"),
+    descriptionEn: text("description_en"),
+    isPublic: boolean("is_public").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [uniqueIndex("ready_papers_slug_uidx").on(t.slug)],
+);
+
+export const schools = pgTable(
+  "schools",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    instituteId: uuid("institute_id")
+      .notNull()
+      .references(() => institutes.id, { onDelete: "cascade" }),
+    nameEn: text("name_en").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [uniqueIndex("schools_institute_uidx").on(t.instituteId)],
+);
+
+export const brandingSettings = pgTable(
+  "branding_settings",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    instituteId: uuid("institute_id")
+      .notNull()
+      .references(() => institutes.id, { onDelete: "cascade" }),
+    schoolId: uuid("school_id").references(() => schools.id, { onDelete: "set null" }),
+    nameEn: text("name_en").notNull(),
+    nameUr: text("name_ur").notNull().default(""),
+    nameAr: text("name_ar").notNull().default(""),
+    tagline: text("tagline"),
+    address: text("address"),
+    contactWhatsapp: text("contact_whatsapp"),
+    logoData: text("logo_data"),
+    watermarkText: text("watermark_text"),
+    watermarkOpacity: real("watermark_opacity").notNull().default(0.07),
+    headerStyle: text("header_style").notNull().default("classic"),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [uniqueIndex("branding_settings_institute_uidx").on(t.instituteId)],
+);
+
+export const classSections = pgTable(
+  "class_sections",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    schoolId: uuid("school_id")
+      .notNull()
+      .references(() => schools.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    gradeLabel: text("grade_label").notNull(),
+    sectionLabel: text("section_label").notNull(),
+    academicYear: text("academic_year").notNull().default("2027"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [uniqueIndex("class_sections_school_name_uidx").on(t.schoolId, t.name)],
+);
+
+export const studentEnrollments = pgTable(
+  "student_enrollments",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    classSectionId: uuid("class_section_id")
+      .notNull()
+      .references(() => classSections.id, { onDelete: "cascade" }),
+    studentUserId: uuid("student_user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    rollNumber: text("roll_number").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [uniqueIndex("student_enrollments_section_student_uidx").on(t.classSectionId, t.studentUserId)],
+);
+
+export const testAssignments = pgTable(
+  "test_assignments",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    classSectionId: uuid("class_section_id")
+      .notNull()
+      .references(() => classSections.id, { onDelete: "cascade" }),
+    mockExamId: uuid("mock_exam_id").references(() => mockExams.id, { onDelete: "set null" }),
+    assignedBy: uuid("assigned_by").references(() => users.id, { onDelete: "set null" }),
+    title: text("title").notNull(),
+    dueAt: timestamp("due_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index("test_assignments_section_idx").on(t.classSectionId)],
+);
+
+export const lessonPlans = pgTable(
+  "lesson_plans",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    instituteId: uuid("institute_id")
+      .notNull()
+      .references(() => institutes.id, { onDelete: "cascade" }),
+    createdBy: uuid("created_by").references(() => users.id, { onDelete: "set null" }),
+    curriculumId: uuid("curriculum_id").references(() => curricula.id, { onDelete: "set null" }),
+    chapterId: uuid("chapter_id").references(() => chapters.id, { onDelete: "set null" }),
+    sloId: uuid("slo_id").references(() => learningOutcomes.id, { onDelete: "set null" }),
+    title: text("title").notNull(),
+    objectives: text("objectives").notNull().default(""),
+    activities: text("activities").notNull().default(""),
+    assessment: text("assessment").notNull().default(""),
+    homework: text("homework").notNull().default(""),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index("lesson_plans_institute_idx").on(t.instituteId),
+    uniqueIndex("lesson_plans_institute_title_uidx").on(t.instituteId, t.title),
+  ],
+);
+
+export const syllabusSchemes = pgTable(
+  "syllabus_schemes",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    instituteId: uuid("institute_id")
+      .notNull()
+      .references(() => institutes.id, { onDelete: "cascade" }),
+    curriculumId: uuid("curriculum_id")
+      .notNull()
+      .references(() => curricula.id, { onDelete: "cascade" }),
+    subjectId: uuid("subject_id").references(() => subjects.id, { onDelete: "set null" }),
+    profileId: uuid("profile_id").references(() => syllabusProfiles.id, { onDelete: "set null" }),
+    slug: text("slug").notNull(),
+    nameEn: text("name_en").notNull(),
+    kind: text("kind").notNull().default("smart_syllabus"),
+    academicYear: text("academic_year").notNull().default("2027"),
+    source: text("source").notNull().default("manual"),
+    rowsJson: jsonb("rows_json").$type<Record<string, unknown>[]>().notNull().default([]),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("syllabus_schemes_institute_slug_uidx").on(t.instituteId, t.slug),
+    index("syllabus_schemes_institute_idx").on(t.instituteId),
+  ],
+);

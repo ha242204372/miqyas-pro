@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: miqyas_pro
+    ports:
+      - "5432:5432"
+    volumes:
+      - miqyas_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d miqyas_pro"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/miqyas_pro
+      DEMO_ADMIN_EMAIL: admin@miqyas.local
+      DEMO_ADMIN_PASSWORD: MiqyasPro-Admin-2026
+      ALLOW_DEV_EXPLORATION: "false"
+      NODE_ENV: production
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  miqyas_pg:

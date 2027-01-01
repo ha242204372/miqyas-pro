@@ -1,0 +1,4337 @@
+{
+  "generatedFrom": "official_pk_schemes_2026_2027.json",
+  "generatedAt": "2026-12-23T14:46:10.608Z",
+  "notFound": {
+    "grade_10": "No official PECTAA Grade-10 2027 ALP/pairing PDF on pectaa.edu.pk/downloads-2-2 as of 2026-12-23; notification 1266 PDF not located",
+    "grade_12": "No Grade-12 ALP PDF on PECTAA downloads page",
+    "fbise": "not covered",
+    "grade_9_not_in_pdf_scan": "Computer Science / Pak Studies 9th pages not transcribed",
+    "grade_11_image_pages": "PDF pages 7-11 and 20-23 are image-only (likely Islamiat/Pak Studies/other) — not extracted"
+  },
+  "presets": [
+    {
+      "id": "ptb-9-physics-2026",
+      "name": "PECTAA 9th Physics Pairing 2026 + Smart Syllabus",
+      "group": "9th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "9",
+      "subjectSlug": "physics",
+      "academicYear": "2026",
+      "sourceUrl": "https://www.ustad360.com/9th-class-physics-pairing-scheme-punjab-boards/",
+      "notification": "pectaa-9-physics-alp-2026-27",
+      "notes": "2026 Punjab pairing scheme (updated 20 Dec 2025) as published by Ustad360; 2027 scheme not yet released per source. Chapter titles and smart-syllabus topic lists not captured (not on page). Q2-Q4: 8 parts each, attempt 5 (2 marks). 2 of 3 long. 45 knowledge/15 analytical. MCQ 15 min, subjective 1h45m.",
+      "totalMarks": 60,
+      "smartRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Physical Quantities & Measurements",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "1.6 Mass measuring instruments (16); 1.7 Time measuring instruments (17); 1.8 Errors in measurements (18-19); 1.10 Uncertainty in a measurement (20); 1.12 Precision and Accuracy (21-22); MCQs: 1.3, 1.6, 1.8, 1.11; Short answer questions: 1.5, 1.8, 1.9, 1.10, 1.11; CRQs: 1.1, 1.2, 1.4, 1.8, 1.10; Comprehensive Questions: 1.3, 1.4, 1.5; Numerical Problems: 1.2, 1.5, 1.7, 1.9"
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Kinematics",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "2.3: Types of Motion (33); 2.8: Gradient of a distance time graph (41); 2.10: Gradient of a speed time graph (43); MCQs: 2.5, 2.6, 2.8, 2.9, 2.10; Short answer questions: 2.6, 2.7, 2.8; CRQs: 2.1, 2.3, 2.4, 2.5; Comprehensive Questions: 2.3, 2.5, 2.7; Numerical Problems: 2.5, 2.8, 2.10"
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Dynamics",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "3.2: Fundamental forces (55-56); 3.3: Forces in a free body diagram (57); 3.5: Limitation of Newton's laws of motion (61); 3.7: Mechanical and electronic balances (64-65); MCQs: 3.4, 3.7, 3.8; Short answer questions: 3.7, 3.8, 3.10; CRQs: 3.3 (Revised); Comprehensive Questions: 3.6; Numerical Problems: 3.5, 3.6, 3.8, 3.9"
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Turning Effects of Force",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "4.7: Centre of gravity and centre of mass (88-90); 4.11: Improvement of stability (95); 4.12: Application of stability in real life (96); Rotational motion versus translational motion (97); MCQs: 4.4, 4.5, 4.6, 4.8; Short answer questions: 4.5, 4.6, 4.8, 4.9, 4.10; CRQs: 4.3, 4.5; Comprehensive Questions: 4.2, 4.4; Numerical Problems: 4.2, 4.5, 4.6, 4.9, 4.10"
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Work, Energy and Power",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "5.4: Sources of energy (113-117); 5.6: The advantages and disadvantages of methods of energy production (118); MCQs: 5.2, 5.4, 5.7; Short answer questions: 5.3, 5.6, 5.10; CRQs: 5.2, 5.5, 5.8, 5.9; Comprehensive Questions: 5.3, 5.5; Numerical Problems: 5.2, 5.5, 5.7, 5.8, 5.9, 5.12, 5.13"
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Mechanical Properties of Matter",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Applications of Hooke's law (130); 6.7: Measurement of atmospheric pressure (137-138); 6.8: Measurement of pressure by manometer (138); Activities 6.1 and 6.6 (129, 142); MCQs: 6.2, 6.4, 6.5; Short answer questions: 6.2, 6.6, 6.9; CRQs: 6.1, 6.3, 6.4, 6.6, 6.7, 6.8, 6.9, 6.10 (Revised); Comprehensive Questions: 6.1 (Applications of Hooke's Law are excluded), 6.2, 6.5 (Revised); Numerical Problems: 6.3, 6.8, 6.10, 6.11, 6.12"
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Thermal Properties of Matter",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "7.1: Kinetic molecular theory of matter (149-150); 7.4: Sensitivity, range and linearity of thermometers (155-156); 7.5: Structure of a liquid in glass thermometer (156); MCQs: 7.1, 7.2, 7.7, 7.10, 7.11; Short answer questions: 7.1, 7.2, 7.3, 7.6, 7.9, 7.10, 7.11, 7.14, 7.15; CRQs: 7.1, 7.4, 7.5, 7.7, 7.8, 7.10, 7.11, 7.12 (Revised); Comprehensive Questions: 7.1, 7.4, 7.5; Numerical Problems: 7.5, 7.6"
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Magnetism",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Applications of permanent magnets (168); Magnetic relay (170); Telephone receiver (171); 8.8: Domain theory of magnetism (172); Alignment of domains (173); 8.10: Application of Magnets in recording technology (175-176); 8.11: Soft iron as magnetic shield (176-177); MCQs: 8.3, 8.4, 8.6, 8.7, 8.8 (Revised); Short answer questions: 8.5, 8.6, 8.7; CRQs: 8.3, 8.5; Comprehensive Questions: 8.5, 8.6"
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Nature of Science",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "9.4: Interdisciplinary research (186-187); 9.6: Scientific base of technology and engineering (190-191); MCQs: 9.4, 9.5, 9.7, 9.11; Short answer questions: 9.3, 9.7, 9.8; CRQs: 9.5, 9.6, 9.8, 9.9, 9.10; Comprehensive Questions: 9.2, 9.4"
+        }
+      ],
+      "pairingRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Physical Quantities & Measurements",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q5",
+          "marks": 0
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Kinematics",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q5",
+          "marks": 0
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Dynamics",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "Q5",
+          "marks": 0
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Turning Effects of Force",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "Q6",
+          "marks": 0
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Work, Energy and Power",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q6",
+          "marks": 0
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Mechanical Properties of Matter",
+          "mcq": 2,
+          "short": 2,
+          "longSlot": "Q6",
+          "marks": 0
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Thermal Properties of Matter",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q7",
+          "marks": 0
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Magnetism",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q7",
+          "marks": 0
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Nature of Science",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q7",
+          "marks": 0
+        }
+      ],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Physical Quantities & Measurements"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Kinematics"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Dynamics"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Turning Effects of Force"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Work, Energy and Power"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Mechanical Properties of Matter"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Thermal Properties of Matter"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Magnetism"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Nature of Science"
+        }
+      ]
+    },
+    {
+      "id": "ptb-9-chemistry-2026",
+      "name": "PECTAA 9th Chemistry Pairing 2026 + Smart Syllabus",
+      "group": "9th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "9",
+      "subjectSlug": "chemistry",
+      "academicYear": "2026",
+      "sourceUrl": "https://www.ustad360.com/9th-class-chemistry-pairing-scheme-punjab-boards/",
+      "notification": "pectaa-9-chemistry-alp-2026-27",
+      "notes": "2026 Punjab pairing scheme (updated 20 Dec 2025) as published by Ustad360; 2027 scheme not yet released per source. Chapter titles and smart-syllabus topic lists not captured (not on page). (a)5+(b)4. Attempt 5 of 8 per short Q. 2 of 3 long. New 11-chapter book.",
+      "totalMarks": 60,
+      "smartRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "States of Matter and Phase of Change",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "1.2 States of Matter (P 4-6); 1.4 Allotropic Forms of Substances (P-8); 1.8 Effect of Temperature on the Solubility of Solutes (P 11-13); MCQs: i, iv, vii, ix, x; SAQs: iii, v, iv, vii; CRQs: i, ii, iv, v, vi, vii, viii; DQs: ii, iii, iv, v; IQs: ii"
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Atomic Structure",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "2.3 Isotopes and their Masses (Radioactive Isotopes, Applications of Radioactive Isotopes, Ionization of atoms by Radioactive Sources) (P 24-26); MCQs: iii, iv, vii, x; SAQs: iv, v; CRQs: iv, v; DQs: i, ii, iii, iv; IQs: i"
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Chemical Bonding",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "3.6 Compare the Properties of Ionic and Covalent Compounds. (P - 44); 3.8 Nature of Bonding and Properties (P 46-48); MCQs: v, ix; SAQs: ii, iv; CRQs: v, vi; DQs: ii, iv, v; IQs: i, ii"
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Stoichiometry",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "MCQs: viii, ix, x; SAQs: ii; CRQs: iv, v; DQs: iii; IQs: i, ii"
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Energetics",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Partial part of 5.3 Exothermic and Endothermic Reactions (from Last para at page 71-74); MCQs: vi, vii, ix, x; SAQs: iv; CRQs: i, iii; DQs: i, iv; IQs: ii"
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Equilibria",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "6.3 Changing the Physical Conditions of a Chemical Reaction (P 86-89); MCQs: iii, iv, vii, x; SAQs: ii, v; CRQs: iv, v; DQs: iii, v; IQs: i, ii"
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Acid Base Chemistry",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "7.5 Acid Rain and its Effects (P - 102); MCQs: vii, x; SAQs: v; CRQs: ii; DQs: iv, v; IQs: i"
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Periodic Table and Periodicity",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "8.5 Metallic Character and Reactivity (P 114-115); MCQs: viii, ix; SAQs: ix, x; CRQs: v; DQs: iv, vi; IQs: ii"
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Group Properties and Elements",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "9.5 Physical Properties of Metals and Non-Metals (P 124-125); MCQs: viii, ix; SAQs: v; CRQs: iii, vi, vii; DQs: iii, vi; IQs: iii"
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Environmental Chemistry",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "10.4 Global warming (Greenhouse Effect) (P 136-139); 10.5 Strategies to Reduce Environmental Issues (P139-141); MCQs: i, iv, viii, ix; SAQs: ii, iii, vi, vii; CRQs: iii, iv, v; DQs: ii, iii, iv, v; IQs: i, ii, iii"
+        },
+        {
+          "chapterNo": 11,
+          "chapterTitle": "Hydrocarbons",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "11.4 Important reactions (P 151-153); MCQs: iii, vi, ix, x; SAQs: iii, viii, ix; CRQs: iv, v, vi; DQs: iii, v; IQs: i"
+        }
+      ],
+      "pairingRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "States of Matter and Phase of Change",
+          "mcq": 1,
+          "short": 1,
+          "longSlot": "Q5(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Atomic Structure",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q5(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Chemical Bonding",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q6(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Stoichiometry",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Energetics",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Equilibria",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Acid Base Chemistry",
+          "mcq": 1,
+          "short": 1,
+          "longSlot": "Q6(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Periodic Table and Periodicity",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q7(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Group Properties and Elements",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Environmental Chemistry",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q7(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 11,
+          "chapterTitle": "Hydrocarbons",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "",
+          "marks": 0
+        }
+      ],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "States of Matter and Phase of Change"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Atomic Structure"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Chemical Bonding"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Stoichiometry"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Energetics"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Equilibria"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Acid Base Chemistry"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Periodic Table and Periodicity"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Group Properties and Elements"
+        },
+        {
+          "chapterNo": 10,
+          "title": "Environmental Chemistry"
+        },
+        {
+          "chapterNo": 11,
+          "title": "Hydrocarbons"
+        }
+      ]
+    },
+    {
+      "id": "ptb-9-biology-2026",
+      "name": "PECTAA 9th Biology Pairing 2026 + Smart Syllabus",
+      "group": "9th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "9",
+      "subjectSlug": "biology",
+      "academicYear": "2026",
+      "sourceUrl": "https://www.ustad360.com/9th-class-biology-pairing-scheme-punjab-boards/",
+      "notification": "pectaa-9-biology-alp-2026-27",
+      "notes": "2026 Punjab pairing scheme (updated 20 Dec 2025) as published by Ustad360; 2027 scheme not yet released per source. Chapter titles and smart-syllabus topic lists not captured (not on page). (a)5+(b)4. Ch10 shorts in Q3.",
+      "totalMarks": 60,
+      "smartRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "The Science of Biology",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "1.2 Relation of Biology with other sciences (8-10); 1.3 Careers in Biology (10-12); 1.5 Science as a collaborative field (13-14); 1.8 Malaria- An example of Biological Method (17-20); Key Points (21-22); MCQ No. 9 & 10 (23); Short answers No. 3 & 5 (23); Long questions No. 1-3 & 6-7 (24); Inquisitive questions all (24)"
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Biodiversity",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Advantages of classification (27); Table (28); History of classification (29); Table (31); Table (35); Box (36); Key Points (38); MCQ No. 8-10 (39); Short answers no. 1, 2 & 4 (40); Long questions no. 1 & 2 (40); Inquisitive questions all (40)"
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "The Cell",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Side box and Table (52); Table (53); 3.3 Structural Advantages of Plant and Animal Cells (53-54); Division of Labour within and across cells (56-57); Key Points (59); MCQ No. 4, 11 & 14 (60-61); Short answers No. 4, 10 & 14 (61); Long questions No. 8 & 9 (62); Inquisitive questions all (62)"
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Cell Cycle",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Box (65); 4.4 Comparison between Meiosis and Mitosis (73-75); Key Points (76); MCQ No. 3 & 8 (77); Short answers No. 8 & 10 (78); Long questions No. 2 (78); Inquisitive questions all (78)"
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Tissues, Organs And Organ System",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Emergent Properties (81-82); Role of Organ System in Homeostasis (89); Key Points (90); MCQ No. 1, 3 & 7 (90-91); Short answers No. 5 & 7 (92); Long questions No. 6, 9 & 10 (92); Inquisitive questions all (92)"
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Biomolecules",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Key Points (105-106); MCQ No. 1 & 8 (106-107); Short answers No. 1 & 4 (108); Long questions No. 6 (108); Inquisitive questions all (108)"
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Enzymes",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Key Points (116); MCQ No. 1 & 4 (117); Short answers No. 2 & 5 (118); Long questions No. 4 (118); Inquisitive questions all (118)"
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Bioenergetics",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Use of Respiratory energy in Body (128); Table (128); Table (129); Figure 8.8 (129); Key Points (130); MCQ No. 3 & 9 (131); Short answers No. 3, 7, 8, 9 & 13 (132); Long questions No. 3 & 6 (132); Inquisitive questions all (132)"
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Plant Physiology",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Roles of Nitrogen and Magnesium (135); Key Points (148); MCQ No. 4 & 7 (149); Short answers No. 1 & 3 (150); Long questions No. 3 & 8 (150); Inquisitive questions all (150)"
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Reproduction in Plants",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Key Points (163); MCQ No. 4 & 10 (164); Short answers No. 3 & 10 (165-166); Inquisitive questions all (166)"
+        }
+      ],
+      "pairingRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "The Science of Biology",
+          "mcq": 1,
+          "short": 4,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Biodiversity",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q5(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "The Cell",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q5(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Cell Cycle",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Tissues, Organs And Organ System",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Biomolecules",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q6(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Enzymes",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q6(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Bioenergetics",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Plant Physiology",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "Q7(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Reproduction in Plants",
+          "mcq": 2,
+          "short": 2,
+          "longSlot": "Q7(b)",
+          "marks": 0
+        }
+      ],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "The Science of Biology"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Biodiversity"
+        },
+        {
+          "chapterNo": 3,
+          "title": "The Cell"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Cell Cycle"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Tissues, Organs And Organ System"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Biomolecules"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Enzymes"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Bioenergetics"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Plant Physiology"
+        },
+        {
+          "chapterNo": 10,
+          "title": "Reproduction in Plants"
+        }
+      ]
+    },
+    {
+      "id": "ptb-9-mathematics-2026",
+      "name": "PECTAA 9th Mathematics Pairing 2026 + Smart Syllabus",
+      "group": "9th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "9",
+      "subjectSlug": "mathematics",
+      "academicYear": "2026",
+      "sourceUrl": "https://www.ustad360.com/9th-class-maths-pairing-scheme-punjab-board/",
+      "notification": "pectaa-9-mathematics-alp-2026-27",
+      "notes": "2026 Punjab pairing scheme (updated 20 Dec 2025) as published by Ustad360; 2027 scheme not yet released per source. Chapter titles and smart-syllabus topic lists not captured (not on page). MCQ 15, short 36 (9 parts attempt 6 each), long 24: Sec1 2 of Q5-7, Sec2 1 of Q8-9. Total 75 computed from source section marks (15+36+24).",
+      "totalMarks": 75,
+      "smartRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Real Numbers",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "1.1 Introduction to Real Numbers; Page # 1 to 3; 1.3 Applications of Real Numbers in Daily Life; Page # 14 to 15; 1.3.1 Temperature Conversion, Example # 10; Page # 15 to 16; 1.3.2 Profit and Loss, Examples # 11 to 14; Page # 16 to 18; Exercise # 1.3 (Complete); Page # 18 to 19; Review Exercise 1: Q # 3, 8 to 10; Page # 20 (Revised)"
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Logarithms",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "2.4 Laws of Logarithm, Examples # 12 to 15; Page # 30 to 34; Exercise # 2.4 (Complete); Page # 34 to 35; Review Exercise 2: Q # 1 (iv, ix, x), Q # 6 (ii, iii), Q # 7 to 10; Page # 35 to 36 (Revised)"
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Sets and Functions",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Introduction; Page # 37; 3.1 Mathematics as the Study of Patterns, Structures and Relationships; Page # 37-39 (before the basic definition of Set); Example # 5; Page # 51; Exercise # 3.2, Q # 9, Q # 11 to 13; Page # 54 to 55; 3.3 Binary Relations, Examples # 7 & 8; Page # 55-56; 3.3.1 Relation as Table, Ordered Pair and Graphs; Page # 56-57; 3.3.2 Functions and its Domain and Range, Example # 9; Page # 57-59; 3.3.3 Notation of Function; Page # 59; 3.3.4 Linear and Quadratic Functions, Examples # 10 & 11; Page # 59-60; Exercise # 3.3, (Complete); Page # 61; Review Exercise 3: Q # 1 (vii to x), Q # 10 to 16; Page # 62 to 64"
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Factorization and Algebraic Manipulation",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "4.4 Square Root of an Algebraic Expression, Examples # 26 & 27; Page # 77 to 78; 4.4.1 Real World Problems of Factorization, Examples # 28 to 30; Page # 78 & 79; Exercise # 4.4 (Complete); Page # 79 to 80; Review Exercise 4: Q # 1 (vi), Q # 4 & 5; Page # 81"
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Linear equations and Inequalities",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "5.3 Feasible Solution, Example # 6; Page # 91-92; 5.3.2 Maximum and Minimum Values of a Function in the Feasible Solution, Example # 7; Page # 93-94; Exercise # 5.2 (Complete); Page # 94 to 95; Review Exercise 5: Q # 1 (vii, ix & x), Q # 3 to 5; Page # 95 to 96 (Revised)"
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Trigonometry",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Example 12; Page # 109; Exercise # 6.3, Q # 10 to 12; Page # 111; Exercise # 6.4, Q # 2 (vii & viii), Q # 3 (iii); Page # 113; Exercise # 6.5, Q # 5, 6 & 9; Page # 117 to 118; 6.6 The Angle of Elevation and the Angle of Depression, Examples # 19 & 20; Page # 118 to 119; Exercise # 6.6 (Complete); Page # 120; Review Exercise 6: Q # 1(iii), Q # 3 (iii to vi), Q # 5 & 6; Page # 121-122 (Revised)"
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Coordinate Geometry",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Exercise # 7.1, Q # 6, 9 & 10; Page # 128; Exercise # 7.2, Q # 2 (iii, iv), Q # 12 & 13; Page # 140 to 141; 7.3 Applications of Coordinate Geometry in Real Life Situations, Examples # 14, 15, 16, 17, 18, 19, 20; Page # 141 to 144; Exercise # 7.3 (Complete); Page # 144 to 145; Review Exercise 7: Q # 4 to 10; Page # 146"
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Logic",
+          "status": "excluded",
+          "includedTopics": "",
+          "excludedTopics": "Complete chapter is excluded."
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Similar Figures",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Exercise # 9.1, Q # 8 & 9; Page # 166; Exercise # 9.2, Q # 5 & 8; Page # 172; 9.4 Geometrical Properties of Polygon and their applications; Page # 177; 9.4.1 Geometrical Properties of Regular Polygon; Page # 177-178; 9.4.2 Geometrical Properties of Triangle; Page # 178; 9.4.3 Geometrical Properties of Parallelogram, Example # 13; Page # 178; 9.4.4 Applications of Polygon, Examples # 14 to 18; Page # 179 to 181; Exercise # 9.4 (Complete); Page # 182; Review Exercise 9: Q # 1 (iv, vi to x), Q # 2, 4, 7 to 9; Page # 183 to 184 (Revised)"
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Graphs of Functions",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "10.2 Exponential Growth / Decay of a Practical Phenomenon through its Graph, Example # 12; Page # 193-194; 10.2.1 Gradients of Curves by Drawing Tangents, Example # 13; Page # 194; 10.2.2 Applications of Graph in Real Life, Examples # 14 & 15; Page # 195 to 196; Exercise # 10.2 (Complete); Page # 197; Review Exercise 10: Q # 3, 5 to 7; Page # 199"
+        },
+        {
+          "chapterNo": 11,
+          "chapterTitle": "Loci and Construction",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "11.5.2 Intersection of Loci, Examples # 10 to 12; Page # 209 to 211; 11.6 Real Life Application of Loci; Page # 211; Exercise # 11.2 (Complete); Page # 212 to 213; Review Exercise 11: Q # 1 (x), Q # 2 to 8 Page # 214 (Revised)"
+        },
+        {
+          "chapterNo": 12,
+          "chapterTitle": "Information Handling",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Exercise # 12.1: Q # 8; Page # 224; 12.2.4 Weighted Mean, Examples # 19 & 20; Page # 234 to 235; Exercise # 12.2: Q # 11(ii), Q # 13 to 20; Page # 238 to 239 (Revised); Review Exercise 12: Q # 7 & 12; Page # 241 to 242"
+        },
+        {
+          "chapterNo": 13,
+          "chapterTitle": "Probability",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "13.6 Expected Frequency, Example # 11; Page # 255; 13.7 Real Life Application on Expected Frequency, Examples # 12 & 13; Page # 255 to 256; Exercise # 13.2, Q # 5 to 8; Page # 257; Review Exercise 13: Q # 1 (v), Q # 2 (ii), Q # 3 to 7; Page # 258 to 259 (Revised)"
+        }
+      ],
+      "pairingRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Real Numbers",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q5(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Logarithms",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q5(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Sets and Functions",
+          "mcq": 2,
+          "short": 2,
+          "longSlot": "Q6(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Factorization and Algebraic Manipulation",
+          "mcq": 2,
+          "short": 2,
+          "longSlot": "Q6(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Linear equations and Inequalities",
+          "mcq": 1,
+          "short": 1,
+          "longSlot": "Q7(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Trigonometry",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "Q7(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Coordinate Geometry",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q8(a) or Ch10",
+          "marks": 0
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Logic",
+          "mcq": 0,
+          "short": 0,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Similar Figures",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q8(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Graphs of Functions",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q8(a) alt",
+          "marks": 0
+        },
+        {
+          "chapterNo": 11,
+          "chapterTitle": "Loci and Construction",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q9(b) or Ch13",
+          "marks": 0
+        },
+        {
+          "chapterNo": 12,
+          "chapterTitle": "Information Handling",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q9(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 13,
+          "chapterTitle": "Probability",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q9(b) alt",
+          "marks": 0
+        }
+      ],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Real Numbers"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Logarithms"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Sets and Functions"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Factorization and Algebraic Manipulation"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Linear equations and Inequalities"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Trigonometry"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Coordinate Geometry"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Logic"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Similar Figures"
+        },
+        {
+          "chapterNo": 10,
+          "title": "Graphs of Functions"
+        },
+        {
+          "chapterNo": 11,
+          "title": "Loci and Construction"
+        },
+        {
+          "chapterNo": 12,
+          "title": "Information Handling"
+        },
+        {
+          "chapterNo": 13,
+          "title": "Probability"
+        }
+      ]
+    },
+    {
+      "id": "ptb-9-computer-science-2026",
+      "name": "PECTAA 9th Computer Science Pairing 2026 + Smart Syllabus",
+      "group": "9th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "9",
+      "subjectSlug": "computer-science",
+      "academicYear": "2026",
+      "sourceUrl": "https://www.ustad360.com/9th-class-computer-science-pairing-scheme-punjab-board/",
+      "notification": "",
+      "notes": "2026 Punjab pairing scheme (updated 20 Dec 2025) as published by Ustad360; 2027 scheme not yet released per source. Chapter titles and smart-syllabus topic lists not captured (not on page). Theory paper: MCQ 10, short 24 (6 parts attempt 4 each), long 16 (2 of 3). Total 50 computed from section marks; practical not included. Chapter titles were not captured in the source; rows keep chapter numbers only.",
+      "totalMarks": 50,
+      "smartRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Chapter 1",
+          "status": "included",
+          "includedTopics": "",
+          "excludedTopics": "Official chapter title not captured in the source extract."
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Chapter 2",
+          "status": "included",
+          "includedTopics": "",
+          "excludedTopics": "Official chapter title not captured in the source extract."
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Chapter 3",
+          "status": "included",
+          "includedTopics": "",
+          "excludedTopics": "Official chapter title not captured in the source extract."
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Chapter 4",
+          "status": "included",
+          "includedTopics": "",
+          "excludedTopics": "Official chapter title not captured in the source extract."
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Chapter 5",
+          "status": "included",
+          "includedTopics": "",
+          "excludedTopics": "Official chapter title not captured in the source extract."
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Chapter 6",
+          "status": "included",
+          "includedTopics": "",
+          "excludedTopics": "Official chapter title not captured in the source extract."
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Chapter 7",
+          "status": "included",
+          "includedTopics": "",
+          "excludedTopics": "Official chapter title not captured in the source extract."
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Chapter 8",
+          "status": "included",
+          "includedTopics": "",
+          "excludedTopics": "Official chapter title not captured in the source extract."
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Chapter 9",
+          "status": "included",
+          "includedTopics": "",
+          "excludedTopics": "Official chapter title not captured in the source extract."
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Chapter 10",
+          "status": "included",
+          "includedTopics": "",
+          "excludedTopics": "Official chapter title not captured in the source extract."
+        },
+        {
+          "chapterNo": 11,
+          "chapterTitle": "Chapter 11",
+          "status": "included",
+          "includedTopics": "",
+          "excludedTopics": "Official chapter title not captured in the source extract."
+        },
+        {
+          "chapterNo": 12,
+          "chapterTitle": "Chapter 12",
+          "status": "included",
+          "includedTopics": "",
+          "excludedTopics": "Official chapter title not captured in the source extract."
+        }
+      ],
+      "pairingRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Chapter 1",
+          "mcq": 1,
+          "short": 1,
+          "longSlot": "Q5",
+          "marks": 0
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Chapter 2",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Chapter 3",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Chapter 4",
+          "mcq": 1,
+          "short": 1,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Chapter 5",
+          "mcq": 0,
+          "short": 1,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Chapter 6",
+          "mcq": 1,
+          "short": 1,
+          "longSlot": "Q6",
+          "marks": 0
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Chapter 7",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Chapter 8",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Chapter 9",
+          "mcq": 1,
+          "short": 1,
+          "longSlot": "Q7 (or Ch12)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Chapter 10",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 11,
+          "chapterTitle": "Chapter 11",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 12,
+          "chapterTitle": "Chapter 12",
+          "mcq": 0,
+          "short": 1,
+          "longSlot": "Q7 alt",
+          "marks": 0
+        }
+      ],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Chapter 1"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Chapter 2"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Chapter 3"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Chapter 4"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Chapter 5"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Chapter 6"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Chapter 7"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Chapter 8"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Chapter 9"
+        },
+        {
+          "chapterNo": 10,
+          "title": "Chapter 10"
+        },
+        {
+          "chapterNo": 11,
+          "title": "Chapter 11"
+        },
+        {
+          "chapterNo": 12,
+          "title": "Chapter 12"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-9-physics-alp-2026-27",
+      "name": "PECTAA 9th Physics Smart Syllabus 2026-27",
+      "group": "9th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "9",
+      "subjectSlug": "physics",
+      "academicYear": "2026",
+      "sourceUrl": "https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-9-Notification-06.11.2026-F_Redacted.pdf",
+      "notification": "Annual Exam 2027",
+      "notes": "All types of questions for BISE Examination paper will be prepared from the entire content of the textbook other than those topics and questions which have been excluded / deleted in the Smart Syllabus (ALP) for Physics-9 (Session 2026-27). All content of the textbook other than excluded topics/questions is included manual transcription from scanned official PDF",
+      "totalMarks": null,
+      "smartRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Physical Quantities & Measurements",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "1.6 Mass measuring instruments (16); 1.7 Time measuring instruments (17); 1.8 Errors in measurements (18-19); 1.10 Uncertainty in a measurement (20); 1.12 Precision and Accuracy (21-22); MCQs: 1.3, 1.6, 1.8, 1.11; Short answer questions: 1.5, 1.8, 1.9, 1.10, 1.11; CRQs: 1.1, 1.2, 1.4, 1.8, 1.10; Comprehensive Questions: 1.3, 1.4, 1.5; Numerical Problems: 1.2, 1.5, 1.7, 1.9"
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Kinematics",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "2.3: Types of Motion (33); 2.8: Gradient of a distance time graph (41); 2.10: Gradient of a speed time graph (43); MCQs: 2.5, 2.6, 2.8, 2.9, 2.10; Short answer questions: 2.6, 2.7, 2.8; CRQs: 2.1, 2.3, 2.4, 2.5; Comprehensive Questions: 2.3, 2.5, 2.7; Numerical Problems: 2.5, 2.8, 2.10"
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Dynamics",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "3.2: Fundamental forces (55-56); 3.3: Forces in a free body diagram (57); 3.5: Limitation of Newton's laws of motion (61); 3.7: Mechanical and electronic balances (64-65); MCQs: 3.4, 3.7, 3.8; Short answer questions: 3.7, 3.8, 3.10; CRQs: 3.3 (Revised); Comprehensive Questions: 3.6; Numerical Problems: 3.5, 3.6, 3.8, 3.9"
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Turning Effects of Force",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "4.7: Centre of gravity and centre of mass (88-90); 4.11: Improvement of stability (95); 4.12: Application of stability in real life (96); Rotational motion versus translational motion (97); MCQs: 4.4, 4.5, 4.6, 4.8; Short answer questions: 4.5, 4.6, 4.8, 4.9, 4.10; CRQs: 4.3, 4.5; Comprehensive Questions: 4.2, 4.4; Numerical Problems: 4.2, 4.5, 4.6, 4.9, 4.10"
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Work, Energy and Power",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "5.4: Sources of energy (113-117); 5.6: The advantages and disadvantages of methods of energy production (118); MCQs: 5.2, 5.4, 5.7; Short answer questions: 5.3, 5.6, 5.10; CRQs: 5.2, 5.5, 5.8, 5.9; Comprehensive Questions: 5.3, 5.5; Numerical Problems: 5.2, 5.5, 5.7, 5.8, 5.9, 5.12, 5.13"
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Mechanical Properties of Matter",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Applications of Hooke's law (130); 6.7: Measurement of atmospheric pressure (137-138); 6.8: Measurement of pressure by manometer (138); Activities 6.1 and 6.6 (129, 142); MCQs: 6.2, 6.4, 6.5; Short answer questions: 6.2, 6.6, 6.9; CRQs: 6.1, 6.3, 6.4, 6.6, 6.7, 6.8, 6.9, 6.10 (Revised); Comprehensive Questions: 6.1 (Applications of Hooke's Law are excluded), 6.2, 6.5 (Revised); Numerical Problems: 6.3, 6.8, 6.10, 6.11, 6.12"
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Thermal Properties of Matter",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "7.1: Kinetic molecular theory of matter (149-150); 7.4: Sensitivity, range and linearity of thermometers (155-156); 7.5: Structure of a liquid in glass thermometer (156); MCQs: 7.1, 7.2, 7.7, 7.10, 7.11; Short answer questions: 7.1, 7.2, 7.3, 7.6, 7.9, 7.10, 7.11, 7.14, 7.15; CRQs: 7.1, 7.4, 7.5, 7.7, 7.8, 7.10, 7.11, 7.12 (Revised); Comprehensive Questions: 7.1, 7.4, 7.5; Numerical Problems: 7.5, 7.6"
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Magnetism",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Applications of permanent magnets (168); Magnetic relay (170); Telephone receiver (171); 8.8: Domain theory of magnetism (172); Alignment of domains (173); 8.10: Application of Magnets in recording technology (175-176); 8.11: Soft iron as magnetic shield (176-177); MCQs: 8.3, 8.4, 8.6, 8.7, 8.8 (Revised); Short answer questions: 8.5, 8.6, 8.7; CRQs: 8.3, 8.5; Comprehensive Questions: 8.5, 8.6"
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Nature of Science",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "9.4: Interdisciplinary research (186-187); 9.6: Scientific base of technology and engineering (190-191); MCQs: 9.4, 9.5, 9.7, 9.11; Short answer questions: 9.3, 9.7, 9.8; CRQs: 9.5, 9.6, 9.8, 9.9, 9.10; Comprehensive Questions: 9.2, 9.4"
+        }
+      ],
+      "pairingRows": [],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Physical Quantities & Measurements"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Kinematics"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Dynamics"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Turning Effects of Force"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Work, Energy and Power"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Mechanical Properties of Matter"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Thermal Properties of Matter"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Magnetism"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Nature of Science"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-9-chemistry-alp-2026-27",
+      "name": "PECTAA 9th Chemistry Smart Syllabus 2026-27",
+      "group": "9th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "9",
+      "subjectSlug": "chemistry",
+      "academicYear": "2026",
+      "sourceUrl": "https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-9-Notification-06.11.2026-F_Redacted.pdf",
+      "notification": "Annual Exam 2027",
+      "notes": "All content of the textbook other than excluded topics/questions is included manual transcription from scanned official PDF",
+      "totalMarks": null,
+      "smartRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "States of Matter and Phase of Change",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "1.2 States of Matter (P 4-6); 1.4 Allotropic Forms of Substances (P-8); 1.8 Effect of Temperature on the Solubility of Solutes (P 11-13); MCQs: i, iv, vii, ix, x; SAQs: iii, v, iv, vii; CRQs: i, ii, iv, v, vi, vii, viii; DQs: ii, iii, iv, v; IQs: ii"
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Atomic Structure",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "2.3 Isotopes and their Masses (Radioactive Isotopes, Applications of Radioactive Isotopes, Ionization of atoms by Radioactive Sources) (P 24-26); MCQs: iii, iv, vii, x; SAQs: iv, v; CRQs: iv, v; DQs: i, ii, iii, iv; IQs: i"
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Chemical Bonding",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "3.6 Compare the Properties of Ionic and Covalent Compounds. (P - 44); 3.8 Nature of Bonding and Properties (P 46-48); MCQs: v, ix; SAQs: ii, iv; CRQs: v, vi; DQs: ii, iv, v; IQs: i, ii"
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Stoichiometry",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "MCQs: viii, ix, x; SAQs: ii; CRQs: iv, v; DQs: iii; IQs: i, ii"
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Energetics",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Partial part of 5.3 Exothermic and Endothermic Reactions (from Last para at page 71-74); MCQs: vi, vii, ix, x; SAQs: iv; CRQs: i, iii; DQs: i, iv; IQs: ii"
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Equilibria",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "6.3 Changing the Physical Conditions of a Chemical Reaction (P 86-89); MCQs: iii, iv, vii, x; SAQs: ii, v; CRQs: iv, v; DQs: iii, v; IQs: i, ii"
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Acid Base Chemistry",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "7.5 Acid Rain and its Effects (P - 102); MCQs: vii, x; SAQs: v; CRQs: ii; DQs: iv, v; IQs: i"
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Periodic Table and Periodicity",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "8.5 Metallic Character and Reactivity (P 114-115); MCQs: viii, ix; SAQs: ix, x; CRQs: v; DQs: iv, vi; IQs: ii"
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Group Properties and Elements",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "9.5 Physical Properties of Metals and Non-Metals (P 124-125); MCQs: viii, ix; SAQs: v; CRQs: iii, vi, vii; DQs: iii, vi; IQs: iii"
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Environmental Chemistry",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "10.4 Global warming (Greenhouse Effect) (P 136-139); 10.5 Strategies to Reduce Environmental Issues (P139-141); MCQs: i, iv, viii, ix; SAQs: ii, iii, vi, vii; CRQs: iii, iv, v; DQs: ii, iii, iv, v; IQs: i, ii, iii"
+        },
+        {
+          "chapterNo": 11,
+          "chapterTitle": "Hydrocarbons",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "11.4 Important reactions (P 151-153); MCQs: iii, vi, ix, x; SAQs: iii, viii, ix; CRQs: iv, v, vi; DQs: iii, v; IQs: i"
+        },
+        {
+          "chapterNo": 12,
+          "chapterTitle": "Empirical Data Collection and Analysis",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Full chapter is deleted"
+        },
+        {
+          "chapterNo": 13,
+          "chapterTitle": "Laboratory and Practical Skills",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Full chapter is deleted"
+        }
+      ],
+      "pairingRows": [],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "States of Matter and Phase of Change"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Atomic Structure"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Chemical Bonding"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Stoichiometry"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Energetics"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Equilibria"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Acid Base Chemistry"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Periodic Table and Periodicity"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Group Properties and Elements"
+        },
+        {
+          "chapterNo": 10,
+          "title": "Environmental Chemistry"
+        },
+        {
+          "chapterNo": 11,
+          "title": "Hydrocarbons"
+        },
+        {
+          "chapterNo": 12,
+          "title": "Empirical Data Collection and Analysis"
+        },
+        {
+          "chapterNo": 13,
+          "title": "Laboratory and Practical Skills"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-9-mathematics-alp-2026-27",
+      "name": "PECTAA 9th Mathematics Smart Syllabus 2026-27",
+      "group": "9th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "9",
+      "subjectSlug": "mathematics",
+      "academicYear": "2026",
+      "sourceUrl": "https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-9-Notification-06.11.2026-F_Redacted.pdf",
+      "notification": "Annual Exam 2027",
+      "notes": "All content of the textbook other than excluded topics/questions is included manual transcription from scanned official PDF",
+      "totalMarks": null,
+      "smartRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Real Numbers",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "1.1 Introduction to Real Numbers; Page # 1 to 3; 1.3 Applications of Real Numbers in Daily Life; Page # 14 to 15; 1.3.1 Temperature Conversion, Example # 10; Page # 15 to 16; 1.3.2 Profit and Loss, Examples # 11 to 14; Page # 16 to 18; Exercise # 1.3 (Complete); Page # 18 to 19; Review Exercise 1: Q # 3, 8 to 10; Page # 20 (Revised)"
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Logarithms",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "2.4 Laws of Logarithm, Examples # 12 to 15; Page # 30 to 34; Exercise # 2.4 (Complete); Page # 34 to 35; Review Exercise 2: Q # 1 (iv, ix, x), Q # 6 (ii, iii), Q # 7 to 10; Page # 35 to 36 (Revised)"
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Sets and Functions",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Introduction; Page # 37; 3.1 Mathematics as the Study of Patterns, Structures and Relationships; Page # 37-39 (before the basic definition of Set); Example # 5; Page # 51; Exercise # 3.2, Q # 9, Q # 11 to 13; Page # 54 to 55; 3.3 Binary Relations, Examples # 7 & 8; Page # 55-56; 3.3.1 Relation as Table, Ordered Pair and Graphs; Page # 56-57; 3.3.2 Functions and its Domain and Range, Example # 9; Page # 57-59; 3.3.3 Notation of Function; Page # 59; 3.3.4 Linear and Quadratic Functions, Examples # 10 & 11; Page # 59-60; Exercise # 3.3, (Complete); Page # 61; Review Exercise 3: Q # 1 (vii to x), Q # 10 to 16; Page # 62 to 64"
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Factorization and Algebraic Manipulation",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "4.4 Square Root of an Algebraic Expression, Examples # 26 & 27; Page # 77 to 78; 4.4.1 Real World Problems of Factorization, Examples # 28 to 30; Page # 78 & 79; Exercise # 4.4 (Complete); Page # 79 to 80; Review Exercise 4: Q # 1 (vi), Q # 4 & 5; Page # 81"
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Linear equations and Inequalities",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "5.3 Feasible Solution, Example # 6; Page # 91-92; 5.3.2 Maximum and Minimum Values of a Function in the Feasible Solution, Example # 7; Page # 93-94; Exercise # 5.2 (Complete); Page # 94 to 95; Review Exercise 5: Q # 1 (vii, ix & x), Q # 3 to 5; Page # 95 to 96 (Revised)"
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Trigonometry",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Example 12; Page # 109; Exercise # 6.3, Q # 10 to 12; Page # 111; Exercise # 6.4, Q # 2 (vii & viii), Q # 3 (iii); Page # 113; Exercise # 6.5, Q # 5, 6 & 9; Page # 117 to 118; 6.6 The Angle of Elevation and the Angle of Depression, Examples # 19 & 20; Page # 118 to 119; Exercise # 6.6 (Complete); Page # 120; Review Exercise 6: Q # 1(iii), Q # 3 (iii to vi), Q # 5 & 6; Page # 121-122 (Revised)"
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Coordinate Geometry",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Exercise # 7.1, Q # 6, 9 & 10; Page # 128; Exercise # 7.2, Q # 2 (iii, iv), Q # 12 & 13; Page # 140 to 141; 7.3 Applications of Coordinate Geometry in Real Life Situations, Examples # 14, 15, 16, 17, 18, 19, 20; Page # 141 to 144; Exercise # 7.3 (Complete); Page # 144 to 145; Review Exercise 7: Q # 4 to 10; Page # 146"
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Logic",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Complete chapter is excluded."
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Similar Figures",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Exercise # 9.1, Q # 8 & 9; Page # 166; Exercise # 9.2, Q # 5 & 8; Page # 172; 9.4 Geometrical Properties of Polygon and their applications; Page # 177; 9.4.1 Geometrical Properties of Regular Polygon; Page # 177-178; 9.4.2 Geometrical Properties of Triangle; Page # 178; 9.4.3 Geometrical Properties of Parallelogram, Example # 13; Page # 178; 9.4.4 Applications of Polygon, Examples # 14 to 18; Page # 179 to 181; Exercise # 9.4 (Complete); Page # 182; Review Exercise 9: Q # 1 (iv, vi to x), Q # 2, 4, 7 to 9; Page # 183 to 184 (Revised)"
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Graphs of Functions",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "10.2 Exponential Growth / Decay of a Practical Phenomenon through its Graph, Example # 12; Page # 193-194; 10.2.1 Gradients of Curves by Drawing Tangents, Example # 13; Page # 194; 10.2.2 Applications of Graph in Real Life, Examples # 14 & 15; Page # 195 to 196; Exercise # 10.2 (Complete); Page # 197; Review Exercise 10: Q # 3, 5 to 7; Page # 199"
+        },
+        {
+          "chapterNo": 11,
+          "chapterTitle": "Loci and Construction",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "11.5.2 Intersection of Loci, Examples # 10 to 12; Page # 209 to 211; 11.6 Real Life Application of Loci; Page # 211; Exercise # 11.2 (Complete); Page # 212 to 213; Review Exercise 11: Q # 1 (x), Q # 2 to 8 Page # 214 (Revised)"
+        },
+        {
+          "chapterNo": 12,
+          "chapterTitle": "Information Handling",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Exercise # 12.1: Q # 8; Page # 224; 12.2.4 Weighted Mean, Examples # 19 & 20; Page # 234 to 235; Exercise # 12.2: Q # 11(ii), Q # 13 to 20; Page # 238 to 239 (Revised); Review Exercise 12: Q # 7 & 12; Page # 241 to 242"
+        },
+        {
+          "chapterNo": 13,
+          "chapterTitle": "Probability",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "13.6 Expected Frequency, Example # 11; Page # 255; 13.7 Real Life Application on Expected Frequency, Examples # 12 & 13; Page # 255 to 256; Exercise # 13.2, Q # 5 to 8; Page # 257; Review Exercise 13: Q # 1 (v), Q # 2 (ii), Q # 3 to 7; Page # 258 to 259 (Revised)"
+        }
+      ],
+      "pairingRows": [],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Real Numbers"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Logarithms"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Sets and Functions"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Factorization and Algebraic Manipulation"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Linear equations and Inequalities"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Trigonometry"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Coordinate Geometry"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Logic"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Similar Figures"
+        },
+        {
+          "chapterNo": 10,
+          "title": "Graphs of Functions"
+        },
+        {
+          "chapterNo": 11,
+          "title": "Loci and Construction"
+        },
+        {
+          "chapterNo": 12,
+          "title": "Information Handling"
+        },
+        {
+          "chapterNo": 13,
+          "title": "Probability"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-9-biology-alp-2026-27",
+      "name": "PECTAA 9th Biology Smart Syllabus 2026-27",
+      "group": "9th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "9",
+      "subjectSlug": "biology",
+      "academicYear": "2026",
+      "sourceUrl": "https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-9-Notification-06.11.2026-F_Redacted.pdf",
+      "notification": "Annual Exam 2027",
+      "notes": "All content of the textbook other than excluded topics/questions is included manual transcription from scanned official PDF",
+      "totalMarks": null,
+      "smartRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "The Science of Biology",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "1.2 Relation of Biology with other sciences (8-10); 1.3 Careers in Biology (10-12); 1.5 Science as a collaborative field (13-14); 1.8 Malaria- An example of Biological Method (17-20); Key Points (21-22); MCQ No. 9 & 10 (23); Short answers No. 3 & 5 (23); Long questions No. 1-3 & 6-7 (24); Inquisitive questions all (24)"
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Biodiversity",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Advantages of classification (27); Table (28); History of classification (29); Table (31); Table (35); Box (36); Key Points (38); MCQ No. 8-10 (39); Short answers no. 1, 2 & 4 (40); Long questions no. 1 & 2 (40); Inquisitive questions all (40)"
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "The Cell",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Side box and Table (52); Table (53); 3.3 Structural Advantages of Plant and Animal Cells (53-54); Division of Labour within and across cells (56-57); Key Points (59); MCQ No. 4, 11 & 14 (60-61); Short answers No. 4, 10 & 14 (61); Long questions No. 8 & 9 (62); Inquisitive questions all (62)"
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Cell Cycle",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Box (65); 4.4 Comparison between Meiosis and Mitosis (73-75); Key Points (76); MCQ No. 3 & 8 (77); Short answers No. 8 & 10 (78); Long questions No. 2 (78); Inquisitive questions all (78)"
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Tissues, Organs And Organ System",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Emergent Properties (81-82); Role of Organ System in Homeostasis (89); Key Points (90); MCQ No. 1, 3 & 7 (90-91); Short answers No. 5 & 7 (92); Long questions No. 6, 9 & 10 (92); Inquisitive questions all (92)"
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Biomolecules",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Key Points (105-106); MCQ No. 1 & 8 (106-107); Short answers No. 1 & 4 (108); Long questions No. 6 (108); Inquisitive questions all (108)"
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Enzymes",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Key Points (116); MCQ No. 1 & 4 (117); Short answers No. 2 & 5 (118); Long questions No. 4 (118); Inquisitive questions all (118)"
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Bioenergetics",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Use of Respiratory energy in Body (128); Table (128); Table (129); Figure 8.8 (129); Key Points (130); MCQ No. 3 & 9 (131); Short answers No. 3, 7, 8, 9 & 13 (132); Long questions No. 3 & 6 (132); Inquisitive questions all (132)"
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Plant Physiology",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Roles of Nitrogen and Magnesium (135); Key Points (148); MCQ No. 4 & 7 (149); Short answers No. 1 & 3 (150); Long questions No. 3 & 8 (150); Inquisitive questions all (150)"
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Reproduction in Plants",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Key Points (163); MCQ No. 4 & 10 (164); Short answers No. 3 & 10 (165-166); Inquisitive questions all (166)"
+        },
+        {
+          "chapterNo": 11,
+          "chapterTitle": "Biostatistics",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Entire chapter is deleted. (167-175)"
+        },
+        {
+          "chapterNo": 0,
+          "chapterTitle": "Glossary",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Completely deleted. (176-180)"
+        }
+      ],
+      "pairingRows": [],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "The Science of Biology"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Biodiversity"
+        },
+        {
+          "chapterNo": 3,
+          "title": "The Cell"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Cell Cycle"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Tissues, Organs And Organ System"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Biomolecules"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Enzymes"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Bioenergetics"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Plant Physiology"
+        },
+        {
+          "chapterNo": 10,
+          "title": "Reproduction in Plants"
+        },
+        {
+          "chapterNo": 11,
+          "title": "Biostatistics"
+        },
+        {
+          "chapterNo": 0,
+          "title": "Glossary"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-9-english-alp-2026-27",
+      "name": "PECTAA 9th English Smart Syllabus 2026-27",
+      "group": "9th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "9",
+      "subjectSlug": "english",
+      "academicYear": "2026",
+      "sourceUrl": "https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-9-Notification-06.11.2026-F_Redacted.pdf",
+      "notification": "Annual Exam 2027",
+      "notes": "three units out of eleven, are excluded All content of the textbook other than excluded topics/questions is included manual transcription from scanned official PDF",
+      "totalMarks": null,
+      "smartRows": [
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Women Empowerment through Entrepreneurship",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Pages 58 to 71"
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "The Impact of Globalisation on Culture and Economy",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Pages 93 to 105"
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "The Silent Predator and the Majestic Prey – Snow Leopard and Markhor",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Pages 120 to 131"
+        }
+      ],
+      "pairingRows": [],
+      "chapters": [
+        {
+          "chapterNo": 5,
+          "title": "Women Empowerment through Entrepreneurship"
+        },
+        {
+          "chapterNo": 8,
+          "title": "The Impact of Globalisation on Culture and Economy"
+        },
+        {
+          "chapterNo": 10,
+          "title": "The Silent Predator and the Majestic Prey – Snow Leopard and Markhor"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-9-urdu-alp-2026-27",
+      "name": "PECTAA 9th Urdu Smart Syllabus 2026-27",
+      "group": "9th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "9",
+      "subjectSlug": "urdu",
+      "academicYear": "2026",
+      "sourceUrl": "https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-9-Notification-06.11.2026-F_Redacted.pdf",
+      "notification": "Annual Exam 2027",
+      "notes": "4 lessons deleted (چار اسباق حذف). Lesson 4 (ghazal) title not transcribed due to scan resolution — verify against PDF p.38. All content of the textbook other than excluded topics/questions is included manual transcription from scanned official PDF",
+      "totalMarks": null,
+      "smartRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "ابتدائی حساب",
+          "status": "excluded",
+          "includedTopics": "",
+          "excludedTopics": "69 تا 76"
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "بھیڑیا",
+          "status": "excluded",
+          "includedTopics": "",
+          "excludedTopics": "86 تا 93"
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "کرکٹ اور مشاعرہ",
+          "status": "excluded",
+          "includedTopics": "",
+          "excludedTopics": "111 تا 117"
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "حصہ غزل",
+          "status": "excluded",
+          "includedTopics": "",
+          "excludedTopics": "122 تا 126"
+        }
+      ],
+      "pairingRows": [],
+      "chapters": []
+    },
+    {
+      "id": "pectaa-9-islamiat-alp-2026-27",
+      "name": "PECTAA 9th Islamiat Smart Syllabus 2026-27",
+      "group": "9th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "9",
+      "subjectSlug": "islamiat",
+      "academicYear": "2026",
+      "sourceUrl": "https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-9-Notification-06.11.2026-F_Redacted.pdf",
+      "notification": "Annual Exam 2027",
+      "notes": "All content of the textbook other than excluded topics/questions is included manual transcription from scanned official PDF",
+      "totalMarks": null,
+      "smartRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Chapter 1",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "احادیث مبارکہ نمبر 3، 6، 7، 12 اور 14"
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Chapter 4",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "اخلاص و تقویٰ، پردہ پوشی، جھوٹ، غیبت و بہتان، جادو، فال اور توہم پرستی"
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Chapter 5",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "قسم کے احکام و مسائل، اسلامی ریاست"
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Chapter 6",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "صحابہ کرام: حضرت عمرو بن اُمیہ، حضرت عبداللہ بن عمرو بن العاص، حضرت جابر بن عبداللہ; صحابیات: حضرت شفا، حضرت اُم سلیم، حضرت اُم عطیہ; صوفیہ کرام: حضرت ابوالقاسم قشیری، شیخ فریدالدین عطار، حضرت مولانا عبدالرحمٰن جامی; علماء مفکرین: امام شاطبی، امام جلال الدین سیوطی، ابن رشد"
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Chapter 7",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "مکمل (خود اعتمادی و خود انحصاری، جسمانی و ذہنی صحت اور جسمانی ریاضت، اسلام میں مستقبل کی منصوبہ بندی کی اہمیت، اسلامی تہذیب کے امتیازات)"
+        }
+      ],
+      "pairingRows": [],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Chapter 1"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Chapter 4"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Chapter 5"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Chapter 6"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Chapter 7"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-9-physics-pairing-2027",
+      "name": "PECTAA 9th Physics Pairing Scheme 2027",
+      "group": "9th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "9",
+      "subjectSlug": "physics",
+      "academicYear": "2027",
+      "sourceUrl": "https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-9-Notification-06.11.2026-F_Redacted.pdf",
+      "notification": "Annual Exam 2027",
+      "notes": "12 MCQs from entire content; two each from chapters 3, 4 and 6, one each from chapters 1,2,5,7,8 and 9 | 5 of 8; three each from ch 1 and 3, two from ch 2 (2x5=10) | 5 of 8; three each from ch 4 and 5, two from ch 6 (2x5=10) | 5 of 8; three each from ch 7 and 8, two from ch 9 (2x5=10) | Attempt 2 of 3 (2x9=18): Q5 ch 1,2,3; Q6 ch 4,5,6; Q7 ch 7,8,9. Part (a) 4 marks any chapter, part (b) 5 marks from a different chapter | 2 hours (Objective 15 minutes + Subjective 1:45 hours)",
+      "totalMarks": 60,
+      "smartRows": [],
+      "pairingRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Physical Quantities & Measurements",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q5",
+          "marks": 0
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Kinematics",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q5",
+          "marks": 0
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Dynamics",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "Q5",
+          "marks": 0
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Turning Effects of Force",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "Q6",
+          "marks": 0
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Work, Energy and Power",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q6",
+          "marks": 0
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Mechanical Properties of Matter",
+          "mcq": 2,
+          "short": 2,
+          "longSlot": "Q6",
+          "marks": 0
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Thermal Properties of Matter",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q7",
+          "marks": 0
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Magnetism",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q7",
+          "marks": 0
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Nature of Science",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q7",
+          "marks": 0
+        }
+      ],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Physical Quantities & Measurements"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Kinematics"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Dynamics"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Turning Effects of Force"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Work, Energy and Power"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Mechanical Properties of Matter"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Thermal Properties of Matter"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Magnetism"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Nature of Science"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-9-chemistry-pairing-2027",
+      "name": "PECTAA 9th Chemistry Pairing Scheme 2027",
+      "group": "9th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "9",
+      "subjectSlug": "chemistry",
+      "academicYear": "2027",
+      "sourceUrl": "https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-9-Notification-06.11.2026-F_Redacted.pdf",
+      "notification": "Annual Exam 2027",
+      "notes": "12 MCQs: 1 each ch 1-10, 2 from ch 11 | 5 of 8: ch1=1, ch2=2, ch3=2, ch4=3 | 5 of 8: ch5=3, ch6=2, ch7=1, ch8=2 | 5 of 8: ch9=3, ch10=2, ch11=3 | 3 detailed questions, parts a & b (5 & 4 marks), attempt 2 (2x9=18): Q5 a ch1 b ch2; Q6 a ch3 b ch7; Q7 a ch8 b ch10 | 2 hours (Objective 15 minutes + Subjective 1:45 hours)",
+      "totalMarks": 60,
+      "smartRows": [],
+      "pairingRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "States of Matter and Phase of Change",
+          "mcq": 1,
+          "short": 1,
+          "longSlot": "Q5(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Atomic Structure",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q5(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Chemical Bonding",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q6(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Stoichiometry",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Energetics",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Equilibria",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Acid Base Chemistry",
+          "mcq": 1,
+          "short": 1,
+          "longSlot": "Q6(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Periodic Table and Periodicity",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q7(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Group Properties and Elements",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Environmental Chemistry",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q7(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 11,
+          "chapterTitle": "Hydrocarbons",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 12,
+          "chapterTitle": "Empirical Data Collection and Analysis",
+          "mcq": 0,
+          "short": 0,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 13,
+          "chapterTitle": "Laboratory and Practical Skills",
+          "mcq": 0,
+          "short": 0,
+          "longSlot": "",
+          "marks": 0
+        }
+      ],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "States of Matter and Phase of Change"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Atomic Structure"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Chemical Bonding"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Stoichiometry"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Energetics"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Equilibria"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Acid Base Chemistry"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Periodic Table and Periodicity"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Group Properties and Elements"
+        },
+        {
+          "chapterNo": 10,
+          "title": "Environmental Chemistry"
+        },
+        {
+          "chapterNo": 11,
+          "title": "Hydrocarbons"
+        },
+        {
+          "chapterNo": 12,
+          "title": "Empirical Data Collection and Analysis"
+        },
+        {
+          "chapterNo": 13,
+          "title": "Laboratory and Practical Skills"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-9-mathematics-pairing-2027",
+      "name": "PECTAA 9th Mathematics Pairing Scheme 2027",
+      "group": "9th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "9",
+      "subjectSlug": "mathematics",
+      "academicYear": "2027",
+      "sourceUrl": "https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-9-Notification-06.11.2026-F_Redacted.pdf",
+      "notification": "Annual Exam 2027",
+      "notes": "15 MCQs: one each from chapters 1, 2, 5, 7, 9, 10, 11, 12 and 13; two each from chapters 3, 4 & 6 | 6 of 9 (2x6=12): two each from ch 1, 2, 3, 4 and one from ch 5 | 6 of 9 (2x6=12): three each from ch 6, 7 and 9 | 6 of 9 (2x6=12): two each from ch 10, 11, 13 and three from ch 12 | Part-II attempt 2 of 3 (2x8=16), parts a & b 4 marks each: Q5 a ch1 b ch2; Q6 a ch3 b ch4; Q7 a ch5 b ch6. Part-III attempt 1 of 2 (1x8=8): Q8 a ch7 or ch10, b ch9; Q9 a ch12, b ch11 or ch13 | 2:30 hours (Objective 20 minutes + Subjective 2:10 hours)",
+      "totalMarks": 75,
+      "smartRows": [],
+      "pairingRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Real Numbers",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q5(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Logarithms",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q5(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Sets and Functions",
+          "mcq": 2,
+          "short": 2,
+          "longSlot": "Q6(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Factorization and Algebraic Manipulation",
+          "mcq": 2,
+          "short": 2,
+          "longSlot": "Q6(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Linear equations and Inequalities",
+          "mcq": 1,
+          "short": 1,
+          "longSlot": "Q7(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Trigonometry",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "Q7(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Coordinate Geometry",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q8(a) or",
+          "marks": 0
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Logic",
+          "mcq": 0,
+          "short": 0,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Similar Figures",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q8(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Graphs of Functions",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q8(a) or",
+          "marks": 0
+        },
+        {
+          "chapterNo": 11,
+          "chapterTitle": "Loci and Construction",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q9(b) or",
+          "marks": 0
+        },
+        {
+          "chapterNo": 12,
+          "chapterTitle": "Information Handling",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q9(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 13,
+          "chapterTitle": "Probability",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q9(b) or",
+          "marks": 0
+        }
+      ],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Real Numbers"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Logarithms"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Sets and Functions"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Factorization and Algebraic Manipulation"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Linear equations and Inequalities"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Trigonometry"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Coordinate Geometry"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Logic"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Similar Figures"
+        },
+        {
+          "chapterNo": 10,
+          "title": "Graphs of Functions"
+        },
+        {
+          "chapterNo": 11,
+          "title": "Loci and Construction"
+        },
+        {
+          "chapterNo": 12,
+          "title": "Information Handling"
+        },
+        {
+          "chapterNo": 13,
+          "title": "Probability"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-9-biology-pairing-2027",
+      "name": "PECTAA 9th Biology Pairing Scheme 2027",
+      "group": "9th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "9",
+      "subjectSlug": "biology",
+      "academicYear": "2027",
+      "sourceUrl": "https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-9-Notification-06.11.2026-F_Redacted.pdf",
+      "notification": "Annual Exam 2027",
+      "notes": "12 MCQs: 1 each ch 1-8, 2 each ch 9 and 10 | Attempt 5 (2x5=10): ch1=4, ch2=2, ch3=2 | Attempt 5 (2x5=10): ch4=2, ch5=2, ch6=2, ch10=2 | Attempt 5 (2x5=10): ch7=2, ch8=3, ch9=3 | Q5 (a) ch2 5 marks (b) ch3 4 marks; Q6 (a) ch6 5 (b) ch7 4; Q7 (a) ch9 5 (b) ch10 4 | 2 hours (Objective 15 minutes + Subjective 1:45 hours)",
+      "totalMarks": 60,
+      "smartRows": [],
+      "pairingRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "The Science of Biology",
+          "mcq": 1,
+          "short": 4,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Biodiversity",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q5(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "The Cell",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q5(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Cell Cycle",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Tissues, Organs And Organ System",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Biomolecules",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q6(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Enzymes",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q6(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Bioenergetics",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Plant Physiology",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "Q7(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Reproduction in Plants",
+          "mcq": 2,
+          "short": 2,
+          "longSlot": "Q7(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 11,
+          "chapterTitle": "Biostatistics",
+          "mcq": 0,
+          "short": 0,
+          "longSlot": "",
+          "marks": 0
+        }
+      ],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "The Science of Biology"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Biodiversity"
+        },
+        {
+          "chapterNo": 3,
+          "title": "The Cell"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Cell Cycle"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Tissues, Organs And Organ System"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Biomolecules"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Enzymes"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Bioenergetics"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Plant Physiology"
+        },
+        {
+          "chapterNo": 10,
+          "title": "Reproduction in Plants"
+        },
+        {
+          "chapterNo": 11,
+          "title": "Biostatistics"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-9-english-pairing-2027",
+      "name": "PECTAA 9th English Pairing Scheme 2027",
+      "group": "9th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "9",
+      "subjectSlug": "english",
+      "academicYear": "2027",
+      "sourceUrl": "https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-9-Notification-06.11.2026-F_Redacted.pdf",
+      "notification": "Annual Exam 2027",
+      "notes": "19 MCQs from entire English-9 except units 5, 8 & 10 + English Grammar & Composition 9-10: (a) verb form 5; (b) spellings 4 (Units 1,2,3,4,6+Review-I =2; Units 7,9,11+Review-II =2); (c) meanings 5 (2+3); (d) grammar 5 | 2:30 hours (Objective 20 minutes + Subjective 2:10 hours)",
+      "totalMarks": 75,
+      "smartRows": [],
+      "pairingRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "English",
+          "mcq": 19,
+          "short": 0,
+          "longSlot": "",
+          "marks": 75
+        }
+      ],
+      "chapters": [
+        {
+          "chapterNo": 5,
+          "title": "Women Empowerment through Entrepreneurship"
+        },
+        {
+          "chapterNo": 8,
+          "title": "The Impact of Globalisation on Culture and Economy"
+        },
+        {
+          "chapterNo": 10,
+          "title": "The Silent Predator and the Majestic Prey – Snow Leopard and Markhor"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-9-urdu-pairing-2027",
+      "name": "PECTAA 9th Urdu Pairing Scheme 2027",
+      "group": "9th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "9",
+      "subjectSlug": "urdu",
+      "academicYear": "2027",
+      "sourceUrl": "https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-9-Notification-06.11.2026-F_Redacted.pdf",
+      "notification": "Annual Exam 2027",
+      "notes": "15 MCQs (1x15): textbook 10 — prose 7 (max one per lesson), poetry 2, ghazal 1; grammar 5 — مذکر مؤنث (ص 13-14), واحد جمع (ص 15-19), مترادف (ص 28-29), متضاد (ص 29-31), محاورات (ص 52-58), one each | Objective 20 minutes; Subjective 2:10 hours",
+      "totalMarks": 75,
+      "smartRows": [],
+      "pairingRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Urdu",
+          "mcq": 15,
+          "short": 0,
+          "longSlot": "",
+          "marks": 75
+        }
+      ],
+      "chapters": []
+    },
+    {
+      "id": "pectaa-11-urdu-alp-2026-27",
+      "name": "PECTAA 11th Urdu Smart Syllabus 2026-27",
+      "group": "11th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "11",
+      "subjectSlug": "urdu",
+      "academicYear": "2026",
+      "sourceUrl": "https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-Notification-Grade-11_Redacted_Redacted.pdf",
+      "notification": "ALP Notification Grade-11, PDF pages 2-6",
+      "notes": "pdftotext (Urdu RTL glyph order garbled; verify visually) Urdu ALP text is RTL-garbled in the source extract; chapter rows are not inferred. Verify against the official PDF. Non-tabular or incompletely readable source text; no chapter numbers were inferred.",
+      "totalMarks": null,
+      "smartRows": [],
+      "pairingRows": [],
+      "chapters": [],
+      "rawExcerpt": "‫‪Annex-A‬‬\n ‫سل‬\n ‫امسرٹ یبس(‪)Smart Syllabus‬‬\n ‫(ومضمناُردوربائایگروھی امجع‪،‬یمیلعتنشیس‪2026-27 :‬‬\n‫اُردو الزیم ربائ امجع ایگ روھی یک دریس اتکب ںیم ےس ہبلط یک وہستل ےک شیپِرظن اچر اابسق ذحف ےیک اج رےہ ںیہ‬\n ‫اتہکہبلطابسیئےکاجبئااھٹرہاابسقرپوتہجرموکزرکےتوہئرھبوپرایتریرکںیکس۔‬\n ‫ذحفدشہاابسقیکلیصفت‪:‬۔‬\n ‫‪A‬‬\n ‫ردیشادمحدصیقی‪ ،‬ہحفصربمن‪44:‬ات‪49‬‬ ‫از‬ ‫‪1‬۔”اچراپیئ“‬ ‫ہصحرثن‪:‬‬\n ‫ڈارٹکاتممزولگنمری‪ ،‬ہحفصربمن‪90:‬ات‪96‬‬\n ‫دیسدمحمرفعجی‪،‬ہحفصربمن‪116:‬ات‪119‬‬\n ‫از‬\n ‫از‬\n ‫‪TA‬‬ ‫‪2‬۔”اپا"
+    },
+    {
+      "id": "pectaa-11-english-alp-2026-27",
+      "name": "PECTAA 11th English Smart Syllabus 2026-27",
+      "group": "11th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "11",
+      "subjectSlug": "english",
+      "academicYear": "2026",
+      "sourceUrl": "https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-Notification-Grade-11_Redacted_Redacted.pdf",
+      "notification": "ALP Notification Grade-11, PDF pages 12",
+      "notes": "pdftotext verbatim (not yet structured)",
+      "totalMarks": null,
+      "smartRows": [
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Team Moon",
+          "status": "excluded",
+          "includedTopics": "",
+          "excludedTopics": "Pages 42 to 55"
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "What You Do is What You are",
+          "status": "excluded",
+          "includedTopics": "",
+          "excludedTopics": "Pages 82 to 94"
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Freedom (Poem)",
+          "status": "excluded",
+          "includedTopics": "",
+          "excludedTopics": "Pages 105 to 113"
+        },
+        {
+          "chapterNo": 12,
+          "chapterTitle": "The Impact of AI on Society, Human Relationships, and Ethics",
+          "status": "excluded",
+          "includedTopics": "",
+          "excludedTopics": "Pages 131 to 138"
+        }
+      ],
+      "pairingRows": [],
+      "chapters": [
+        {
+          "chapterNo": 4,
+          "title": "Team Moon"
+        },
+        {
+          "chapterNo": 7,
+          "title": "What You Do is What You are"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Freedom (Poem)"
+        },
+        {
+          "chapterNo": 12,
+          "title": "The Impact of AI on Society, Human Relationships, and Ethics"
+        }
+      ],
+      "rawExcerpt": "Punjab Education, Curriculum, Training and Assessment Authority\n Smart Syllabus / Accelerated Learning Program (ALP)\n English for Grade-11 (Academic Session: 2026-27)\n Four units out of fourteen, have been excluded from the compulsory textbook\nof English-11 so that the students may study more effectively. Teachers are requested not\nto teach these units. Students should focus thoroughly on the remaining ten units. It is\nmandatory for the BISE paper setters to ensure that no objective, subjective,"
+    },
+    {
+      "id": "pectaa-11-mathematics-alp-2026-27",
+      "name": "PECTAA 11th Mathematics Smart Syllabus 2026-27",
+      "group": "11th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "11",
+      "subjectSlug": "mathematics",
+      "academicYear": "2026",
+      "sourceUrl": "https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-Notification-Grade-11_Redacted_Redacted.pdf",
+      "notification": "ALP Notification Grade-11, PDF pages 24-26",
+      "notes": "Chapter titles and deleted topics transcribed from the official PECTAA Grade-11 ALP notice.",
+      "totalMarks": null,
+      "smartRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Complex Numbers",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "1.4.1 Polar Form; 1.5 Complex Numbers in the Real World; Exercise 1.5"
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Functions and Graphs",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "2.5 Real Life Applications; Exercise 2.2 Q4 and Q5"
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Theory of Quadratic Functions",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "3.5 Real World Problems; Exercise 3.2"
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Matrices and Determinants",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "4.6 through 4.10 and Exercise 4.3"
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Partial Fractions",
+          "status": "included",
+          "includedTopics": "Complete unit is retained. No content and questions are deleted / excluded.",
+          "excludedTopics": ""
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Sequences and Series",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Exercises 6.2-6.9 and 6.8 Arithmetico-Geometric Progression; 6.11 Real Life Problems"
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Permutations and Combinations",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Exercise 7.2, 7.3 and 7.4 selected questions"
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Mathematical Induction and Binomial Theorem",
+          "status": "excluded",
+          "includedTopics": "",
+          "excludedTopics": "Complete unit is deleted / excluded."
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Division of Polynomials",
+          "status": "included",
+          "includedTopics": "Complete unit is retained. No content and questions are deleted / excluded.",
+          "excludedTopics": ""
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Trigonometric Identities",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "10.6 Triple Angle Identities; Exercise 10.3 and 10.4"
+        },
+        {
+          "chapterNo": 11,
+          "chapterTitle": "Trigonometric Functions and their Graphs",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "11.4.1 through 11.4.4 graphs; Exercise 11.2"
+        },
+        {
+          "chapterNo": 12,
+          "chapterTitle": "Limit and Continuity",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "12.4 Application of Transcendental Functions; Exercise 12.3"
+        },
+        {
+          "chapterNo": 13,
+          "chapterTitle": "Differentiations",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "13.7 Applications of Differentiation; Exercise 13.3"
+        },
+        {
+          "chapterNo": 14,
+          "chapterTitle": "Vectors in Space",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Exercise 14.1, 14.2; 14.4 Scalar Triple Product; Exercise 14.4"
+        }
+      ],
+      "pairingRows": [],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Complex Numbers"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Functions and Graphs"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Theory of Quadratic Functions"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Matrices and Determinants"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Partial Fractions"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Sequences and Series"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Permutations and Combinations"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Mathematical Induction and Binomial Theorem"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Division of Polynomials"
+        },
+        {
+          "chapterNo": 10,
+          "title": "Trigonometric Identities"
+        },
+        {
+          "chapterNo": 11,
+          "title": "Trigonometric Functions and their Graphs"
+        },
+        {
+          "chapterNo": 12,
+          "title": "Limit and Continuity"
+        },
+        {
+          "chapterNo": 13,
+          "title": "Differentiations"
+        },
+        {
+          "chapterNo": 14,
+          "title": "Vectors in Space"
+        }
+      ],
+      "rawExcerpt": "Punjab Education, Curriculum, Training and Assessment Authority\n SMART SYLLABUS / ACCELERATED LEARNING PROGRAMME (ALP)-\n DELETED TOPICS AND EXERCISE QUESTIONS OF MATHEMATICS-11\n To facilitate students, the content of Mathematics-11 has been rationalized and\nreduced from the compulsory textbook. This rationalization aims to help students focus on the\nkey Student Learning Outcomes (SLOs) that are essential for conceptual understanding and\nexamination preparation, rather than covering the entire te"
+    },
+    {
+      "id": "pectaa-11-physics-alp-2026-27",
+      "name": "PECTAA 11th Physics Smart Syllabus 2026-27",
+      "group": "11th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "11",
+      "subjectSlug": "physics",
+      "academicYear": "2026",
+      "sourceUrl": "https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-Notification-Grade-11_Redacted_Redacted.pdf",
+      "notification": "ALP Notification Grade-11, PDF pages 33-35",
+      "notes": "Chapter titles and deleted topics transcribed from the official PECTAA Grade-11 ALP notice.",
+      "totalMarks": null,
+      "smartRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Measurements",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "1.1 Physical quantities and their units; 1.2 International system of units"
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Force and Motion",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "2.1 Scalars; 2.2 Vectors; derivation of equations of motion by graphical method; 2.10 Elastic collision in two dimensions; 2.11 Inelastic collision in two dimensions; 2.12 Rocket propulsion"
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Circular and Rotational Motion",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Applications of centripetal force; Flywheel; The Gyroscope; Example 3.2"
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Work, Energy and Power",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "4.1 Work done by a constant force; 4.5 Energy (K.E.); Examples 4.3 and 4.5"
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Solids and Fluid Dynamics",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "5.1 Classification of solids; 5.4 Determination of Young’s modulus of a wire; 5.10 Increase in flow velocity; 5.15 Real fluids are viscous fluids; 5.16 Superfluids"
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Heat and Thermodynamics",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "6.1 Assumptions of the kinetic theory of gasses; 6.6 Heat engine; Example 6.1"
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Waves and Vibrations",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "7.1 Waves; 7.4 Stationary waves and their formation; Tuning musical instruments"
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Physical Optics and Gravitational Waves",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "8.2 Types of Polarization; Optical activity; Space-time distortion / tidal forces"
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Electrostatics and Current Electricity",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Electric field lines; Applications of Gauss’s law; 9.7 Motion of charged particles in a uniform electric field; 9.8 Path of a charged particle; 9.9 Shielding from external electric field; 9.19 Use of a Galvanometer"
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Electromagnetism",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "10.3 Magnetic flux linkage; 10.5 Velocity selector; 10.7 Lenz’s law"
+        },
+        {
+          "chapterNo": 11,
+          "chapterTitle": "Special Theory of Relativity",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "11.5 Space-time in relativity"
+        },
+        {
+          "chapterNo": 12,
+          "chapterTitle": "Nuclear and Particle Physics",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "12.8 Conservation laws; 12.10 Most of the matter in the observable universe is plasma; 12.11 theories about the forces between the masses of particles; 12.12 The standard model"
+        }
+      ],
+      "pairingRows": [],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Measurements"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Force and Motion"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Circular and Rotational Motion"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Work, Energy and Power"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Solids and Fluid Dynamics"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Heat and Thermodynamics"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Waves and Vibrations"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Physical Optics and Gravitational Waves"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Electrostatics and Current Electricity"
+        },
+        {
+          "chapterNo": 10,
+          "title": "Electromagnetism"
+        },
+        {
+          "chapterNo": 11,
+          "title": "Special Theory of Relativity"
+        },
+        {
+          "chapterNo": 12,
+          "title": "Nuclear and Particle Physics"
+        }
+      ],
+      "rawExcerpt": "Punjab Education, Curriculum, Training and Assessment Authority\nSmart Syllabus / Accelerated Learning Program (ALP)-Deleted Content and Questions\n for Physics-11 (Annual Examination-2027)\n To ensure timely curriculum completion and effective learning for Academic Session 2026-27,\nselected topics and questions of Physics- 11 have been reduced under the Smart Syllabus / ALP.\n This adjustment has been made carefully to prevent any learning loss, content overlap, or\nconceptual gap for students. The "
+    },
+    {
+      "id": "pectaa-11-computer-alp-2026-27",
+      "name": "PECTAA 11th Computer Science and Entrepreneurship Smart Syllabus 2026-27",
+      "group": "11th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "11",
+      "subjectSlug": "computer-science",
+      "academicYear": "2026",
+      "sourceUrl": "https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-Notification-Grade-11_Redacted_Redacted.pdf",
+      "notification": "ALP Notification Grade-11, PDF pages 43-44",
+      "notes": "Chapter titles and deleted topics transcribed from the official PECTAA Grade-11 ALP notice.",
+      "totalMarks": null,
+      "smartRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Introduction to Software Development",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "1.5 Graphical Representation of Software Development; Exercise MCQ No. 7"
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Python Programming",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "2.8 Object-Oriented Programming in Python; 2.9 Advanced Python Concepts; 2.10 Testing and Debugging in Python"
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Algorithms and Problem Solving",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "3.3.3 Complexity Classes (P, NP, NP-hard, NP-complete)"
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Computational Structures",
+          "status": "included",
+          "includedTopics": "No Topic and Exercise Questions are deleted. Complete Chapter / Exercise is retained.",
+          "excludedTopics": ""
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Data Analytics",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "5.3 Building Statistical Models; 5.4.1.5 Boxplots"
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Emerging Technologies",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "6.4 Introduction to Blockchain Technology; 6.5 Applications and Implications of Blockchain"
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Legal and Ethical Aspects of Computing System",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "7.3 The Digital Divide and its Impacts"
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Online Research and Digital Literacy",
+          "status": "included",
+          "includedTopics": "No Topic and Exercise Questions are deleted. Complete Chapter / Exercise is retained.",
+          "excludedTopics": ""
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Entrepreneurship in Digital Age",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "9.5 Financial Concepts for Business"
+        }
+      ],
+      "pairingRows": [],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Introduction to Software Development"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Python Programming"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Algorithms and Problem Solving"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Computational Structures"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Data Analytics"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Emerging Technologies"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Legal and Ethical Aspects of Computing System"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Online Research and Digital Literacy"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Entrepreneurship in Digital Age"
+        }
+      ],
+      "rawExcerpt": "Punjab Education, Curriculum, Training & Assessment Authority\n Smart Syllabus / Accelerated Learning Program (ALP)-Deleted Topics and\n Exercise Questions for Computer Science & Entrepreneurship Grade-11\n For the convenience of Grade-11 students, following content from the textbook of\nComputer Science and Entrepreneurship-11 are being deleted / excluded so that the syllabus can\nbe reduced and made more manageable. It is mandatory for exam paper setters not to include\nany objective, subjective or "
+    },
+    {
+      "id": "pectaa-11-biology-alp-2026-27",
+      "name": "PECTAA 11th Biology Smart Syllabus 2026-27",
+      "group": "11th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "11",
+      "subjectSlug": "biology",
+      "academicYear": "2026",
+      "sourceUrl": "https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-Notification-Grade-11_Redacted_Redacted.pdf",
+      "notification": "ALP Notification Grade-11, PDF pages 52-54",
+      "notes": "Chapter titles and deleted topics transcribed from the official PECTAA Grade-11 ALP notice.",
+      "totalMarks": null,
+      "smartRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Biodiversity and Classification",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "How are Archaea unique?; 1.2 Taxonomic Hierarchy; 1.5 Classification of Vertebrates; 1.6 Classification of Viruses; 1.7 Biodiversity; 1.8 Species and Speciation"
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Bacteria and Viruses",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "2.3 Motility in Bacteria; 2.5 Bacteria; Ecology and Diversity; 2.6 Importance of Bacteria"
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Cells and Subcellular Organelles",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "3.1 Cells – The Basic Unit of Life; 3.2 Cell Theory; 3.3 Microscopy"
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Molecular Biology",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "4.1 Biological Molecules; 4.2 Types of Bonds in Biology; 4.3 Condensation and Hydrolysis"
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Enzymes",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "5.4 Factors affecting the rate of enzyme action"
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Bioenergetics",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "ATP; Role of Photosynthetic Pigments; 6.3 Photorespiration"
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Structural and Computational Biology",
+          "status": "excluded",
+          "includedTopics": "",
+          "excludedTopics": "Entire unit is deleted along with its all MCQs, Short questions, Long questions and Inquisitive questions"
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Plant Physiology",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "8.1 Nutrition in Plants; 8.3 Support in Plants; 8.4 Water Potential; Plant Growth Regulators"
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Human Digestive System",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Storage and Metabolic Role of the Liver"
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Human Respiratory System",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Properties of the Respiratory Surface; 10.2 Transport of Gases; Otitis media"
+        },
+        {
+          "chapterNo": 11,
+          "chapterTitle": "Human Circulatory System",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "11.2 Blood vessels; 11.4 Cardiovascular Disorders"
+        },
+        {
+          "chapterNo": 12,
+          "chapterTitle": "Human Skeletal and Muscular Systems",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "Bone Development; 12.2 Disorders of Skeletal System"
+        }
+      ],
+      "pairingRows": [],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Biodiversity and Classification"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Bacteria and Viruses"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Cells and Subcellular Organelles"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Molecular Biology"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Enzymes"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Bioenergetics"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Structural and Computational Biology"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Plant Physiology"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Human Digestive System"
+        },
+        {
+          "chapterNo": 10,
+          "title": "Human Respiratory System"
+        },
+        {
+          "chapterNo": 11,
+          "title": "Human Circulatory System"
+        },
+        {
+          "chapterNo": 12,
+          "title": "Human Skeletal and Muscular Systems"
+        }
+      ],
+      "rawExcerpt": "Punjab Education, Curriculum, Training & Assessment Authority\n Smart Syllabus / Accelerated Learning Program (ALP)-Deleted Topics and\n Exercise Questions for Biology-11 (Academic Session 2026-27)\n To ensure timely curriculum completion and effective learning within the\neducational calendar of the Academic Session 2026-27, the following topics of Biology-11 have\nbeen deleted under the Accelerated Learning Program (ALP). This adjustment has been made\ncarefully to prevent any learning loss, content"
+    },
+    {
+      "id": "pectaa-11-chemistry-alp-2026-27",
+      "name": "PECTAA 11th Chemistry Smart Syllabus 2026-27",
+      "group": "11th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "11",
+      "subjectSlug": "chemistry",
+      "academicYear": "2026",
+      "sourceUrl": "https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-Notification-Grade-11_Redacted_Redacted.pdf",
+      "notification": "ALP Notification Grade-11, PDF pages 61-64",
+      "notes": "Chapter titles and deleted topics transcribed from the official PECTAA Grade-11 ALP notice.",
+      "totalMarks": null,
+      "smartRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Periodic Table and Periodic Properties",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "1.1 Historical Background; 1.2 Modern periodic table-main features; 1.4 Block Properties in Periodic Table; 1.5 Families in Periodic Table"
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Atomic Structure",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "2.3.1 Atomic Spectra; 2.7 Electronic Configuration and the Periodic Table; 2.8 Electronic configuration of ions and free radicals; 2.9 Electronic configuration and the formation of semiconductors"
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Chemical Bonding",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "3.1 Types of Bonding; 3.2 Electronegativity and the type of bond; 3.3 Intermolecular Forces; 3.4 Bond Energy and Bond Length; 3.5 comparison among ion, covalent, metallic bond and intermolecular forces"
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Stoichiometry",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "4.7 Limiting and Excess Reactant; 4.9 Importance of Stoichiometry in production and dosage of medicine"
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "States and Phases of Matter",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "5.10 Energetics of phase changes; 5.11 Solids"
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Chemical Energetics",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "6.11 Entropy; 6.12 The Free Energy Change"
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Reaction Kinetics",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "7.5 Determination of Rate Constant; 7.6 Reaction Mechanism"
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Chemical Equilibrium",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "8.3 Relation between macroscopic and microscopic events; 8.4 Dynamic Equilibrium between two physical states; 8.5 Conditions for Equilibrium; 8.9 Relationships between various Equilibrium Constants; 8.16 Industrial Applications of Chemical Equilibrium"
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Acid-Base Chemistry",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "9.1 Bronsted-Lowry Concept; 9.2 Lewis concept of acids and bases; 9.9 Salt Hydrolysis; 9.10 Acid-Base Indicators"
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Electrochemistry",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "10.8 Mass of a substance deposited during Electrolysis; 10.9 Amount of substance produced during Electrolysis; 10.10 Avogadro’s Constant by the Electrolytic Method; 10.16 Applications of Eo values; 10.17 Variation of Eo with Ion Concentration; 10.18 Nernst Equation; 10.19 Activity Series of Metals; 10.20 Feasibility of Redox Reactions; 10.22 Winkler Method, BOD and DO"
+        },
+        {
+          "chapterNo": 11,
+          "chapterTitle": "Hydrocarbons",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "11.9 Conjugated Dienes; 11.10 Isomerism; 11.11 Organic Redox Reactions"
+        },
+        {
+          "chapterNo": 12,
+          "chapterTitle": "Nitrogen and Sulfur",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "12.12 Role of Sulfur in Organic Synthesis; 12.13 Sulfuric Acid"
+        },
+        {
+          "chapterNo": 13,
+          "chapterTitle": "Halogens",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "13.6 Relative thermal stabilities of hydrogen halides; 13.7 Relative Reactivity of halide ions as Reducing Agents; 13.8 Reactions of halides with aqueous silver ion; 13.9 Reactions of halides with concentrated Sulfuric Acid; 13.10 Reactions of chlorine with cold and hot aqueous sodium hydroxide"
+        },
+        {
+          "chapterNo": 14,
+          "chapterTitle": "Atmosphere",
+          "status": "partial",
+          "includedTopics": "",
+          "excludedTopics": "14.8 Air Quality through 14.16 Economic, social and political issues"
+        },
+        {
+          "chapterNo": 15,
+          "chapterTitle": "Basic Separation Techniques",
+          "status": "excluded",
+          "includedTopics": "",
+          "excludedTopics": "Full chapter is deleted / excluded"
+        },
+        {
+          "chapterNo": 16,
+          "chapterTitle": "Lab Safety and Practical Skills",
+          "status": "excluded",
+          "includedTopics": "",
+          "excludedTopics": "Full chapter is deleted / excluded"
+        }
+      ],
+      "pairingRows": [],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Periodic Table and Periodic Properties"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Atomic Structure"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Chemical Bonding"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Stoichiometry"
+        },
+        {
+          "chapterNo": 5,
+          "title": "States and Phases of Matter"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Chemical Energetics"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Reaction Kinetics"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Chemical Equilibrium"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Acid-Base Chemistry"
+        },
+        {
+          "chapterNo": 10,
+          "title": "Electrochemistry"
+        },
+        {
+          "chapterNo": 11,
+          "title": "Hydrocarbons"
+        },
+        {
+          "chapterNo": 12,
+          "title": "Nitrogen and Sulfur"
+        },
+        {
+          "chapterNo": 13,
+          "title": "Halogens"
+        },
+        {
+          "chapterNo": 14,
+          "title": "Atmosphere"
+        },
+        {
+          "chapterNo": 15,
+          "title": "Basic Separation Techniques"
+        },
+        {
+          "chapterNo": 16,
+          "title": "Lab Safety and Practical Skills"
+        }
+      ],
+      "rawExcerpt": "Punjab Education, Curriculum, Training and Assessment Authority\nSmart Syllabus / Accelerated Learning Program (ALP)-Deleted Content\n and Questions of Chemistry-11 for Annual Exam-2027\nUnit Unit Name Deleted / Excluded Topics and Questions\nNo.\n 1 Periodic Table Topic: 1.1 (Historical Background), 1.2 (Modern\n and Periodic periodic table-main features (Page 2-3),1.4 (Block\n Properties in Periodic Table) & 1.5 (Families in Periodic Table)\n (Page 4-5).\n Multiple Choice Questions (MCQs): I, II\n A\n Sh"
+    },
+    {
+      "id": "pectaa-11-urdu-pairing-2027",
+      "name": "PECTAA 11th Urdu Pairing Scheme 2027",
+      "group": "11th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "11",
+      "subjectSlug": "urdu",
+      "academicYear": "2027",
+      "sourceUrl": "https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-Notification-Grade-11_Redacted_Redacted.pdf",
+      "notification": "ALP Notification Grade-11, PDF pages 3-6",
+      "notes": "Non-tabular Urdu pairing notice. Source PDF pages 3-6. Chapter rows were not inferred from garbled or prose text.",
+      "totalMarks": null,
+      "smartRows": [],
+      "pairingRows": [],
+      "chapters": []
+    },
+    {
+      "id": "pectaa-11-english-pairing-2027",
+      "name": "PECTAA 11th English Pairing Scheme 2027",
+      "group": "11th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "11",
+      "subjectSlug": "english",
+      "academicYear": "2027",
+      "sourceUrl": "https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-Notification-Grade-11_Redacted_Redacted.pdf",
+      "notification": "ALP Notification Grade-11, PDF pages 13-14",
+      "notes": "Non-tabular English pairing notice. Source PDF pages 13-14. Chapter rows were not inferred from garbled or prose text. Readable header: Grade-11 English paper carries 100 marks; Objective 20; Subjective 80.",
+      "totalMarks": 100,
+      "smartRows": [],
+      "pairingRows": [],
+      "chapters": []
+    },
+    {
+      "id": "pectaa-11-mathematics-pairing-2027",
+      "name": "PECTAA 11th Mathematics Pairing Scheme 2027",
+      "group": "11th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "11",
+      "subjectSlug": "mathematics",
+      "academicYear": "2027",
+      "sourceUrl": "https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-Notification-Grade-11_Redacted_Redacted.pdf",
+      "notification": "ALP Notification Grade-11, PDF pages 27-28",
+      "notes": "Official paper total 100 marks; objective 20 MCQs. Source PDF pages 27-28.",
+      "totalMarks": 100,
+      "smartRows": [],
+      "pairingRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Complex Numbers",
+          "mcq": 2,
+          "short": 4,
+          "longSlot": "Q5(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Functions and Graphs",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q5(b) or",
+          "marks": 0
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Theory of Quadratic Functions",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q5(b) or",
+          "marks": 0
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Matrices and Determinants",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "Q6(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Partial Fractions",
+          "mcq": 1,
+          "short": 1,
+          "longSlot": "Q6(b) or",
+          "marks": 0
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Sequences and Series",
+          "mcq": 2,
+          "short": 4,
+          "longSlot": "Q7(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Permutations and Combinations",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "Q7(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Division of Polynomials",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q6(b) or",
+          "marks": 0
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Trigonometric Identities",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "Q8(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 11,
+          "chapterTitle": "Trigonometric Functions and their Graphs",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 12,
+          "chapterTitle": "Limit and Continuity",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q8(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 13,
+          "chapterTitle": "Differentiations",
+          "mcq": 2,
+          "short": 4,
+          "longSlot": "Q9(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 14,
+          "chapterTitle": "Vectors in Space",
+          "mcq": 2,
+          "short": 4,
+          "longSlot": "Q9(b)",
+          "marks": 0
+        }
+      ],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Complex Numbers"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Functions and Graphs"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Theory of Quadratic Functions"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Matrices and Determinants"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Partial Fractions"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Sequences and Series"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Permutations and Combinations"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Mathematical Induction and Binomial Theorem"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Division of Polynomials"
+        },
+        {
+          "chapterNo": 10,
+          "title": "Trigonometric Identities"
+        },
+        {
+          "chapterNo": 11,
+          "title": "Trigonometric Functions and their Graphs"
+        },
+        {
+          "chapterNo": 12,
+          "title": "Limit and Continuity"
+        },
+        {
+          "chapterNo": 13,
+          "title": "Differentiations"
+        },
+        {
+          "chapterNo": 14,
+          "title": "Vectors in Space"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-11-physics-pairing-2027",
+      "name": "PECTAA 11th Physics Pairing Scheme 2027",
+      "group": "11th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "11",
+      "subjectSlug": "physics",
+      "academicYear": "2027",
+      "sourceUrl": "https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-Notification-Grade-11_Redacted_Redacted.pdf",
+      "notification": "ALP Notification Grade-11, PDF pages 36-37",
+      "notes": "Official paper total 85 marks; objective 17 MCQs. Source PDF pages 36-37.",
+      "totalMarks": 85,
+      "smartRows": [],
+      "pairingRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Measurements",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q5",
+          "marks": 0
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Force and Motion",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q5",
+          "marks": 0
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Circular and Rotational Motion",
+          "mcq": 1,
+          "short": 4,
+          "longSlot": "Q5",
+          "marks": 0
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Work, Energy and Power",
+          "mcq": 1,
+          "short": 4,
+          "longSlot": "Q6",
+          "marks": 0
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Solids and Fluid Dynamics",
+          "mcq": 2,
+          "short": 4,
+          "longSlot": "Q6",
+          "marks": 0
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Heat and Thermodynamics",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q6",
+          "marks": 0
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Waves and Vibrations",
+          "mcq": 2,
+          "short": 4,
+          "longSlot": "Q7",
+          "marks": 0
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Physical Optics and Gravitational Waves",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q7",
+          "marks": 0
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Electrostatics and Current Electricity",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "Q8",
+          "marks": 0
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Electromagnetism",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "Q8",
+          "marks": 0
+        },
+        {
+          "chapterNo": 11,
+          "chapterTitle": "Special Theory of Relativity",
+          "mcq": 1,
+          "short": 1,
+          "longSlot": "Q9",
+          "marks": 0
+        },
+        {
+          "chapterNo": 12,
+          "chapterTitle": "Nuclear and Particle Physics",
+          "mcq": 2,
+          "short": 2,
+          "longSlot": "Q9",
+          "marks": 0
+        }
+      ],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Measurements"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Force and Motion"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Circular and Rotational Motion"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Work, Energy and Power"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Solids and Fluid Dynamics"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Heat and Thermodynamics"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Waves and Vibrations"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Physical Optics and Gravitational Waves"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Electrostatics and Current Electricity"
+        },
+        {
+          "chapterNo": 10,
+          "title": "Electromagnetism"
+        },
+        {
+          "chapterNo": 11,
+          "title": "Special Theory of Relativity"
+        },
+        {
+          "chapterNo": 12,
+          "title": "Nuclear and Particle Physics"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-11-computer-pairing-2027",
+      "name": "PECTAA 11th Computer Science and Entrepreneurship Pairing Scheme 2027",
+      "group": "11th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "11",
+      "subjectSlug": "computer-science",
+      "academicYear": "2027",
+      "sourceUrl": "https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-Notification-Grade-11_Redacted_Redacted.pdf",
+      "notification": "ALP Notification Grade-11, PDF pages 45-46",
+      "notes": "Official paper total 75 marks; objective 15 MCQs. Source PDF pages 45-46.",
+      "totalMarks": 75,
+      "smartRows": [],
+      "pairingRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Introduction to Software Development",
+          "mcq": 3,
+          "short": 4,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Python Programming",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q5",
+          "marks": 0
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Algorithms and Problem Solving",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q6",
+          "marks": 0
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Computational Structures",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q7",
+          "marks": 0
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Data Analytics",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "Q8",
+          "marks": 0
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Emerging Technologies",
+          "mcq": 1,
+          "short": 4,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Legal and Ethical Aspects of Computing System",
+          "mcq": 2,
+          "short": 2,
+          "longSlot": "Q9",
+          "marks": 0
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Online Research and Digital Literacy",
+          "mcq": 2,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Entrepreneurship in Digital Age",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "",
+          "marks": 0
+        }
+      ],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Introduction to Software Development"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Python Programming"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Algorithms and Problem Solving"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Computational Structures"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Data Analytics"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Emerging Technologies"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Legal and Ethical Aspects of Computing System"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Online Research and Digital Literacy"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Entrepreneurship in Digital Age"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-11-biology-pairing-2027",
+      "name": "PECTAA 11th Biology Pairing Scheme 2027",
+      "group": "11th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "11",
+      "subjectSlug": "biology",
+      "academicYear": "2027",
+      "sourceUrl": "https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-Notification-Grade-11_Redacted_Redacted.pdf",
+      "notification": "ALP Notification Grade-11, PDF pages 55-56",
+      "notes": "Official paper total 85 marks; objective 17 MCQs. Source PDF pages 55-56.",
+      "totalMarks": 85,
+      "smartRows": [],
+      "pairingRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Biodiversity and Classification",
+          "mcq": 2,
+          "short": 2,
+          "longSlot": "Q5(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Bacteria and Viruses",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q8(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Cells and Subcellular Organelles",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q6(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Molecular Biology",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "Q9(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "Enzymes",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Bioenergetics",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "Q7(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Plant Physiology",
+          "mcq": 2,
+          "short": 4,
+          "longSlot": "Q9(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Human Digestive System",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q6(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Human Respiratory System",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q7(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 11,
+          "chapterTitle": "Human Circulatory System",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "Q5(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 12,
+          "chapterTitle": "Human Skeletal and Muscular Systems",
+          "mcq": 2,
+          "short": 4,
+          "longSlot": "Q8(b)",
+          "marks": 0
+        }
+      ],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Biodiversity and Classification"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Bacteria and Viruses"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Cells and Subcellular Organelles"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Molecular Biology"
+        },
+        {
+          "chapterNo": 5,
+          "title": "Enzymes"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Bioenergetics"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Structural and Computational Biology"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Plant Physiology"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Human Digestive System"
+        },
+        {
+          "chapterNo": 10,
+          "title": "Human Respiratory System"
+        },
+        {
+          "chapterNo": 11,
+          "title": "Human Circulatory System"
+        },
+        {
+          "chapterNo": 12,
+          "title": "Human Skeletal and Muscular Systems"
+        }
+      ]
+    },
+    {
+      "id": "pectaa-11-chemistry-pairing-2027",
+      "name": "PECTAA 11th Chemistry Pairing Scheme 2027",
+      "group": "11th",
+      "curriculumSlug": "ptb",
+      "gradeSlug": "11",
+      "subjectSlug": "chemistry",
+      "academicYear": "2027",
+      "sourceUrl": "https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-Notification-Grade-11_Redacted_Redacted.pdf",
+      "notification": "ALP Notification Grade-11, PDF pages 65-66",
+      "notes": "Official paper total 85 marks; objective 17 MCQs. Source PDF pages 65-66.",
+      "totalMarks": 85,
+      "smartRows": [],
+      "pairingRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "Periodic Table and Periodic Properties",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 2,
+          "chapterTitle": "Atomic Structure",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q5(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 3,
+          "chapterTitle": "Chemical Bonding",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q6(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 4,
+          "chapterTitle": "Stoichiometry",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 5,
+          "chapterTitle": "States and Phases of Matter",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q5(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 6,
+          "chapterTitle": "Chemical Energetics",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 7,
+          "chapterTitle": "Reaction Kinetics",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q6(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 8,
+          "chapterTitle": "Chemical Equilibrium",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q7(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 9,
+          "chapterTitle": "Acid-Base Chemistry",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q7(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 10,
+          "chapterTitle": "Electrochemistry",
+          "mcq": 2,
+          "short": 3,
+          "longSlot": "",
+          "marks": 0
+        },
+        {
+          "chapterNo": 11,
+          "chapterTitle": "Hydrocarbons",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q8(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 12,
+          "chapterTitle": "Nitrogen and Sulfur",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q9(a)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 13,
+          "chapterTitle": "Halogens",
+          "mcq": 1,
+          "short": 3,
+          "longSlot": "Q9(b)",
+          "marks": 0
+        },
+        {
+          "chapterNo": 14,
+          "chapterTitle": "Atmosphere",
+          "mcq": 1,
+          "short": 2,
+          "longSlot": "Q8(b)",
+          "marks": 0
+        }
+      ],
+      "chapters": [
+        {
+          "chapterNo": 1,
+          "title": "Periodic Table and Periodic Properties"
+        },
+        {
+          "chapterNo": 2,
+          "title": "Atomic Structure"
+        },
+        {
+          "chapterNo": 3,
+          "title": "Chemical Bonding"
+        },
+        {
+          "chapterNo": 4,
+          "title": "Stoichiometry"
+        },
+        {
+          "chapterNo": 5,
+          "title": "States and Phases of Matter"
+        },
+        {
+          "chapterNo": 6,
+          "title": "Chemical Energetics"
+        },
+        {
+          "chapterNo": 7,
+          "title": "Reaction Kinetics"
+        },
+        {
+          "chapterNo": 8,
+          "title": "Chemical Equilibrium"
+        },
+        {
+          "chapterNo": 9,
+          "title": "Acid-Base Chemistry"
+        },
+        {
+          "chapterNo": 10,
+          "title": "Electrochemistry"
+        },
+        {
+          "chapterNo": 11,
+          "title": "Hydrocarbons"
+        },
+        {
+          "chapterNo": 12,
+          "title": "Nitrogen and Sulfur"
+        },
+        {
+          "chapterNo": 13,
+          "title": "Halogens"
+        },
+        {
+          "chapterNo": 14,
+          "title": "Atmosphere"
+        },
+        {
+          "chapterNo": 15,
+          "title": "Basic Separation Techniques"
+        },
+        {
+          "chapterNo": 16,
+          "title": "Lab Safety and Practical Skills"
+        }
+      ]
+    },
+    {
+      "id": "fbise-50pct-mcq-2026",
+      "name": "FBISE 2026 50% MCQ + 50% descriptive official pattern",
+      "group": "FBISE",
+      "curriculumSlug": "fbise",
+      "gradeSlug": "9",
+      "subjectSlug": "physics",
+      "academicYear": "2026",
+      "sourceUrl": "https://pakera.pk/fbise-50-percent-mcq-paper-pattern-five-core-subjects-2026-2028/",
+      "notification": "1-10/FBISE/RES/242 (7 Aug 2026); 0-5/FBISE/RES/CC/248 (10 Aug 2026)",
+      "notes": "50% MCQs + 50% descriptive. Grades: SSC-I, SSC-II, HSSC-I, HSSC-II. Subjects: Mathematics, Physics, Chemistry, Biology, Computer Science. Fresh SSC-I/HSSC-I from 2nd Annual 2026; all SSC-I/HSSC-I from 1st Annual 2027; old 2006 scheme last exam 2nd Annual 2027. Per-chapter breakdown: not captured; FBISE model papers/TOS on fbise.edu.pk not read.",
+      "totalMarks": null,
+      "smartRows": [],
+      "pairingRows": [
+        {
+          "chapterNo": 1,
+          "chapterTitle": "FBISE 50% MCQ pattern",
+          "mcq": 0,
+          "short": 0,
+          "longSlot": "",
+          "marks": 0
+        }
+      ],
+      "chapters": []
+    }
+  ]
+}
