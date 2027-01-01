@@ -106,7 +106,11 @@ function bucketOf(draft: Draft): Bucket {
 }
 
 function reasonOf(draft: Draft) {
-  return draft.rejectReason || draft.reasons[0] || "";
+    if (draft.rejectReason || draft.reasons[0]) return draft.rejectReason || draft.reasons[0] || "";
+    if (!draft.stemEn.trim()) return "Question text is missing";
+    if (draft.optionsEn.some((option) => !option.trim())) return "An option is empty";
+    if (draft.correctOptionIndex === null || draft.correctOptionIndex < 0) return "Answer key missing";
+    return "";
 }
 
 function StudioInner({ instituteName, userName, role }: { instituteName: string; userName: string; role: string }) {
@@ -547,7 +551,7 @@ function StudioInner({ instituteName, userName, role }: { instituteName: string;
 
                     {(queued.length > 0 || files.length > 0) && (
                       <div className="filesec">
-                        <div className="secrow"><h2>{(files.length || queued.length)} files added</h2>{phase === "reading" ? <span className="meta">Reading… you can keep this page open.</span> : null}</div>
+                        <div className="secrow"><h2>{(files.length || queued.length) === 1 ? "1 file added" : `${files.length || queued.length} files added`}</h2>{phase === "reading" ? <span className="meta">Reading… you can keep this page open.</span> : null}</div>
                         <div className="surface">
                           {(files.length ? files : queued.map((file, index) => ({ id: String(index), fileName: file.name, mimeType: file.type, byteSize: file.size, status: "queued", error: null, extractedText: null, sheetJson: null, pageCount: 0 }))).map((file) => {
                             const fmt = formatOf(file.fileName, file.mimeType);
@@ -575,7 +579,8 @@ function StudioInner({ instituteName, userName, role }: { instituteName: string;
                           </div>
                         ) : null}
                         <div className="secrow" style={{ marginTop: 16, justifyContent: "flex-end" }}>
-                          {phase !== "reading" ? <button className="btn primary" type="button" onClick={() => void startRead()} disabled={!queued.length}>Read {queued.length || files.length} file{(queued.length || files.length) === 1 ? "" : "s"}</button> : null}
+                          {phase !== "reading" && phase !== "scanned" && !files.length ? <button className="btn primary" type="button" onClick={() => void startRead()} disabled={!queued.length}>Read {queued.length} file{queued.length === 1 ? "" : "s"}</button> : null}
+                          {phase === "scanned" ? <button className="btn" type="button" onClick={() => { setPhase("empty"); setQueued([]); setFiles([]); setPages([]); setJobId(null); }}>Import more questions</button> : null}
                         </div>
                       </div>
                     )}
@@ -608,6 +613,7 @@ function StudioInner({ instituteName, userName, role }: { instituteName: string;
                         <table className="qt">
                           <thead><tr><th>#</th><th>Format</th><th>Question</th><th>Answer</th><th>Confidence</th><th>Status</th><th>Reason</th></tr></thead>
                           <tbody>
+                            {shown.length === 0 ? <tr><td colSpan={7} className="meta">No questions in this filter.</td></tr> : null}
                             {shown.map((draft) => {
                               const file = files.find((item) => item.id === draft.fileId);
                               const fmt = file ? formatOf(file.fileName, file.mimeType) : "pdf";
@@ -654,7 +660,7 @@ function StudioInner({ instituteName, userName, role }: { instituteName: string;
                             {reasonOf(current) && bucketOf(current) !== "ready" ? <div className="notice warn" style={{ marginTop: 0, padding: "8px 12px" }}><div><b>{reasonOf(current)}</b></div></div> : null}
                             <Evidence draft={current} file={currentFile} pages={pages} jobId={jobId} onOpen={() => setModal(true)} />
                             <div className="fields">
-                              <label className="fld">Question<textarea rows={2} value={current.stemEn} onChange={(event) => void patchDraft(current.id, { stemEn: event.target.value, reviewStatus: "pending", bucket: "needs_fix" })} /></label>
+                              <label className="fld">Question<textarea rows={2} value={current.stemEn} onChange={(event) => void patchDraft(current.id, { stemEn: event.target.value, reviewStatus: "pending", bucket: "needs_fix", reasons: event.target.value.trim() ? current.reasons : ["Question text is missing"] })} /></label>
                               {current.optionsEn.map((option, index) => (
                                 <div className={"optrow" + (current.correctOptionIndex === index ? " correct" : "")} key={index}>
                                   <span className="ol">{LETTERS[index]}</span>

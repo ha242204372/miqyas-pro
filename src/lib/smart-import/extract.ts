@@ -157,7 +157,9 @@ function sheetRowsToText(rows: Record<string, unknown>[]) {
         String(row[letter] ?? row[letter.toLowerCase()] ?? row[`option${letter}`] ?? row[`option_${letter.toLowerCase()}`] ?? "").trim(),
       );
       const answer = String(row.answer ?? row.Answer ?? row.key ?? "").trim();
-      return `${index + 1}. ${stem}\nA. ${options[0]}\nB. ${options[1]}\nC. ${options[2]}\nD. ${options[3]}\nAnswer: ${answer}`;
+      const lines = [`${index + 1}. ${stem}`, `A. ${options[0]}`, `B. ${options[1]}`, `C. ${options[2]}`, `D. ${options[3]}`];
+      if (answer) lines.push(`Answer: ${answer}`);
+      return lines.join("\n");
     })
     .join("\n\n");
 }
