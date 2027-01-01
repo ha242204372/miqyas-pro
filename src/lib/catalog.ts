@@ -1,17 +1,24 @@
 import { db } from "@/db";
-import { chapters, countries, curricula, grades, subjects } from "@/db/schema";
+import { academyClasses, chapters, countries, curricula, grades, subjects } from "@/db/schema";
 import { marketRegion } from "@/lib/catalog-refs";
 import type { CatalogCurriculum } from "@/lib/types";
 
-export async function loadCatalog(): Promise<CatalogCurriculum[]> {
-  const [cRows, countryRows, gRows, sRows, chRows] = await Promise.all([
+export async function loadCatalog(viewerInstituteId?: string | null): Promise<CatalogCurriculum[]> {
+  const [cRows, countryRows, gRows, sRows, chRows, classRows] = await Promise.all([
     db.select().from(curricula),
     db.select().from(countries),
     db.select().from(grades),
     db.select().from(subjects),
     db.select().from(chapters),
+    db.select().from(academyClasses),
   ]);
   const countryById = new Map(countryRows.map((country) => [country.id, country]));
+  const archivedGradeIds = new Set(classRows.filter((row) => row.archivedAt).map((row) => row.gradeId));
+  const visibleGrades = gRows.filter((grade) => {
+    if (archivedGradeIds.has(grade.id)) return false;
+    if (!grade.ownerInstituteId) return true;
+    return Boolean(viewerInstituteId) && grade.ownerInstituteId === viewerInstituteId;
+  });
 
   return cRows
     .map((c) => ({
@@ -21,7 +28,7 @@ export async function loadCatalog(): Promise<CatalogCurriculum[]> {
       nameEn: c.nameEn,
       nameAr: c.nameAr,
       nameUr: c.nameUr,
-      grades: gRows
+      grades: visibleGrades
         .filter((g) => g.curriculumId === c.id)
         .sort((a, b) => a.sortOrder - b.sortOrder)
         .map((g) => ({

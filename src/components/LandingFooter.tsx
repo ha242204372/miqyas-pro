@@ -7,6 +7,7 @@ const FOOTER_LINKS = [
   { href: "/practice", label: "Take Mock" },
   { href: "/resources", label: "Resources" },
   { href: "/pricing", label: "Pricing" },
+  { href: "/signup", label: "Create academy" },
   { href: "/dashboard", label: "Dashboard" },
 ];
 
