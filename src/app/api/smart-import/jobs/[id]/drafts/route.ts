@@ -1,6 +1,6 @@
-import { eq } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
-import { importDrafts, importJobs } from "@/db/schema";
+import { importDrafts, importFiles, importJobs, importPages } from "@/db/schema";
 import { error, json, withImporter } from "@/lib/http";
 
 export const runtime = "nodejs";
@@ -14,5 +14,9 @@ export async function GET(_request: Request, ctx: Ctx) {
   const job = (await db.select().from(importJobs).where(eq(importJobs.id, id)).limit(1))[0];
   if (!job || job.instituteId !== auth.user.instituteId) return error("Import job not found.", 404);
   const drafts = await db.select().from(importDrafts).where(eq(importDrafts.jobId, id));
-  return json({ drafts });
+  const files = await db.select().from(importFiles).where(eq(importFiles.jobId, id));
+  const pages = files.length
+    ? await db.select().from(importPages).where(inArray(importPages.fileId, files.map((file) => file.id)))
+    : [];
+  return json({ drafts, files, pages });
 }

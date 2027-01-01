@@ -30,6 +30,17 @@ export async function claimNextImportJob(workerId: string) {
   return row?.id ?? null;
 }
 
+export async function claimImportJob(jobId: string, workerId: string) {
+  const claimed = await db.execute(sql`
+    UPDATE import_jobs
+    SET status = 'running', locked_at = now(), locked_by = ${workerId}, updated_at = now()
+    WHERE id = ${jobId} AND status = 'queued'
+    RETURNING id
+  `);
+  const row = claimed.rows[0] as { id?: string } | undefined;
+  return row?.id ?? null;
+}
+
 export async function processImportJob(jobId: string) {
   const job = (await db.select().from(importJobs).where(eq(importJobs.id, jobId)).limit(1))[0];
   if (!job) return;
@@ -58,6 +69,7 @@ export async function processImportJob(jobId: string) {
 
   for (const file of files) {
     try {
+      await db.update(importFiles).set({ status: "reading", error: null }).where(eq(importFiles.id, file.id));
       const bytes = await store.get(file.storageKey);
       const extracted = await extractImportFile({
         bytes,
@@ -69,18 +81,30 @@ export async function processImportJob(jobId: string) {
         jobId,
         fileId: file.id,
       });
-      await db.insert(importPages).values({
-        fileId: file.id,
-        pageNumber: 1,
-        status: extracted.status,
-        textChars: extracted.drafts.reduce((sum, draft) => sum + draft.stemEn.length, 0),
-        classification: extracted.status,
-        error: extracted.error,
-      });
+      const pageIds = new Map<number, string>();
+      for (const page of extracted.pages) {
+        const inserted = (
+          await db
+            .insert(importPages)
+            .values({
+              fileId: file.id,
+              pageNumber: page.pageNumber,
+              status: page.status,
+              textChars: page.textChars,
+              classification: page.classification,
+              error: page.error,
+              pageText: page.pageText,
+            })
+            .returning()
+        )[0];
+        if (inserted) pageIds.set(page.pageNumber, inserted.id);
+      }
       for (const draft of extracted.drafts) {
+        const pageNumber = typeof draft.source.page === "number" ? draft.source.page : 1;
         await db.insert(importDrafts).values({
           jobId,
           fileId: file.id,
+          pageId: pageIds.get(pageNumber) ?? pageIds.get(1) ?? null,
           localId: `${file.id}-${draft.localId}`,
           questionNumber: draft.number,
           stemEn: draft.stemEn,
@@ -90,13 +114,22 @@ export async function processImportJob(jobId: string) {
           confidence: draft.confidence,
           reasons: draft.reasons,
           duplicateQuestionId: draft.duplicateQuestionId,
+          duplicateAction: "skip",
+          chapterId: job.chapterId,
+          source: draft.source,
           reviewStatus: draft.reviewStatus,
           rejectReason: draft.rejectReason,
         });
       }
       await db
         .update(importFiles)
-        .set({ status: extracted.status, error: extracted.error })
+        .set({
+          status: extracted.status,
+          error: extracted.error,
+          extractedText: extracted.extractedText,
+          sheetJson: extracted.sheet,
+          pageCount: extracted.pageCount,
+        })
         .where(eq(importFiles.id, file.id));
       if (extracted.status === "failed" || extracted.status === "no_text_layer") {
         failed = extracted.status === "failed" ? true : failed;
@@ -109,11 +142,13 @@ export async function processImportJob(jobId: string) {
     }
   }
 
+  const drafts = await db.select({ id: importDrafts.id }).from(importDrafts).where(eq(importDrafts.jobId, jobId));
+  const onlyUnreadable = !failed && drafts.length === 0 && files.length > 0;
   await db
     .update(importJobs)
     .set({
-      status: failed ? "failed" : "ready",
-      error: failed ? jobError : jobError,
+      status: failed ? "failed" : onlyUnreadable ? "no_text_layer" : "ready",
+      error: jobError,
       finishedAt: new Date(),
       updatedAt: new Date(),
     })
@@ -125,4 +160,11 @@ export async function runSmartImportWorkerOnce(workerId = "smart-import") {
   if (!jobId) return null;
   await processImportJob(jobId);
   return jobId;
+}
+
+export async function runSmartImportJob(jobId: string, workerId = "smart-import") {
+  const claimed = await claimImportJob(jobId, workerId);
+  if (!claimed) return null;
+  await processImportJob(claimed);
+  return claimed;
 }
