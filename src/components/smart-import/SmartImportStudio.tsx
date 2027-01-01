@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type DragEvent, type KeyboardEvent } from "react";
 import { CommandCentreChrome } from "@/components/command/CommandCentreChrome";
+import { lockPageScroll } from "@/lib/scroll-lock";
+import { rejectedFilesNotice } from "@/lib/smart-import/ui-copy";
 import type { CatalogCurriculum } from "@/lib/types";
 import "@/app/command-centre.css";
 import "./smart-import.css";
@@ -406,8 +408,15 @@ function StudioInner({ instituteName, userName, role }: { instituteName: string;
       }
     }
     document.addEventListener("keydown", onKeyDown);
+    const unlock = lockPageScroll({
+      documentElement: document.documentElement,
+      body: document.body,
+      innerWidth: window.innerWidth,
+      direction: getComputedStyle(document.documentElement).direction,
+    });
     return () => {
       document.removeEventListener("keydown", onKeyDown);
+      unlock();
       lastFocus.current?.focus();
     };
   }, [modal]);
@@ -551,7 +560,7 @@ function StudioInner({ instituteName, userName, role }: { instituteName: string;
 
                     {rejected.length ? (
                       <div className="notice warn" role="alert">
-                        <div><b>{rejected.length} file{rejected.length === 1 ? "" : "s"} were not added</b><p>{rejected.map((file) => `${file.name}: ${file.reason}`).join(" ")}</p></div>
+                        <div><b>{rejectedFilesNotice(rejected.length)}</b><p>{rejected.map((file) => `${file.name}: ${file.reason}`).join(" ")}</p></div>
                       </div>
                     ) : null}
 
