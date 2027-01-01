@@ -136,7 +136,19 @@ def run_tesseract(bgr: np.ndarray, language: str = "eng") -> dict[str, Any]:
     words, _lines, mean_conf = _lines_from_tesseract(data)
     lines = rebuild_lines_by_columns(words, page_width=int(bgr.shape[1]))
     raw_text = "\n".join(line["text"] for line in lines)
-    return {"words": words, "lines": lines, "rawText": raw_text, "meanConf": mean_conf, "engine": "tesseract"}
+    table_lines = None
+    if language == "eng":
+        from .table_ocr import ocr_table_rows
+
+        table_lines = ocr_table_rows(bgr)
+    return {
+        "words": words,
+        "lines": lines,
+        "tableLines": table_lines,
+        "rawText": raw_text,
+        "meanConf": mean_conf,
+        "engine": "tesseract",
+    }
 
 
 def run_paddle(bgr: np.ndarray) -> dict[str, Any]:

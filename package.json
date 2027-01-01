@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
     "eval:smart-import": "tsx scripts/eval-smart-import.ts",
+    "eval:smart-import-real": "tsx scripts/eval-smart-import-real.ts",
     "fixtures:smart-import": "python3 scripts/smart_import/generate_fixtures.py",
     "db:setup": "node scripts/db-setup.mjs",
     "db:extract-biology": "node scripts/run-python.mjs scripts/extract-biology-mcqs.py",

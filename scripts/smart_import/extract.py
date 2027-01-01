@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from .image_prep import BadImageError, map_box_to_original, prepare_page
@@ -45,10 +46,17 @@ def extract_page(image_bytes: bytes, engine: str = "tesseract") -> dict[str, Any
         # English-first keeps MCQ sheets clean; retry Urdu when the page has no
         # English MCQs or almost no Latin letters.
         watermarkish = looks_watermark_only(ocr["rawText"], len(preview_drafts))
-        if "urd" in langs and not watermarkish and (latin_chars < 24 or not preview_drafts):
+        complete_preview = [
+            row
+            for row in preview_drafts
+            if sum(1 for opt in row.get("optionsEn") or [] if str(opt).strip()) >= 3
+            and len(LATIN.findall(row.get("stemEn") or "")) >= 8
+        ]
+        english_paper = bool(re.search(r"\b(objective|question|marks|paper|choose)\b", ocr["rawText"], re.I))
+        if "urd" in langs and not watermarkish and not english_paper and (latin_chars < 24 or not complete_preview):
             urdu_ocr = run_tesseract(ocr_bgr, language=tess_lang)
             if is_urdu_or_arabic_page(urdu_ocr["rawText"]) or (
-                not preview_drafts and len(urdu_ocr["rawText"]) > len(ocr["rawText"])
+                not complete_preview and len(urdu_ocr["rawText"]) > len(ocr["rawText"])
             ):
                 ocr = urdu_ocr
 
@@ -60,6 +68,23 @@ def extract_page(image_bytes: bytes, engine: str = "tesseract") -> dict[str, Any
         page_height=int(ocr_bgr.shape[0]),
         mean_ocr_conf=mean_conf,
     )
+    table_lines = ocr.get("tableLines") or []
+    if table_lines:
+        table_drafts = parse_mcq_lines(
+            table_lines,
+            page_width=int(ocr_bgr.shape[1]),
+            page_height=int(ocr_bgr.shape[0]),
+            mean_ocr_conf=mean_conf,
+        )
+        def _score(rows: list) -> tuple[int, int]:
+            valid = [row for row in rows if row.get("questionNumber") and 1 <= int(row["questionNumber"]) <= 20]
+            complete = sum(1 for row in valid if sum(1 for opt in row.get("optionsEn") or [] if str(opt).strip()) >= 3)
+            unique = len({int(row["questionNumber"]) for row in valid})
+            return complete, unique
+
+        if _score(table_drafts) > _score(drafts_px):
+            drafts_px = table_drafts
+            raw_text = "\n".join(line["text"] for line in table_lines)
 
     drafts: list[dict[str, Any]] = []
     for draft in drafts_px:
@@ -85,7 +110,13 @@ def extract_page(image_bytes: bytes, engine: str = "tesseract") -> dict[str, Any
         drafts.append(draft)
 
     page_lang = detect_language(raw_text)
-    if is_urdu_or_arabic_page(raw_text):
+    english_mcqs = [
+        draft
+        for draft in drafts
+        if draft.get("detectedLanguage") == "en" and (draft.get("stemEn") or "").strip()
+    ]
+    # Bilingual 9th/10th papers mix Urdu translations with English MCQs. Those stay English.
+    if is_urdu_or_arabic_page(raw_text) and not english_mcqs:
         warnings.append(URDU_REASON)
         for draft in drafts:
             if URDU_REASON not in draft["extractorReasons"]:
@@ -100,7 +131,7 @@ def extract_page(image_bytes: bytes, engine: str = "tesseract") -> dict[str, Any
     elif looks_watermark_only(raw_text, len(drafts)):
         classification = "watermark_only"
         drafts = []
-    elif is_urdu_or_arabic_page(raw_text) and not drafts:
+    elif is_urdu_or_arabic_page(raw_text) and not drafts and not english_mcqs:
         # v1 cannot save Urdu, but the page is readable enough to flag language.
         classification = "questions_found"
         drafts = [

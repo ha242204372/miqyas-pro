@@ -7,9 +7,9 @@
     "questionPrecision": 1.0,
     "optionAccuracy": 1.0,
     "answerAccuracy": 1.0,
-    "meanBboxIou": 0.9495,
-    "meanConfidence": 82.4222,
-    "meanLatencyMs": 1001.2727,
+    "meanBboxIou": 0.9475,
+    "meanConfidence": 82.1044,
+    "meanLatencyMs": 957.5455,
     "totalEstimatedUsd": 0.0
   },
   "fixtures": [
@@ -24,9 +24,9 @@
       "questionPrecision": 1.0,
       "optionAccuracy": 1.0,
       "answerAccuracy": 1.0,
-      "meanBboxIou": 0.9469,
-      "meanConfidence": 92.7,
-      "latencyMs": 1184,
+      "meanBboxIou": 0.9405,
+      "meanConfidence": 91.49,
+      "latencyMs": 1094,
       "estimatedUsd": 0,
       "draftCount": 4,
       "truthCount": 4
@@ -44,7 +44,7 @@
       "answerAccuracy": 1.0,
       "meanBboxIou": 0.9282,
       "meanConfidence": 93.86,
-      "latencyMs": 1303,
+      "latencyMs": 1261,
       "estimatedUsd": 0,
       "draftCount": 6,
       "truthCount": 6
@@ -60,9 +60,9 @@
       "questionPrecision": 1.0,
       "optionAccuracy": 1.0,
       "answerAccuracy": 1.0,
-      "meanBboxIou": 0.9601,
-      "meanConfidence": 92.25,
-      "latencyMs": 1186,
+      "meanBboxIou": 0.9561,
+      "meanConfidence": 89.58,
+      "latencyMs": 1125,
       "estimatedUsd": 0,
       "draftCount": 4,
       "truthCount": 4
@@ -78,9 +78,9 @@
       "questionPrecision": 1.0,
       "optionAccuracy": 1.0,
       "answerAccuracy": 1.0,
-      "meanBboxIou": 0.952,
-      "meanConfidence": 88.87,
-      "latencyMs": 1142,
+      "meanBboxIou": 0.9448,
+      "meanConfidence": 89.89,
+      "latencyMs": 1145,
       "estimatedUsd": 0,
       "draftCount": 4,
       "truthCount": 4
@@ -98,7 +98,7 @@
       "answerAccuracy": 1.0,
       "meanBboxIou": 0.9474,
       "meanConfidence": 93.71,
-      "latencyMs": 821,
+      "latencyMs": 771,
       "estimatedUsd": 0,
       "draftCount": 3,
       "truthCount": 3
@@ -116,7 +116,7 @@
       "answerAccuracy": 1.0,
       "meanBboxIou": 0.9411,
       "meanConfidence": 93.41,
-      "latencyMs": 900,
+      "latencyMs": 747,
       "estimatedUsd": 0,
       "draftCount": 3,
       "truthCount": 3
@@ -134,7 +134,7 @@
       "answerAccuracy": 1.0,
       "meanBboxIou": 0.9269,
       "meanConfidence": 93.16,
-      "latencyMs": 891,
+      "latencyMs": 745,
       "estimatedUsd": 0,
       "draftCount": 3,
       "truthCount": 3
@@ -152,7 +152,7 @@
       "answerAccuracy": 1.0,
       "meanBboxIou": 0.9426,
       "meanConfidence": 93.84,
-      "latencyMs": 729,
+      "latencyMs": 731,
       "estimatedUsd": 0,
       "draftCount": 3,
       "truthCount": 3
@@ -170,7 +170,7 @@
       "answerAccuracy": null,
       "meanBboxIou": null,
       "meanConfidence": null,
-      "latencyMs": 876,
+      "latencyMs": 873,
       "estimatedUsd": 0,
       "draftCount": 0,
       "truthCount": 0
@@ -188,7 +188,7 @@
       "answerAccuracy": null,
       "meanBboxIou": null,
       "meanConfidence": null,
-      "latencyMs": 948,
+      "latencyMs": 876,
       "estimatedUsd": 0,
       "draftCount": 0,
       "truthCount": 0
@@ -206,7 +206,7 @@
       "answerAccuracy": null,
       "meanBboxIou": 1.0,
       "meanConfidence": 0.0,
-      "latencyMs": 1034,
+      "latencyMs": 1165,
       "estimatedUsd": 0,
       "draftCount": 1,
       "truthCount": 1

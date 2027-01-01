@@ -10,6 +10,7 @@ import numpy as np
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 MAX_LONG_EDGE = 2048
+MIN_OCR_LONG_EDGE = 1600
 SCAN_DPI = 200
 
 
@@ -26,9 +27,12 @@ def decode_image(image_bytes: bytes) -> Image.Image:
     except (UnidentifiedImageError, OSError, ValueError) as exc:
         raise BadImageError("Image could not be decoded.") from exc
     image = ImageOps.exif_transpose(image)
-    if image.mode not in ("RGB", "L"):
-        image = image.convert("RGB")
-    elif image.mode == "L":
+    # Board-paper PNGs often store ink in the alpha channel and leave RGB black.
+    if image.mode in ("RGBA", "LA") or (image.mode == "P" and "transparency" in image.info):
+        rgba = image.convert("RGBA")
+        background = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
+        image = Image.alpha_composite(background, rgba).convert("RGB")
+    elif image.mode != "RGB":
         image = image.convert("RGB")
     return image
 
@@ -39,6 +43,16 @@ def resize_long_edge(image: Image.Image, max_long_edge: int = MAX_LONG_EDGE) -> 
     if long_edge <= max_long_edge:
         return image
     scale = max_long_edge / float(long_edge)
+    next_size = (max(1, int(round(width * scale))), max(1, int(round(height * scale))))
+    return image.resize(next_size, Image.Resampling.LANCZOS)
+
+
+def upscale_for_ocr(image: Image.Image, min_long_edge: int = MIN_OCR_LONG_EDGE) -> Image.Image:
+    width, height = image.size
+    long_edge = max(width, height)
+    if long_edge >= min_long_edge:
+        return image
+    scale = min_long_edge / float(long_edge)
     next_size = (max(1, int(round(width * scale))), max(1, int(round(height * scale))))
     return image.resize(next_size, Image.Resampling.LANCZOS)
 
@@ -106,20 +120,35 @@ def warp_perspective(bgr: np.ndarray, quad: np.ndarray) -> tuple[np.ndarray, np.
     return warped, matrix
 
 
+def _hough_skew_angle(gray: np.ndarray) -> float | None:
+    edges = cv2.Canny(gray, 50, 150)
+    lines = cv2.HoughLinesP(edges, 1, np.pi / 180, 80, minLineLength=max(60, gray.shape[1] // 12), maxLineGap=12)
+    if lines is None:
+        return None
+    angles: list[float] = []
+    for x1, y1, x2, y2 in lines[:, 0]:
+        angle = float(np.degrees(np.arctan2(y2 - y1, x2 - x1)))
+        if abs(angle) <= 20:
+            angles.append(angle)
+    if len(angles) < 8:
+        return None
+    return float(np.median(angles))
+
+
 def deskew(bgr: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
-    gray = cv2.bitwise_not(gray)
-    thresh = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)[1]
-    coords = np.column_stack(np.where(thresh > 0))
     identity = np.array([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]], dtype=np.float64)
-    if coords.size == 0:
-        return bgr, identity
-    angle = cv2.minAreaRect(coords)[-1]
-    if angle < -45:
-        angle = -(90 + angle)
-    else:
-        angle = -angle
-    if abs(angle) < 0.3 or abs(angle) > 15:
+    angle = _hough_skew_angle(gray)
+    if angle is None:
+        inverted = cv2.bitwise_not(gray)
+        thresh = cv2.threshold(inverted, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)[1]
+        coords = np.column_stack(np.where(thresh > 0))
+        if coords.size == 0:
+            return bgr, identity
+        raw = float(cv2.minAreaRect(coords)[-1])
+        # OpenCV 4.5+ returns [0, 90). Near-horizontal pages land around 86-90.
+        angle = raw - 90.0 if raw > 45 else raw
+    if abs(angle) < 1.8 or abs(angle) > 20:
         return bgr, identity
     height, width = bgr.shape[:2]
     center = (width / 2.0, height / 2.0)
@@ -144,18 +173,28 @@ def prepare_page(image_bytes: bytes) -> dict[str, Any]:
     """Return original oriented image plus an OCR-ready view and the transform."""
     image = resize_long_edge(decode_image(image_bytes))
     original = pil_to_bgr(image)
-    working = original.copy()
+    ocr_image = upscale_for_ocr(image)
+    working = pil_to_bgr(ocr_image)
     matrix = np.eye(3, dtype=np.float64)
     warnings: list[str] = []
+    if ocr_image.size != image.size:
+        warnings.append("upscaled")
 
     quad = find_document_quad(working)
     if quad is not None:
-        warped, persp = warp_perspective(working, quad)
-        # Only keep the warp when it changes geometry meaningfully.
-        if warped.shape[0] >= 200 and warped.shape[1] >= 200:
-            working = warped
-            matrix = persp @ matrix
-            warnings.append("perspective_corrected")
+        gray = cv2.cvtColor(working, cv2.COLOR_BGR2GRAY)
+        border = np.concatenate([gray[0, :], gray[-1, :], gray[:, 0], gray[:, -1]])
+        page_area = float(working.shape[0] * working.shape[1])
+        quad_area = float(cv2.contourArea(quad.astype(np.float32).reshape(-1, 1, 2)))
+        # Only warp phone photos with a visible desk/background. Inner table borders
+        # on full-page scans must not be treated as the page edge.
+        photo_background = float(border.mean()) < 180
+        if photo_background and 0.35 * page_area <= quad_area <= 0.92 * page_area:
+            warped, persp = warp_perspective(working, quad)
+            if warped.shape[0] >= 200 and warped.shape[1] >= 200:
+                working = warped
+                matrix = persp @ matrix
+                warnings.append("perspective_corrected")
 
     deskewed, rot = deskew(working)
     if not np.allclose(rot, np.eye(3)):
@@ -171,8 +210,8 @@ def prepare_page(image_bytes: bytes) -> dict[str, Any]:
         "geom_bgr": working,
         "forward": matrix,
         "inverse": inverse,
-        "width": int(original.shape[1]),
-        "height": int(original.shape[0]),
+        "width": int(ocr_image.size[0]),
+        "height": int(ocr_image.size[1]),
         "warnings": warnings,
         "pil": image,
     }
