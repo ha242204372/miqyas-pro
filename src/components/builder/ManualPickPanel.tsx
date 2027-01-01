@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ReportQuestionButton } from "@/components/reports/ReportQuestion";
 import { MCQ_MAX } from "@/lib/builder-limits";
 import { canContinueManual, filterManualQuestions, manualSelectionNotice, sumMarks } from "@/lib/manual-selection";
@@ -49,6 +49,11 @@ export function ManualPickPanel({
   const notice = manualSelectionNotice(selected.length);
   const total = sumMarks(selected);
   const fewInChapter = chapterId !== "all" && list.length > 0 && list.length < 8;
+
+  useEffect(() => {
+    document.body.classList.add("manual-pick-open");
+    return () => document.body.classList.remove("manual-pick-open");
+  }, []);
 
   function toggle(question: QuestionDTO) {
     if (ids.has(question.id)) {

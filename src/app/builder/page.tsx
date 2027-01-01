@@ -887,6 +887,7 @@ function BuilderInner() {
                 aria-pressed={selectionMode === "manual"}
                 onClick={() => {
                   setSelectionMode("manual");
+                  setMessage("");
                   if (!manualItems.length) {
                     setSelected([]);
                     setIncluded([]);
@@ -898,6 +899,27 @@ function BuilderInner() {
             </div>
             {role !== "student" ? <Link className="btn small" href="/import">Import questions</Link> : null}
           </div>
+          {selectionMode === "manual" ? (
+            <div className="gap picksummary">
+              <b>{manualItems.length} selected · Continue to paper</b>
+              <button
+                type="button"
+                className="btn primary"
+                disabled={manualItems.length < MCQ_MIN || manualItems.length > MCQ_MAX}
+                onClick={() => {
+                  if (manualItems.length < MCQ_MIN || manualItems.length > MCQ_MAX) {
+                    setMessage("MCQs must be between 20 and 100");
+                    return;
+                  }
+                  setCounts((prev) => ({ ...prev, mcq: manualItems.length }));
+                  setMessage(manualContinueMessage(manualItems.length));
+                  setStep(3);
+                }}
+              >
+                Continue to paper
+              </button>
+            </div>
+          ) : null}
           {selectionMode === "manual" ? (
             <ManualPickPanel
               questions={bank.filter((question) => question.questionType === "mcq")}

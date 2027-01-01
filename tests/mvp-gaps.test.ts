@@ -123,6 +123,8 @@ describe("mvp gap rules", () => {
     assert.match(source, /Setup \{label\}/);
     assert.match(css, /\.gap \.tray\{[^}]*max-height:calc\(100vh - 88px\)/);
     assert.match(css, /\.gap \.traylist\{overflow-y:auto/);
+    assert.match(css, /@media \(max-width:640px\)[\s\S]*\.gap \.trayfoot\{position:fixed;bottom:0;left:0;right:0/);
+    assert.match(css, /\.statuspill\{[^}]*white-space:nowrap/);
     assert.equal(manualContinueMessage(25), "Selected 25 questions by hand.");
   });
 

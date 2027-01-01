@@ -37,7 +37,7 @@
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:#fff;text-decoration:none;white-space:nowrap;flex:none}
 .mq .latin{direction:ltr;unicode-bidi:isolate;letter-spacing:normal;word-spacing:normal;font-family:var(--font-readex),system-ui,sans-serif}
 .brandmark{width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,#fff,#d9f5f0);color:var(--navy);display:grid;place-items:center;font-weight:700;font-size:18px;box-shadow:0 8px 20px rgba(4,10,30,.35)}
-.topr{display:flex;align-items:center;gap:10px;min-width:0}
+.topr{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap;justify-content:flex-end}
 .langpill{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .langpill button{min-width:44px;min-height:44px;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:600;color:#fff}
 .langpill button.on{background:#fff;color:var(--navy)}
