@@ -129,6 +129,8 @@ function StudioInner({ instituteName, userName, role }: { instituteName: string;
   const [view, setView] = useState<View>(params.get("tab") === "history" ? "history" : "upload");
   const [phase, setPhase] = useState<Phase>("empty");
   const [catalog, setCatalog] = useState<CatalogCurriculum[]>([]);
+  const [academyClasses, setAcademyClasses] = useState<{ id: string; gradeId: string; label: string; archivedAt: string | null }[]>([]);
+  const [classGradeId, setClassGradeId] = useState("");
   const [subjectId, setSubjectId] = useState(params.get("subject") ?? params.get("subjectId") ?? "");
   const [chapterId, setChapterId] = useState(params.get("chapter") ?? params.get("chapterId") ?? "");
   const [queued, setQueued] = useState<File[]>([]);
@@ -147,7 +149,15 @@ function StudioInner({ instituteName, userName, role }: { instituteName: string;
   const [loading, setLoading] = useState(true);
   const [savedInfo, setSavedInfo] = useState({ inserted: 0, updated: 0, attention: 0, batchId: null as string | null });
 
-  const subjects = useMemo(() => catalog.flatMap((curriculum) => curriculum.grades.flatMap((grade) => grade.subjects.map((subject) => ({ ...subject, grade: grade.nameEn, curriculum: curriculum.nameEn })))), [catalog]);
+  const subjects = useMemo(
+    () =>
+      catalog.flatMap((curriculum) =>
+        curriculum.grades
+          .filter((grade) => !classGradeId || grade.id === classGradeId)
+          .flatMap((grade) => grade.subjects.map((subject) => ({ ...subject, grade: grade.nameEn, gradeId: grade.id, curriculum: curriculum.nameEn }))),
+      ),
+    [catalog, classGradeId],
+  );
   const subject = subjects.find((item) => item.id === subjectId) ?? subjects[0];
   const chapters = useMemo(() => subject?.chapters ?? [], [subject]);
   const chapter = chapters.find((item) => item.id === chapterId) ?? chapters[0];
@@ -163,9 +173,13 @@ function StudioInner({ instituteName, userName, role }: { instituteName: string;
   useEffect(() => {
     Promise.all([
       fetch("/api/catalog").then((res) => res.json()),
+      fetch("/api/classes").then((res) => (res.ok ? res.json() : { classes: [] })),
       loadHistory(),
     ])
-      .then(([catalogJson]) => setCatalog(catalogJson.catalog ?? []))
+      .then(([catalogJson, classJson]) => {
+        setCatalog(catalogJson.catalog ?? []);
+        setAcademyClasses((classJson.classes ?? []).filter((item: { archivedAt: string | null }) => !item.archivedAt));
+      })
       .catch((err: Error) => setError(err.message))
       .finally(() => setLoading(false));
   }, [loadHistory]);
@@ -507,6 +521,21 @@ function StudioInner({ instituteName, userName, role }: { instituteName: string;
                       <span className="dest">Saving to {instituteName} private bank</span>
                     </div>
                     <div className="destpick">
+                      <label className="fld">Class
+                        <select
+                          value={classGradeId}
+                          onChange={(event) => {
+                            setClassGradeId(event.target.value);
+                            setSubjectId("");
+                            setChapterId("");
+                          }}
+                        >
+                          <option value="">Shared PTB classes</option>
+                          {academyClasses.map((item) => (
+                            <option key={item.id} value={item.gradeId}>{item.label} · Your academy</option>
+                          ))}
+                        </select>
+                      </label>
                       <label className="fld">Subject
                         <select value={subject?.id ?? ""} onChange={(event) => { setSubjectId(event.target.value); setChapterId(""); }}>
                           {subjects.map((item) => <option key={item.id} value={item.id}>{item.nameEn} · {item.grade}</option>)}
@@ -549,7 +578,7 @@ function StudioInner({ instituteName, userName, role }: { instituteName: string;
                       <div className="notice warn" role="status">
                         <div>
                           <b>We couldn&apos;t read this scan clearly. Try a sharper photo, or add the questions by hand.</b>
-                          <p>{unreadableFiles.map((file) => file.fileName).join(", ") || "This scan"} · Nothing from this file was imported. Experimental — expect heavy editing once OCR lands.</p>
+                          <p>{unreadableFiles.map((file) => file.fileName).join(", ") || "This scan"} · Nothing from this file was imported. Experimental · Most text may need fixing. Check every question and option against the original.</p>
                           <div className="racts" style={{ justifyContent: "flex-start", marginTop: 10 }}>
                             <button className="btn small" type="button" onClick={() => fileRef.current?.click()}>Upload a sharper photo</button>
                             <Link className="btn small" href="/bank">Add questions by hand</Link>
@@ -575,7 +604,7 @@ function StudioInner({ instituteName, userName, role }: { instituteName: string;
                             const progress = file.status === "ready" || file.status === "no_text_layer" ? 100 : file.status === "reading" ? Math.max(15, Math.round((donePages / Math.max(file.pageCount || filePages.length || 1, 1)) * 100)) : 0;
                             return (
                               <div className="filerow" key={file.id}>
-                                <div className="fname"><span className={`fchip f-${fmt}`}>{FMT_LABEL[fmt]}</span><div><b>{file.fileName}</b><div className="meta">{sizeLabel(file.byteSize)}</div></div></div>
+                                <div className="fname"><span className={`fchip f-${fmt}`}>{FMT_LABEL[fmt]}{(fmt === "scan" || fmt === "photo") ? " · Experimental" : ""}</span><div><b>{file.fileName}</b><div className="meta">{sizeLabel(file.byteSize)}</div></div></div>
                                 <div><span className="dest">{destLabel}</span></div>
                                 <div className={`fstat ${file.status}`}>
                                   <b>{file.status === "reading" ? "Reading" : file.status === "queued" ? (phase === "reading" ? "Queued" : "Ready to read") : file.status === "no_text_layer" ? "Unreadable scan" : file.status === "ready" ? "Done" : file.status === "failed" ? "Failed" : file.status}</b>
@@ -608,7 +637,7 @@ function StudioInner({ instituteName, userName, role }: { instituteName: string;
                       <div><h2>Check your questions</h2><p className="sub">{drafts.length} questions from {files.map((file) => file.fileName).join(", ")}. Start with the ones that need a fix.</p></div>
                       <span className="dest">Destination: {instituteName} private bank</span>
                     </div>
-                    {unreadableFiles.length ? <div className="notice" style={{ marginTop: 0, marginBottom: 16 }}><span className="fchip f-exp">Experimental</span><div><b>Scanned PDF and photo import is Experimental</b><p>OCR is not wired yet. Unreadable scans were left out. Check every extracted question against the original before you approve it.</p></div></div> : null}
+                    {files.some((file) => formatOf(file.fileName, file.mimeType) === "scan" || formatOf(file.fileName, file.mimeType) === "photo") ? <div className="notice" style={{ marginTop: 0, marginBottom: 16 }}><span className="fchip f-exp">Experimental</span><div><b>Scanned PDF and photo import is Experimental</b><p>Most text may need fixing. Check every question and option against the original.</p></div></div> : null}
                     {urduBlocked ? <div className="notice info" style={{ marginTop: 0, marginBottom: 16 }}><div><b>v1.5 preview · Urdu right-to-left</b><p>v1 imports English MCQs only. Urdu rows stay rejected and cannot be saved in v1.</p></div></div> : null}
                     {drafts.length === 0 ? <div className="notice info"><div><b>No questions to check</b><p>This job produced 0 rows. Upload a digital PDF, Word, or Excel file.</p></div></div> : null}
                     <div className="buckets" role="group" aria-label="Question buckets">
@@ -825,6 +854,7 @@ function Evidence({ draft, file, pages, jobId, onOpen }: { draft: Draft; file?: 
       </div>
       {image && fmt === "photo" && jobId && file ? <img className="photo" alt="" src={`/api/smart-import/jobs/${jobId}/files/${file.id}`} /> : null}
       {image && fmt !== "photo" ? <PdfCrop draft={draft} page={page} jobId={jobId} /> : null}
+      {image && (page?.pageText || draft.source.pageText) ? <pre className="ocrtext" aria-label="OCR text">{page?.pageText || draft.source.pageText}</pre> : null}
       {fmt === "docx" ? <div className="snip"><div className="pn">Paragraph {draft.source.paragraph ?? 1}{draft.source.heading ? ` · ${draft.source.heading}` : ""}</div><div><b>{draft.questionNumber}.</b> <mark>{draft.stemEn}</mark></div>{draft.optionsEn.map((option, index) => <div key={index}>({LETTERS[index]?.toLowerCase()}) <mark>{option || "—"}</mark></div>)}</div> : null}
       {(fmt === "xlsx" || fmt === "csv") ? (
         <>

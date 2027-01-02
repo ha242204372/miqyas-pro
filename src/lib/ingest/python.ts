@@ -1,5 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
+import { isMissingPymupdf, PdfReaderMissingError } from "@/lib/pdf-reader";
 import { pythonCandidates } from "@/lib/python-bin";
 
 export function ingestPythonEnv(): NodeJS.ProcessEnv {
@@ -19,6 +20,9 @@ export function publicExtractorError(raw: string, fallback = "The PDF could not 
 export function runIngestPython(args: string[], timeout = 120000) {
   const script = join(process.cwd(), "scripts", "ingest-engine-extract.py");
   let lastError = "Python extractor did not run.";
+  let missingPymupdf = false;
+  let otherFailure = false;
+  let ranPython = false;
   for (const bin of pythonCandidates()) {
     const prefix = bin === "py" ? ["-3"] : [];
     const result = spawnSync(bin, [...prefix, script, ...args], {
@@ -33,14 +37,23 @@ export function runIngestPython(args: string[], timeout = 120000) {
       }
       continue;
     }
+    ranPython = true;
     const stdout = typeof result.stdout === "string" ? result.stdout : String(result.stdout ?? "");
     const stderr = typeof result.stderr === "string" ? result.stderr : String(result.stderr ?? "");
     if (result.status === 0 && stdout.trim()) {
       return { stdout, stderr };
     }
     const details = (stderr || stdout || result.error?.message || `Extractor exited ${result.status}`).trim();
+    if (isMissingPymupdf(details)) {
+      missingPymupdf = true;
+      console.error("[ingest python] missing dependency: pymupdf");
+      lastError = details;
+      continue;
+    }
+    otherFailure = true;
     console.error("[ingest python]", details);
     lastError = publicExtractorError(details);
   }
+  if (missingPymupdf && !otherFailure && ranPython) throw new PdfReaderMissingError();
   throw new Error(lastError);
 }

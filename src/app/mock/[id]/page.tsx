@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 import { BidiMath, dirFor, fontFor, optionLabels } from "@/components/BidiMath";
 import { englishCopy, englishOptionCopies, hasEnglishOptions } from "@/lib/english-copy";
+import { isDualMedium } from "@/lib/mock-medium";
 import { GlassCard3D } from "@/components/GlassCard3D";
 import { WhatsAppShareButton } from "@/components/WhatsAppShareButton";
 import { mockSharePath, prefillAccessCode } from "@/lib/mock-entry";
@@ -13,6 +14,7 @@ type Exam = {
   id: string;
   title: string;
   language: "en" | "ar" | "ur";
+  medium?: string | null;
   durationMinutes: number;
   totalMarks: number;
   questionCount?: number;
@@ -95,24 +97,34 @@ export default function MockRunnerPage() {
 
   const current = questions[index];
   const lang = exam?.language ?? "en";
-  const dir = lang === "en" && current && !englishCopy(current.stemEn, current.stemUr) ? "rtl" : dirFor(lang);
-  const labels = optionLabels(lang);
+  const dual = isDualMedium(exam?.medium);
+  const dir = dual ? "ltr" : lang === "en" && current && !englishCopy(current.stemEn, current.stemUr) ? "rtl" : dirFor(lang);
+  const labels = optionLabels(dual ? "en" : lang);
 
   const stem = useMemo(() => {
     if (!current) return "";
+    if (dual) return englishCopy(current.stemEn, current.stemUr) || current.stemEn;
     if (lang === "ur") return current.stemUr || current.stemEn;
     if (lang === "ar") return current.stemAr || current.stemEn;
     return englishCopy(current.stemEn, current.stemUr) || current.stemUr || current.stemEn;
-  }, [current, lang]);
+  }, [current, dual, lang]);
+
+  const stemUr = dual && current ? current.stemUr || "" : "";
+  const stemAr = dual && exam?.medium === "dual_en_ar" && current ? current.stemAr || "" : "";
 
   const options = useMemo(() => {
     if (!current) return [];
+    if (dual) {
+      return hasEnglishOptions(current.optionsEn, current.optionsUr)
+        ? englishOptionCopies(current.optionsEn, current.optionsUr)
+        : current.optionsEn || [];
+    }
     if (lang === "ur") return current.optionsUr || current.optionsEn || [];
     if (lang === "ar") return current.optionsAr || current.optionsEn || [];
     return hasEnglishOptions(current.optionsEn, current.optionsUr)
       ? englishOptionCopies(current.optionsEn, current.optionsUr)
       : current.optionsUr || current.optionsEn || [];
-  }, [current, lang]);
+  }, [current, dual, lang]);
 
   async function start(e: FormEvent) {
     e.preventDefault();
@@ -252,9 +264,11 @@ export default function MockRunnerPage() {
         <div className="space-y-3">
           {result.review.map((item, i) => {
             const reviewLang = result.language;
-            const reviewDir = dirFor(reviewLang);
-            const reviewStem =
-              reviewLang === "ur"
+            const reviewDual = isDualMedium(exam.medium);
+            const reviewDir = reviewDual ? "ltr" : dirFor(reviewLang);
+            const reviewStem = reviewDual
+              ? englishCopy(item.stemEn, item.stemUr) || item.stemEn
+              : reviewLang === "ur"
                 ? item.stemUr || item.stemEn
                 : reviewLang === "ar"
                   ? item.stemAr || item.stemEn
@@ -264,9 +278,14 @@ export default function MockRunnerPage() {
                 <p className="text-xs text-[var(--th-text-2)]">
                   Q{i + 1} · {item.chapterName} · {item.isCorrect ? "Correct" : "Incorrect"}
                 </p>
-                <p className={`${fontFor(reviewLang)} text-[var(--th-text)]`} dir={reviewDir}>
+                <p className={`${fontFor(reviewDual ? "en" : reviewLang)} text-[var(--th-text)]`} dir={reviewDir}>
                   <BidiMath text={reviewStem} dir={reviewDir} />
                 </p>
+                {reviewDual && item.stemUr ? (
+                  <p className="font-urdu mt-1 text-[var(--th-text)]" dir="rtl">
+                    <BidiMath text={item.stemUr} dir="rtl" />
+                  </p>
+                ) : null}
                 <p className="mt-2 text-sm text-[var(--th-text-2)]">
                   Your answer: {item.selectedOptionIndex === null ? "—" : optionLabels(reviewLang)[item.selectedOptionIndex]} ·
                   Correct: {item.correctOptionIndex === null ? "—" : optionLabels(reviewLang)[item.correctOptionIndex]}
@@ -346,8 +365,21 @@ export default function MockRunnerPage() {
               <p className="text-lg leading-8">
                 <BidiMath text={stem} dir={dir} />
               </p>
+              {stemUr ? (
+                <p className="font-urdu mt-2 text-lg leading-8" dir="rtl">
+                  <BidiMath text={stemUr} dir="rtl" />
+                </p>
+              ) : null}
+              {stemAr ? (
+                <p className="mt-2 text-lg leading-8" dir="rtl">
+                  <BidiMath text={stemAr} dir="rtl" />
+                </p>
+              ) : null}
               <div className="mt-4 space-y-2">
-                {options.map((opt, i) => (
+                {options.map((opt, i) => {
+                  const urduOpt = dual ? current.optionsUr?.[i] : "";
+                  const arabicOpt = dual && exam?.medium === "dual_en_ar" ? current.optionsAr?.[i] : "";
+                  return (
                   <button
                     key={i}
                     type="button"
@@ -357,9 +389,22 @@ export default function MockRunnerPage() {
                     }`}
                   >
                     <span className="font-semibold">{labels[i]}</span>
-                    <BidiMath text={opt} dir={dir} />
+                    <span className="min-w-0 flex-1">
+                      <BidiMath text={opt} dir={dir} />
+                      {urduOpt ? (
+                        <span className="font-urdu mt-1 block" dir="rtl">
+                          <BidiMath text={urduOpt} dir="rtl" />
+                        </span>
+                      ) : null}
+                      {arabicOpt ? (
+                        <span className="mt-1 block" dir="rtl">
+                          <BidiMath text={arabicOpt} dir="rtl" />
+                        </span>
+                      ) : null}
+                    </span>
                   </button>
-                ))}
+                  );
+                })}
               </div>
               <div className="mt-5 flex flex-wrap gap-2">
                 <button type="button" disabled={index === 0} onClick={() => setIndex((i) => i - 1)} className="btn-ghost px-3 py-2 text-sm">

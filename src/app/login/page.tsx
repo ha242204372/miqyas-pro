@@ -265,6 +265,7 @@ function LoginForm() {
             </button>
           </div>
           <p className="fine">Demo accounts use the seeded academy data.</p>
+          <p className="fine">New academy? <Link href="/signup">Create a trial workspace</Link></p>
         </form>
       </div>
     </div>

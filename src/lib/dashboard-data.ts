@@ -1,4 +1,4 @@
-import { and, count, desc, eq, gte, inArray, isNotNull, isNull, sql } from "drizzle-orm";
+import { and, count, desc, eq, gte, inArray, isNotNull, isNull, or, sql } from "drizzle-orm";
 import { db } from "@/db";
 import {
   chapters,
@@ -13,6 +13,7 @@ import {
   papers,
   questions,
   subjects,
+  users,
 } from "@/db/schema";
 import type { SessionUser } from "@/lib/auth";
 import { loadQuestionViewer, visibleQuestionsFilter } from "@/lib/question-visibility";
@@ -56,6 +57,13 @@ export async function loadDashboardData(user: SessionUser) {
     .where(and(visible, gte(questions.createdAt, sql`now() - interval '7 months'`)))
     .groupBy(sql`date_trunc('month', ${questions.createdAt})`, grades.nameEn, curricula.slug);
 
+  const instituteMemberIds = (
+    await db.select({ id: users.id }).from(users).where(eq(users.instituteId, user.instituteId))
+  ).map((row) => row.id);
+  const instituteBatchFilter = or(
+    eq(importBatches.instituteId, user.instituteId),
+    and(isNull(importBatches.instituteId), inArray(importBatches.createdBy, instituteMemberIds.length ? instituteMemberIds : ["00000000-0000-0000-0000-000000000000"])),
+  );
   const batches = student
     ? []
     : await db
@@ -69,7 +77,7 @@ export async function loadDashboardData(user: SessionUser) {
           jobId: importBatches.jobId,
         })
         .from(importBatches)
-        .where(user.role === "teacher" ? eq(importBatches.createdBy, user.id) : sql`true`)
+        .where(user.role === "teacher" ? and(eq(importBatches.createdBy, user.id), instituteBatchFilter) : instituteBatchFilter)
         .orderBy(desc(importBatches.createdAt));
 
   const jobIds = [...new Set(batches.map((batch) => batch.jobId).filter((id): id is string => Boolean(id)))];
@@ -143,7 +151,8 @@ export async function loadDashboardData(user: SessionUser) {
         .from(importBatches)
         .where(
           and(
-            user.role === "teacher" ? eq(importBatches.createdBy, user.id) : sql`true`,
+            instituteBatchFilter,
+            user.role === "teacher" ? eq(importBatches.createdBy, user.id) : undefined,
             gte(importBatches.createdAt, weekAgo),
             isNull(importBatches.removedAt),
           ),

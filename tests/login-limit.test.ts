@@ -4,8 +4,9 @@ import { eq } from "drizzle-orm";
 import { db } from "../src/db";
 import { loginAttempts } from "../src/db/schema";
 import { readFileSync } from "node:fs";
-import { clearLoginFailures, loginLock, recordLoginFailure } from "../src/lib/login-limit";
+import { clearLoginFailures, loginLock, LOGIN_IP_LIMIT, recordLoginFailure } from "../src/lib/login-limit";
 import { DB_SKIP } from "./db-skip";
+import { createLoginUser, removeLoginUser } from "./login-harness";
 
 const email = "qa-login-limit@miqyas.local";
 const ip = "203.0.113.40";
@@ -16,17 +17,26 @@ describe("login rate limit", { skip: DB_SKIP }, () => {
     await db.delete(loginAttempts).where(eq(loginAttempts.ip, ip));
   });
 
-  it("locks after 5 failures for the email and clears on success", async () => {
+  it("locks after 5 failures for the email and IP pair and clears on success", async () => {
     await db.delete(loginAttempts).where(eq(loginAttempts.email, email));
     for (let i = 0; i < 4; i += 1) await recordLoginFailure(email, ip);
-    assert.equal(await loginLock(email, "198.51.100.9"), null);
+    assert.equal(await loginLock(email, ip), null);
     await recordLoginFailure(email, ip);
-    const locked = await loginLock(email, "198.51.100.9");
+    const locked = await loginLock(email, ip);
     assert.ok(locked);
     assert.ok(locked.retryAfter > 0);
     assert.ok(Date.parse(locked.lockedUntil) > Date.now());
-    await clearLoginFailures(email);
     assert.equal(await loginLock(email, "198.51.100.9"), null);
+    await clearLoginFailures(email);
+    assert.equal(await loginLock(email, ip), null);
+  });
+
+  it("normalizes email case for the pair lock", async () => {
+    await db.delete(loginAttempts).where(eq(loginAttempts.email, email));
+    for (let i = 0; i < 5; i += 1) await recordLoginFailure("QA-Login-Limit@Miqyas.Local", ip);
+    const locked = await loginLock("qa-login-limit@miqyas.local", ip);
+    assert.ok(locked);
+    await db.delete(loginAttempts).where(eq(loginAttempts.email, email));
   });
 
   it("keeps the demo route off the password limiter", () => {
@@ -73,11 +83,76 @@ describe("login rate limit", { skip: DB_SKIP }, () => {
     await db.delete(loginAttempts).where(eq(loginAttempts.email, lockEmail));
   });
 
-  it("locks an IP after 5 failures across emails", async () => {
+  it("does not lock an IP after 5 failures across emails", async () => {
     await db.delete(loginAttempts).where(eq(loginAttempts.ip, ip));
     for (let i = 0; i < 5; i += 1) await recordLoginFailure(`qa-login-limit-${i}@miqyas.local`, ip);
     const locked = await loginLock("someone-else@miqyas.local", ip);
+    assert.equal(locked, null);
+    await db.delete(loginAttempts).where(eq(loginAttempts.ip, ip));
+  });
+
+  it("locks an IP after the higher spray ceiling", async () => {
+    await db.delete(loginAttempts).where(eq(loginAttempts.ip, ip));
+    for (let i = 0; i < LOGIN_IP_LIMIT; i += 1) await recordLoginFailure(`qa-login-spray-${i}@miqyas.local`, ip);
+    const locked = await loginLock("someone-else@miqyas.local", ip);
     assert.ok(locked);
     await db.delete(loginAttempts).where(eq(loginAttempts.ip, ip));
+  });
+
+  it("lets another user sign in from the same IP after 5 failures on one email", async (t) => {
+    const origin = process.env.MIQYAS_TEST_ORIGIN?.trim();
+    if (!origin) {
+      t.skip("Skipping shared-IP login test: set MIQYAS_TEST_ORIGIN to the Miqyas app origin before running it.");
+      return;
+    }
+    const sharedIp = "203.0.113.88";
+    const victim = await createLoginUser("teacher");
+    const other = await createLoginUser("student");
+    await db.delete(loginAttempts).where(eq(loginAttempts.ip, sharedIp));
+    try {
+      for (let i = 0; i < 5; i += 1) {
+        const failed = await fetch(`${origin}/api/auth/login`, {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-forwarded-for": sharedIp },
+          body: JSON.stringify({ email: victim.email, password: "wrong-password" }),
+        });
+        assert.ok(failed.status === 401 || failed.status === 429);
+        const body = (await failed.json()) as { error?: string };
+        if (failed.status === 401) assert.equal(body.error, "Invalid email or password");
+      }
+      const locked = await fetch(`${origin}/api/auth/login`, {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-forwarded-for": sharedIp },
+        body: JSON.stringify({ email: victim.email, password: victim.password }),
+      });
+      assert.equal(locked.status, 429);
+
+      const unknown = await fetch(`${origin}/api/auth/login`, {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-forwarded-for": "203.0.113.89" },
+        body: JSON.stringify({ email: "nobody-here@miqyas.local", password: "wrong-password" }),
+      });
+      const knownWrong = await fetch(`${origin}/api/auth/login`, {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-forwarded-for": "203.0.113.90" },
+        body: JSON.stringify({ email: other.email, password: "wrong-password" }),
+      });
+      assert.equal(unknown.status, 401);
+      assert.equal(knownWrong.status, 401);
+      assert.equal(((await unknown.json()) as { error?: string }).error, "Invalid email or password");
+      assert.equal(((await knownWrong.json()) as { error?: string }).error, "Invalid email or password");
+
+      const otherLogin = await fetch(`${origin}/api/auth/login`, {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-forwarded-for": sharedIp },
+        body: JSON.stringify({ email: other.email, password: other.password }),
+      });
+      assert.equal(otherLogin.status, 200, await otherLogin.text());
+    } finally {
+      await db.delete(loginAttempts).where(eq(loginAttempts.ip, sharedIp));
+      await db.delete(loginAttempts).where(eq(loginAttempts.email, "nobody-here@miqyas.local"));
+      await removeLoginUser(victim.id, victim.email);
+      await removeLoginUser(other.id, other.email);
+    }
   });
 });
