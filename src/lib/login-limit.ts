@@ -4,6 +4,7 @@ import { loginAttempts } from "@/db/schema";
 
 export const LOGIN_LIMIT = 5;
 export const LOGIN_IP_LIMIT = 50;
+export const SIGNUP_IP_LIMIT = 5;
 export const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 
 export function normalizeLoginEmail(email: string) {
@@ -44,6 +45,16 @@ export async function loginLock(email: string, ip: string, now = new Date()) {
   const pairHits = rows.filter((row) => normalizeLoginEmail(row.email) === normalized && row.ip === ip);
   const ipHits = rows.filter((row) => row.ip === ip);
   return lockFromHits(pairHits, LOGIN_LIMIT, now) ?? lockFromHits(ipHits, LOGIN_IP_LIMIT, now);
+}
+
+/** Public signup stays IP-limited at 5 failures, independent of the login pair lock. */
+export async function signupLock(ip: string, now = new Date()) {
+  const since = windowStart(now);
+  const rows = await db
+    .select({ attemptedAt: loginAttempts.attemptedAt })
+    .from(loginAttempts)
+    .where(and(gte(loginAttempts.attemptedAt, since), eq(loginAttempts.ip, ip)));
+  return lockFromHits(rows, SIGNUP_IP_LIMIT, now);
 }
 
 export async function recordLoginFailure(email: string, ip: string) {

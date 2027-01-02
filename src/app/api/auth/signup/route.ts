@@ -1,6 +1,6 @@
 import { createSession, getSessionUser } from "@/lib/auth";
 import { error, json, readJson } from "@/lib/http";
-import { clientIp, loginLock, recordLoginFailure } from "@/lib/login-limit";
+import { clientIp, recordLoginFailure, signupLock } from "@/lib/login-limit";
 import {
   createAcademyAccount,
   emailTaken,
@@ -36,20 +36,20 @@ export async function POST(request: Request) {
 
   const ip = clientIp(request);
   const emailHint = parsed.data.email?.trim().toLowerCase() || "signup";
-  const existingLock = await loginLock(emailHint, ip);
+  const existingLock = await signupLock(ip);
   if (existingLock) return lockedResponse(existingLock);
 
   const valid = validateSignup(parsed.data);
   if (!valid.ok) {
     await recordLoginFailure(emailHint, ip);
-    const lock = await loginLock(emailHint, ip);
+    const lock = await signupLock(ip);
     if (lock) return lockedResponse(lock);
     return error(valid.error);
   }
 
   if (await emailTaken(valid.email)) {
     await recordLoginFailure(valid.email, ip);
-    const lock = await loginLock(valid.email, ip);
+    const lock = await signupLock(ip);
     if (lock) return lockedResponse(lock);
     return error(SIGNUP_GENERIC_ERROR, 409);
   }
